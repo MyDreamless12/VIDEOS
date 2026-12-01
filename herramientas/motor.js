@@ -43,7 +43,7 @@
 
   // ---------- Ania ----------
   const ACTORS = [];
-  function actor(pose) {
+  function actor(pose, parent) {
     const m = SP[pose], el = document.createElement('div'); el.className = 'actor'; el.style.width = m.w + 'px'; el.style.height = m.h + 'px';
     const imgs = {}; let head = null;
     const im = src => { const i = document.createElement('img'); i.src = C.sprites + src; return i; };
@@ -55,7 +55,7 @@
       el.appendChild(im(pose + '-base.png'));
       for (const k in m.states) { const i = im(m.states[k]); i.style.left = m.face_box[0] + 'px'; i.style.top = m.face_box[1] + 'px'; i.style.visibility = 'hidden'; el.appendChild(i); imgs[k] = i; }
     }
-    $('actors').appendChild(el); let cur = null;
+    (parent || $('actors')).appendChild(el); let cur = null;
     const a = {
       face(eyes, mouth, tilt = 0) { const k = eyes + '-' + mouth; if (cur !== k) { if (cur) imgs[cur].style.visibility = 'hidden'; imgs[k].style.visibility = 'visible'; cur = k; } if (head) head.style.transform = `rotate(${tilt.toFixed(2)}deg)`; },
       place(ax, ay, x, y, s, o = 1) { el.style.display = o > .001 ? 'block' : 'none'; el.style.opacity = cl(o); el.style.transform = `translate(${(x - ax * s).toFixed(1)}px,${(y - ay * s).toFixed(1)}px) scale(${s.toFixed(4)})`; },

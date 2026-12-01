@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Ficha de don Rodrigo Durán</title>
+<style>body{margin:0;background:#F3F6FB;font-family:Inter,sans-serif}</style></head>
+<body><svg id="s" width="3000" height="1560" viewBox="0 0 3000 1560"></svg>
+<script src="rodrigo.js"></script>
+<script>
+const s = document.getElementById('s');
+s.innerHTML = '<text x="60" y="80" font-size="56" font-weight="900" fill="#17295A">Don Rodrigo Durán</text><text x="60" y="130" font-size="30" font-weight="600" fill="#4B5568">Posturas y expresiones para animación</text>';
+const P = [
+  ['Saludo', { izq: 'saludo', der: 'abajo', ojos: 'abiertos', cejas: 'arriba', boca: 'o' }],
+  ['Normal', {}],
+  ['¡Gol!', { izq: 'gol', der: 'gol', ojos: 'feliz', cejas: 'alegre', boca: 'grito' }],
+  ['Credencial arriba', { izq: 'cadera', der: 'tarjeta', ojos: 'abiertos', cejas: 'alegre', boca: 'sonrisa' }],
+  ['Pulgar arriba', { izq: 'abajo', der: 'pulgar', ojos: 'guino', cejas: 'alegre', boca: 'sonrisa' }],
+  ['Muestra la credencial', { izq: 'abajo', der: 'mostrar', ojos: 'abiertos', cejas: 'normal', boca: 'cerrada' }]
+];
+P.forEach(([n, p], i) => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); s.appendChild(g);
+  Rodrigo(g).pose(p).place(390 + i * 420, 1420, .8);
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute("x", 390 + i * 420); t.setAttribute('y', 1510); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', 30); t.setAttribute('font-weight', 800); t.setAttribute('fill', '#17295A'); t.textContent = n; s.appendChild(t);
+});
+window.READY = true;
+</script></body></html>

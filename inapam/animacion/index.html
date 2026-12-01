@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Consulta a mitad de precio con credencial INAPAM</title>
+<!-- Anuncio: consulta médica $50 → $25 con credencial INAPAM. Motor común en herramientas/motor.js; ?fmt=16x9 o ?fmt=9x16. -->
+<style>
+html,body{margin:0;background:#F3F6FB;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#F3F6FB}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+.actor{position:absolute;left:0;top:0;transform-origin:0 0}
+.actor img{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;background:rgba(255,255,255,.96);color:#17295A;font-weight:600;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(23,41,90,.12)}
+#fuente{position:absolute;background:rgba(255,255,255,.92);color:#4B5568;font-weight:600;border-radius:999px;padding:6px 16px;white-space:nowrap}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(23,41,90,.10)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script>
+window.CONFIG = {
+  sprites: '../../marca/annia/sprites/',
+  legal: 'Consulta médica: $50. Con credencial INAPAM vigente: $25. Vigencia y sucursales participantes: pendientes · Médico responsable: nombre, institución que expidió el título y cédula profesional (pendientes) · Aviso de publicidad COFEPRIS: pendiente',
+  precargar: ['../../marca/logos/logo-1-color-recortado.png']
+};
+</script>
+<script src="../../marca/personajes/rodrigo.js"></script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { $, V, W, H, F, COL, NS, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, actor, NOSE, FOOT1, eyesAt, mouthAt } = M;
+  const { NAVY, NAVY2, RED, BLUE } = COL, YE = '#FFD43B', NV = '#1B2A4E', GREEN = '#1E9E6A', OL = '#3A3A3A', LOGO = '../../marca/logos/logo-1-color-recortado.png';
+  const DUR = 38, SC = {}, tm = {};
+  const A3 = actor('pose3'), A1 = actor('pose1');
+
+  // Ania narra el gol desde una ventana «EN VIVO»
+  const PX = F(1530, 700), PY = F(40, 140), PW = F(350, 340), PH = F(250, 250);
+  const pip = document.createElement('div');
+  pip.style.cssText = `position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:26px;overflow:hidden;border:7px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.4);background:linear-gradient(#DDEBFA,#A9C6EC);display:none;transform-origin:50% 0`;
+  $('actors').appendChild(pip);
+  const AP = actor('pose3', pip);
+  const lab = document.createElement('div'); lab.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%';
+  lab.innerHTML = `<div style="position:absolute;left:14px;top:12px;background:${RED};color:#fff;font:800 20px Inter,sans-serif;padding:4px 12px;border-radius:999px">● EN VIVO</div><div style="position:absolute;left:0;bottom:0;width:100%;background:${NV};color:#fff;font:800 22px Inter,sans-serif;padding:8px 0;text-align:center">Narra: Dra. Ania</div>`;
+  pip.appendChild(lab);
+
+  // ---------- ayudas para don Rodrigo ----------
+  const AR = Rodrigo.BRAZOS, spec = p => typeof p === 'string' ? AR[p] : p;
+  function brazo(t, seq, d = .22) {
+    let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
+    const c = spec(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], d); if (k >= 1) return c;
+    const p = spec(seq[i - 1][1]), e = eIO(k);
+    return [lerp(p[0], c[0], e), lerp(p[1], c[1], e), e < .5 ? p[2] : c[2], lerp(p[3], c[3], e)];
+  }
+  const en = (t, seq) => { let v = seq[0][1]; for (const [t0, x] of seq) if (t >= t0) v = x; return v; };
+  const RB = []; { let b = 1.3, k = 0; while (b < 60) { RB.push(b); b += 2.9 + (k++ * .9) % 1.6; } }
+  function ojosR(t, base) { if (base !== 'abiertos') return base; for (const b of RB) { const k = Math.round((t - b) * 30); if (k === 0 || k === 3) return 'medio'; if (k === 1 || k === 2) return 'cerrados'; } return base; }
+  const rayos = (r0, r1, n, col, w) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return `<line x1="${(Math.cos(a) * r0).toFixed(1)}" y1="${(Math.sin(a) * r0).toFixed(1)}" x2="${(Math.cos(a) * r1).toFixed(1)}" y2="${(Math.sin(a) * r1).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; }).join('');
+  function confeti(parent, n, seed) {
+    setSeed(seed); const cols = [YE, NV, '#fff', RED, BLUE, YE], P = [];
+    for (let i = 0; i < n; i++) {
+      const e = document.createElementNS(NS, 'rect'), w = 10 + rnd() * 12, h = 6 + rnd() * 8;
+      e.setAttribute('x', -w / 2); e.setAttribute('y', -h / 2); e.setAttribute('width', w); e.setAttribute('height', h); e.setAttribute('rx', 2); e.setAttribute('fill', cols[Math.floor(rnd() * cols.length)]); parent.appendChild(e);
+      P.push({ e, x: rnd() * W, y: rnd() * H * 1.1 - H * .7, v: F(250, 320) * (.7 + rnd() * .6), a: 20 + rnd() * 50, f: 1.5 + rnd() * 2.5, r: rnd() * 360, rv: (rnd() - .5) * 600, ph: rnd() * 6 });
+    }
+    return (t, t0, o = 1) => {
+      const tt = t - t0; parent.setAttribute('opacity', Math.max(0, Math.min(1, o)).toFixed(2)); parent.style.display = o <= .001 ? 'none' : ''; if (o <= .001) return;
+      for (const p of P) { let y = p.y + p.v * tt; if (y > H + 40) y = ((y + 40) % (H + 80)) - 40; p.e.setAttribute('transform', `translate(${(p.x + p.a * Math.sin(p.f * tt + p.ph)).toFixed(1)} ${y.toFixed(1)}) rotate(${(p.r + p.rv * tt).toFixed(0)})`); }
+    };
+  }
+  const OK = `<circle r="58" fill="${GREEN}" stroke="#fff" stroke-width="8"/><path d="M-26,2 L-8,20 L28,-18" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+  function chip(parent, label) { const g = G(parent, ''); const p = pill(g, label, F(36, 36), NAVY2, '#fff', 900, 30, 16); G(g, `<g transform="translate(${-p.w / 2 - 2} 0) scale(.5)">${OK}</g>`); p.firstChild.setAttribute('stroke', '#DCE5F0'); p.firstChild.setAttribute('stroke-width', '4'); return g; }
+
+  function build() {
+    if (V) $('legal').style.fontSize = '24px';
+    Object.assign(tm, {
+      golazo: T('gancho', 'golazo'), don: T('gancho', 'don'), gano: T('gancho', 'gano'), no: T('gancho', 'no'), pago: T('gancho', 'pago'), mitad: T('gancho', 'mitad'), precio1: T('gancho', 'precio'),
+      pres: inicio('presenta'), cumplio: T('presenta', 'cumplio'), sesenta: T('presenta', '60'), cartera: T('presenta', 'cartera'), nunca: T('presenta', 'nunca'), cred: T('presenta', 'credencial'), inapam: T('presenta', 'inapam'),
+      precio: inicio('precio'), consulta: T('precio', 'consulta'), cuesta: T('precio', 'cuesta'), cincuenta: T('precio', '50'), pero: T('precio', 'pero'), cred2: T('precio', 'credencial'), inapam2: T('precio', 'inapam'), pagas: T('precio', 'pagas'), v25: T('precio', '25'),
+      como: inicio('como'), muestrala: T('como', 'muestrala'), asi: T('como', 'asi'), misma: T('como', 'misma'), mitad2: T('como', 'mitad'),
+      cierre: inicio('cierre'), salud: T('cierre', 'salud'), bolsillo: T('cierre', 'bolsillo'), farm: T('cierre', 'farmacias'), estamos: T('cierre', 'estamos')
+    });
+    tm.w1 = tm.pres - .42; tm.v2 = tm.precio - .45; tm.w3 = tm.como - .45; tm.v4 = tm.cierre - .25; tm.fin = tm.farm - .15;
+
+    // ===== 1. Gancho: el estadio y el «gol» de don Rodrigo =====
+    { const s = SC.est = scene(); setSeed(11);
+      const st0 = F(300, 520), st1 = F(760, 1350);
+      G(s.b, `<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070E24"/><stop offset="1" stop-color="#1B2A55"/></linearGradient><radialGradient id="gfoco"><stop offset="0" stop-color="#FFF6D0" stop-opacity=".95"/><stop offset=".35" stop-color="#FFF6D0" stop-opacity=".35"/><stop offset="1" stop-color="#FFF6D0" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#gsky)"/>`);
+      const tw = F([[170, 150], [1360, 150]], [[120, 470], [960, 470]]);
+      G(s.b, tw.map(([x, y], i) => { const dx = i ? -1 : 1; return `<path d="M${x - 30},${y} L${x + dx * F(560, 300) - F(240, 150)},${st1} L${x + dx * F(560, 300) + F(240, 150)},${st1} L${x + 30},${y}Z" fill="#FFF6D0" opacity=".08"/>`; }).join(''));
+      G(s.b, `<rect y="${st0}" width="${W}" height="${st1 - st0}" fill="#1F2C55"/><rect y="${st0 - 14}" width="${W}" height="16" fill="#2B3A64"/>`);
+      const cols = [YE, YE, NV, '#FFFFFF', RED, BLUE, '#7C8BB8'], rowH = F(26, 28), dx = F(22, 24);
+      let ca = '', cb = '', row = 0;
+      for (let y = st0 + 22; y < st1 - 50; y += rowH, row++) {
+        let c = `<rect x="0" y="${y + 9}" width="${W}" height="6" fill="#16213F"/>`;
+        for (let x = (row % 2) * dx / 2; x < W; x += dx) c += `<circle cx="${x.toFixed(0)}" cy="${y}" r="8.5" fill="${cols[Math.floor(rnd() * cols.length)]}" opacity="${(.5 + .45 * rnd()).toFixed(2)}"/>`;
+        if (row % 2) cb += c; else ca += c;
+      }
+      s.crA = G(s.b, ca); s.crB = G(s.b, cb);
+      s.flash = G(s.b, Array.from({ length: 26 }, () => `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(st0 + 20 + rnd() * (st1 - st0 - 90)).toFixed(0)}" r="7" fill="#fff"/>`).join(''));
+      s.flashPh = Array.from({ length: 26 }, () => [rnd() * 6, 9 + rnd() * 7]);
+      let pz = `<rect y="${st1}" width="${W}" height="${H - st1}" fill="#2E8B4C"/>`;
+      for (let i = 0; i < 8; i++) pz += `<rect x="${i * W / 8}" y="${st1}" width="${W / 16}" height="${H - st1}" fill="#35994F"/>`;
+      pz += `<rect y="${st1 - 46}" width="${W}" height="46" fill="${NAVY}"/>` + Array.from({ length: F(4, 3) }, (_, i) => txt('FARMACIAS 24 HORAS', (i + .5) * W / F(4, 3), st1 - 22, 24, '#fff', 900)).join('') + `<rect y="${st1}" width="${W}" height="8" fill="#E8F0E8" opacity=".9"/>`;
+      G(s.b, pz);
+      G(s.b, tw.map(([x, y]) => `<rect x="${x - 7}" y="${y}" width="14" height="${st0 - y}" fill="#0B1530"/><rect x="${x - 72}" y="${y - 44}" width="144" height="74" rx="10" fill="#2B3A64" stroke="#0B1530" stroke-width="4"/>${[0, 1, 2].map(r => [0, 1, 2, 3].map(k => `<circle cx="${x - 51 + k * 34}" cy="${y - 26 + r * 22}" r="9" fill="#FFF6D0"/>`).join('')).join('')}<circle cx="${x}" cy="${y - 6}" r="${F(170, 140)}" fill="url(#gfoco)"/>`).join(''));
+      s.rod = Rodrigo(s.b);
+      s.conf = confeti(G(s.f, ''), F(110, 90), 21);
+      s.golPos = F([960, 175], [540, 570]);
+      s.gol = G(s.f, txt('¡GOOOL!', 0, 0, F(230, 196), YE, 900, 'middle', `stroke="#fff" stroke-width="${F(46, 40)}" stroke-linejoin="round" paint-order="stroke"`) + txt('¡GOOOL!', 0, 0, F(230, 196), YE, 900, 'middle', `stroke="${NV}" stroke-width="${F(18, 16)}" stroke-linejoin="round" paint-order="stroke"`));
+      const LW = F(640, 700), LH = 120;
+      s.lt = G(s.f, `<defs><clipPath id="ltclip"><rect id="ltrect" x="-20" y="-20" width="0" height="${LH + 40}"/></clipPath></defs><g clip-path="url(#ltclip)">
+        <path d="M0,0 L${LW},0 L${LW - 34},${LH} L0,${LH}Z" fill="${NV}"/><rect width="22" height="${LH}" fill="${YE}"/>
+        ${txt('DON RODRIGO DURÁN', 48, LH * .36, F(46, 44), '#fff', 900, 'start')}
+        <path d="M48,${LH * .6} L${370},${LH * .6} L${356},${LH * .9} L48,${LH * .9}Z" fill="${YE}"/>${txt('Aficionado de corazón', 62, LH * .755, 25, NV, 800, 'start')}</g>`);
+      s.ltRect = s.lt.querySelector('#ltrect'); s.ltPos = F([100, 660], [50, 590]); s.LW = LW;
+      const BW = F(640, 620), BH = F(180, 175);
+      s.sb = G(s.f, `<rect x="${-BW / 2 - 10}" y="${-BH / 2 - 10}" width="${BW + 20}" height="${BH + 20}" rx="22" fill="#2B3A64"/><rect x="${-BW / 2}" y="${-BH / 2}" width="${BW}" height="${BH}" rx="16" fill="#0A0F1E"/><rect x="${-BW / 2 + 14}" y="${-BH / 2 + 12}" width="${BW - 28}" height="44" rx="8" fill="#1B2440"/>`);
+      s.sbIn = G(s.sb, '');
+      s.sbH1 = G(s.sbIn, txt('MARCADOR', 0, -BH / 2 + 35, 30, YE, 900)); s.sbH2 = G(s.sbIn, txt('CONSULTA MÉDICA', 0, -BH / 2 + 35, 30, YE, 900));
+      s.sbQ = G(s.sbIn, txt('?', -110, 32, 92, '#fff', 900) + txt(':', 0, 24, 80, '#fff', 900) + txt('?', 110, 32, 92, '#fff', 900));
+      s.sbP = G(s.sbIn, txt('$50', -150, 32, 84, '#fff', 900));
+      s.sbStrike = G(s.sbP, `<rect x="-232" y="24" width="0" height="11" rx="5" fill="${RED}" transform="rotate(-12 -150 30)"/>`).firstChild;
+      s.sbArrow = G(s.sbP, `<path d="M-44,32 L30,32 M8,12 L32,32 L8,52" fill="none" stroke="${YE}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`);
+      s.sb25 = G(s.sbP, txt('$25', 150, 32, 96, YE, 900));
+      s.sbPos = F([960, 125], [540, 470]);
+    }
+    // ===== 2. Don Rodrigo ya cumplió sus 60 =====
+    { const s = SC.pres = scene();
+      G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/><circle cx="${F(470, 300)}" cy="${F(640, 900)}" r="${F(420, 330)}" fill="#E3ECF8"/><circle cx="${F(1060, 600)}" cy="${F(400, 420)}" r="${F(300, 280)}" fill="#FFF6D6"/>`);
+      s.rod = Rodrigo(s.b);
+      s.b60 = G(s.f, `<g class="ry">${rayos(118, 150, 16, YE, 10)}</g><circle r="100" fill="${RED}" stroke="#fff" stroke-width="9"/><circle r="80" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 7"/>${txt('60', 0, -10, 90, '#fff', 900)}${txt('años', 0, 48, 30, '#fff', 800)}`);
+      s.b60Pos = F([800, 330], [720, 760]);
+      s.wal = G(s.f, '');
+      G(s.wal, `<rect x="-190" y="-120" width="380" height="240" rx="26" fill="#6B4226" stroke="${OL}" stroke-width="6"/><path d="M-170,-100 L170,-100" stroke="#8A5634" stroke-width="5"/>`);
+      s.walCard = G(s.wal, Rodrigo.credencial(256));
+      s.walFront = G(s.wal, `<path d="M-190,-20 L190,-20 L190,94 Q190,120 164,120 L-164,120 Q-190,120 -190,94Z" fill="#8A5634" stroke="${OL}" stroke-width="6"/><path d="M-170,4 L170,4" stroke="#C99A6E" stroke-width="4" stroke-dasharray="12 9"/><circle cx="150" cy="52" r="14" fill="#C99A6E" stroke="${OL}" stroke-width="4"/>`);
+      s.walPos = F([1060, 600], [600, 560]);
+      s.shine = G(s.f, `<defs><clipPath id="shclip"><rect x="-192" y="-125" width="384" height="250" rx="15"/></clipPath></defs><g clip-path="url(#shclip)"><path class="sp" d="M-30,-140 L10,-140 L-40,140 L-80,140Z" fill="#fff" opacity=".6"/></g>`);
+      s.lbl = G(s.f, ''); pill(s.lbl, 'Credencial INAPAM', 40, '#fff', '#2E8B6A', 900, 34, 18);
+    }
+    // ===== 3. $50 → $25 =====
+    { const s = SC.pre = scene();
+      const TW = F(560, 600), TH = F(280, 290), k = TH / TW, L = 3000;
+      G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/>`);
+      s.glow = G(s.b, `<circle r="${F(380, 400)}" fill="#FFF1B8"/>`);
+      s.rod = Rodrigo(s.b);
+      const tagPath = `M${-TW / 2},0 L${-TW / 2 + 80},${-TH / 2} L${TW / 2 - 26},${-TH / 2} Q${TW / 2},${-TH / 2} ${TW / 2},${-TH / 2 + 26} L${TW / 2},${TH / 2 - 26} Q${TW / 2},${TH / 2} ${TW / 2 - 26},${TH / 2} L${-TW / 2 + 80},${TH / 2}Z`;
+      const tag = (fill, ink, label) => `<path d="${tagPath}" fill="${fill}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/><circle cx="${-TW / 2 + 62}" cy="0" r="16" fill="#F3F6FB" stroke="${OL}" stroke-width="5"/>${txt(label, 44, 8, F(150, 160), ink, 900)}`;
+      s.tag = G(s.f, `<defs><clipPath id="cA"><path d="M${-L},${k * L} L${L},${-k * L} L${L},${-3 * L} L${-L},${-3 * L}Z"/></clipPath><clipPath id="cB"><path d="M${-L},${k * L} L${L},${-k * L} L${L},${3 * L} L${-L},${3 * L}Z"/></clipPath></defs>`);
+      G(s.tag, `<path d="M${-TW / 2 + 62},0 C${-TW / 2 - 10},-40 ${-TW / 2 - 50},-${TH / 2} ${-TW / 2 - 20},-${TH / 2 + 80}" fill="none" stroke="#9B7B55" stroke-width="6"/>`);
+      s.tA = G(s.tag, tag('#fff', NAVY2, '$50'), { 'clip-path': 'url(#cA)' });
+      s.tB = G(s.tag, tag('#fff', NAVY2, '$50'), { 'clip-path': 'url(#cB)' });
+      s.lbl = G(s.f, ''); pill(s.lbl, 'Consulta médica', 40, '#fff', NAVY, 900, 34, 16);
+      s.slash = G(s.f, `<line x1="${-TW / 2 - 70}" y1="${TH / 2 + 50}" x2="${TW / 2 + 70}" y2="${-TH / 2 - 50}" stroke="#fff" stroke-width="20" stroke-linecap="round"/><line x1="${-TW / 2 - 70}" y1="${TH / 2 + 50}" x2="${TW / 2 + 70}" y2="${-TH / 2 - 50}" stroke="${YE}" stroke-width="7" stroke-linecap="round"/>`);
+      s.fly = G(s.f, Rodrigo.credencial(200));
+      s.nw = G(s.f, `<g class="ry">${rayos(F(330, 350), F(400, 420), 20, YE, 14)}</g>` + tag(YE, RED, '$25'));
+      s.antes = G(s.f, txt('Antes $50', 0, 0, 40, '#7C8698', 800) + `<rect x="-100" y="-4" width="200" height="8" rx="4" fill="${RED}"/>`);
+      s.rib = G(s.f, ''); pill(s.rib, '¡Mitad de precio!', 46, '#fff', RED, 900, 36, 18);
+      s.conf = confeti(G(s.f, ''), F(70, 60), 33);
+      s.tagPos = F([1000, 480], [560, 520]); s.TW = TW; s.TH = TH;
+    }
+    // ===== 4. Solo muéstrala =====
+    { const s = SC.mos = scene(); setSeed(17);
+      const fl = F(1062, 1020) - 30;
+      let sh = `<rect width="${W}" height="${H}" fill="#EAF2FB"/>`;
+      const sx0 = F(980, 120), sx1 = F(1880, 1000);
+      for (const y of F([250, 420, 590], [380, 560])) {
+        sh += `<rect x="${sx0}" y="${y}" width="${sx1 - sx0}" height="14" rx="4" fill="#C9D3E3"/>`;
+        for (let x = sx0 + 14; x < sx1 - 60; x += 54 + rnd() * 20) { const h = 60 + rnd() * 50, c = [RED, BLUE, '#fff', '#7ED3B2', YE][Math.floor(rnd() * 5)]; sh += `<rect x="${x.toFixed(0)}" y="${(y - h).toFixed(0)}" width="44" height="${h.toFixed(0)}" rx="5" fill="${c}" stroke="#9FB6D3" stroke-width="3"/>`; }
+      }
+      sh += `<rect y="${fl}" width="${W}" height="${H - fl}" fill="#D6E2F0"/>`;
+      G(s.b, sh);
+      s.rod = Rodrigo(s.f);
+      s.ring = G(s.f, `<circle r="80" fill="none" stroke="${YE}" stroke-width="10"/>`);
+      s.ok = G(s.f, `<g class="ry">${rayos(76, 104, 12, YE, 8)}</g>` + OK);
+      s.c1 = chip(s.f, 'Misma consulta'); s.c2 = chip(s.f, 'Mitad de precio');
+      s.cPos = F([[960, 120], [960, 205]], [[680, 200], [680, 280]]);
+    }
+    // ===== 5. Cierre =====
+    { const s = SC.fin = scene();
+      G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/><circle cx="${F(640, 360)}" cy="${F(640, 900)}" r="${F(420, 330)}" fill="#E3ECF8"/>`);
+      s.white = G(s.b, `<rect width="${W}" height="${H}" fill="#fff"/>`);
+      s.rod = Rodrigo(s.b);
+      s.heart = G(s.f, `<path d="M0,40 C-70,-10 -80,-60 -45,-78 C-22,-90 -4,-76 0,-60 C4,-76 22,-90 45,-78 C80,-60 70,-10 0,40Z" transform="scale(1.3)" fill="${RED}" stroke="${OL}" stroke-width="5"/><path d="M-70,-18 L-30,-18 L-16,-44 L2,8 L16,-18 L70,-18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`);
+      s.coins = G(s.f, [[-40, 40], [0, 20], [40, 40], [-20, -10], [22, -14], [0, -46]].map(([x, y]) => `<g transform="translate(${x} ${y})"><ellipse rx="44" ry="44" fill="${YE}" stroke="${OL}" stroke-width="5"/><ellipse rx="32" ry="32" fill="none" stroke="#E6B623" stroke-width="5"/>${txt('$', 0, 3, 40, '#B8860B', 900)}</g>`).join(''));
+      const lw = F(520, 620);
+      s.logo = G(s.f, `<image href="${LOGO}" x="${-lw / 2}" y="${-lw * 407 / 927 / 2}" width="${lw}" height="${lw * 407 / 927}"/>`);
+      const BW = F(860, 920), BH = 270;
+      s.badge = G(s.f, `<rect x="${-BW / 2}" y="${-BH / 2}" width="${BW}" height="${BH}" rx="36" fill="${RED}" stroke="#fff" stroke-width="8"/>
+        ${txt('Consulta médica', 0, -BH / 2 + 48, 42, '#fff', 900)}
+        ${txt('$25', -BW / 2 + 200, 22, 136, YE, 900, 'middle', `stroke="${NV}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"`)}
+        ${txt('con credencial', -BW / 2 + 380, -6, 42, '#fff', 800, 'start')}${txt('INAPAM', -BW / 2 + 380, 48, 58, '#fff', 900, 'start')}
+        ${txt('Precio regular: $50', 0, BH / 2 - 26, 28, '#FFE1E3', 700)}`);
+    }
+    // ===== cortinilla deportiva =====
+    { const s = SC.tr = scene(), BWd = W + H * .35 + 160, sk = H * .35;
+      s.BWd = BWd; s.sk = sk;
+      s.band = G(s.f, `<path d="M0,0 L${BWd},0 L${BWd - sk},${H} L${-sk},${H}Z" fill="${NV}"/><path d="M0,0 L70,0 L${70 - sk},${H} L${-sk},${H}Z" fill="${YE}"/><path d="M${BWd - 70},0 L${BWd},0 L${BWd - sk},${H} L${BWd - 70 - sk},${H}Z" fill="${YE}"/>
+        <rect x="${BWd / 2 - sk / 2 - F(300, 260)}" y="${H / 2 - F(150, 130)}" width="${F(600, 520)}" height="${F(300, 260)}" rx="40" fill="#fff"/><image href="${LOGO}" x="${BWd / 2 - sk / 2 - F(260, 220)}" y="${H / 2 - F(114, 97)}" width="${F(520, 440)}" height="${F(228, 193)}"/>`);
+    }
+  }
+
+  function cortinilla(t, t0) {
+    const s = SC.tr; if (t < t0 || t >= t0 + .5) return; show(s, 1);
+    const e = eIO(prog(t, t0, .5)); tr(s.band, lerp(-s.BWd - 20, W + s.sk + 20, e), 0);
+  }
+
+  function frame(t) {
+    let shake = 0, logo = 1;
+    // ----- 1. Estadio -----
+    if (t < tm.w1 + .25) {
+      const s = SC.est; show(s, 1);
+      const cel = t < tm.gano - .1 ? 1 : 0;
+      tr(s.crA, 0, -7 * Math.abs(Math.sin(t * 7)) * (.4 + cel)); tr(s.crB, 0, -7 * Math.abs(Math.sin(t * 7 + 1.4)) * (.4 + cel));
+      [...s.flash.children].forEach((c, i) => { const [ph, f] = s.flashPh[i]; c.setAttribute('opacity', Math.sin(t * f + ph) > .93 ? 1 : 0); });
+      // don Rodrigo
+      const R = s.rod, x = F(960, 540), y = F(1080, 1650), sc = F(.62, .7);
+      const bob = t < tm.gano - .1 ? -Math.abs(Math.sin(t * Math.PI * 2.3)) * F(42, 34) * (t < tm.golazo ? 1 : .55) : 0;
+      const wag = t > tm.no - .05 && t < tm.pago - .1 ? 16 * Math.sin((t - tm.no) * 17) : 0;
+      R.pose({
+        izq: brazo(t, [[0, 'gol'], [tm.gano - .1, 'cadera']]), der: brazo(t, [[0, 'gol'], [tm.gano - .1, 'abajo'], [tm.no - .15, 'saludo'], [tm.pago - .15, 'tarjeta']]),
+        wigI: t < tm.gano - .1 ? 9 * Math.sin(t * 15) : 0, wigD: t < tm.gano - .1 ? 9 * Math.sin(t * 15 + 2) : wag,
+        ojos: ojosR(t, en(t, [[0, 'feliz'], [tm.don, 'abiertos'], [tm.no, 'feliz'], [tm.pago, 'abiertos'], [tm.precio1, 'guino']])),
+        cejas: en(t, [[0, 'alegre'], [tm.gano - .1, 'duda'], [tm.no, 'alegre']]),
+        boca: en(t, [[0, 'grito'], [tm.golazo - .05, 'sonrisa'], [tm.gano - .1, 'o'], [tm.no, 'sonrisa']]),
+        tilt: t > tm.gano - .1 && t < tm.no ? 7 : t >= tm.no && t < tm.pago ? 9 * Math.sin((t - tm.no) * 20) * (1 - prog(t, tm.no, .9)) : 2 * Math.sin(t * 2)
+      }).place(x, y + bob, sc);
+      s.conf(t, 0, 1 - prog(t, tm.w1, .3));
+      // ¡GOOOL!
+      const gk = pop(t, 0, .35, 2.2), gf = prog(t, tm.golazo - .1, .3);
+      op(s.gol, gf < 1 ? 1 - gf : 0); tr(s.gol, ...s.golPos, gk * (1 + gf * .8), -4 + 3 * Math.sin(t * 9));
+      if (t < .32) shake = 12 * (1 - t / .32);
+      // rótulo de televisión
+      const lin = eOut(prog(t, tm.golazo, .45)), lout = eIn(prog(t, tm.pago - .3, .3));
+      op(s.lt, t > tm.golazo && lout < 1 ? 1 : 0); s.ltRect.setAttribute('width', (s.LW + 40) * lin); tr(s.lt, s.ltPos[0] - lout * (s.LW + 200), s.ltPos[1]);
+      // marcador
+      const sbk = eBack(prog(t, tm.gano - .1, .45)), [bx, by] = s.sbPos;
+      op(s.sb, t > tm.gano - .1 ? 1 : 0); tr(s.sb, bx, lerp(-200, by, sbk));
+      const fl = prog(t, tm.pago - .05, .3), fs = fl < .5 ? 1 - fl * 2 : (fl - .5) * 2;
+      s.sbIn.setAttribute('transform', `scale(1 ${Math.max(fs, .02).toFixed(3)})`);
+      op(s.sbH1, fl < .5 ? 1 : 0); op(s.sbQ, fl < .5 ? (Math.sin(t * 8) > -.3 ? 1 : .35) : 0); op(s.sbH2, fl >= .5 ? 1 : 0); op(s.sbP, fl >= .5 ? 1 : 0);
+      s.sbStrike.setAttribute('width', (170 * eOut(prog(t, tm.mitad - .1, .25))).toFixed(1));
+      const ak = prog(t, tm.mitad, .2); op(s.sbArrow, ak); const k25 = pop(t, tm.mitad + .1, .4); op(s.sb25, k25 > .01 ? 1 : 0); s.sb25.setAttribute('transform', `translate(150 32) scale(${k25.toFixed(3)}) translate(-150 -32)`);
+      if (t > tm.mitad + .1 && t < tm.mitad + .3) shake = 7;
+      // ventana de Ania
+      const pk = eBack(prog(t, .25, .45)), po = 1 - prog(t, tm.w1, .2);
+      pip.style.display = po > .001 ? 'block' : 'none'; pip.style.opacity = po; pip.style.transform = `scale(${pk.toFixed(3)})`;
+      AP.face(eyesAt(t), mouthAt(t), 3 * Math.sin(t * 1.6)); AP.place(...NOSE.pose3, PW / 2 - 6, PH * .5, .34);
+    } else pip.style.display = 'none';
+    cortinilla(t, tm.w1);
+    // ----- 2. Presentación -----
+    if (t >= tm.w1 + .25 && t < tm.v2 + .4) {
+      const s = SC.pres, e = eIO(prog(t, tm.v2, .4)); show(s, 1, e > 0 ? `translateY(${(-H * e).toFixed(1)}px)` : '');
+      const R = s.rod, x = F(470, 300), y = F(1075, 1720), sc = F(.6, .62);
+      R.pose({
+        izq: brazo(t, [[0, 'abajo'], [tm.cumplio - .2, 'cadera']]), der: brazo(t, [[0, 'abajo'], [tm.pres, 'saludo'], [tm.cumplio - .2, 'pulgar'], [tm.cartera - .3, 'abajo']]),
+        wigD: t > tm.pres && t < tm.cumplio - .2 ? 10 * Math.sin(t * 12) : 0,
+        ojos: ojosR(t, en(t, [[0, 'abiertos'], [tm.sesenta, 'guino'], [tm.sesenta + .7, 'abiertos'], [tm.cred + .2, 'feliz'], [tm.inapam + .4, 'abiertos']])),
+        cejas: en(t, [[0, 'alegre'], [tm.cartera, 'normal'], [tm.cred, 'alegre']]), boca: en(t, [[0, 'sonrisa'], [tm.cartera, 'cerrada'], [tm.cred, 'sonrisa']]),
+        tilt: 2.5 * Math.sin(t * 2)
+      }).place(x, y, sc * (.9 + .1 * eBack(prog(t, tm.w1 + .25, .35))));
+      const bk = pop(t, tm.sesenta - .15, .45) * (1 - eIn(prog(t, tm.cartera - .35, .25))); op(s.b60, bk > .01 ? 1 : 0); tr(s.b60, ...s.b60Pos, bk, -8 + 4 * Math.sin(t * 3));
+      s.b60.querySelector('.ry').setAttribute('transform', `rotate(${(t * 40).toFixed(1)})`);
+      const wk = pop(t, tm.cartera - .1, .45), wout = eIn(prog(t, tm.inapam - .1, .35)), [wx, wy] = s.walPos;
+      op(s.wal, wk > .01 ? 1 : 0);
+      const ck = eOut(prog(t, tm.cred - .1, .6)), wig = t > tm.nunca && t < tm.cred - .1 ? 5 * Math.sin(t * 22) : 0;
+      tr(s.wal, wx, wy + wout * F(180, 160), wk, wig);
+      [...s.wal.children].forEach((c, i) => { if (c !== s.walCard) c.setAttribute('opacity', (1 - wout).toFixed(3)); });
+      s.walCard.setAttribute('transform', `translate(0 ${(-ck * 250 - wout * F(180, 160)).toFixed(1)}) scale(${(1 + ck * .5).toFixed(3)}) rotate(${(-4 * ck).toFixed(1)})`);
+      const shk = prog(t, tm.cred + .5, .5); op(s.shine, shk > 0 && shk < 1 ? 1 : 0); tr(s.shine, wx, wy - 250, 1, -4); s.shine.querySelector('.sp').setAttribute('transform', `translate(${lerp(-240, 260, shk).toFixed(1)} 0)`);
+      const lk = pop(t, tm.inapam - .05, .4); op(s.lbl, lk > .01 ? 1 : 0); tr(s.lbl, wx, wy - 250 + 175, lk);
+      const NA = F([1640, 420], [850, 1100]);
+      A3.face(eyesAt(t), mouthAt(t), 2 * Math.sin(t * 1.3)); A3.place(...NOSE.pose3, NA[0], NA[1], F(.36, .3) * (.85 + .15 * eBack(prog(t, tm.w1 + .3, .35))));
+    }
+    // ----- 3. Precio -----
+    if (t >= tm.v2 && t < tm.w3 + .25) {
+      const s = SC.pre, e = eIO(prog(t, tm.v2, .4)); show(s, 1, e < 1 ? `translateY(${(H * (1 - e)).toFixed(1)}px)` : '');
+      const R = s.rod, x = F(330, 270), y = F(1075, 1700), sc = F(.56, .58), [gx, gy] = s.tagPos;
+      const cel = tm.v25 + .05;
+      if (!s.st0) { R.pose({ izq: 'cadera', der: 'tarjeta' }).place(x, y, sc); s.st0 = R.mano(1, 0, -66); }
+      R.pose({
+        izq: brazo(t, [[0, 'cadera'], [cel, 'gol']]), der: brazo(t, [[0, 'abajo'], [tm.presentas - .1, 'tarjeta'], [tm.inapam2 + .1, 'abajo'], [cel, 'gol']]),
+        wigI: t > cel ? 9 * Math.sin(t * 15) : 0, wigD: t > cel ? 9 * Math.sin(t * 15 + 2) : 0,
+        ojos: ojosR(t, en(t, [[0, 'abiertos'], [cel, 'feliz'], [cel + .9, 'abiertos']])),
+        cejas: en(t, [[0, 'normal'], [tm.cincuenta, 'duda'], [tm.pero, 'alegre']]), boca: en(t, [[0, 'cerrada'], [tm.cincuenta, 'o'], [tm.pero, 'sonrisa'], [cel, 'grito'], [cel + .6, 'sonrisa']]),
+        tilt: t > tm.cincuenta && t < tm.pero ? -6 : 2 * Math.sin(t * 2)
+      }).place(x, y - (t > cel && t < cel + 1.2 ? Math.abs(Math.sin((t - cel) * 8)) * 30 : 0), sc);
+      op(s.glow, eOut(prog(t, cel, .4))); tr(s.glow, gx, gy, .6 + .4 * eOut(prog(t, cel, .4)));
+      const lk = pop(t, tm.consulta - .1, .4); op(s.lbl, lk > .01 ? 1 : 0); tr(s.lbl, gx, gy - s.TH / 2 - 60, lk);
+      const tk = pop(t, tm.cuesta - .1, .45), cut = tm.pagas + .08, sp = t > cut ? prog(t, cut, .8) : 0;
+      op(s.tag, tk > .01 && sp < 1 ? 1 : 0); tr(s.tag, gx, gy, tk, -3 + 2 * Math.sin(t * 2.2));
+      s.tA.setAttribute('transform', `translate(${(-90 * sp).toFixed(1)} ${(-40 * sp + 520 * sp * sp).toFixed(1)}) rotate(${(-24 * sp).toFixed(1)})`); s.tA.setAttribute('opacity', (1 - eIn(sp)).toFixed(3));
+      s.tB.setAttribute('transform', `translate(${(90 * sp).toFixed(1)} ${(20 * sp + 600 * sp * sp).toFixed(1)}) rotate(${(20 * sp).toFixed(1)})`); s.tB.setAttribute('opacity', (1 - eIn(sp)).toFixed(3));
+      const slk = prog(t, tm.pagas - .05, .25); op(s.slash, slk > 0 && slk < 1 ? 1 - slk * .6 : 0); tr(s.slash, gx, gy, 1, 0, 1, 1); s.slash.firstChild.setAttribute('stroke-dasharray', `${(1400 * eOut(slk)).toFixed(0)} 2000`); s.slash.lastChild.setAttribute('stroke-dasharray', `${(1400 * eOut(slk)).toFixed(0)} 2000`);
+      if (t > cut && t < cut + .2) shake = 9;
+      // la credencial vuela de la mano de don Rodrigo y parte la etiqueta
+      const f0 = tm.inapam2 + .1, f1 = tm.pagas - .05;
+      if (t >= f0 && t < f1 + .5) {
+        const st = s.st0, q = eIO(prog(t, f0, f1 - f0));
+        const ax = lerp(st.x, gx - s.TW / 2 - 60, q), ay = lerp(st.y, gy + s.TH / 2 + 40, q) - Math.sin(Math.PI * q) * F(180, 160);
+        const sw = prog(t, f1, .3), fx = lerp(ax, gx + s.TW / 2 + 120, eIn(sw)), fy = lerp(ay, gy - s.TH / 2 - 120, eIn(sw));
+        op(s.fly, 1 - prog(t, f1 + .25, .2)); tr(s.fly, fx, fy, lerp(F(.42, .32), 1, q), -10 - 22 * q);
+      } else op(s.fly, 0);
+      const nk = pop(t, tm.v25 - .1, .5); op(s.nw, nk > .01 ? 1 : 0); tr(s.nw, gx, gy, nk * (1 + .03 * Math.sin(t * 6)), -3);
+      s.nw.querySelector('.ry').setAttribute('transform', `rotate(${(t * 30).toFixed(1)})`);
+      const ak = pop(t, tm.v25 + .35, .4); op(s.antes, ak > .01 ? 1 : 0); tr(s.antes, gx + 20, gy + s.TH / 2 + 128, ak);
+      const rk = pop(t, tm.v25 + .25, .45); op(s.rib, rk > .01 ? 1 : 0); tr(s.rib, gx + 20, gy + s.TH / 2 + 50, rk, -4);
+      s.conf(t, tm.v25 - .1, t > tm.v25 - .1 ? 1 : 0);
+      const NA = F([1640, 420], [850, 1100]);
+      A3.face(eyesAt(t), mouthAt(t), 2 * Math.sin(t * 1.3)); A3.place(...NOSE.pose3, NA[0], NA[1], F(.36, .3));
+    }
+    cortinilla(t, tm.w3);
+    // ----- 4. Solo muéstrala -----
+    if (t >= tm.w3 + .25 && t < tm.v4 + .4) {
+      const s = SC.mos, e = eIO(prog(t, tm.v4, .4)), dy = -H * e; show(s, 1, e > 0 ? `translateY(${dy.toFixed(1)}px)` : '');
+      const base = F([1420, 1062], [600, 1150]);
+      A1.face(eyesAt(t), mouthAt(t)); A1.place(...FOOT1, base[0], base[1] + dy, F(.58, .55) * (.9 + .1 * eBack(prog(t, tm.w3 + .25, .35))));
+      const R = s.rod, x = F(560, 280), y = F(1075, 1720), sc = F(.6, .6);
+      R.pose({
+        izq: 'abajo', der: brazo(t, [[0, 'abajo'], [tm.muestrala - .2, 'mostrar']]), wigD: t > tm.muestrala && t < tm.asi ? 4 * Math.sin(t * 6) : 0,
+        ojos: ojosR(t, en(t, [[0, 'abiertos'], [tm.asi, 'feliz'], [tm.asi + .8, 'abiertos'], [tm.mitad2, 'guino']])), cejas: en(t, [[0, 'normal'], [tm.asi, 'alegre']]),
+        boca: en(t, [[0, 'cerrada'], [tm.asi, 'sonrisa']]), tilt: 3 + 2 * Math.sin(t * 2)
+      }).place(x + F(-60, -40) * (1 - eOut(prog(t, tm.w3 + .25, .5))), y, sc);
+      if (t > tm.muestrala - .2) {
+        const c = R.mano(1, 0, -66), rk = prog(t, tm.muestrala + .05, .5);
+        op(s.ring, rk > 0 && rk < 1 ? 1 - rk : 0); tr(s.ring, c.x, c.y, F(.6, .5) + rk * 1.2);
+        const okk = pop(t, tm.asi - .05, .45); op(s.ok, okk > .01 ? 1 : 0); tr(s.ok, c.x + F(90, 70), c.y - F(110, 100), okk * F(1, .85)); s.ok.querySelector('.ry').setAttribute('transform', `rotate(${(t * 50).toFixed(1)})`);
+      } else { op(s.ring, 0); op(s.ok, 0); }
+      [tm.misma, tm.mitad2].forEach((tt, i) => { const k = pop(t, tt - .1, .4), g = i ? s.c2 : s.c1; op(g, k > .01 ? 1 : 0); tr(g, ...s.cPos[i], k); });
+    }
+    // ----- 5. Cierre -----
+    if (t >= tm.v4) {
+      const s = SC.fin, e = eIO(prog(t, tm.v4, .4)), dy = H * (1 - e); show(s, 1, e < 1 ? `translateY(${dy.toFixed(1)}px)` : '');
+      const endk = eIO(prog(t, tm.fin, .6)); op(s.white, endk); logo = 1 - endk;
+      const R = s.rod, P0 = F([640, 1075, .6], [360, 1700, .62]), P1 = F([330, 1075, .56], [290, 1720, .55]);
+      R.pose({
+        izq: brazo(t, [[0, 'cadera'], [tm.fin, 'saludo']]), der: brazo(t, [[0, 'abajo'], [tm.salud - .2, 'pulgar']]), wigI: t > tm.fin + .2 ? 10 * Math.sin(t * 11) : 0,
+        ojos: ojosR(t, en(t, [[0, 'abiertos'], [tm.bolsillo + .3, 'guino'], [tm.bolsillo + 1, 'abiertos'], [tm.estamos, 'feliz']])), cejas: 'alegre', boca: en(t, [[0, 'sonrisa'], [tm.estamos, 'grito'], [tm.estamos + .7, 'sonrisa']]), tilt: 2 * Math.sin(t * 2)
+      }).place(lerp(P0[0], P1[0], endk), lerp(P0[1], P1[1], endk), lerp(P0[2], P1[2], endk));
+      const hk = pop(t, tm.salud - .15, .45) * (1 - endk); op(s.heart, hk > .01 ? 1 : 0); tr(s.heart, ...F([1010, 300], [330, 640]), hk * (1 + .06 * Math.sin(t * 9)));
+      const ck = pop(t, tm.bolsillo - .1, .45) * (1 - endk); op(s.coins, ck > .01 ? 1 : 0); tr(s.coins, ...F([1080, 600], [780, 760]), ck);
+      const lk = pop(t, tm.fin + .15, .5); op(s.logo, lk > .01 ? 1 : 0); tr(s.logo, ...F([980, 210], [540, 340]), lk);
+      const bk = pop(t, tm.fin + .45, .5) * (1 + .03 * Math.sin(Math.PI * prog(t, tm.estamos, .5))); op(s.badge, bk > .01 ? 1 : 0); tr(s.badge, ...F([980, 560], [540, 640]), bk * F(1, .98), -2);
+      const N0 = F([1600, 420], [830, 1100]), N1 = F([1660, 430], [820, 1110]);
+      A3.face(t > tm.estamos && t < tm.estamos + .6 ? 'guino' : eyesAt(t), mouthAt(t), 2 * Math.sin(t * 1.3)); A3.place(...NOSE.pose3, lerp(N0[0], N1[0], endk), lerp(N0[1], N1[1], endk) + dy, F(.36, .3));
+    }
+    return { shake, logo, legal: prog(t, 5.5, .3), subs: t < DUR - .5 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>
