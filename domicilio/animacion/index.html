@@ -178,6 +178,7 @@ arrancar(M => {
     }
     // ===== 3. Calle: Ania en moto, «sin costo extra» y el horario =====
     { const s = SC.calle = scene(); setSeed(5);
+      s.b.style.overflow = s.f.style.overflow = 'hidden';   // la calle no se sale de su cuadro durante las transiciones
       const rd = F(800, 1240), sk = F(740, 1170);
       G(s.b, `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B4AA0"/><stop offset=".55" stop-color="#F28C68"/><stop offset="1" stop-color="#FFD69A"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#cielo)"/><circle cx="${F(1500, 820)}" cy="${F(300, 520)}" r="${F(90, 100)}" fill="#FFE7A8" opacity=".9"/>`);
       const tira = (y0, hmin, hmax, col, win, seed) => { setSeed(seed); let d = '', x = 0; while (x < W + 300) { const w = 90 + rnd() * 120, h = hmin + rnd() * (hmax - hmin); d += `<rect x="${x.toFixed(0)}" y="${(y0 - h).toFixed(0)}" width="${w.toFixed(0)}" height="${(h + 10).toFixed(0)}" fill="${col}"/>`; if (win) for (let yy = y0 - h + 24; yy < y0 - 30; yy += 46) for (let xx = x + 16; xx < x + w - 24; xx += 36) if (rnd() > .35) d += `<rect x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="18" height="24" fill="#FFE08A" opacity=".9"/>`; x += w + 6; } return d; };
