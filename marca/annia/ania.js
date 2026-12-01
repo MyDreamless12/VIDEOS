@@ -201,6 +201,8 @@
   };
   window.Ania.BRAZOS = BRAZOS;
   window.Ania.PIERNAS = PIERNAS;
+  // Piezas compartidas con las vistas de perfil y de espaldas (ania-vistas.js).
+  window.Ania._u = { NS, FUR, FUR2, FUR3, COAT, LINE, LINING, TOP, PANT, PANT2, SHOE, SHOE2, GREY, st, PIN, MANOS, dir, extremidad, contorno, linea, f1, ANCHO_BRAZO, ANCHO_PIERNA };
   // Rutas de las 20 imágenes de la cabeza, para precargarlas antes de renderizar.
   window.Ania.imagenes = (spr = '../../marca/annia/sprites/') => OJOS.flatMap(o => [0, 1, 2, 3, 4].map(m => `${spr}pose3-cabeza-${o}-${m}.png`));
 })();
