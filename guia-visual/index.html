@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía visual de referencias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference guide to plan an original animated video, calm and exact
+   IDEA an editor's timeline and storyboard sheet: tracks at true time scale, frames with timecodes
+   PICTURE the four videos on one 0–48 s timeline: scenes, transitions, cuts, camera moves, voice
+   COLOUR white ground, near-black ink; one working colour per video: teal A, violet B, blue C, rose D
+   TYPE Nunito 800 (rounded, like the burned-in subtitles) + Inter
+   LAYOUT title and finding across the top, timeline full width beneath; one band per video, then style and limits */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#596070,#a5abb8);--line:light-dark(#e2e5ea,#2b2f37);--panel:light-dark(#f3f5f8,#1a1d23);--a:light-dark(#0e8a7f,#36c4b5);--b:light-dark(#5a3ec6,#a48ff3);--c:light-dark(#1d5ed4,#74a2ff);--d:light-dark(#cf3257,#ff7c95)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,Inter,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--ink);margin-top:14px}
+.small{font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.facts b{display:block;font:800 clamp(26px,3vw,36px)/1 Nunito,Inter,sans-serif;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.fig{position:relative;height:376px;min-width:700px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend svg{flex:none}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
+.k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--mute);font-weight:600}
+tbody th{font-weight:600;white-space:nowrap}
+.vid{border-top:1px solid var(--line)}
+.vhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;margin-bottom:26px}
+.tag{font:800 15px/1 Nunito,Inter,sans-serif;color:var(--v);margin-bottom:10px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:4px 0 0;font-size:14px}
+dt{color:var(--mute)}
+dd{margin:0;font-weight:500}
+.beats{margin:6px 0 30px}
+.beat{display:grid;grid-template-columns:7.2em minmax(0,1.25fr) minmax(0,1fr);gap:4px 18px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.beat time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+.beat b{display:block;font-size:15px}
+.beat small{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.track{position:relative;height:14px;background:var(--panel);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--v)}
+.frames{display:grid;gap:14px;margin-bottom:30px}
+.frames.v{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.frames.h{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+figure{margin:0}
+.frames img{display:block;width:100%;height:auto;border-radius:6px;background:var(--panel)}
+.frames figcaption{font-size:13px;line-height:1.35;margin-top:6px;color:var(--mute)}
+.frames figcaption b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.rows{list-style:none;margin:0 0 18px;padding:0}
+.rows li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rows time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows q{font-weight:600;quotes:"«" "»"}
+.pal{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.pal i{display:block}
+.hexes{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-bottom:18px}
+.hexes span{white-space:nowrap}
+.hexes s{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;text-decoration:none}
+details{margin:-6px 0 18px;font-size:14px}
+summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.share{display:grid;gap:12px;margin:8px 0 6px}
+.srow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center}
+.srow>b{font-size:14px}
+.sbar{display:flex;height:40px;border-radius:5px;overflow:hidden;gap:2px}
+.sbar i{display:flex;align-items:center;padding:0 7px;font-style:normal;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.do{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;margin-top:34px}
+.do ul{margin:0;padding-left:1.1em}
+.do li{margin-bottom:9px;max-width:62ch}
+.lim li{margin-bottom:8px;max-width:72ch}
+footer{border-top:1px solid var(--line)}
+@media(max-width:860px){.top,.vhead,.cols,.do{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0}.stack td{display:flex;justify-content:space-between;gap:12px}.stack td::before{content:attr(data-l);color:var(--mute)}.beat{grid-template-columns:6em minmax(0,1fr)}.beat .track{grid-column:1/-1}.srow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Cuatro referencias, dos maneras de contar en animación</h1>
+    <p class="lede">Los dos videos verticales explican con escenas enlazadas sin un solo corte y con cada gráfico llegando en la palabra que lo nombra. Los dos spots horizontales dan una idea por tarjeta y terminan en la marca. Guía hecha a partir de la inspección de los 3204 cuadros a 30 fps y de la transcripción local de la voz.</p>
+   </div>
+   <div class="facts">
+    <div><b>3204</b><span>cuadros revisados</span></div>
+    <div><b>2</b><span>cortes secos en total</span></div>
+    <div><b>16</b><span>transiciones</span></div>
+    <div><b>24</b><span>movimientos de cámara</span></div>
+   </div>
+  </div>
+  <div class="scroll">
+   <div class="fig" id="tl" role="img" aria-label="Línea de tiempo de los cuatro videos a escala real: escenas, transiciones, cortes, movimientos de cámara y voz."></div>
+  </div>
+  <div class="legend">
+   <span><svg width="22" height="12"><rect width="22" height="12" rx="2" fill="var(--mute)"/></svg>Escena o fondo</span>
+   <span><svg width="12" height="12"><path d="M6 0 12 6 6 12 0 6Z" fill="var(--ink)"/></svg>Transición (fundido, morph, iris, desenfoque)</span>
+   <span><svg width="6" height="16"><rect x="1.5" width="3" height="16" fill="var(--ink)"/></svg>Corte seco</span>
+   <span><svg width="22" height="10"><rect width="22" height="10" rx="2" fill="var(--ink)" opacity=".75"/></svg>Acercamiento</span>
+   <span><svg width="22" height="10"><rect x=".75" y=".75" width="20.5" height="8.5" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>Alejamiento</span>
+   <span><svg width="22" height="10"><defs><pattern id="lh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="var(--ink)"/></pattern></defs><rect width="22" height="10" rx="2" fill="url(#lh)"/></svg>Movimiento vertical</span>
+   <span><svg width="22" height="6"><rect width="22" height="5" rx="2" fill="var(--mute)" opacity=".55"/></svg>Voz</span>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+ <a href="#comparativa">Comparativa</a><a href="#a"><span class="k" style="background:var(--a)"></span>Tripas</a><a href="#b"><span class="k" style="background:var(--b)"></span>Bolas de acero</a><a href="#c"><span class="k" style="background:var(--c)"></span>Día del Niño</a><a href="#d"><span class="k" style="background:var(--d)"></span>Revisión gratis</a><a href="#estilo">Guía de estilo</a><a href="#limites">Límites</a>
+</nav>
+
+<section class="band" id="comparativa">
+ <div class="wrap">
+  <h2>Los verticales hablan el doble de rápido y casi nunca se quedan quietos</h2>
+  <p class="lede">A y B narran a unas 200–220 palabras por minuto sin música evidente; C y D bajan a 140–150 sobre música continua y sostienen el mismo plano o cortan solo al cambiar de idea.</p>
+  <div class="scroll">
+   <table class="stack" id="cmp"></table>
+  </div>
+ </div>
+</section>
+
+<section class="band vid" id="a" style="--v:var(--a)">
+ <div class="wrap">
+  <div class="vhead">
+   <div>
+    <div class="tag">A · ¿Por qué te suenan las tripas?</div>
+    <h2>Un solo escenario que crece, enlazado por formas que se transforman</h2>
+    <p class="lede">Pregunta cotidiana, desmentido, dato de escala y mecanismo dentro del cuerpo. Cada escena pasa a la siguiente por parecido de forma (burbuja → desagüe → ventana) y el video cierra volviendo a su primer plano antes de la llamada a la acción.</p>
+   </div>
+   <dl id="specA"></dl>
+  </div>
+  <h3>Estructura a escala real</h3><div class="beats" id="beatsA"></div>
+  <h3>Fotogramas clave</h3><div class="frames v" id="framesA"></div>
+  <div class="cols">
+   <div><h3>Palabra → imagen</h3><ul class="rows" id="syncA"></ul></div>
+   <div><h3>Transiciones y cámara</h3><ul class="rows" id="trA"></ul><h3>Paleta medida</h3><div id="palA"></div><h3>Audio</h3><p id="audA"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band vid" id="b" style="--v:var(--b)">
+ <div class="wrap">
+  <div class="vhead">
+   <div>
+    <div class="tag">B · Dormir agarrando bolas de acero</div>
+    <h2>Premisa absurda, giro a rayos X y una metáfora vertical que la cámara recorre</h2>
+    <p class="lede">Instrucciones paso a paso, el anuncio de «lo raro», un dato de autoridad y la explicación como profundidad del sueño. La cámara sube y baja al decir «ni despierto, ni dormido»; un ascensor repite la misma idea antes del cierre en espejo.</p>
+   </div>
+   <dl id="specB"></dl>
+  </div>
+  <h3>Estructura a escala real</h3><div class="beats" id="beatsB"></div>
+  <h3>Fotogramas clave</h3><div class="frames v" id="framesB"></div>
+  <div class="cols">
+   <div><h3>Palabra → imagen</h3><ul class="rows" id="syncB"></ul></div>
+   <div><h3>Transiciones y cámara</h3><ul class="rows" id="trB"></ul><div id="camB"></div><h3>Paleta medida</h3><div id="palB"></div><h3>Audio</h3><p id="audB"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band vid" id="c" style="--v:var(--c)">
+ <div class="wrap">
+  <div class="vhead">
+   <div>
+    <div class="tag">C · Feliz día del Niño (spot de marca)</div>
+    <h2>Un plano fijo y tres tarjetas de texto llevan todo el mensaje</h2>
+    <p class="lede">Los personajes entran en los dos primeros segundos y después solo respiran en bucle. La progresión la hacen los textos: palabras emocionales escritas letra a letra en papel recortado, el mensaje de marca en sans blanca con destello y la felicitación final.</p>
+   </div>
+   <dl id="specC"></dl>
+  </div>
+  <h3>Estructura a escala real</h3><div class="beats" id="beatsC"></div>
+  <h3>Fotogramas clave</h3><div class="frames h" id="framesC"></div>
+  <div class="cols">
+   <div><h3>Palabra → imagen</h3><ul class="rows" id="syncC"></ul></div>
+   <div><h3>Transiciones y cámara</h3><ul class="rows" id="trC"></ul><h3>Paleta medida</h3><div id="palC"></div><h3>Audio</h3><p id="audC"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band vid" id="d" style="--v:var(--d)">
+ <div class="wrap">
+  <div class="vhead">
+   <div>
+    <div class="tag">D · Tu revisión es gratis (spot de marca)</div>
+    <h2>Una presentadora mascota que cambia de lado en cada corte</h2>
+    <p class="lede">Personaje 2D a todo color sobre metraje real en blanco y negro muy aclarado. Cada idea es una tarjeta con su fondo; el personaje salta al lado contrario en los cortes y señala el texto, que aparece unas décimas antes que la voz.</p>
+   </div>
+   <dl id="specD"></dl>
+  </div>
+  <h3>Estructura a escala real</h3><div class="beats" id="beatsD"></div>
+  <h3>Fotogramas clave</h3><div class="frames h" id="framesD"></div>
+  <div class="cols">
+   <div><h3>Palabra → imagen</h3><ul class="rows" id="syncD"></ul><p class="small">La voz dice «comprando hasta un solo medicamento» y el rótulo «Al comprar desde un medicamento». No se pudo confirmar si «hasta» es lo que se dice o un error del reconocimiento.</p></div>
+   <div><h3>Transiciones y cámara</h3><ul class="rows" id="trD"></ul><h3>Paleta medida</h3><div id="palD"></div><h3>Audio</h3><p id="audD"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band vid" id="estilo">
+ <div class="wrap">
+  <h2>Cómo reparte cada video su tiempo</h2>
+  <p class="lede">Las mismas fases de la estructura, ahora como porcentaje de la duración. En los explicativos el mecanismo ocupa el bloque más largo; en los spots, la firma de marca.</p>
+  <div class="share" id="share"></div>
+  <p class="small">Proporciones medidas sobre los tiempos de la narración y de los cambios de escena.</p>
+  <div class="do">
+   <div>
+    <h3>Principios que sí se pueden tomar</h3>
+    <ul>
+     <li><b>Sincronía estricta.</b> Cada gráfico llega con la palabra que lo nombra (0 a 10 cuadros en A y B); en los spots el texto se adelanta de 0,1 a 2 s.</li>
+     <li><b>Ningún plano quieto.</b> Vibraciones, parpadeos, guiños y balanceos en bucle mantienen viva la imagen incluso con cámara fija.</li>
+     <li><b>Entradas con rebote, salidas por encogimiento.</b> Es la gramática común de A, B y D para cualquier elemento.</li>
+     <li><b>Enlazar en vez de cortar</b> en piezas explicativas: parecido de forma, zoom hacia dentro o fuera, cambio de modo visual (rayos X, infografía).</li>
+     <li><b>Una idea por tarjeta</b> en piezas de marca, con la palabra beneficio en el tamaño más grande.</li>
+     <li><b>Cierre circular</b> (vuelta a la primera imagen ya entendida) o <b>cierre en marca</b>. Ninguno de los cuatro termina con fundido a negro.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Lo que no hay que copiar</h3>
+    <ul>
+     <li>Los personajes concretos: la gata doctora, el personaje de cabeza grande y flequillo, los tres niños con libros, el anciano de pajarita.</li>
+     <li>Las metáforas exactas: la ventana circular en el abdomen, la escoba, el fregadero, el corcho de ideas, el ascensor del sueño.</li>
+     <li>Textos, onomatopeyas, rótulos y lemas tal cual aparecen.</li>
+     <li>Logotipos, nombres de marca y la tarjeta de cuenta social del video A.</li>
+     <li>Los encuadres y composiciones concretos de los fotogramas de esta guía.</li>
+    </ul>
+    <p class="small" style="margin-top:12px">Los fotogramas se muestran solo como referencia de análisis.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band vid" id="limites">
+ <div class="wrap">
+  <h2>Lo que no se pudo verificar</h2>
+  <ul class="lim">
+   <li>Sin pistas de audio separadas no se puede afirmar si hay música muy baja o efectos bajo la voz en A y B. Los posibles efectos de B (en torno a 4 s y 20 s) tienen confianza baja-media.</li>
+   <li>En D, si la locución dice exactamente «hasta». El gafete de la presentadora y el texto pequeño bajo el invento de B no se leen con seguridad.</li>
+   <li>En animación 2D no se distingue un zoom de un avance o una inclinación de cámara: se describe el efecto en pantalla. El metraje de fondo de D tiene movimiento propio que no se pudo cuantificar.</li>
+   <li>Con qué herramienta se produjo cada video.</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap small">Método: extracción de todos los cuadros con ffmpeg a su frecuencia original, revisión en hojas de contacto de 30 cuadros, métricas de diferencia, histograma y movimiento por cuadro, trayectoria de cámara cada 15 cuadros y transcripción local con faster-whisper (modelo medium). Los informes completos por video están en Markdown junto a los videos.</div>
+</footer>
+
+<script>
+{
+const V=[
+ {k:'a',name:'A · Tripas',dur:31.87,frames:956,fmt:'9:16',sum:'0 cortes, 6 trans., 7 cámara',
+  scenes:[[0,6.27,'Torso'],[6.27,8.33,'Ciudad'],[8.33,23.0,'Interior del tubo'],[23.0,24.6,'Fregadero'],[24.6,27.83,'Torso'],[27.83,31.87,'Aula']],
+  tr:[[6.27,6.57],[7.7,8.2],[8.33,8.57],[22.63,23.0],[24.5,24.67],[27.83,28.07]],cuts:[],
+  cam:[[0,3.47,'in'],[4.4,5.47,'in'],[23.0,23.9,'in'],[23.9,24.57,'in'],[24.6,25.17,'out'],[25.2,27.9,'in'],[28.0,30.97,'in']],
+  voice:[[0,2.26],[2.38,5.24],[5.36,8.44],[8.58,11.8],[11.94,16.3],[16.42,18.96],[19.12,22.78],[22.88,24.28],[24.42,27.96],[27.96,31.68]]},
+ {k:'b',name:'B · Bolas de acero',dur:47.6,frames:1428,fmt:'9:16',sum:'0 cortes, 9 trans., 17 cámara',
+  scenes:[[0,4.3,'Habitación'],[4.3,12.0,'Habitación'],[12.0,13.0,'Manos'],[13.0,20.63,'Rayos X'],[20.63,23.0,'Despierto'],[23.0,25.8,'Biblioteca'],[25.8,33.73,'Infografía del sueño'],[33.73,37.23,'Corcho'],[37.23,43.43,'Ascensor'],[43.43,47.6,'Habitación']],
+  tr:[[4.3,4.47],[12.0,12.17],[13.0,13.17],[20.6,20.67],[23.0,23.17],[25.8,26.0],[33.73,33.93],[37.23,37.4],[43.43,43.63]],cuts:[],
+  cam:[[0,2.1,'out'],[3.13,4.3,'in'],[10.6,12.0,'in'],[12.1,13.0,'in'],[14.2,18.9,'in'],[19.6,20.63,'v'],[20.8,23.0,'in'],[23.17,25.2,'out'],[26.1,29.97,'v'],[30.6,30.77,'v'],[31.23,31.63,'v'],[32.0,32.37,'v'],[32.37,33.3,'in'],[34.27,35.0,'out'],[35.0,36.63,'in'],[39.9,41.63,'in'],[45.2,46.3,'out']],
+  voice:[[0,4.38],[4.54,10.78],[10.9,13.16],[13.3,14.5],[14.66,21.2],[21.4,25.8],[25.8,30.56],[30.78,33.72],[33.94,37.22],[37.58,40.76],[41.0,43.44],[43.68,46.6]]},
+ {k:'c',name:'C · Día del Niño',dur:13.13,frames:394,fmt:'16:9',sum:'0 cortes, cámara fija',
+  scenes:[[0,13.13,'Plano único']],tr:[],cuts:[],cam:[],
+  voice:[[0,4.58],[5.06,7.56],[7.88,10.9],[11.06,12.2]]},
+ {k:'d',name:'D · Revisión gratis',dur:14.2,frames:426,fmt:'16:9',sum:'2 cortes, 1 trans., fondo móvil',
+  scenes:[[0,4.8,'Recuerda'],[4.8,6.83,'Gratis'],[6.83,10.13,'Requisitos'],[10.13,14.2,'Firma']],
+  tr:[[10.13,10.4]],cuts:[4.8,6.83],cam:[[10.4,14.17,'bg']],
+  voice:[[0,4.68],[4.9,7.06],[7.24,10.06],[10.34,13.14]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>x.toFixed(1).replace('.',',');
+const tl=document.getElementById('tl');
+const draw=()=>{
+ const W=tl.clientWidth,H=tl.clientHeight,LW=W<820?200:240,R=18,T=48,top=30,rh=(H-top-6)/4;
+ const x=t=>LW+t*(W-LW-R)/T;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><pattern id="hv" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="var(--ink)"/></pattern></defs>`;
+ for(let t=0;t<=T;t+=5){s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top-6}" y2="${H-4}" stroke="var(--line)"/><text x="${x(t)}" y="${top-12}" font-size="12" text-anchor="middle" fill="var(--mute)">${t===0?'0 s':t}</text>`}
+ V.forEach((v,i)=>{
+  const y=top+i*rh+8,col=`var(--${v.k})`;
+  s+=`<text x="0" y="${y+14}" font-size="15" font-weight="700" fill="${col}">${esc(v.name)}</text><text x="0" y="${y+33}" font-size="12.5" fill="var(--mute)">${num(v.dur)} s, ${v.frames} cuadros, ${v.fmt}</text><text x="0" y="${y+50}" font-size="12.5" fill="var(--mute)">${esc(v.sum)}</text>`;
+  v.scenes.forEach(([a,b,l])=>{const x0=x(a)+1,w=Math.max(2,x(b)-x(a)-2);s+=`<rect x="${x0}" y="${y+6}" width="${w}" height="26" rx="3" fill="${col}"/>`;if(l.length*7+14<w)s+=`<text x="${x0+7}" y="${y+23.5}" font-size="12.5" font-weight="600" fill="var(--bg)">${esc(l)}</text>`});
+  v.tr.forEach(([a,b])=>{const c=(x(a)+x(b))/2;s+=`<path d="M${c} ${y-4} l6 6 -6 6 -6 -6Z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>`});
+  v.cuts.forEach(t=>{s+=`<rect x="${x(t)-1.5}" y="${y}" width="3" height="40" fill="var(--ink)"/>`});
+  v.cam.forEach(([a,b,k])=>{const w=Math.max(3,x(b)-x(a)),yy=y+40;
+   if(k==='out')s+=`<rect x="${x(a)+.75}" y="${yy+.75}" width="${Math.max(1.5,w-1.5)}" height="8.5" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+   else if(k==='v')s+=`<rect x="${x(a)}" y="${yy}" width="${w}" height="10" rx="2" fill="url(#hv)"/>`;
+   else s+=`<rect x="${x(a)}" y="${yy}" width="${w}" height="10" rx="2" fill="var(--ink)" opacity="${k==='bg'?.35:.75}"/>`});
+  if(!v.cam.length)s+=`<text x="${x(v.dur)+8}" y="${y+49}" font-size="12" fill="var(--mute)">sin movimiento de cámara</text>`;
+  v.voice.forEach(([a,b])=>{s+=`<rect x="${x(a)}" y="${y+56}" width="${Math.max(1,x(b)-x(a)-1)}" height="5" rx="2" fill="var(--mute)" opacity=".55"/>`});
+  s+=`<line x1="${x(v.dur)}" x2="${x(v.dur)}" y1="${y+2}" y2="${y+64}" stroke="var(--mute)" stroke-dasharray="2 3"/>`;
+ });
+ tl.innerHTML=s+'</svg>';
+};
+const roTl=new ResizeObserver(draw);roTl.observe(tl);
+
+const CMP=[
+ ['Formato','720×1280 vertical','720×1280 vertical','1280×720 horizontal','1280×720 horizontal'],
+ ['Duración','31,9 s · 956 cuadros','47,6 s · 1428 cuadros','13,1 s · 394 cuadros','14,2 s · 426 cuadros'],
+ ['Género','Divulgación corta','Divulgación corta','Spot de felicitación','Spot de promoción'],
+ ['Voz','116 palabras, ≈220 ppm','156 palabras, ≈200 ppm','28 palabras, ≈138 ppm','33 palabras, ≈150 ppm'],
+ ['Música','No se identifica base continua','No se identifica base continua','Continua, sigue sola al final','Continua, graves marcados'],
+ ['Texto','Subtítulos arriba, se acumulan, palabra actual en negrita','Subtítulos al centro, 1–2 palabras','Tres tarjetas: recortes y sans con destello','Titular rosa, información azul, barrido'],
+ ['Escenarios','6','10','1 plano','4 fondos filmados'],
+ ['Cortes / transiciones','0 / 6','0 / 9','0 / 0','2 / 1'],
+ ['Cámara','7 movimientos de escala','17 (+1 posible)','Fija','Fija en la animación'],
+ ['Cierre','Llamada a la acción como mini-escena','Vuelta a la habitación y remate en espejo','Título fijo y lema hablado','Logotipo con la presentadora']
+];
+document.getElementById('cmp').innerHTML='<thead><tr><th></th><th><span class="k" style="background:var(--a)"></span>A · Tripas</th><th><span class="k" style="background:var(--b)"></span>B · Bolas</th><th><span class="k" style="background:var(--c)"></span>C · Día del Niño</th><th><span class="k" style="background:var(--d)"></span>D · Revisión</th></tr></thead><tbody>'+CMP.map(r=>'<tr><th>'+esc(r[0])+'</th>'+r.slice(1).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+
+const D={
+ a:{dur:31.87,
+  spec:[['Formato','9:16, 30 fps'],['Duración','31,9 s'],['Voz','≈220 palabras/min'],['Escenarios','6'],['Cortes','0'],['Transiciones','6 (1 dudosa)'],['Cámara','7, solo escala']],
+  beats:[[0,2.3,'Gancho','Pregunta cotidiana y el interior del cuerpo con «GRRR».'],[2.4,5.2,'Giro','Hamburguesa tachada: no es hambre, es limpieza.'],[5.4,8.4,'Escala','El intestino se desenrolla sobre una calle: 6 metros.'],[8.6,19.0,'Mecanismo','Dentro del tubo: vacío, reloj, contracción, escoba.'],[19.1,24.3,'Sonido','Aire y líquido, y la analogía del fregadero.'],[24.4,28.0,'Conclusión','Vuelta al plano inicial con la tesis.'],[28.0,31.9,'Llamada a la acción','Seguir y enviar a un amigo, en un aula durante un examen.']],
+  frames:[[20,'«GRRR» y vibración sobre la ventana al intestino'],[95,'Bocadillo con la hamburguesa tachada'],[208,'Ciudad: el tubo se estira y aparece la cota de 6 m'],[300,'Interior del tubo con comida'],[410,'Reloj y etiqueta de frecuencia'],[520,'Contracción y escoba barriendo'],[660,'Burbujas, etiqueta «aire» y líquido'],[700,'Fregadero cenital con «GLU GLU»'],[850,'Aula: tarjeta de seguir sobre la pizarra'],[950,'Remate: el alumno con «GRRR»']],
+  sync:[['2,7 s','no','X roja sobre la hamburguesa'],['6,8 s','seis','Cota y rótulo «6 METROS»'],['13,1 s','cada hora','Reloj con su etiqueta'],['16,7 s','escoba','La escoba aparece con rebote'],['21,6 s','aire','Etiqueta junto a la burbuja'],['23,1 s','fregadero','Iris que abre el fregadero'],['28,0 s','Sígueme','Botón que pasa a «Siguiendo»'],['30,9 s','tripas','«GRRR» junto al alumno']],
+  tr:[['6,3 s','Fundido con morph: intestino → ciudad'],['7,7 s','Fundido de fondo: ciudad → fondo liso (dudosa)'],['8,3 s','Zoom de entrada y fundido al tubo'],['22,6 s','Morph burbuja → desagüe e iris'],['24,5 s','Fundido desagüe → ventana del torso'],['27,8 s','Fundido al aula'],['Cámara','6 acercamientos y 1 alejamiento; sin paneos']],
+  pal:[["#7a2a43",21.1],["#dd8e95",19.4],["#3c8a8b",15.2],["#b48072",14.2],["#2e1924",9.0],["#8e6554",8.9],["#c2c2ba",6.3],["#494145",5.9]],
+  aud:'Voz continua (97 % del tiempo) con pausas de 0,1–0,16 s. No se identifica una base musical continua (confianza media) ni efectos aislables.'},
+ b:{dur:47.6,
+  spec:[['Formato','9:16, 30 fps'],['Duración','47,6 s'],['Voz','≈200 palabras/min'],['Escenarios','10'],['Cortes','0'],['Transiciones','9'],['Cámara','17 (+1 posible)']],
+  beats:[[0,4.4,'Gancho','Dormido, impacto con parpadeo de luz y bombilla de «genio».'],[4.5,13.2,'Instrucciones','Platos, sentarse, bolas, dormirse: un objeto por paso.'],[13.3,21.2,'Giro','«Lo raro»: rayos X, cae la bola, rayo al cerebro.'],[21.4,25.8,'Autoridad','Fastidio y un segundo personaje anciano.'],[25.8,37.2,'Explicación','Sueño como profundidad, título del concepto, corcho de ideas.'],[37.6,43.4,'Mecanismo','Ascensor: bajas y olvidas; el golpe te sube a mitad.'],[43.7,47.6,'Cierre','Vuelta a la habitación con el invento.']],
+  frames:[[10,'Primer plano dormido antes del alejamiento'],[79,'Impacto: líneas radiales y sobresalto'],[125,'La bombilla se vuelve idea'],[250,'Sentado sobre los platos metálicos'],[450,'Modo rayos X con el nervio'],[610,'Rayo de la mano al cerebro'],[720,'Segundo personaje en la biblioteca'],[800,'Infografía: de despierto a sueño profundo'],[990,'Título del concepto, ojos abiertos'],[1105,'Corcho de ideas con el invento'],[1140,'Ascensor en la planta intermedia'],[1330,'Cierre: risa con el invento detrás']],
+  sync:[['2,7 s','te despiertes','Impacto y parpadeo de luz'],['3,7 s','un genio','Bombilla con rayos'],['5,9 s','de metal','Los platos se vuelven metálicos'],['13,9 s','lo raro','Barrido de escáner'],['17,6 s','se estampan','Cae la bola al plato'],['30,6 s','ni despierto','La cámara sube a la superficie'],['31,5 s','ni dormido','La cámara baja al fondo'],['32,8 s','hipnagogia','Título grande con brillo'],['41,9 s','de un tirón','El ascensor sube con desenfoque']],
+  tr:[['4,3 s','Fundido: plano medio → general'],['12,0 s','Fundido: cara → manos'],['13,0 s','Fundido: manos → picado'],['20,6 s','Desenfoque: rayos X → normal'],['23,0 s','Fundido a la biblioteca'],['25,8 s','Fundido a la infografía'],['33,7 s','Fundido al corcho'],['37,2 s','Fundido al ascensor'],['43,4 s','Fundido a la habitación']],
+  cam:[['0,0–2,1 s','Alejamiento rápido que revela la escena'],['3,1–4,3 s','Acercamiento a plano medio'],['10,6–12,0 s','Acercamiento a primer plano (+17 %)'],['12,1–13,0 s','Acercamiento leve (confianza media)'],['14,2–18,9 s','Acercamiento lento en rayos X'],['19,6–20,6 s','Inclinación hacia arriba y acercamiento'],['20,8–23,0 s','Acercamiento al personaje enfadado'],['23,2–25,2 s','Alejamiento en la biblioteca'],['26,1–30,0 s','Acercamiento y descenso con el personaje'],['30,6–30,8 s','Subida rápida'],['31,2–31,6 s','Bajada rápida'],['32,0–32,4 s','Subida de vuelta'],['32,4–33,3 s','Acercamiento rápido'],['34,3–35,0 s','Alejamiento en el corcho'],['35,0–36,6 s','Acercamiento y descenso por el corcho'],['39,9–41,6 s','Acercamiento leve en el ascensor'],['45,2–46,3 s','Alejamiento final']],
+  pal:[["#2b1c11",22.5],["#0a0708",21.6],["#4b3723",16.1],["#73593b",13.1],["#3b6294",7.9],["#aa865c",7.7],["#243362",7.1],["#d2c3ad",4.0]],
+  aud:'Voz continua (92 %), la mayor pausa (0,36 s) cae en la transición al ascensor. Sin base musical continua identificada; posibles efectos en torno a 4 s y 20 s (confianza baja-media). Silencio total en el último segundo.'},
+ c:{dur:13.13,
+  spec:[['Formato','16:9, 30 fps'],['Duración','13,1 s'],['Voz','≈138 palabras/min'],['Escenarios','1 plano'],['Cortes','0'],['Transiciones','0'],['Cámara','Fija']],
+  beats:[[0,4.9,'Celebración','Entran los personajes; tres palabras escritas letra a letra.'],[4.9,7.6,'Mensaje','Frase de marca en sans blanca revelada con destello.'],[7.6,12.2,'Felicitación','Saludo escrito letra a letra y lema hablado.'],[12.2,13.1,'Cola','Música sola sobre la imagen fija.']],
+  frames:[[12,'La niña entra desde abajo'],[50,'Entran los niños; empiezan las palabras'],[100,'Tarjeta 1 completa en papel recortado'],[158,'Tarjeta 2 revelándose con destello'],[245,'Tarjeta 3 escribiéndose'],[350,'Imagen final']],
+  sync:[['1,2–3,2 s','risas, juegos… momentos','Escritura a 0,6–2,9 s: el texto va delante'],['5,1 s','Cuidarlos','Tarjeta 2 a los 5,03 s: exacto'],['10,0 s','feliz día del niño','Escrito a 7,6–9,0 s: 1,5–2 s antes']],
+  tr:[['—','Sin cortes ni transiciones: un solo plano'],['4,9 s','Cambio de texto instantáneo'],['5,0 s','Aparición con destello'],['7,4 s','Desvanecimiento del texto'],['7,6 s','Escritura con recortes'],['Cámara','Fija (escala 1,000 en todo el video)']],
+  pal:[["#2278bb",32.9],["#2a5ba5",29.3],["#df987c",9.2],["#e5e1dc",8.0],["#93b3c8",7.5],["#5d8daf",4.9],["#29283c",4.2],["#7f767b",4.0]],
+  aud:'Voz pausada con música continua (confianza alta en su presencia), que sigue sola algo más de 1 s al final. No se aíslan efectos.'},
+ d:{dur:14.2,
+  spec:[['Formato','16:9, 30 fps'],['Duración','14,2 s'],['Voz','≈150 palabras/min'],['Escenarios','4 fondos filmados'],['Cortes','2'],['Transiciones','1'],['Cámara','Fija en la animación']],
+  beats:[[0,1.0,'Atención','Titular «¡RECUERDA!» con la presentadora.'],[1.0,4.8,'Condición','Qué hay que comprar, en azul.'],[4.8,6.8,'Beneficio','Corte y la palabra beneficio en tamaño máximo.'],[6.8,10.1,'Requisitos','Corte e iconos de ticket y receta.'],[10.1,14.2,'Firma','Fundido y logotipo grande con la presentadora.']],
+  frames:[[30,'Titular y presentadora sobre metraje B/N'],[100,'Condición en azul, dedo índice arriba'],[170,'Beneficio tras el primer corte'],[240,'Iconos de requisitos tras el segundo corte'],[308,'Fundido del fondo y entrada desde abajo'],[380,'Firma con el logotipo']],
+  sync:[['5,0 s','revisión','Línea «Tu revisión es» a los 5,00 s'],['7,2 s','Solo válido','Iconos a los 6,97 s'],['10,4 s','Farmacias','Logotipo a los 10,2–10,4 s']],
+  tr:[['4,8 s','Corte: fondo nuevo, la gata pasa a la izquierda'],['6,8 s','Corte: fondo nuevo, la gata pasa a la derecha'],['10,1 s','Fundido del fondo y entrada del personaje'],['Cámara','Fija en la animación; el metraje de fondo se mueve solo']],
+  pal:[["#eaeaea",24.9],["#dad9da",23.6],["#f8f8f8",22.1],["#c6c4c7",12.3],["#837f7c",7.7],["#93a3ba",4.8],["#eb7489",2.4],["#436eab",2.2]],
+  aud:'Voz de anuncio sobre música continua con graves marcados, que sigue sola algo más de 1 s al final. No se aíslan efectos.'}
+};
+const vert={a:1,b:1};
+for(const k of Object.keys(D)){
+ const d=D[k],U=k.toUpperCase(),$=id=>document.getElementById(id+U);
+ $('spec').innerHTML=d.spec.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+ $('beats').innerHTML=d.beats.map(([a,b,n,t])=>`<div class="beat"><time>${num(a)}–${num(b)} s</time><div><b>${esc(n)}</b><small>${esc(t)}</small></div><div class="track"><i style="left:${a/d.dur*100}%;width:${(b-a)/d.dur*100}%"></i></div></div>`).join('');
+ $('frames').innerHTML=d.frames.map(([n,t])=>{const w=vert[k]?216:384,h=vert[k]?384:216;return `<figure><img src="img/${k}${String(n).padStart(4,'0')}.jpg" width="${w}" height="${h}" alt="${esc(t)}"><figcaption><b>#${n} · ${num((n-1)/30)} s</b><br>${esc(t)}</figcaption></figure>`}).join('');
+ $('sync').innerHTML=d.sync.map(([t,w,v])=>`<li><time>${esc(t)}</time><span><q>${esc(w)}</q> → ${esc(v)}</span></li>`).join('');
+ $('tr').innerHTML=d.tr.map(([t,v])=>`<li><time>${esc(t)}</time><span>${esc(v)}</span></li>`).join('');
+ $('pal').innerHTML=`<div class="pal">${d.pal.map(([c,p])=>`<i style="background:${c};width:${p}%"></i>`).join('')}</div><div class="hexes">${d.pal.slice(0,6).map(([c,p])=>`<span><s style="background:${c}"></s>${c} ${num(p)} %</span>`).join('')}</div>`;
+ $('aud').textContent=d.aud;
+}
+document.getElementById('camB').innerHTML='<details><summary>Ver los 17 movimientos de cámara</summary><ul class="rows">'+D.b.cam.map(([t,v])=>`<li><time style="white-space:normal">${esc(t)}</time><span>${esc(v)}</span></li>`).join('')+'</ul></details>';
+
+document.getElementById('share').innerHTML=V.map(v=>{const d=D[v.k];return `<div class="srow"><b style="color:var(--${v.k})">${esc(v.name)}</b><div class="sbar">${d.beats.map(([a,b,n],i)=>{const p=(b-a)/d.beats.reduce((s,x)=>s+x[1]-x[0],0)*100;const bg=i%2?`color-mix(in srgb,var(--${v.k}) 40%,var(--bg))`:`var(--${v.k})`;const fg=i%2?'var(--ink)':'var(--bg)';return `<i title="${esc(n)} ${Math.round(p)} %" style="width:${p}%;background:${bg};color:${fg}">${p>7?esc(n)+' '+Math.round(p)+' %':''}</i>`}).join('')}</div></div>`}).join('');
+}
+</script>
+</body>
+</html>
