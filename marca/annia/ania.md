@@ -59,6 +59,11 @@ a.pose({ ...w, t, ojos: eyesAt(t), boca: mouthAt(t) }).place(x, yPies + w.bob * 
 - Si pasas `t` (segundos) en cada cuadro, Ania respira, reparte el peso de un pie a otro y la cola se mece. Además, brazos, piernas, cabeza e inclinación llegan a su postura con inercia (un pequeño rebote al detenerse) en lugar de saltar de golpe.
 - Al moverla con `place()`, el cuerpo se inclina según la velocidad y la cola se queda un poco atrás.
 - `Ania.caminar(fase)` mece la cadera y los hombros y dobla la rodilla al dar el paso.
+- **Orejas:** se recortaron del dibujo original y se mueven solas con pequeños tics de gato. También reaccionan al brincar, y `orejas` las abre (positivo) o las cierra (negativo); acepta un número para ambas o `[izq, der]` para moverlas por separado.
+- **Estirar y aplastar:** al subir o bajar rápido se estira un poco y al aterrizar se aplasta. `estira` lo fuerza (por ejemplo 0.92 al agacharse antes de brincar).
+- **Cabeza con retraso:** al moverse en vertical, la cabeza sigue al cuerpo con un leve rezago y rebota al detenerse.
+- **Bata con vuelo:** se queda un poco atrás al desplazarse y se mece con la cadera.
+- **Gestos al hablar:** la cabeza asiente levemente según la apertura de la boca. `enfasis` (0 a 1) la hace asentir más para remarcar una palabra.
 
 ## Límites
 

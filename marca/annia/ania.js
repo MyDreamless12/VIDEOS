@@ -78,6 +78,16 @@
   };
   const PIERNAS = { de_pie: [2, -2, 1], paso: [4, -26, .88], sentado: [18, -20, .3], cuclillas: [14, -28, .74], cruzada: [-10, 6, 1] };
 
+  // Orejas en el dibujo original: [recorte de la oreja, recorte un poco más amplio para rellenar la base], pivote.
+  const OREJA_I = ['M520,277 L717,195 L790,160 L790,-20 L520,-20Z', 'M520,289 L660,231 L690,207.5 L717,195 L790,160 L790,-20 L520,-20Z'], PIV_I = [660, 225];
+  const OREJA_D = ['M830,150 L892,175 L1130,280 L1130,-20 L830,-20Z', 'M830,150 L892,175 L990,218.5 L1010,236 L1130,292 L1130,-20 L830,-20Z'], PIV_D = [980, 212];
+  // Base de cada oreja que se queda fija debajo de la oreja que se mueve (la oreja parece doblarse desde su base).
+  const BASES = 'M520,277 L717,195 L790,160 L790,122 L717,157 L520,239Z M830,150 L892,175 L1130,280 L1130,242 L892,137 L830,112Z';
+  let CONTADOR = 0;
+  // Tics de las orejas: momentos fijos, distintos para cada oreja (se ven naturales, no periódicos).
+  const TICS = [[], []]; { for (let i = 0; i < 2; i++) { let t = i ? 2.6 : 1.4, k = 0; while (t < 400) { TICS[i].push(t); t += 2.4 + ((k++ * (i ? 1.37 : .83)) % 2.9); } } }
+  const tic = (i, t) => { for (const a of TICS[i]) { if (t >= a && t < a + .09) return 1; if (a > t) break; } return 0; };
+
   window.Ania = function (parent, opts = {}) {
     const SPR = opts.sprites || '../../marca/annia/sprites/';
     const root = document.createElementNS(NS, 'g'); parent.appendChild(root);
@@ -105,7 +115,16 @@
       <g class="cabeza"></g></g>`;
     const head = body.querySelector('.cabeza'), sup = body.querySelector('.sup');
     const imgs = {};
-    for (const o of OJOS) for (let m = 0; m < 5; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; head.appendChild(i); imgs[o + '-' + m] = i; }
+    // Orejas recortadas del dibujo original para que se muevan; la cara se dibuja sin ellas encima.
+    const id = ++CONTADOR, H0 = `${SPR}pose3-cabeza-abiertos-0.png`;
+    head.innerHTML = `<defs><clipPath id="aoi${id}"><path d="${OREJA_I[1]}"/></clipPath><clipPath id="aod${id}"><path d="${OREJA_D[1]}"/></clipPath>
+        <clipPath id="abase${id}"><path d="${BASES}"/></clipPath>
+        <clipPath id="acara${id}"><path clip-rule="evenodd" d="M-200,-200 H1920 V900 H-200Z ${OREJA_I[0]} ${OREJA_D[0]}"/></clipPath></defs>
+      <image href="${H0}" width="1720" height="682" clip-path="url(#abase${id})"/>
+      <g class="oi"><image href="${H0}" width="1720" height="682" clip-path="url(#aoi${id})"/></g><g class="od"><image href="${H0}" width="1720" height="682" clip-path="url(#aod${id})"/></g>
+      <g class="cara" clip-path="url(#acara${id})"></g>`;
+    const cara = head.querySelector('.cara'), orejas = [head.querySelector('.oi'), head.querySelector('.od')];
+    for (const o of OJOS) for (let m = 0; m < 5; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
     const legs = [pierna(), pierna()];
     legs.forEach((L, i) => { L.setAttribute('transform', `translate(${i ? 905 : 755} 1470) scale(${i ? -1 : 1} 1)`); body.querySelector(i ? '.pierna-der' : '.pierna-izq').appendChild(L); });
     const arms = [brazo(1), brazo(-1)];
@@ -151,12 +170,14 @@
       for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; }
       body.querySelector('.cola .c1').setAttribute('d', d); body.querySelector('.cola .c2').setAttribute('d', d);
     }
-    let est = { sway: 0, cad: 0, t: 0, amp: 1 }, xPrev = null, sPrev = 1;
+    let est = { sway: 0, cad: 0, t: 0, amp: 1 }, xPrev = null, yPrev = null, sPrev = 1;
     const r = {
       g: root,
       // p: { ojos: abiertos|medio|cerrados|guino, boca: 0..4, tilt, izq, der (postura o [hombro, codo, mano, ángulo]), wigI, wigD,
       //      pIzq, pDer (postura o [cadera, rodilla, escala del muslo]), t (segundos: activa respiración, inercia y cola),
-      //      cola (amplitud), cadera (desplazamiento lateral de la cadera), giro (balanceo del torso), estetoscopio, gafete, sombra }
+      //      cola (amplitud), cadera (desplazamiento lateral de la cadera), giro (balanceo del torso), estetoscopio, gafete, sombra,
+      //      enfasis (0..1: asiente con la cabeza al remarcar una palabra), orejas (grados hacia afuera, o [izq, der]; negativo = hacia adentro),
+      //      estira (1 = normal; >1 se estira, <1 se aplasta, p. ej. al agacharse antes de brincar) }
       pose(p = {}) {
         const t = p.t; dt = (t != null && tPrev != null && t > tPrev && t - tPrev < .2) ? t - tPrev : null; if (t != null) tPrev = t;
         const k = (p.ojos || 'abiertos') + '-' + (p.boca ?? 0);
@@ -165,8 +186,9 @@
         cache.resp = t != null ? (Math.sin(tt * 2.1) + 1) / 2 : 0;
         const idle = t != null ? 1.1 * Math.sin(tt * .9) + .5 * Math.sin(tt * 1.7 + 1) : 0;
         est.sway = (p.giro || 0) + idle * (p.quieta === false ? 0 : 1); est.cad = p.cadera || 0; est.t = tt; est.amp = p.cola ?? 1;
-        const tilt = res('tilt', (p.tilt || 0) - est.sway * .6, 2.2, .42);
-        head.setAttribute('transform', `rotate(${tilt.toFixed(2)} 850 680)`);
+        est.tilt = res('tilt', (p.tilt || 0) - est.sway * .6, 2.2, .42);
+        est.nod = res('nod', (p.boca ?? 0) * 1.6 + (p.enfasis || 0) * 16, 5, .55);
+        est.orejas = p.orejas || 0; est.estira = p.estira || 1;
         ponBrazo(0, p.izq || 'abajo', p.wigI || 0); ponBrazo(1, p.der || 'abajo', p.wigD || 0);
         ponPierna(0, p.pIzq || 'de_pie'); ponPierna(1, p.pDer || 'de_pie');
         set('est', !!p.estetoscopio, v => body.querySelector('.esteto').style.display = v ? '' : 'none');
@@ -176,11 +198,27 @@
       },
       place(x, y, s = 1, o = 1, rot = 0) {
         const vx = dt && xPrev != null ? (x - xPrev) / (s * dt) : 0; xPrev = x; sPrev = s;
+        const vy = dt && yPrev != null ? (y - yPrev) / (s * dt) : 0; yPrev = y;
+        const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+        // la cabeza sigue al cuerpo con un leve retraso (y rebota al detenerse)
+        const yd = y / s, lagY = cl(res('hy', yd, 3, .45) - yd, -35, 35);
+        head.setAttribute('transform', `translate(0 ${(lagY * .7 + (est.nod || 0)).toFixed(2)}) rotate(${((est.tilt || 0) + (est.nod || 0) * .12).toFixed(2)} 850 680)`);
+        // orejas: tics de gato, reaccionan al movimiento vertical y a p.orejas (grados hacia afuera)
+        [0, 1].forEach(i => {
+          const meta = (est.t != null ? 7 * tic(i, est.t) : 0) + cl(-vy * .004, -5, 7) + (Array.isArray(est.orejas) ? est.orejas[i] : (est.orejas || 0));
+          const a = res('or' + i, meta, 5.5, .28), [px, py] = i ? PIV_D : PIV_I;
+          orejas[i].setAttribute('transform', `rotate(${(i ? a : -a).toFixed(2)} ${px} ${py})`);
+        });
+        // estirar al moverse rápido en vertical y aplastar al aterrizar
+        const st = res('st', (1 + cl(Math.abs(vy) * .00005, 0, .09)) * (est.estira || 1), 4, .3);
+        // la bata se queda atrás al desplazarse y se mece con la cadera
+        const kb = res('bata', cl(-vx * .0012, -3.5, 3.5) - (est.cad || 0) * .06, 2, .3);
+        body.querySelector('.bata').setAttribute('transform', `translate(830 800) skewX(${kb.toFixed(2)}) translate(-830 -800)`);
         const lean = res('lean', Math.max(-5, Math.min(5, vx * .0022)), 1.5, .6);
         const ang = est.sway + lean, br = 1 + .007 * (cache.resp || 0);
         sup.setAttribute('transform', `translate(${est.cad.toFixed(1)} 0) rotate(${ang.toFixed(2)} 830 1480) translate(830 1480) scale(1 ${br.toFixed(4)}) translate(-830 -1480)`);
         cola(est.t, est.amp, res('colalag', lean * 6, 1.2, .35));
-        root.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(4)})`);
+        root.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${(s / Math.sqrt(st)).toFixed(4)} ${(s * st).toFixed(4)})`);
         root.setAttribute('opacity', Math.max(0, Math.min(1, o)).toFixed(3)); root.style.display = o <= .001 ? 'none' : '';
         return r;
       },

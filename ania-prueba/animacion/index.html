@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba: Ania 2D mejorada</title>
+<!-- Prueba de Ania 2D mejorada: orejas, estirar y aplastar, cabeza con retraso, bata con vuelo y gestos al hablar. Motor común en herramientas/motor.js; ?fmt=16x9 o ?fmt=9x16. -->
+<style>
+html,body{margin:0;background:#F3F6FB;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#F3F6FB}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+.actor{position:absolute;left:0;top:0;transform-origin:0 0}
+.actor img{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;display:none}
+#fuente{position:absolute;display:none}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(23,41,90,.10)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script src="../../marca/annia/ania.js"></script>
+<script>
+window.CONFIG = { sprites: '../../marca/annia/sprites/', precargar: ['../../marca/logos/logo-1-color-recortado.png', ...Ania.imagenes('../../marca/annia/sprites/')] };
+</script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { V, W, H, F, COL, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, scene, show, eyesAt, mouthAt } = M;
+  const { NAVY, RED, BLUE } = COL, YE = '#FFD43B', NV = '#1B2A4E';
+  const DUR = 13, tm = {}; let S;
+  const BR = Ania.BRAZOS, spec = p => typeof p === 'string' ? BR[p] : p;
+  function brazo(t, seq, d = .3) {
+    let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
+    const c = spec(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], d); if (k >= 1) return c;
+    const p = spec(seq[i - 1][1]), e = eIO(k); return [lerp(p[0], c[0], e), lerp(p[1], c[1], e), e < .5 ? p[2] : c[2], lerp(p[3], c[3], e)];
+  }
+  const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
+  function confeti(parent, n, seed) {
+    setSeed(seed); const cols = [YE, NV, '#fff', RED, BLUE, YE], P = [];
+    for (let i = 0; i < n; i++) { const e = document.createElementNS(NS, 'rect'), w = 10 + rnd() * 12, h = 6 + rnd() * 8; e.setAttribute('x', -w / 2); e.setAttribute('y', -h / 2); e.setAttribute('width', w); e.setAttribute('height', h); e.setAttribute('rx', 2); e.setAttribute('fill', cols[Math.floor(rnd() * cols.length)]); parent.appendChild(e); const a = -Math.PI / 2 + (rnd() - .5) * 2.2, v = F(900, 1100) * (.5 + rnd() * .7); P.push({ e, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rnd() * 360, rv: (rnd() - .5) * 900, ph: rnd() * 6 }); }
+    return (t, t0, x0, y0) => { const tt = t - t0; const on = tt > 0 && tt < 3.2; parent.style.display = on ? '' : 'none'; if (!on) return; parent.setAttribute('opacity', (1 - prog(tt, 2.4, .8)).toFixed(2)); for (const p of P) { const x = x0 + p.vx * tt * Math.exp(-tt * .9) + 25 * Math.sin(tt * 4 + p.ph), y = y0 + p.vy * tt * Math.exp(-tt * .9) + 420 * tt * tt * .5; p.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(p.r + p.rv * tt).toFixed(0)})`); } };
+  }
+  function build() {
+    Object.assign(tm, { otra: T('hola', 'otra'), dif: T('nota', 'diferente'), notas: T('nota', 'notas'), cam: inicio('camino'), estilo: T('camino', 'estilo'), muevo: T('orejas', 'muevo'), orejitas: T('orejas', 'orejitas'), emo: T('emocion', 'emociona'), cuando: T('emocion', 'cuando'), brinco: T('brinco', 'brinco'), alegria: T('brinco', 'alegria'), nos: T('adios', 'nos'), pronto: T('adios', 'pronto') });
+    S = scene(); const fl = F(1022, 1560);
+    let b = `<rect width="${W}" height="${H}" fill="#EAF2FB"/><rect y="${fl - 20}" width="${W}" height="${H - fl + 20}" fill="#D6E2F0"/><rect y="${fl - 26}" width="${W}" height="10" fill="#C9D3E3"/>`;
+    setSeed(17); const sx0 = F(1340, 640), sx1 = F(1880, 1060);
+    for (const y of F([300, 470, 640], [560, 760])) { b += `<rect x="${sx0}" y="${y}" width="${sx1 - sx0}" height="14" rx="4" fill="#C9D3E3"/>`; for (let x = sx0 + 14; x < sx1 - 60; x += 54 + rnd() * 20) { const h = 60 + rnd() * 50, c = [RED, BLUE, '#fff', '#7ED3B2', YE][Math.floor(rnd() * 5)]; b += `<rect x="${x.toFixed(0)}" y="${(y - h).toFixed(0)}" width="44" height="${h.toFixed(0)}" rx="5" fill="${c}" stroke="#9FB6D3" stroke-width="3"/>`; } }
+    b += `<g transform="translate(${F(150, 110)} ${fl - 10})"><path d="M-60,0 L-48,-110 L48,-110 L60,0Z" fill="#E59A3A"/><path d="M0,-110 C-10,-200 -60,-250 -90,-260 C-40,-230 -20,-190 0,-110 M0,-110 C20,-210 70,-250 100,-250 C60,-220 30,-180 0,-110 M0,-110 C0,-220 10,-290 20,-320" fill="none" stroke="#3FAE6A" stroke-width="16" stroke-linecap="round"/></g>`;
+    G(S.b, b);
+    S.ania = Ania(G(S.b, ''), { sprites: '../../marca/annia/sprites/' });
+    S.fl = fl; S.sc = F(.37, .48);
+    S.conf = confeti(G(S.f, ''), F(120, 100), 9);
+  }
+  const X0 = F(-200, -200), X1 = F(560, 380), X2 = F(980, 640), PASO = 760;
+  const W1 = [0, 1.55], W2 = () => [tm.cam - .05, tm.estilo + .42];
+  function posX(t) {
+    const w2 = W2();
+    if (t < W1[1]) return lerp(X0, X1, 1 - Math.pow(1 - t / W1[1], 1.6));
+    if (t < w2[0]) return X1; if (t < w2[1]) return lerp(X1, X2, eIO(prog(t, w2[0], w2[1] - w2[0]))); return X2;
+  }
+  function frame(t) {
+    const A = S.ania, sc = S.sc, w2 = W2();
+    const x = posX(t);
+    let y = S.fl, p = { t, ojos: eyesAt(t), boca: mouthAt(t) };
+    const caminando = t < W1[1] || (t > w2[0] && t < w2[1]);
+    if (caminando) {
+      const ph = Math.abs(x - X0) / (PASO * sc), w = Ania.caminar(ph, t < W1[1] ? 1 : 1.25);
+      Object.assign(p, w); if (t > w2[0]) { p.cadera = w.cadera * 1.5; p.giro = w.giro * 1.4; }
+      y += w.bob * sc;
+      if (t < W1[1]) { p.izq = brazo(t, [[0, w.izq], [.25, 'saludo']], .25); p.wigI = t > .3 ? 13 * Math.sin(t * 15) : 0; }
+    } else {
+      p.izq = brazo(t, [[0, 'abajo'], [W1[1] - .1, 'saludo'], [tm.notas - .1, 'explica'], [tm.cam - .2, 'abajo'], [w2[1], 'presenta'], [tm.cuando - .1, 'explica'], [tm.emo + .5, [-14, -20, 'relajada', -10]], [tm.brinco - .05, 'celebra'], [tm.nos - .15, 'saludo'], [tm.pronto + .9, 'abajo']]);
+      p.der = brazo(t, [[0, 'abajo'], [tm.notas - .1, 'cadera'], [tm.cam - .2, 'abajo'], [w2[1], 'abajo'], [tm.cuando - .1, 'presenta'], [tm.emo + .5, [-14, -20, 'relajada', -10]], [tm.brinco - .05, 'celebra'], [tm.nos - .15, 'cadera']]);
+      p.wigI = (t > W1[1] && t < tm.notas - .1) || (t > tm.nos && t < tm.pronto + .8) ? 13 * Math.sin(t * 15) : t > tm.brinco && t < tm.nos - .2 ? 7 * Math.sin(t * 13) : 0;
+      p.wigD = t > tm.brinco && t < tm.nos - .2 ? 7 * Math.sin(t * 13 + 1.4) : 0;
+      p.tilt = t > tm.notas && t < tm.cam ? 9 : t > tm.cuando && t < tm.emo + .5 ? -5 : 0;
+      // anticipación (se agacha), brinco con estirón y aterrizaje
+      const a0 = tm.emo + .45, j0 = tm.brinco - .02, j1 = j0 + .72;
+      if (t > a0 && t < j0) { const k = eIO(prog(t, a0, .35)); p.pIzq = [lerp(2, 14, k), lerp(-2, -34, k), lerp(1, .78, k)]; p.pDer = p.pIzq; p.estira = 1 - .08 * k; y += 60 * k * sc; }
+      if (t >= j0 && t < j1) { const u = (t - j0) / (j1 - j0); y -= 4 * u * (1 - u) * F(130, 200); p.pIzq = [8, -30 * Math.sin(Math.PI * u), .9]; p.pDer = p.pIzq; p.orejas = 6; }
+      if (t >= j1 && t < j1 + .25) { const k = 1 - prog(t, j1, .25); p.pIzq = [10 * k, -26 * k, 1 - .14 * k]; p.pDer = p.pIzq; y += 40 * k * sc; }
+      p.enfasis = pulso(t, tm.dif - .05) + pulso(t, tm.estilo - .1) * .6 + pulso(t, tm.pronto - .05);
+    }
+    // ojos: guiños y alegría
+    if ((t > W1[1] + .35 && t < W1[1] + .75) || (t > tm.orejitas + .55 && t < tm.orejitas + .95) || (t > tm.pronto + .2 && t < tm.pronto + .7)) p.ojos = 'guino';
+    if (t > tm.brinco - .05 && t < tm.alegria + .7) p.ojos = 'cerrados';
+    // orejas: las mueve a propósito en «muevo mis orejitas»
+    if (t > tm.muevo && t < tm.orejitas + .8) { const o = tm.muevo; p.orejas = [14 * (pulso(t, o + .05, .22) + pulso(t, o + .55, .22)), 14 * (pulso(t, o + .3, .22) + pulso(t, o + .8, .22))]; }
+    A.pose(p).place(x, y, sc);
+    // cámara: acercamiento a la cara para ver las orejas
+    const k = eIO(prog(t, tm.muevo - .35, .4)) - eIO(prog(t, tm.orejitas + .75, .45)), z = 1 + .9 * k;
+    const hc = A.cabeza(850, 330), cx = lerp(hc.x, W * .5, k), cy = lerp(hc.y, H * F(.42, .38), k);
+    show(S, 1, z > 1.001 ? `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${z.toFixed(4)}) translate(${(-hc.x).toFixed(1)}px,${(-hc.y).toFixed(1)}px)` : '');
+    S.conf(t, tm.brinco + .05, x, S.fl - 2300 * sc);
+    return { logo: 1, legal: 0, subs: t < DUR - .4 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>
