@@ -71,7 +71,7 @@ function show(sc, o, extra = '') { for (const d of [sc.bd, sc.fd]) { d.style.dis
 function actor(pose) {
   const m = SP[pose], el = document.createElement('div'); el.className = 'actor'; el.style.width = m.w + 'px'; el.style.height = m.h + 'px';
   const imgs = {}; let head = null;
-  const im = src => { const i = document.createElement('img'); i.src = 'sprites/' + src; return i; };
+  const im = src => { const i = document.createElement('img'); i.src = '../../marca/annia/sprites/' + src; return i; };
   if (m.head_box) {
     el.appendChild(im(pose + '-cuerpo.png'));
     head = document.createElement('div'); head.style.cssText = `position:absolute;left:0;top:0;width:${m.w}px;height:${m.head_box[3]}px;transform-origin:${m.pivot[0]}px ${m.pivot[1]}px`; el.appendChild(head);

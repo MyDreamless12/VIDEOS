@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Consulta médica 24 horas con la Doctora Ania</title>
+<!-- Anuncio: consulta médica las 24 horas. Motor común en herramientas/motor.js; ?fmt=16x9 o ?fmt=9x16. -->
+<style>
+html,body{margin:0;background:#F3F6FB;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#F3F6FB}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+.actor{position:absolute;left:0;top:0;transform-origin:0 0}
+.actor img{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;background:rgba(255,255,255,.96);color:#17295A;font-weight:600;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(23,41,90,.12)}
+#fuente{position:absolute;background:rgba(255,255,255,.92);color:#4B5568;font-weight:600;border-radius:999px;padding:6px 16px;white-space:nowrap}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(23,41,90,.10)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script>
+window.CONFIG = {
+  sprites: '../../marca/annia/sprites/',
+  legal: 'Médico responsable: nombre, institución que expidió el título y cédula profesional (pendientes) · Aviso de publicidad COFEPRIS: pendiente',
+  precargar: ['../../marca/logos/logo-1-color-recortado.png']
+};
+</script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { V, W, H, F, COL, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, out, T, inicio, fin, setSeed, rnd, smooth, blobPts, G, tr, op, txt, outl, pill, scene, show, actor, NOSE, FOOT1, COUNTER1, eyesAt, mouthAt, fuente } = M;
+  const { NAVY, NAVY2, RED, BLUE } = COL, GREEN = '#1E9E6A';
+  const A3 = actor('pose3'), A6 = actor('pose6'), A1 = actor('pose1');
+  const SC = {}, tm = {};
+  const DUR = 34;
+  const ICON = {
+    termo: `<rect x="-9" y="-40" width="18" height="56" rx="9" fill="#fff" stroke="${NAVY}" stroke-width="5"/><circle cy="24" r="17" fill="${RED}" stroke="${NAVY}" stroke-width="5"/><rect x="-4" y="-14" width="8" height="34" fill="${RED}"/>`,
+    tos: `<path d="M-38,-18 q22,-10 42,0" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/><path d="M-44,8 q30,-12 56,0" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/><path d="M-36,34 q20,-8 36,0" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/>`,
+    dolor: `<path d="M8,-46 L-24,6 L-2,6 L-12,46 L26,-10 L4,-10Z" fill="#FFC93C" stroke="#C98A00" stroke-width="4" stroke-linejoin="round"/>`,
+    puerta: `<rect x="-30" y="-46" width="60" height="92" rx="6" fill="#fff" stroke="${NAVY}" stroke-width="7"/><circle cx="16" cy="2" r="5" fill="${NAVY}"/><path d="M-70,0 L-40,0 M-52,-12 L-40,0 L-52,12" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+    esteto: `<path d="M-30,-44 L-30,-6 C-30,22 30,22 30,-6 L30,-44" fill="none" stroke="${NAVY}" stroke-width="8" stroke-linecap="round"/><path d="M0,16 L0,30 C0,52 34,52 34,30" fill="none" stroke="${NAVY}" stroke-width="8" stroke-linecap="round"/><circle cx="34" cy="22" r="14" fill="${BLUE}" stroke="${NAVY}" stroke-width="6"/><circle cx="-30" cy="-46" r="6" fill="${NAVY}"/><circle cx="30" cy="-46" r="6" fill="${NAVY}"/>`,
+    farmacia: `<rect x="-14" y="-46" width="28" height="64" rx="6" fill="${RED}"/><rect x="-32" y="-28" width="64" height="28" rx="6" fill="${RED}"/><rect x="-26" y="10" width="52" height="40" rx="8" fill="#fff" stroke="${NAVY}" stroke-width="6"/><rect x="-18" y="4" width="36" height="10" rx="3" fill="${NAVY}"/>`,
+    sol: `<circle r="30" fill="#FFC93C"/>${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<line x1="${Math.cos(a) * 40}" y1="${Math.sin(a) * 40}" x2="${Math.cos(a) * 54}" y2="${Math.sin(a) * 54}" stroke="#FFC93C" stroke-width="7" stroke-linecap="round"/>`; }).join('')}`,
+    luna: `<path d="M19,-32.9 A38,38 0 1 0 19,32.9 A40,40 0 0 1 19,-32.9Z" fill="#FFF2C2"/>`,
+    estrellas: [[-20, -14, 16], [18, 4, 11], [-4, 24, 8]].map(([x, y, r]) => `<path d="M${x},${y - r} L${x + r * .3},${y - r * .3} L${x + r},${y} L${x + r * .3},${y + r * .3} L${x},${y + r} L${x - r * .3},${y + r * .3} L${x - r},${y} L${x - r * .3},${y - r * .3}Z" fill="#FFF2C2"/>`).join('')
+  };
+  const badge = (glyph, r = 52, bg = '#fff', st = '#DCE5F0') => `<circle r="${r}" fill="${bg}" stroke="${st}" stroke-width="5"/>${glyph}`;
+
+  function build() {
+    Object.assign(tm, { tres: T('gancho', '3'), mal: T('gancho', 'sientes'), cerr: T('gancho', 'todo'), todo2: T('gancho', 'todo', 2), aqui: T('gancho', 'aqui'),
+      porque: inicio('problema'), fie: T('problema', 'fiebre'), tos: T('problema', 'tos'), dol: T('problema', 'dolor'), ama: T('problema', 'amanezca'),
+      serv: inicio('servicio'), cons: T('servicio', 'consulta'), h24: T('servicio', '24', 2), dia: T('servicio', 'de', 2), noche: T('servicio', 'noche'), madr: T('servicio', 'madrugada'),
+      como: inicio('como'), lleg: T('como', 'llegas'), med: T('como', 'medico'), farm: T('como', 'farmacia'),
+      cierre: inicio('cierre'), salud: T('cierre', 'salud'), nos: T('cierre', 'nosotros'), fcierre: T('cierre', 'farmacias'), est: T('cierre', 'estamos') });
+    tm.e1 = tm.porque - .3; tm.e2 = tm.serv - .35; tm.e3 = tm.como - .3; tm.e4 = tm.cierre - .3; tm.fin = tm.fcierre - .1;
+
+    // ===== 1. Gancho: 3 de la mañana, todo cerrado… ¡aquí no! =====
+    { const s = SC.noche = scene(); setSeed(5);
+      s.sky = G(s.b, `<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1530"/><stop offset="1" stop-color="#1B2A55"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#nsky)"/>`);
+      s.stars = G(s.b, Array.from({ length: 46 }, () => `<circle cx="${rnd() * W}" cy="${rnd() * H * .55}" r="${1.5 + rnd() * 3}" fill="#fff"/>`).join(''));
+      s.warm = G(s.b, `<rect width="${W}" height="${H}" fill="#3B3A6E"/>`);
+      G(s.b, `<g transform="translate(${F(600, 900)} ${F(125, 300)}) scale(1.6)">${ICON.luna}</g>`);
+      const fx = F(760, 540), fw = F(760, 720), ft = F(260, 640), fb = H, dw = F(250, 270), dt = F(500, 1000), db = F(1000, 1520);
+      s.signPos = [fx, dt + F(120, 130)];
+      G(s.b, `<rect x="${fx - fw / 2}" y="${ft}" width="${fw}" height="${fb - ft}" fill="#2B3A64"/><rect x="${fx - fw / 2 - 20}" y="${ft - 20}" width="${fw + 40}" height="80" rx="10" fill="#22305A"/>
+        ${Array.from({ length: 8 }, (_, i) => `<rect x="${fx - fw / 2 - 20 + i * (fw + 40) / 8}" y="${ft + 60}" width="${(fw + 40) / 16}" height="50" fill="#3F4E7E"/>`).join('')}
+        <rect x="${fx - fw / 2 + 40}" y="${dt}" width="${fw / 2 - dw / 2 - 70}" height="${(db - dt) * .55}" rx="10" fill="#1A2546" stroke="#3F4E7E" stroke-width="8"/><rect x="${fx + dw / 2 + 30}" y="${dt}" width="${fw / 2 - dw / 2 - 70}" height="${(db - dt) * .55}" rx="10" fill="#1A2546" stroke="#3F4E7E" stroke-width="8"/>
+        <rect x="${fx - dw / 2}" y="${dt}" width="${dw}" height="${db - dt}" rx="8" fill="#1F2B4F" stroke="#3F4E7E" stroke-width="8"/>`);
+      s.glass = G(s.b, `<rect x="${fx - dw / 2 + 26}" y="${dt + 26}" width="${dw - 52}" height="${(db - dt) * .45}" rx="8" fill="#FFD98A"/><rect x="${fx - fw / 2 + 48}" y="${dt + 8}" width="${fw / 2 - dw / 2 - 86}" height="${(db - dt) * .55 - 16}" rx="6" fill="#FFE3A3"/><rect x="${fx + dw / 2 + 38}" y="${dt + 8}" width="${fw / 2 - dw / 2 - 86}" height="${(db - dt) * .55 - 16}" rx="6" fill="#FFE3A3"/>`);
+      s.rays = G(s.f, Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2; return `<line x1="${Math.cos(a) * 110}" y1="${Math.sin(a) * 110}" x2="${Math.cos(a) * 210}" y2="${Math.sin(a) * 210}" stroke="#FFD93D" stroke-width="12" stroke-linecap="round"/>`; }).join(''));
+      s.sign = G(s.f, `<path d="M-70,-40 L0,-96 L70,-40" fill="none" stroke="#C9D3E3" stroke-width="5"/><circle cy="-96" r="8" fill="#C9D3E3"/>`);
+      s.card = G(s.sign, `<rect x="-150" y="-48" width="300" height="104" rx="18" fill="#fff" stroke="#C9D3E3" stroke-width="6"/>`);
+      s.cerrado = G(s.card, txt('CERRADO', 0, 6, 50, RED, 900));
+      s.abierto = G(s.card, txt('ABIERTO', 0, -10, 46, GREEN, 900) + txt('24 HORAS', 0, 34, 26, RED, 900));
+      const cx = F(1440, 540), cy = F(235, 420);
+      s.clock = G(s.f, `<rect x="-190" y="-110" width="150" height="190" rx="18" fill="#101B3A" stroke="#3F4E7E" stroke-width="5"/><line x1="-188" x2="-42" y1="-15" y2="-15" stroke="#0B1530" stroke-width="5"/>${txt('3', -115, -12, 140, '#fff', 900)}
+        ${txt(':', 0, -18, 120, '#fff', 900)}<g id="mincard"><rect x="40" y="-110" width="210" height="190" rx="18" fill="#101B3A" stroke="#3F4E7E" stroke-width="5"/></g><line x1="42" x2="248" y1="-15" y2="-15" stroke="#0B1530" stroke-width="5"/>
+        <g id="minA">${txt('06', 145, -12, 140, '#fff', 900)}</g><g id="minB">${txt('07', 145, -12, 140, '#fff', 900)}</g>${txt('a.m.', 30, 130, 52, '#C9D3E3', 800)}`);
+      s.clockPos = [cx, cy];
+      s.termo = G(s.f, badge(ICON.termo, 58));
+    }
+    // ===== 2. Problema: el reloj de 24 horas =====
+    { const s = SC.reloj = scene();
+      const cx = F(700, 540), cy = F(500, 640), R = F(330, 320); s.c = [cx, cy]; s.R = R;
+      const arc = (a0, a1, r) => { const p = a => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0},${y0} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1},${y1}`; };
+      let ticks = ''; for (let h = 0; h < 24; h++) { const a = h * 15 * Math.PI / 180, r1 = R - 70, r2 = R - (h % 6 ? 88 : 104); ticks += `<line x1="${cx + r1 * Math.sin(a)}" y1="${cy - r1 * Math.cos(a)}" x2="${cx + r2 * Math.sin(a)}" y2="${cy - r2 * Math.cos(a)}" stroke="${NAVY2}" stroke-width="${h % 6 ? 4 : 8}" stroke-linecap="round"/>`; }
+      G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/><circle cx="${cx}" cy="${cy}" r="${R + 18}" fill="#E3ECF8"/>
+        <path d="${arc(-90, 90, R - 30)}" fill="none" stroke="#1B2A55" stroke-width="60"/><path d="${arc(90, 270, R - 30)}" fill="none" stroke="#FFE7A3" stroke-width="60"/>
+        <circle cx="${cx}" cy="${cy}" r="${R - 60}" fill="#fff"/>${ticks}
+        ${[['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([l, a]) => { const r = R - 150, ar = a * Math.PI / 180; return txt(l, cx + r * Math.sin(ar), cy - r * Math.cos(ar) + 2, 44, NAVY, 900); }).join('')}
+        <g transform="translate(${cx} ${cy - R + 30}) scale(.6)">${ICON.luna}</g>${[[-40, -10], [36, -14], [-70, 18], [70, 14]].map(([a, d]) => { const ar = a * Math.PI / 180, r = R - 30 + d; return `<circle cx="${cx + r * Math.sin(ar)}" cy="${cy - r * Math.cos(ar)}" r="4" fill="#fff"/>`; }).join('')}`);
+      s.sun = G(s.b, `<g transform="scale(.7)">${ICON.sol}</g>`);
+      s.hands = G(s.b, `<rect x="-9" y="-${R - 140}" width="18" height="${R - 140}" rx="9" fill="${NAVY2}"/><rect x="-6" y="-${R - 100}" width="12" height="${R - 100}" rx="6" fill="${RED}"/>`);
+      G(s.b, `<circle cx="${cx}" cy="${cy}" r="22" fill="${NAVY2}"/>`);
+      s.ic = [['termo', 30, 'Fiebre'], ['tos', -40, 'Tos'], ['dolor', 70, 'Dolor']].map(([k, a, l]) => { const ar = a * Math.PI / 180, r = R + 100; return { g: G(s.f, badge(ICON[k], 58) + txt(l, 0, 88, 34, NAVY2, 800, 'middle', outl(8, '#fff'))), x: cx + r * Math.sin(ar), y: cy - r * Math.cos(ar) }; });
+    }
+    // ===== 3. Servicio: farmacia de día, de noche y de madrugada =====
+    { const s = SC.serv = scene(); setSeed(9);
+      s.day = G(s.b, `<defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD4FF"/><stop offset="1" stop-color="#EAF6FF"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#dsky)"/>`);
+      s.night = G(s.b, `<rect width="${W}" height="${H}" fill="#1B2A55"/>`);
+      s.dawn = G(s.b, `<rect width="${W}" height="${H}" fill="#2B1E4F"/>${Array.from({ length: 40 }, () => `<circle cx="${rnd() * W}" cy="${rnd() * H * .5}" r="${1.5 + rnd() * 3}" fill="#fff"/>`).join('')}`);
+      s.sun = G(s.b, ICON.sol); s.moon = G(s.b, `<g transform="scale(1.4)">${ICON.luna}</g>`);
+      const bx = F(600, 540), bw = F(640, 760), bt = F(400, 620), bb = F(1000, 1300), sh = F(110, 120);
+      G(s.b, `<rect x="0" y="${bb}" width="${W}" height="${H - bb}" fill="#C9D3E3"/><rect x="${bx - bw / 2}" y="${bt}" width="${bw}" height="${bb - bt}" fill="#fff" stroke="#C9D3E3" stroke-width="6"/>
+        <rect x="${bx - bw / 2}" y="${bb - 60}" width="${bw}" height="60" fill="${NAVY}"/>
+        <rect x="${bx - bw / 2 - 20}" y="${bt - sh + 10}" width="${bw + 40}" height="${sh}" rx="18" fill="#fff" stroke="#C9D3E3" stroke-width="6"/>
+        <image href="../../marca/logos/logo-1-color-recortado.png" x="${bx - (sh - 24) * 927 / 407 / 2}" y="${bt - sh + 22}" width="${(sh - 24) * 927 / 407}" height="${sh - 24}"/>`);
+      const dw = F(180, 200), wy = bt + 60, wh = (bb - 60) - wy - 30;
+      s.win = [[bx - bw / 2 + 40, wy, bw / 2 - dw / 2 - 70, wh], [bx + dw / 2 + 30, wy, bw / 2 - dw / 2 - 70, wh]];
+      G(s.b, s.win.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#DDEBFA" stroke="#9FB6D3" stroke-width="6"/>${[0, 1, 2].map(i => `<rect x="${x + 16}" y="${y + 30 + i * h / 3}" width="${w - 32}" height="10" rx="4" fill="#9FB6D3"/>`).join('')}`).join('') +
+        `<rect x="${bx - dw / 2}" y="${wy - 10}" width="${dw}" height="${bb - 60 - wy + 10}" rx="8" fill="#DDEBFA" stroke="#9FB6D3" stroke-width="6"/>`);
+      s.glow = G(s.b, s.win.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#FFE3A3"/>`).join('') + `<rect x="${bx - dw / 2}" y="${wy - 10}" width="${dw}" height="${bb - 60 - wy + 10}" rx="8" fill="#FFD98A"/>`);
+      s.plaque = G(s.f, ''); pill(s.plaque, 'Consulta médica 24 h', F(26, 28), '#fff', NAVY, 800, 20, 10); s.plaquePos = [bx, wy + F(70, 80)];
+      s.badge = G(s.f, ''); { const p = pill(s.badge, 'Consulta médica las 24 horas', F(46, 46), '#fff', RED, 900, 40, 20); G(s.badge, `<g transform="translate(${-p.w / 2 - 6} 0) scale(.75)">${badge(ICON.esteto, 60)}</g>`); }
+      s.badgePos = F([620, 200], [560, 330]);
+      s.chips = [['sol', 'De día'], ['luna', 'De noche'], ['estrellas', 'De madrugada']].map(([k, l]) => { const g = G(s.f, ''); const p = pill(g, l, F(34, 34), NAVY2, '#fff', 800, 26, 14); G(g, `<g transform="translate(${-p.w / 2 - 4} 0) scale(.6)">${badge(ICON[k], 50, k === 'sol' ? '#FFF6DA' : '#1B2A55', '#fff')}</g>`); return g; });
+      s.chipPos = F([[1090, 95], [1360, 95], [1665, 95]], [[205, 440], [520, 440], [860, 440]]);
+      s.sello = G(s.f, `<circle r="78" fill="${RED}"/><circle r="64" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="6 6"/>${txt('24 h', 0, 4, 54, '#fff', 900)}`);
+      s.selloPos = F([bx + bw / 2 - 10, bt + 10], [bx + bw / 2 - 40, bt + 30]);
+    }
+    // ===== 4. Cómo funciona: tres pasos =====
+    { const s = SC.pasos = scene();
+      G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/>`);
+      const steps = [['1', 'puerta', ['Llegas', '']], ['2', 'esteto', ['Te atiende', 'un médico']], ['3', 'farmacia', ['La farmacia,', 'ahí mismo']]];
+      s.pos = F([[290, 480], [720, 480], [1150, 480]], [[560, 390], [560, 610], [560, 830]]);
+      const cw = F(380, 860), ch = F(360, 190);
+      s.path = G(s.b, `<path d="${F(`M290,480 L1150,480`, `M70,390 L70,830`)}" fill="none" stroke="#C9D3E3" stroke-width="12" stroke-dasharray="4 22" stroke-linecap="round"/>`);
+      s.cards = steps.map(([n, ic, l]) => G(s.f, `<rect x="${-cw / 2}" y="${-ch / 2}" width="${cw}" height="${ch}" rx="30" fill="#fff" stroke="#DCE5F0" stroke-width="6"/>
+        <circle cx="${-cw / 2 + 40}" cy="${-ch / 2 + 40}" r="30" fill="${RED}"/>${txt(n, -cw / 2 + 40, -ch / 2 + 42, 36, '#fff', 900)}
+        <g transform="translate(${F(0, -cw / 2 + 170)} ${F(-50, 0)}) scale(${F(1.25, 1.15)})">${ICON[ic]}</g>
+        ${F(txt(l[0], 0, l[1] ? 82 : 100, 38, NAVY2, 900) + (l[1] ? txt(l[1], 0, 128, 38, NAVY2, 900) : ''), txt(l[0], -cw / 2 + 290, l[1] ? -26 : 0, 44, NAVY2, 900, 'start') + (l[1] ? txt(l[1], -cw / 2 + 290, 30, 44, NAVY2, 900, 'start') : ''))}`));
+      s.token = G(s.f, `<circle r="26" fill="${RED}" stroke="#fff" stroke-width="6"/><rect x="-5" y="-14" width="10" height="28" rx="3" fill="#fff"/><rect x="-14" y="-5" width="28" height="10" rx="3" fill="#fff"/>`);
+    }
+    // ===== 5. Cierre =====
+    { const s = SC.cierre = scene();
+      G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/>`); s.white = G(s.b, `<rect width="${W}" height="${H}" fill="#fff"/>`);
+      s.title = G(s.f, F(txt('La salud no tiene horario.', 0, 0, 92, NAVY, 900), txt('La salud no', 0, -56, 96, NAVY, 900) + txt('tiene horario.', 0, 56, 96, NAVY, 900)));
+      s.clockI = G(s.f, `<circle r="70" fill="#fff" stroke="${NAVY}" stroke-width="10"/><rect id="ch1" x="-5" y="-48" width="10" height="48" rx="5" fill="${NAVY2}"/><rect id="ch2" x="-4" y="-30" width="8" height="30" rx="4" fill="${RED}"/><circle r="9" fill="${NAVY2}"/>`);
+      s.tampoco = G(s.f, txt('Nosotros tampoco.', 0, 0, F(80, 84), RED, 900, 'middle', outl(10, '#fff')));
+      s.stamp = G(s.f, `<circle r="120" fill="none" stroke="${RED}" stroke-width="14"/><circle r="96" fill="none" stroke="${RED}" stroke-width="5" stroke-dasharray="8 8"/>${txt('24 H', 0, 6, 76, RED, 900)}`);
+      const lw = F(820, 860);
+      s.logo = G(s.f, `<image href="../../marca/logos/logo-1-color-recortado.png" x="${-lw / 2}" y="${-lw * 407 / 927 / 2}" width="${lw}" height="${lw * 407 / 927}"/>`);
+      s.tag = G(s.f, txt('Consulta médica las 24 horas', 0, 0, F(54, 54), NAVY2, 900));
+    }
+  }
+
+  function frame(t) {
+    let shake = 0, logo = 1;
+    // ----- 1. Noche -----
+    if (t < tm.e1 + .45) {
+      const s = SC.noche; show(s, 1); if (t > tm.e1) s.fd.style.opacity = 1 - prog(t, tm.e1, .15);
+      const flip = prog(t, tm.aqui - .02, .3), lit = eIO(prog(t, tm.aqui, .5));
+      op(s.warm, lit * .65); op(s.stars, 1 - lit * .7); op(s.glass, lit);
+      s.stars.querySelectorAll('circle').forEach((c, i) => c.setAttribute('opacity', (.45 + .55 * Math.abs(Math.sin(t * 1.7 + i))).toFixed(2)));
+      // acercamiento al letrero en «todo está cerrado»
+      const z = 1 + .1 * eIO(prog(t, tm.cerr - .1, .9)) * (1 - eIO(prog(t, tm.aqui, .6)));
+      const [sx, sy] = s.signPos, zt = `translate(${sx}px,${sy}px) scale(${z.toFixed(4)}) translate(${-sx}px,${-sy}px)`;
+      for (const d of [s.bd, s.fd]) d.style.transform = zt;
+      const sw = 7 * Math.sin(t * 3.1) * Math.exp(-.25 * ((t - tm.cerr) > 0 ? 0 : 0)) * (t < tm.aqui ? 1 : 1 - prog(t, tm.aqui, .4));
+      const fs = flip < .5 ? 1 - flip * 2 : (flip - .5) * 2;
+      tr(s.sign, sx, sy, 1, sw);
+      s.card.setAttribute('transform', `scale(${(t < tm.aqui - .02 ? 1 : fs).toFixed(3)} 1)`);
+      op(s.cerrado, flip < .5 ? 1 : 0); op(s.abierto, flip >= .5 ? 1 : 0);
+      const rk = prog(t, tm.aqui + .1, .5); op(s.rays, t > tm.aqui + .1 && rk < 1 ? 1 - rk : 0); tr(s.rays, sx, sy, .6 + rk * .9, rk * 20);
+      if (t > tm.aqui && t < tm.aqui + .25) shake = 8 * (1 - prog(t, tm.aqui, .25));
+      // reloj 3:06 → 3:07
+      const [cx, cy] = s.clockPos, ck = pop(t, 0, .35);
+      tr(s.clock, cx, cy, F(.8, .9) * ck * out(t, tm.e1 + .05, .2));
+      const fl = prog(t, .45, .3), mA = s.clock.querySelector('#minA'), mB = s.clock.querySelector('#minB');
+      op(mA, fl < .5 ? 1 : 0); op(mB, fl >= .5 ? 1 : 0); const fsy = fl < .5 ? 1 - fl * 2 : (fl - .5) * 2;
+      for (const m of [mA, mB, s.clock.querySelector('#mincard')]) m.setAttribute('transform', fl > 0 && fl < 1 ? `translate(0 -15) scale(1 ${Math.max(fsy, .02).toFixed(3)}) translate(0 15)` : '');
+      const tk = pop(t, tm.mal - .1, .4) * out(t, tm.aqui, .25); op(s.termo, tk > .01 ? 1 : 0); tr(s.termo, cx + F(275, -330), cy + F(-30, 0), tk * F(.85, 1), 8 * Math.sin(t * 5));
+      // Ania: llega pensativa en «¿Todo?» y saluda en «¡Aquí no!»
+      const NA = F([1560, 600], [800, 1250]);
+      if (t >= tm.todo2 - .3 && t < tm.aqui) { const e = eOut(prog(t, tm.todo2 - .3, .4)); A6.face(eyesAt(t), mouthAt(t)); A6.place(...NOSE.pose6, lerp(W + 300, NA[0], e), NA[1], F(.6, .5)); }
+      if (t >= tm.aqui) { A3.face(eyesAt(t), mouthAt(t), 2 * Math.sin(t * 2)); A3.place(...NOSE.pose3, NA[0], NA[1] - F(40, 30), F(.38, .32) * (.85 + .15 * eBack(prog(t, tm.aqui, .3))), t < tm.e1 + .2 ? 1 : 0); }
+    }
+    // ----- 2. Reloj de 24 horas -----
+    if (t >= tm.e1 && t < tm.e2 + .45) {
+      const s = SC.reloj, [sx, sy] = SC.noche.signPos;
+      const r = t < tm.e1 + .45 ? Math.hypot(W, H) * 1.1 * eIn(prog(t, tm.e1, .45)) : 99999;
+      const slide = t > tm.e2 ? -W * eIO(prog(t, tm.e2, .45)) : 0;
+      for (const d of [s.bd, s.fd]) { d.style.display = 'block'; d.style.opacity = 1; d.style.clipPath = r < 9999 ? `circle(${r.toFixed(0)}px at ${sx}px ${sy}px)` : 'none'; d.style.transform = `translateX(${slide.toFixed(1)}px)`; }
+      const [cx, cy] = s.c, ang = (t - tm.e1) * 160 + 60;
+      s.hands.setAttribute('transform', `translate(${cx} ${cy}) rotate(${ang.toFixed(1)})`);
+      const sa = 180 - 80 * eIO(prog(t, tm.ama - .2, .8)), r2 = s.R - 30;
+      tr(s.sun, cx + r2 * Math.sin(sa * Math.PI / 180), cy - r2 * Math.cos(sa * Math.PI / 180), 1 + .2 * prog(t, tm.ama, .6));
+      [tm.fie, tm.tos, tm.dol].forEach((tt, i) => { const k = pop(t, tt - .12, .4); const ic = s.ic[i]; op(ic.g, k > .01 ? 1 : 0); tr(ic.g, ic.x, ic.y, k * F(1, 1), 6 * Math.sin(t * 4 + i)); });
+      const N6 = F([1560, 470], [720, 1400]);
+      A6.face(eyesAt(t), mouthAt(t)); A6.place(...NOSE.pose6, N6[0] + slide, N6[1], F(.62, .52), t < tm.e1 + .2 ? 0 : 1);
+    }
+    // ----- 3. Servicio 24 h -----
+    if (t >= tm.e2 && t < tm.e3 + .45) {
+      const s = SC.serv, slide = t < tm.e2 + .45 ? W * (1 - eIO(prog(t, tm.e2, .45))) : 0;
+      const z = t > tm.e3 ? 1 + 1.6 * eIn(prog(t, tm.e3, .45)) : 1, [bx, by] = s.plaquePos;
+      for (const d of [s.bd, s.fd]) { d.style.display = 'block'; d.style.opacity = t > tm.e3 + .3 ? 1 - prog(t, tm.e3 + .3, .15) : 1; d.style.clipPath = 'none'; d.style.transform = `translateX(${slide.toFixed(1)}px) translate(${bx}px,${by + F(150, 160)}px) scale(${z.toFixed(4)}) translate(${-bx}px,${-(by + F(150, 160))}px)`; }
+      const nk = eIO(prog(t, tm.noche - .15, .35)), dk = eIO(prog(t, tm.madr - .15, .35));
+      op(s.night, nk); op(s.dawn, dk); op(s.glow, Math.max(nk, dk));
+      const sunA = eIO(prog(t, tm.e2, tm.noche - tm.e2)); tr(s.sun, F(lerp(140, 190, sunA), lerp(140, 320, sunA)), F(lerp(560, 330, sunA), lerp(640, 520, sunA)) + 300 * nk, 1.2);
+      op(s.sun, 1 - nk); op(s.moon, nk); tr(s.moon, F(1140, 900), F(330 + 30 * (1 - nk), 650), 1);
+      const pk = pop(t, tm.cons - .1, .4); op(s.plaque, pk > .01 ? 1 : 0); tr(s.plaque, bx, by, pk);
+      const bk = pop(t, tm.cons - .15, .45); op(s.badge, bk > .01 ? 1 : 0); tr(s.badge, ...s.badgePos, bk);
+      const sk = t < tm.h24 - .05 ? 0 : lerp(2.2, 1, eOut(prog(t, tm.h24 - .05, .18))); op(s.sello, sk > 0 ? 1 : 0); tr(s.sello, ...s.selloPos, sk, -14);
+      if (t > tm.h24 + .1 && t < tm.h24 + .3) shake = 6;
+      [tm.dia, tm.noche - .1, tm.madr - .1].forEach((tt, i) => { const k = pop(t, tt - .05, .35); op(s.chips[i], k > .01 ? 1 : 0); tr(s.chips[i], ...s.chipPos[i], k); });
+      const N3 = F([1600, 400], [820, 1110]);
+      A3.face(eyesAt(t), mouthAt(t), 1.5 * Math.sin(t * 1.1)); A3.place(...NOSE.pose3, N3[0] + slide, N3[1], F(.36, .32), t > tm.e3 ? 1 - prog(t, tm.e3, .25) : 1);
+    }
+    // ----- 4. Pasos -----
+    if (t >= tm.e3 + .3 && t < tm.e4 + .4) {
+      const s = SC.pasos; show(s, t < tm.e3 + .5 ? prog(t, tm.e3 + .3, .2) : t > tm.e4 ? 1 - prog(t, tm.e4, .35) : 1);
+      const ts = [tm.lleg, tm.med, tm.farm];
+      ts.forEach((tt, i) => { const k = pop(t, tt - .15, .4); op(s.cards[i], k > .01 ? 1 : 0); tr(s.cards[i], ...s.pos[i], k); });
+      let seg = 0; for (let i = 1; i < 3; i++) if (t > ts[i] - .4) seg = i;
+      const p0 = s.pos[Math.max(seg - 1, 0)], p1 = s.pos[seg], q = eIO(prog(t, ts[seg] - .4, .45));
+      const tx = seg ? lerp(p0[0], p1[0], q) : p1[0], ty = seg ? lerp(p0[1], p1[1], q) : p1[1];
+      op(s.token, t > ts[0] ? 1 : 0); tr(s.token, F(tx, 70), F(ty - 225, ty), pop(t, ts[0], .3));
+      if (t < tm.farm - .2) { const N3 = F([1660, 420], [820, 1110]); A3.face(eyesAt(t), mouthAt(t), 1.5 * Math.sin(t)); A3.place(...NOSE.pose3, N3[0], N3[1], F(.36, .3), prog(t, tm.e3 + .3, .3)); }
+      else { const base = F([1660, 1062], [540, 1570]), e = eBack(prog(t, tm.farm - .2, .4)), xo = eIn(prog(t, tm.e4 - .25, .3)); A1.face(eyesAt(t), mouthAt(t)); A1.place(...FOOT1, base[0], base[1] + (1 - Math.min(e, 1)) * 200 + xo * 500, F(.52, .5), 1 - xo); }
+    }
+    // ----- 5. Cierre -----
+    if (t >= tm.e4) {
+      const s = SC.cierre; show(s, prog(t, tm.e4, .3));
+      const endk = eIO(prog(t, tm.fin, .6)); op(s.white, endk); logo = 1 - endk;
+      const tk = pop(t, tm.salud - .2, .45) * (1 - endk); op(s.title, tk > .01 ? 1 : 0); tr(s.title, ...F([780, 380], [540, 520]), tk);
+      op(s.clockI, tk > .01 ? 1 : 0); tr(s.clockI, ...F([780, 220], [540, 300]), tk);
+      s.clockI.querySelector('#ch1').setAttribute('transform', `rotate(${t * 400})`); s.clockI.querySelector('#ch2').setAttribute('transform', `rotate(${t * 60})`);
+      const nk = pop(t, tm.nos - .1, .4) * (1 - endk); op(s.tampoco, nk > .01 ? 1 : 0); tr(s.tampoco, ...F([780, 560], [540, 720]), nk);
+      const st = t < tm.nos + .35 ? 0 : lerp(2.4, 1, eOut(prog(t, tm.nos + .35, .16))); op(s.stamp, st > 0 ? 1 - endk : 0); tr(s.stamp, ...F([1290, 600], [540, 930]), st * F(.85, .9), -12);
+      if (t > tm.nos + .5 && t < tm.nos + .75) shake = 10 * (1 - prog(t, tm.nos + .5, .25));
+      const lk = pop(t, tm.fin + .15, .5) * (1 + .05 * Math.sin(Math.PI * prog(t, tm.est, .5))); op(s.logo, lk > .01 ? 1 : 0); tr(s.logo, ...F([760, 400], [540, 470]), lk);
+      const gk = pop(t, tm.fin + .45, .45); op(s.tag, gk > .01 ? 1 : 0); tr(s.tag, ...F([760, 660], [540, 720]), gk);
+      const N0 = F([1600, 400], [820, 1110]), N1 = F([1560, 330], [600, 1090]);
+      const ey = t > tm.nos + .3 && t < tm.nos + .9 ? 'guino' : eyesAt(t);
+      A3.face(ey, mouthAt(t), 1.5 * Math.sin(t)); A3.place(...NOSE.pose3, lerp(N0[0], N1[0], endk), lerp(N0[1], N1[1], endk), lerp(F(.36, .3), F(.4, .38), endk) * (.8 + .2 * eBack(prog(t, tm.e4 + .05, .35))), prog(t, tm.e4 + .05, .25));
+    }
+    return { shake, logo, legal: prog(t, tm.e2 + .3, .3), subs: t < DUR - .5 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>
