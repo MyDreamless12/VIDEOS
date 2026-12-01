@@ -23,6 +23,16 @@ El balón llega en globo, don Rodrigo se acomoda, se agacha, salta, da la vuelta
 | 30.3–36.7 s | «…te llevamos tu pedido hasta la puerta de tu casa. Y si el dolor no se quita, consulta a tu médico.» | La puerta de don Rodrigo: «¡DING DONG!», abre con su bolsa de hielo y pulgar arriba; recuadro «Si el dolor no se quita, consulta a tu médico». |
 | 36.7–43.0 s | «Farmacias 24 Horas: ¡estamos contigo!» | Cierre: logo, «Servicio a domicilio · ¡SIN COSTO EXTRA! · De 10:00 a.m. a 10:00 p.m.», don Rodrigo saluda y guiña, Ania llega en moto. |
 
+## Versión 2 (Ania articulada)
+
+`pruebas/domicilio-chilena-*-v2.mp4` usa la nueva Ania 2D (`marca/annia/ania.js`) en todas sus apariciones, con la misma voz y mezcla de sonido:
+
+- **Ventana «EN VIVO»:** narra con gestos: señala el pase, celebra el gol con los ojos cerrados y, al ver la caída, se encoge con las orejas hacia atrás.
+- **Sala:** entra caminando, saluda a don Rodrigo y le presenta el servicio.
+- **Calle:** va sentada en una motoneta de reparto dibujada en el estilo de la marca (`marca/annia/moto.js`), con una pata en el manubrio, saludando y con el pulgar arriba en «¡sin costo extra!».
+- **Puerta:** le extiende la bolsa de Farmacias 24 Horas y explica «consulta a tu médico».
+- **Cierre:** saluda junto a su motoneta estacionada, con la bolsa en la mano.
+
 ## Sonido
 
 - Voz de DULA más efectos, mezclados con `audio/mezclar.py` → `audio/mezcla-v1.wav`.

@@ -193,7 +193,7 @@
       //      pIzq, pDer (postura o [cadera, rodilla, escala del muslo]), t (segundos: activa respiración, inercia y cola),
       //      cola (amplitud), cadera (desplazamiento lateral de la cadera), giro (balanceo del torso), estetoscopio, gafete, sombra,
       //      enfasis (0..1: asiente con la cabeza al remarcar una palabra), orejas (grados hacia afuera, o [izq, der]; negativo = hacia adentro),
-      //      estira (1 = normal; >1 se estira, <1 se aplasta, p. ej. al agacharse antes de brincar) }
+      //      estira (1 = normal; >1 se estira, <1 se aplasta, p. ej. al agacharse antes de brincar), piernas (false = ocultarlas, p. ej. sentada en la motoneta) }
       pose(p = {}) {
         const t = p.t; dt = (t != null && tPrev != null && t > tPrev && t - tPrev < .2) ? t - tPrev : null; if (t != null) tPrev = t;
         const k = (p.ojos || 'abiertos') + '-' + (p.boca ?? 0);
@@ -210,6 +210,7 @@
         set('est', !!p.estetoscopio, v => body.querySelector('.esteto').style.display = v ? '' : 'none');
         set('gaf', p.gafete !== false, v => body.querySelector('.gafete').style.display = v ? '' : 'none');
         set('som', p.sombra !== false, v => body.querySelector('.sombra').style.display = v ? '' : 'none');
+        set('pier', p.piernas !== false, v => { for (const L of legs) L.style.display = v ? '' : 'none'; });
         return r;
       },
       place(x, y, s = 1, o = 1, rot = 0) {
