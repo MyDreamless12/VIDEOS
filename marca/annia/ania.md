@@ -1,0 +1,59 @@
+# Doctora Ania articulada
+
+`ania.js` arma a Ania lista para animar:
+
+- **Cabeza:** la original del diseñador (`sprites/pose3-cabeza-*.png`), con 4 estados de ojos × 5 aperturas de boca.
+- **Cuerpo:** vectorial y articulado: cuello, bata con gafete, filipina, brazos con patitas, piernas con zapatos y una cola que se mueve sola.
+
+La ficha de posturas está en `ania-ficha.png` (se genera abriendo `ania-ficha.html`). La demostración está en `ania-demo/`.
+
+## Uso
+
+```js
+const a = Ania(svgPadre, { sprites: '../../marca/annia/sprites/' });
+a.pose({ ojos: 'abiertos', boca: 2, izq: 'saludo', der: 'bolsa', t }).place(x, yPies, escala);
+```
+
+- `place(x, y, escala, opacidad, giro)`: `(x, y)` es el punto entre los pies. A escala 1 mide 2430 px de alto: ~0.4 en 16:9 y ~0.48 en 9:16.
+- `ojos`: `abiertos`, `medio`, `cerrados` (sonrisa con ojos cerrados al reír o celebrar), `guino`.
+- `boca`: 0 (sonrisa cerrada) a 4 (muy abierta). Con el motor común: `boca: mouthAt(t)`, `ojos: eyesAt(t)` para hablar y parpadear.
+- `tilt`: inclinación de la cabeza en grados.
+- `t`: tiempo en segundos para el vaivén de la cola. `cola`: amplitud (0 = quieta).
+- `estetoscopio: true`, `gafete: false`, `sombra: false`.
+
+## Brazos (`izq`, `der`)
+
+Nombre de postura o `[hombro°, codo°, mano, ángulo de la mano°]`. `wigI` y `wigD` suman un balanceo (para saludar).
+
+| Postura | Mano |
+|---|---|
+| `abajo` | relajada |
+| `saludo` | abierta, arriba |
+| `explica` | abierta frente al pecho |
+| `presenta` | palma abierta hacia un lado |
+| `senalar` | dedo índice hacia el lado |
+| `pulgar` | pulgar arriba frente al pecho |
+| `cadera` | puño en la cadera |
+| `celebra` | puño arriba |
+| `bolsa` | sostiene la bolsa de Farmacias 24 Horas |
+| `pensar` | puño hacia la barbilla |
+
+Manos disponibles para posturas propias: `abierta`, `relajada`, `puno`, `senala`, `pulgar`, `bolsa`.
+
+## Piernas (`pIzq`, `pDer`) y caminar
+
+Postura o `[cadera°, rodilla°, escala del muslo]`: `de_pie`, `paso`, `sentado`, `cuclillas`, `cruzada`.
+
+`Ania.caminar(fase)` devuelve piernas, brazos, `bob` (rebote, en unidades de diseño) y `tilt` para un paso de frente. Una fase completa son dos pasos. Ejemplo:
+
+```js
+const w = Ania.caminar(t * 1.2);
+a.pose({ ...w, t, ojos: eyesAt(t), boca: mouthAt(t) }).place(x, yPies + w.bob * escala, escala);
+```
+
+`Ania.imagenes(rutaSprites)` da las 20 imágenes de la cabeza, para ponerlas en `CONFIG.precargar`.
+
+## Límites
+
+- La cabeza es la del dibujo original de frente: Ania camina de frente (no de perfil) y su cara no gira a los lados.
+- Las orejas y las cejas no se mueven por separado (son parte de la cabeza original).
