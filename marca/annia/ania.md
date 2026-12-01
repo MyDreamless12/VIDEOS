@@ -53,7 +53,44 @@ a.pose({ ...w, t, ojos: eyesAt(t), boca: mouthAt(t) }).place(x, yPies + w.bob * 
 
 `Ania.imagenes(rutaSprites)` da las 20 imágenes de la cabeza, para ponerlas en `CONFIG.precargar`.
 
+## Movimientos naturales
+
+- Brazos y piernas son curvas continuas: el codo y la rodilla se doblan sin bisagra visible.
+- Si pasas `t` (segundos) en cada cuadro, Ania respira, reparte el peso de un pie a otro y la cola se mece. Además, brazos, piernas, cabeza e inclinación llegan a su postura con inercia (un pequeño rebote al detenerse) en lugar de saltar de golpe.
+- Al moverla con `place()`, el cuerpo se inclina según la velocidad y la cola se queda un poco atrás.
+- `Ania.caminar(fase)` mece la cadera y los hombros y dobla la rodilla al dar el paso.
+
+## Perfil y espalda (`ania-vistas.js`)
+
+Hay que cargarlo después de `ania.js`.
+
+```js
+const p = Ania.perfil(svgPadre);           // mira a la derecha; escala negativa = mira a la izquierda
+const w = Ania.caminarPerfil(fase);        // ciclo de paso de lado
+p.pose({ ...w, t, ojos, boca }).place(x, yPies + w.bob * escala, escala);
+const e = Ania.espalda(svgPadre);          // mismas posturas que la vista de frente
+e.pose({ t, izq: 'saludo' }).place(x, yPies, escala);
+```
+
+- **Perfil:** cabeza nueva dibujada en su estilo, con ojos (abiertos, medio, cerrados) y 5 aperturas de boca para hablar. Brazos `cerca` y `lejos`, piernas `pCerca` y `pLejos` como `[cadera°, rodilla°, escala, giro del pie°]`; los valores negativos van hacia adelante.
+- **Espalda:** costura y martingala de la bata y la cola al frente.
+- `ania-giro.png` muestra las cuatro vistas. `ania-giro/` tiene un video corto donde camina de perfil, gira, saluda, se voltea y regresa.
+
+## Ania en 3D (`3d/`)
+
+- `3d/ania3d.py`: script de Blender que construye a Ania en 3D con sombreado tipo caricatura y contorno. Su cara es la del dibujo original, proyectada de frente sobre una cabeza con su misma silueta.
+- `3d/ania3d.blend`: archivo editable de Blender.
+- `3d/render/`: vistas de frente, tres cuartos, perfil y espalda.
+- `3d/ania3d-giro.mp4`: giro de 360°.
+
+Para volver a generarlo (Blender 4.0):
+
+```bash
+blender -b --factory-startup --python marca/annia/3d/ania3d.py -- marca/annia/3d/render/ania3d vistas 1200
+```
+
 ## Límites
 
-- La cabeza es la del dibujo original de frente: Ania camina de frente (no de perfil) y su cara no gira a los lados.
-- Las orejas y las cejas no se mueven por separado (son parte de la cabeza original).
+- En la vista de frente, las orejas y las cejas no se mueven por separado (son parte de la cabeza original).
+- El cambio entre vistas (frente ↔ perfil ↔ espalda) es un giro rápido de caricatura, no una rotación continua; para una rotación continua está el modelo 3D.
+- El modelo 3D todavía no tiene esqueleto para animarlo: es una base para vistas, giros y para que un animador 3D lo arme.
