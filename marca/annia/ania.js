@@ -4,7 +4,7 @@
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const FUR = '#928F8B', FUR2 = '#807C78', FUR3 = '#726F6D', COAT = '#F4F6F8', LINE = '#4E4E4E', LINING = '#CCDCED';
-  const TOP = '#4680CE', PANT = '#245AA8', PANT2 = '#1C5292', SHOE = '#FC4E56', SHOE2 = '#BE3C46', GREY = '#D2D6DA';
+  const TOP = '#4680CE', TOP2 = '#3A6FB6', PANT = '#245AA8', PANT2 = '#1C5292', PANTL = '#163A70', SHOE = '#FC4E56', SHOE2 = '#BE3C46', GREY = '#D2D6DA';
   const st = (w = 5) => `stroke="${LINE}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
   const OJOS = ['abiertos', 'medio', 'cerrados', 'guino'];
 
@@ -56,8 +56,8 @@
   }
   const linea = (C, u0, u1, off) => { const P = C.filter(c => c.u >= u0 && c.u <= u1); return P.map((c, i) => `${i ? 'L' : 'M'}${f1(c.p[0] + c.n[0] * off(c.u))},${f1(c.p[1] + c.n[1] * off(c.u))}`).join(' '); };
   const lerp = (a, b, u) => a + (b - a) * u;
-  const ANCHO_BRAZO = u => u < .5 ? lerp(58, 50, u / .5) : u < .88 ? lerp(50, 43, (u - .5) / .38) : lerp(43, 47, (u - .88) / .12);
-  const ANCHO_PIERNA = u => u < .5 ? lerp(78, 54, Math.pow(u / .5, .8)) : u < .72 ? lerp(54, 58, (u - .5) / .22) : lerp(58, 43, (u - .72) / .28);
+  const ANCHO_BRAZO = u => u < .5 ? lerp(52, 45, u / .5) : u < .88 ? lerp(45, 38, (u - .5) / .38) : lerp(38, 42, (u - .88) / .12);
+  const ANCHO_PIERNA = u => u < .5 ? 54 + 66 * (1 - Math.pow(u / .5, 1.6)) : u < .58 ? lerp(54, 50, (u - .5) / .08) : u < .7 ? lerp(50, 52, (u - .58) / .12) : lerp(52, 31, Math.pow((u - .7) / .3, 1.1));
 
   function brazo(lado) {
     const g = document.createElementNS(NS, 'g');
@@ -67,16 +67,16 @@
   }
   function pierna() {
     const g = document.createElementNS(NS, 'g');
-    g.innerHTML = `<path class="pant" fill="${PANT}"/><path class="somb" fill="none" stroke="${PANT2}" stroke-width="30" stroke-linecap="round" opacity=".9"/>
-      <g class="zap"><path d="M-58,-10 C-80,20 -92,60 -86,96 L80,96 C86,60 76,20 56,-10 C30,-24 -30,-24 -58,-10Z" fill="${SHOE}"/><path d="M34,-16 C60,8 74,46 70,84 L80,96 C86,60 76,20 56,-10Z" fill="${SHOE2}"/><path d="M-88,72 L82,72 L80,98 L-86,98Z" fill="${SHOE2}"/><path d="M-30,10 L-6,24 M-34,32 L-10,46" stroke="${SHOE2}" stroke-width="9" stroke-linecap="round"/></g>`;
+    g.innerHTML = `<path class="pant" fill="${PANT}" stroke="${PANTL}" stroke-width="5" stroke-linejoin="round"/><path class="somb" fill="none" stroke="${PANT2}" stroke-width="30" stroke-linecap="round" opacity=".9"/>
+      <g class="zap"><path d="M-62,-12 C-88,18 -100,58 -92,96 L84,96 C92,58 82,18 58,-12 C30,-28 -32,-28 -62,-12Z" fill="${SHOE}" stroke="#9C2E37" stroke-width="5" stroke-linejoin="round"/><path d="M34,-16 C60,8 74,46 70,84 L80,96 C86,60 76,20 56,-10Z" fill="${SHOE2}"/><path d="M-88,72 L82,72 L80,98 L-86,98Z" fill="${SHOE2}"/><path d="M-30,10 L-6,24 M-34,32 L-10,46" stroke="${SHOE2}" stroke-width="9" stroke-linecap="round"/></g>`;
     return g;
   }
 
   const BRAZOS = {
-    abajo: [12, -14, 'relajada', 4], saludo: [95, 75, 'abierta', 182], senalar: [84, 6, 'senala', 90], presenta: [58, 32, 'abierta', 118],
+    abajo: [17, -22, 'relajada', 0], saludo: [95, 75, 'abierta', 182], senalar: [84, 6, 'senala', 90], presenta: [58, 32, 'abierta', 118],
     pulgar: [28, -124, 'pulgar', 0], cadera: [40, -86, 'puno', -40], bolsa: [6, -4, 'bolsa', 0], celebra: [150, 20, 'puno', 172], explica: [22, -96, 'abierta', 150], pensar: [26, -150, 'puno', 170]
   };
-  const PIERNAS = { de_pie: [2, -2, 1], paso: [4, -26, .88], sentado: [18, -20, .3], cuclillas: [14, -28, .74], cruzada: [-10, 6, 1] };
+  const PIERNAS = { de_pie: [6, -5, 1], paso: [4, -26, .88], sentado: [18, -20, .3], cuclillas: [14, -28, .74], cruzada: [-10, 6, 1] };
 
   // Orejas en el dibujo original: [recorte de la oreja, recorte un poco más amplio para rellenar la base], pivote.
   const OREJA_I = ['M520,277 L717,195 L790,160 L790,-20 L520,-20Z', 'M520,289 L660,231 L690,207.5 L717,195 L790,160 L790,-20 L520,-20Z'], PIV_I = [660, 225];
@@ -93,21 +93,21 @@
     const root = document.createElementNS(NS, 'g'); parent.appendChild(root);
     const body = document.createElementNS(NS, 'g'); body.setAttribute('transform', 'translate(-850 -2430)'); root.appendChild(body);
     body.innerHTML = `<ellipse class="sombra" cx="850" cy="2426" rx="330" ry="30" fill="#000" opacity=".12"/>
-      <g class="cola"><path class="c2" d="" fill="none" stroke="${FUR2}" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><path class="c1" d="" fill="none" stroke="${FUR}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="cola"><path class="c1" d="" fill="${FUR}" stroke="#6E6A66" stroke-width="4" stroke-linejoin="round"/><path class="c2" d="" fill="none" stroke="${FUR2}" stroke-width="11" stroke-linecap="round" opacity=".9"/></g>
       <g class="pierna-izq"></g><g class="pierna-der"></g>
-      <path d="M716,1380 L944,1380 C952,1440 950,1500 944,1560 C890,1586 770,1586 716,1560 C710,1500 708,1440 716,1380Z" fill="${PANT}"/>
+      <path d="M752,1320 C718,1372 666,1416 648,1482 C660,1520 700,1540 742,1546 C784,1552 812,1560 830,1580 C848,1560 876,1552 918,1546 C960,1540 1000,1520 1012,1482 C994,1416 942,1372 908,1320Z" fill="${PANT}"/><path d="M906,1330 C938,1372 988,1418 1004,1482 C996,1506 980,1522 958,1530 C960,1464 938,1392 906,1330Z" fill="${PANT2}" opacity=".8"/>
       <g class="sup">
-      <path d="M736,780 C716,960 722,1200 744,1404 C800,1424 860,1424 916,1404 C938,1200 944,960 924,780Z" fill="${TOP}"/>
-      <path d="M752,1300 C800,1280 860,1280 908,1300 C860,1292 800,1292 752,1300Z" fill="#3A6FB6" opacity=".7"/>
+      <path d="M736,780 C720,900 716,1000 742,1120 C758,1190 768,1240 762,1290 C754,1340 746,1380 742,1414 C800,1430 860,1430 918,1414 C914,1380 906,1340 898,1290 C892,1240 902,1190 918,1120 C944,1000 940,900 924,780Z" fill="${TOP}"/>
+      <path d="M904,800 C928,920 926,1030 908,1130 C896,1190 890,1240 896,1290 C902,1340 912,1380 918,1414 C914,1380 906,1340 898,1290 C892,1240 902,1190 918,1120 C944,1000 940,900 924,780Z" fill="${TOP2}"/><path d="M764,1268 C800,1252 860,1252 896,1268" fill="none" stroke="${TOP2}" stroke-width="7" stroke-linecap="round"/>
       <path d="M742,600 C746,660 742,720 728,786 L830,930 L932,786 C918,720 914,660 918,600Z" fill="${FUR}"/>
       <path d="M880,620 C884,690 900,740 932,786 L900,840 C890,770 878,700 868,640Z" fill="${FUR2}"/>
       <path d="M760,800 L830,940 L900,800 L912,830 L830,1000 L748,830Z" fill="${TOP}"/>
       <g class="bata">
-        <path d="M728,786 C700,800 668,812 640,826 C612,840 600,870 604,910 C612,1010 640,1110 646,1220 C648,1290 634,1340 620,1400 C604,1470 594,1540 590,1604 C640,1610 690,1608 724,1600 C746,1520 776,1460 800,1392 C792,1250 788,1120 790,1000 C774,930 752,860 728,786Z" fill="${COAT}" ${st()}/>
-        <path d="M932,786 C960,800 992,812 1020,826 C1048,840 1060,870 1056,910 C1048,1010 1020,1110 1014,1220 C1012,1290 1026,1340 1040,1400 C1056,1470 1066,1540 1070,1604 C1020,1610 970,1608 936,1600 C914,1520 884,1460 860,1392 C868,1250 872,1120 870,1000 C886,930 908,860 932,786Z" fill="${COAT}" ${st()}/>
+        <path d="M728,786 C708,800 690,812 668,828 C640,846 630,876 634,916 C642,1000 668,1100 688,1180 C698,1224 696,1262 684,1310 C666,1370 636,1470 616,1610 C664,1620 696,1616 718,1604 C740,1530 770,1440 796,1380 C792,1250 788,1120 790,1000 C774,930 752,860 728,786Z" fill="${COAT}" ${st()}/>
+        <path d="M932,786 C952,800 970,812 992,828 C1020,846 1030,876 1026,916 C1018,1000 992,1100 972,1180 C962,1224 964,1262 976,1310 C994,1370 1024,1470 1044,1610 C996,1620 964,1616 942,1604 C920,1530 890,1440 864,1380 C868,1250 872,1120 870,1000 C886,930 908,860 932,786Z" fill="${COAT}" ${st()}/>
         <path d="M728,786 L700,850 L728,862 L742,960 C760,900 772,850 744,800Z" fill="${COAT}" ${st(4.5)}/><path d="M932,786 L960,850 L932,862 L918,960 C900,900 888,850 916,800Z" fill="${COAT}" ${st(4.5)}/>
         <path d="M782,1010 C778,1140 784,1280 792,1390" stroke="${LINING}" stroke-width="12" fill="none" stroke-linecap="round" opacity=".8"/><path d="M878,1010 C882,1140 876,1280 868,1390" stroke="${LINING}" stroke-width="12" fill="none" stroke-linecap="round" opacity=".8"/>
-        <path d="M640,1240 C660,1300 690,1330 724,1340" stroke="${LINING}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path d="M692,1330 C678,1410 664,1490 652,1590 M968,1330 C982,1410 996,1490 1008,1590" stroke="${LINING}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/><path d="M692,1198 C714,1208 734,1212 754,1212 M968,1198 C946,1208 926,1212 906,1212" fill="none" stroke="${LINE}" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
         <g class="gafete" transform="translate(952 1050)"><rect x="-50" y="-76" width="100" height="152" rx="14" fill="${GREY}"/><g transform="translate(0 -18)">${PIN(1.25)}</g><text x="0" y="50" font-size="21" font-weight="800" fill="#245AA8" text-anchor="middle" font-family="Inter,sans-serif">Dra. Ania</text></g>
       </g>
       <g class="esteto" style="display:none"><path d="M760,780 C700,880 700,980 760,1060 M900,780 C930,860 920,960 880,1000" fill="none" stroke="#1E1E1E" stroke-width="16" stroke-linecap="round"/><path d="M760,1060 C770,1110 800,1130 820,1150" fill="none" stroke="#1E1E1E" stroke-width="12" stroke-linecap="round"/><circle cx="830" cy="1160" r="24" fill="#9AA3AD" stroke="#1E1E1E" stroke-width="8"/></g>
@@ -126,7 +126,7 @@
     const cara = head.querySelector('.cara'), orejas = [head.querySelector('.oi'), head.querySelector('.od')];
     for (const o of OJOS) for (let m = 0; m < 5; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
     const legs = [pierna(), pierna()];
-    legs.forEach((L, i) => { L.setAttribute('transform', `translate(${i ? 905 : 755} 1470) scale(${i ? -1 : 1} 1)`); body.querySelector(i ? '.pierna-der' : '.pierna-izq').appendChild(L); });
+    legs.forEach((L, i) => { L.setAttribute('transform', `translate(${i ? 912 : 748} 1470) scale(${i ? -1 : 1} 1)`); body.querySelector(i ? '.pierna-der' : '.pierna-izq').appendChild(L); });
     const arms = [brazo(1), brazo(-1)];
     arms.forEach(a => body.querySelector('.brazos').appendChild(a));
     const cache = {}; let cur = null;
@@ -143,7 +143,7 @@
       let [s, e, m, h] = typeof spec === 'string' ? BRAZOS[spec] : spec, a = arms[i];
       s = res('s' + i, s + wig * .3, 3.2, .55); e = res('e' + i, e + wig, 3.6, .5); h = res('h' + i, h + wig * .6, 4, .55);
       const respira = cache.resp || 0;
-      a.setAttribute('transform', `translate(${i ? 1036 : 624} ${(862 - respira * 6).toFixed(1)}) scale(${i ? -1 : 1} 1)`);
+      a.setAttribute('transform', `translate(${i ? 990 : 670} ${(866 - respira * 6).toFixed(1)}) scale(${i ? -1 : 1} 1)`);
       const d1 = dir(s), d2 = dir(s + e), S = [0, 0], E = [d1[0] * 320, d1[1] * 320], W = [E[0] + d2[0] * 290, E[1] + d2[1] * 290];
       const C = extremidad(S, E, W, 320, 290);
       a.querySelector('.manga').setAttribute('d', contorno(C, ANCHO_BRAZO));
@@ -160,7 +160,7 @@
       const C = extremidad(H, K, A, 430 * m, 430);
       L.querySelector('.pant').setAttribute('d', contorno(C, ANCHO_PIERNA));
       L.querySelector('.somb').setAttribute('d', linea(C, .08, .97, u => ANCHO_PIERNA(u) * .62));
-      L.querySelector('.zap').setAttribute('transform', `translate(${f1(A[0])} ${f1(A[1])}) rotate(${((hh + k) * .35).toFixed(2)})`);
+      L.querySelector('.zap').setAttribute('transform', `translate(${f1(A[0])} ${f1(A[1])}) rotate(${((hh + k) * .35).toFixed(2)}) scale(.84)`);
     }
     function cola(t = 0, amp = 1, lag = 0) {
       const base = [30, 8, -20, -48, -72, -88, -92, -80, -40, 18, 76], L = 64;
@@ -168,7 +168,23 @@
       base.forEach((b, i) => { const a = (b + amp * 9 * Math.sin(t * 2.2 - i * .45) * (i / base.length) - lag * (i / base.length)) * Math.PI / 180; x += Math.cos(a) * L * (i > 8 ? .7 : 1); y += Math.sin(a) * L * (i > 8 ? .7 : 1); P.push([x, y]); });
       let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
       for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; }
-      body.querySelector('.cola .c1').setAttribute('d', d); body.querySelector('.cola .c2').setAttribute('d', d);
+      // muestreo suave de la curva (de la punta a la base) y contorno que se afina hacia la punta
+      const Q = P.slice().reverse(), C = [];
+      for (let i = 0; i < Q.length - 1; i++) {
+        const p0 = Q[Math.max(0, i - 1)], p1 = Q[i], p2 = Q[i + 1], p3 = Q[Math.min(Q.length - 1, i + 2)];
+        for (let k = (i ? 1 : 0); k <= 6; k++) {
+          const u = k / 6, u2 = u * u, u3 = u2 * u;
+          const px = .5 * (2 * p1[0] + (-p0[0] + p2[0]) * u + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * u2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * u3);
+          const py = .5 * (2 * p1[1] + (-p0[1] + p2[1]) * u + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * u2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * u3);
+          let tx = .5 * ((-p0[0] + p2[0]) + 2 * (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * u + 3 * (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * u2);
+          let ty = .5 * ((-p0[1] + p2[1]) + 2 * (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * u + 3 * (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * u2);
+          const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L;
+          C.push({ p: [px, py], t: [tx, ty], n: [-ty, tx], u: (i + u) / (Q.length - 1) });
+        }
+      }
+      const ANCHO_COLA = u => lerp(14, 27, Math.pow(u, .7));
+      body.querySelector('.cola .c1').setAttribute('d', contorno(C, ANCHO_COLA));
+      body.querySelector('.cola .c2').setAttribute('d', linea(C, .04, .98, u => -ANCHO_COLA(u) * .5));
     }
     let est = { sway: 0, cad: 0, t: 0, amp: 1 }, xPrev = null, yPrev = null, sPrev = 1;
     const r = {
@@ -202,7 +218,7 @@
         const cl = (v, a, b) => Math.max(a, Math.min(b, v));
         // la cabeza sigue al cuerpo con un leve retraso (y rebota al detenerse)
         const yd = y / s, lagY = cl(res('hy', yd, 3, .45) - yd, -35, 35);
-        head.setAttribute('transform', `translate(0 ${(lagY * .7 + (est.nod || 0)).toFixed(2)}) rotate(${((est.tilt || 0) + (est.nod || 0) * .12).toFixed(2)} 850 680)`);
+        head.setAttribute('transform', `translate(0 ${(lagY * .7 + (est.nod || 0)).toFixed(2)}) rotate(${((est.tilt || 0) + (est.nod || 0) * .12).toFixed(2)} 850 680) translate(850 680) scale(1.06) translate(-850 -680)`);
         // orejas: tics de gato, reaccionan al movimiento vertical y a p.orejas (grados hacia afuera)
         [0, 1].forEach(i => {
           const meta = (est.t != null ? 7 * tic(i, est.t) : 0) + cl(-vy * .004, -5, 7) + (Array.isArray(est.orejas) ? est.orejas[i] : (est.orejas || 0));
@@ -232,8 +248,8 @@
   window.Ania.caminar = (fase, braceo = 1) => {
     const a = fase * Math.PI * 2, s = Math.sin(a), l = Math.max(0, s), rr = Math.max(0, -s), c = Math.cos(a);
     return {
-      pIzq: [3 + 5 * l, -40 * l, 1 - .17 * l], pDer: [3 + 5 * rr, -40 * rr, 1 - .17 * rr],
-      izq: [12 + 16 * braceo * s, -14 - 16 * braceo * Math.max(0, s), 'relajada', 6 + 10 * s], der: [12 - 16 * braceo * s, -14 - 16 * braceo * Math.max(0, -s), 'relajada', 6 - 10 * s],
+      pIzq: [5 + 5 * l, -4 - 38 * l, 1 - .17 * l], pDer: [5 + 5 * rr, -4 - 38 * rr, 1 - .17 * rr],
+      izq: [16 + 16 * braceo * s, -20 - 16 * braceo * Math.max(0, s), 'relajada', 2 + 10 * s], der: [16 - 16 * braceo * s, -20 - 16 * braceo * Math.max(0, -s), 'relajada', 2 - 10 * s],
       bob: -Math.abs(c) * 30 + 8, tilt: 3 * s, cadera: 14 * s, giro: -2.2 * s, quieta: false
     };
   };

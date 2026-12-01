@@ -53,6 +53,15 @@ a.pose({ ...w, t, ojos: eyesAt(t), boca: mouthAt(t) }).place(x, yPies + w.bob * 
 
 `Ania.imagenes(rutaSprites)` da las 20 imágenes de la cabeza, para ponerlas en `CONFIG.precargar`.
 
+## Diseño del cuerpo
+
+Proporciones tomadas del dibujo original (pose 6, de pie), con acabado de serie animada:
+
+- **Silueta:** hombros angostos (alrededor del 60–70% del ancho de la cabeza), cintura marcada y cadera y muslos llenos que se afinan hasta tobillos finos.
+- **Bata:** entallada en la cintura; se abre abajo como falda y deja ver los muslos.
+- **Postura:** de pie, en «A» con los pies un poco separados. En reposo, los brazos quedan ligeramente separados del cuerpo para que se lea la cintura.
+- **Acabado:** contorno fino en el pantalón y los tenis, sombreado plano en filipina, pantalón y cola, y la cola se afina hacia la punta. La cabeza original va 6% más grande para acercarse a la proporción del dibujo.
+
 ## Movimientos naturales
 
 - Brazos y piernas son curvas continuas: el codo y la rodilla se doblan sin bisagra visible.
