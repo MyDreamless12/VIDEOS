@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bronkitose con la Doctora Ania</title>
+<!--
+  Motor de animación del anuncio de Bronkitose.
+  Cada cuadro se dibuja con window.renderFrame(t) y se captura con Chromium
+  (herramientas/render_video.js). ?fmt=16x9 o ?fmt=9x16. Tiempos y apertura de
+  boca salen de datos.js, generado desde la locución.
+-->
+<style>
+html,body{margin:0;background:#F3F6FB;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#F3F6FB}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+.actor{position:absolute;left:0;top:0;transform-origin:0 0}
+.actor img{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;background:rgba(255,255,255,.96);color:#17295A;font-weight:600;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(23,41,90,.12)}
+#fuente{position:absolute;background:rgba(255,255,255,.92);color:#4B5568;font-weight:600;border-radius:999px;padding:6px 16px;white-space:nowrap}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(23,41,90,.10)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal">Consulte a su médico. Este producto no ha demostrado científicamente tener propiedades preventivas ni curativas.</div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search), FMT = Q.get('fmt') || '16x9', V = FMT !== '16x9';
+const W = V ? 1080 : 1920, H = V ? 1920 : 1080, F = (a, b) => V ? b : a;
+const D = window.TIEMPOS, SP = window.SPRITES, FPS = 30;
+const NS = 'http://www.w3.org/2000/svg';
+const NAVY = '#245AA7', NAVY2 = '#17295A', RED = '#FD4E57', BLUE = '#4680CF', MOCO = '#C9D64B', MOCO2 = '#93A535';
+$('stage').style.width = W + 'px'; $('stage').style.height = H + 'px';
+if (Q.get('reloj')) $('reloj').style.display = 'block';
+
+// ---------- utilidades ----------
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u;
+const prog = (t, t0, d) => cl((t - t0) / d);
+const eOut = x => 1 - Math.pow(1 - cl(x), 3), eIn = x => Math.pow(cl(x), 3);
+const eIO = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eBack = (x, s = 1.7) => { x = cl(x); const c = s + 1; return 1 + c * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .4, s = 1.7) => t < t0 ? 0 : eBack((t - t0) / d, s);
+const out = (t, t1, d = .25) => t < t1 ? 1 : 1 - eIn((t - t1) / d);
+const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function T(esc, w, n = 1) { const k = norm(w); let c = 0; for (const p of D.palabras) if (p.escena === esc && norm(p.w).startsWith(k) && ++c === n) return p.t0; console.warn('sin palabra', esc, w); return 0; }
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+function smooth(pts) { const n = pts.length; let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`; for (let i = 0; i < n; i++) { const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n]; d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; } return d + 'Z'; }
+function blobPts(r, n, jit, sx = 1, sy = 1) { const p = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = r * (1 - jit + jit * 2 * rnd()); p.push([Math.cos(a) * k * sx, Math.sin(a) * k * sy]); } return p; }
+function svg(parent) { const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', W); s.setAttribute('height', H); s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.style.cssText = 'position:absolute;left:0;top:0;overflow:visible'; parent.appendChild(s); return s; }
+function G(parent, html = '', attrs = {}) { const e = document.createElementNS(NS, 'g'); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; parent.appendChild(e); return e; }
+function tr(e, x, y, s = 1, r = 0, sx = null, sy = null) { e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${(sx ?? s).toFixed(4)} ${(sy ?? s).toFixed(4)})`); }
+function op(e, o) { o = cl(o); e.setAttribute('opacity', o.toFixed(3)); e.style.display = o <= .001 ? 'none' : ''; }
+const txt = (s, x, y, size, fill, weight = 800, anchor = 'middle', extra = '') => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" dominant-baseline="middle" ${extra}>${s}</text>`;
+const outl = (w = 12, c = NAVY2) => `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke"`;
+function pill(parent, label, size, fg, bg, weight = 800, padX = 30, padY = 16) {
+  const g = G(parent); const t = G(g, txt(label, 0, 0, size, fg, weight)).firstChild; const w = t.getComputedTextLength() + padX * 2, h = size + padY * 2;
+  const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', -w / 2); r.setAttribute('y', -h / 2); r.setAttribute('width', w); r.setAttribute('height', h); r.setAttribute('rx', h / 2); r.setAttribute('fill', bg); g.insertBefore(r, g.firstChild); g.w = w; return g;
+}
+function scene() { const b = document.createElement('div'), f = document.createElement('div'); b.className = f.className = 'layer'; $('scenes').appendChild(b); $('fx').appendChild(f); return { bd: b, fd: f, b: svg(b), f: svg(f) }; }
+function show(sc, o, extra = '') { for (const d of [sc.bd, sc.fd]) { d.style.display = o <= .001 ? 'none' : 'block'; d.style.opacity = cl(o); d.style.transform = extra; } }
+
+// ---------- Ania ----------
+function actor(pose) {
+  const m = SP[pose], el = document.createElement('div'); el.className = 'actor'; el.style.width = m.w + 'px'; el.style.height = m.h + 'px';
+  const imgs = {}; let head = null;
+  const im = src => { const i = document.createElement('img'); i.src = 'sprites/' + src; return i; };
+  if (m.head_box) {
+    el.appendChild(im(pose + '-cuerpo.png'));
+    head = document.createElement('div'); head.style.cssText = `position:absolute;left:0;top:0;width:${m.w}px;height:${m.head_box[3]}px;transform-origin:${m.pivot[0]}px ${m.pivot[1]}px`; el.appendChild(head);
+    for (const k in m.states) { const i = im(m.states[k]); i.style.visibility = 'hidden'; head.appendChild(i); imgs[k] = i; }
+  } else {
+    el.appendChild(im(pose + '-base.png'));
+    for (const k in m.states) { const i = im(m.states[k]); i.style.left = m.face_box[0] + 'px'; i.style.top = m.face_box[1] + 'px'; i.style.visibility = 'hidden'; el.appendChild(i); imgs[k] = i; }
+  }
+  $('actors').appendChild(el); let cur = null;
+  return {
+    face(eyes, mouth, tilt = 0) { const k = eyes + '-' + mouth; if (cur !== k) { if (cur) imgs[cur].style.visibility = 'hidden'; imgs[k].style.visibility = 'visible'; cur = k; } if (head) head.style.transform = `rotate(${tilt.toFixed(2)}deg)`; },
+    place(ax, ay, x, y, s, o = 1) { el.style.display = o > .001 ? 'block' : 'none'; el.style.opacity = cl(o); el.style.transform = `translate(${(x - ax * s).toFixed(1)}px,${(y - ay * s).toFixed(1)}px) scale(${s.toFixed(4)})`; },
+    hide() { el.style.display = 'none'; }
+  };
+}
+const NOSE = { pose3: [780, 480], pose6: [319, 237], pose1: [638, 400] };
+const BLINKS = [2.6, 6.1, 9.4, 13.8, 17.2, 21.0, 25.3, 28.9, 31.8, 35.9, 39.6, 44.8, 48.9, 53.1, 57.6, 62.2, 66.0, 71.6, 74.6, 78.2];
+function eyesAt(t) { for (const b of BLINKS) { const k = Math.round((t - b) * FPS); if (k === 0 || k === 3) return 'medio'; if (k === 1 || k === 2) return 'cerrados'; } return 'abiertos'; }
+function mouthAt(t) { const v = D.boca[Math.min(D.boca.length - 1, Math.max(0, Math.round(t * FPS)))] || 0; return v < .13 ? 0 : Math.min(4, 1 + Math.floor(v * 3.99)); }
+
+// ---------- subtítulos ----------
+const PH = []; { let cur = []; for (const p of D.palabras) { cur.push(p); if (/[.,:;!?…]$/.test(p.w) || cur.length >= (V ? 5 : 7)) { PH.push(cur); cur = []; } } if (cur.length) PH.push(cur); }
+const subsEl = $('subs');
+function subs(t) {
+  let ph = null;
+  for (let i = 0; i < PH.length; i++) { const s = PH[i][0].t0 - .05, last = PH[i][PH[i].length - 1], e = i + 1 < PH.length ? Math.min(PH[i + 1][0].t0 - .05, last.t1 + .7) : last.t1 + .9; if (t >= s && t < e) { ph = PH[i]; break; } }
+  if (!ph) { subsEl.innerHTML = ''; return; }
+  let h = '';
+  ph.forEach((p, i) => { if (t >= p.t0 - .03) { const cur = t < (i + 1 < ph.length ? ph[i + 1].t0 - .03 : p.t1 + .25); const sc = 1.22 - .22 * eBack(prog(t, p.t0 - .03, .14)); h += `<span style="color:${cur ? '#FFD93D' : '#fff'};transform:scale(${sc.toFixed(3)})">${p.w}</span>`; } });
+  subsEl.innerHTML = h;
+}
+Object.assign(subsEl.style, V ? { top: '1215px', width: '980px', left: '50px', fontSize: '64px' } : { top: '818px', width: '1500px', left: '210px', fontSize: '58px' });
+Object.assign($('legal').style, V ? { left: '60px', width: '960px', top: '1458px', fontSize: '29px', padding: '12px 18px' } : { left: '150px', width: '1620px', top: '1012px', fontSize: '27px', padding: '10px 18px' });
+Object.assign($('logo').style, V ? { left: '56px', top: '150px' } : { left: '44px', top: '34px' });
+$('logo').firstChild.style.width = F(210, 220) + 'px';
+const fuenteEl = $('fuente'); fuenteEl.style.fontSize = F(24, 26) + 'px';
+function fuente(text, x, y, o, anchor = 'left') { if (o <= .001) { fuenteEl.style.display = 'none'; return; } fuenteEl.style.display = 'block'; fuenteEl.textContent = text; fuenteEl.style.opacity = cl(o); fuenteEl.style.left = x + 'px'; fuenteEl.style.top = y + 'px'; fuenteEl.style.transform = anchor === 'right' ? 'translateX(-100%)' : anchor === 'center' ? 'translateX(-50%)' : ''; }
+
+// ---------- escenas ----------
+const SC = {};
+const A3 = actor('pose3'), A6 = actor('pose6'), A1 = actor('pose1');
+
+function build() {
+  // ===== 1. Gancho: estornudo, salpicón, limpiaparabrisas, cartón de 1 litro =====
+  { const s = SC.gancho = scene(); seed = 11;
+    G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/><circle cx="${F(1250, 540)}" cy="${F(540, 930)}" r="${F(470, 560)}" fill="#E3ECF8"/>`);
+    const clip = G(s.f, `<defs><clipPath id="s1clip"><path id="s1cp" d=""/></clipPath></defs>`);
+    s.splat = G(s.f, '', { 'clip-path': 'url(#s1clip)' });
+    const R = F(300, 330), bp = blobPts(R, 18, .25);
+    let drips = ''; for (const [dx, w] of [[-R * .45, 34], [R * .05, 44], [R * .5, 30]]) drips += `<rect class="drip" x="${dx - w / 2}" y="${R * .55}" width="${w}" height="10" rx="${w / 2}" fill="rgba(186,206,74,.85)" stroke="${MOCO2}" stroke-width="5"/>`;
+    let drops = ''; for (let i = 0; i < 9; i++) { const a = rnd() * Math.PI * 2, r = 14 + rnd() * 18; drops += `<circle class="drop" data-a="${a}" r="${r}" fill="rgba(186,206,74,.85)" stroke="${MOCO2}" stroke-width="4"/>`; }
+    s.splatIn = G(s.splat, `${drips}<path d="${smooth(bp)}" fill="rgba(186,206,74,.82)" stroke="${MOCO2}" stroke-width="7"/><ellipse cx="${-R * .3}" cy="${-R * .35}" rx="${R * .22}" ry="${R * .12}" fill="rgba(255,255,255,.55)" transform="rotate(-25 ${-R * .3} ${-R * .35})"/><circle cx="${R * .2}" cy="${-R * .45}" r="${R * .06}" fill="rgba(255,255,255,.6)"/>${drops}`);
+    s.wiper = G(s.f, `<rect x="-18" y="${-F(1500, 2300)}" width="36" height="${F(1500, 2300)}" rx="18" fill="#2F3640"/><rect x="10" y="${-F(1450, 2250)}" width="10" height="${F(1400, 2200)}" fill="#111"/>`);
+    s.achu = G(s.f, txt('¡ACHÚ!', 0, 0, F(150, 140), '#fff', 900, 'middle', outl(16)));
+  }
+  // ===== cartón de 1 litro y medidor (escenas 1 y 2) =====
+  { const s = SC.carton = scene();
+    G(s.f, `<defs><clipPath id="win"><rect x="-62" y="-100" width="124" height="86" rx="14"/></clipPath></defs>`);
+    s.c = G(s.f, `<g id="cartonG"><rect x="-92" y="-236" width="184" height="236" rx="16" fill="#fff" stroke="${NAVY}" stroke-width="8"/>
+      <polygon points="-92,-232 -62,-300 62,-300 92,-232" fill="#EEF4FC" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="-62" y="-322" width="124" height="26" rx="6" fill="#fff" stroke="${NAVY}" stroke-width="8"/>
+      <rect x="-92" y="-196" width="184" height="72" fill="${RED}"/>${txt('1 L', 0, -158, 58, '#fff', 900)}
+      <rect x="-62" y="-100" width="124" height="86" rx="14" fill="#EAF0F7" stroke="${NAVY}" stroke-width="5"/>
+      <g clip-path="url(#win)"><rect id="nivel" x="-62" y="-14" width="124" height="0" fill="${MOCO}"/></g></g>`);
+    s.spill = G(s.f, [0, 1, 2].map(i => `<path class="sp" d="M0,-18 C10,-4 16,6 16,14 C16,24 8,30 0,30 C-8,30 -16,24 -16,14 C-16,6 -10,-4 0,-18Z" fill="${MOCO}" stroke="${MOCO2}" stroke-width="4"/>`).join(''));
+    s.badge = pill(s.f, '≈ 1 litro al día', F(48, 46), '#fff', RED, 900);
+    s.gauge = G(s.f, `<path d="M-150,0 A150,150 0 0 1 -75,-130" fill="none" stroke="#3BB37A" stroke-width="30"/><path d="M-75,-130 A150,150 0 0 1 75,-130" fill="none" stroke="#FFC93C" stroke-width="30"/><path d="M75,-130 A150,150 0 0 1 150,0" fill="none" stroke="${RED}" stroke-width="30"/>
+      <g id="aguja"><rect x="-7" y="-132" width="14" height="132" rx="7" fill="${NAVY2}"/></g><circle r="20" fill="${NAVY2}"/>${txt('MODO TURBO', 0, 62, 46, RED, 900, 'middle', outl(8, '#fff'))}`);
+  }
+  // ===== 2. Giro: moco = escudo =====
+  { const s = SC.giro = scene();
+    G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/><circle cx="${F(1480, 780)}" cy="${F(560, 1260)}" r="${F(430, 400)}" fill="#E3ECF8"/>`);
+    s.drop = G(s.f, `<path d="M0,-150 C40,-90 110,-20 110,50 C110,115 60,150 0,150 C-60,150 -110,115 -110,50 C-110,-20 -40,-90 0,-150Z" fill="${MOCO}" stroke="${MOCO2}" stroke-width="8"/><ellipse cx="-42" cy="20" rx="20" ry="38" fill="rgba(255,255,255,.55)" transform="rotate(20 -42 20)"/>`);
+    s.ene = G(s.f, txt('¿enemigo?', 0, 0, 62, '#6B7280', 800) + `<rect id="tacha" x="-170" y="-6" width="0" height="12" rx="6" fill="${RED}"/>`);
+    s.shield = G(s.f, `<defs><clipPath id="shc"><path d="M0,-160 C75,-128 125,-128 160,-118 C160,20 118,118 0,180 C-118,118 -160,20 -160,-118 C-125,-128 -75,-128 0,-160Z"/></clipPath></defs>
+      <path d="M0,-160 C75,-128 125,-128 160,-118 C160,20 118,118 0,180 C-118,118 -160,20 -160,-118 C-125,-128 -75,-128 0,-160Z" fill="${NAVY}" stroke="${BLUE}" stroke-width="16"/>
+      <rect x="-26" y="-92" width="52" height="170" rx="12" fill="#fff"/><rect x="-85" y="-33" width="170" height="52" rx="12" fill="#fff"/>
+      <g clip-path="url(#shc)"><rect id="brillo" x="-40" y="-260" width="60" height="520" fill="rgba(255,255,255,.35)" transform="rotate(25)"/></g>`);
+    s.escudo = G(s.f, txt('ESCUDO', 0, 0, 76, NAVY, 900, 'middle', outl(10, '#fff')));
+    s.stars = G(s.f, [[-210, -120], [200, -150], [230, 90], [-200, 110]].map(([x, y]) => `<path class="st" data-x="${x}" data-y="${y}" d="M0,-24 L6,-6 L24,0 L6,6 L0,24 L-6,6 L-24,0 L-6,-6Z" fill="#FFC93C"/>`).join(''));
+  }
+  // ===== 3. Dentro de la nariz =====
+  { const s = SC.nariz = scene(); seed = 21;
+    const xc = F(960, 540), base = F(300, 225), amp = F(50, 40);
+    s.xL = y => xc - base - amp * Math.sin(y / 150); s.xR = y => xc + base + amp * Math.sin(y / 170 + 2);
+    const ptsL = [], ptsR = []; for (let y = -20; y <= H + 20; y += 20) { ptsL.push([s.xL(y), y]); ptsR.push([s.xR(y), y]); }
+    s.edgeL = 'M' + ptsL.map(p => p.join(',')).join(' L'); s.edgeR = 'M' + ptsR.map(p => p.join(',')).join(' L');
+    let dots = ''; for (let i = 0; i < 70; i++) { const y = rnd() * H, left = rnd() < .5, x = left ? rnd() * (s.xL(y) - 40) : s.xR(y) + 40 + rnd() * (W - s.xR(y) - 40); dots += `<circle cx="${x}" cy="${y}" r="${4 + rnd() * 9}" fill="#F4B9C2"/>`; }
+    G(s.b, `<defs><linearGradient id="nbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A2F4B"/><stop offset="1" stop-color="#4C1630"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#nbg)"/>`);
+    s.mucus = G(s.b, `<path d="${s.edgeL}" fill="none" stroke="rgba(214,226,110,.62)" stroke-linecap="round" stroke-linejoin="round"/><path d="${s.edgeR}" fill="none" stroke="rgba(214,226,110,.62)" stroke-linecap="round" stroke-linejoin="round"/>`);
+    G(s.b, `<path d="${s.edgeL} L-20,${H + 20} L-20,-20Z" fill="#E99AA5"/><path d="${s.edgeR} L${W + 20},${H + 20} L${W + 20},-20Z" fill="#E99AA5"/>${dots}<path d="${s.edgeL}" fill="none" stroke="#C9677C" stroke-width="9"/><path d="${s.edgeR}" fill="none" stroke="#C9677C" stroke-width="9"/>`);
+    s.cilia = G(s.b, '<path fill="none" stroke="#F6C6CE" stroke-width="5" stroke-linecap="round"/>').firstChild;
+    G(s.f, `<defs><g id="virus"><g fill="currentColor">${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<line x1="${Math.cos(a) * 30}" y1="${Math.sin(a) * 30}" x2="${Math.cos(a) * 46}" y2="${Math.sin(a) * 46}" stroke="currentColor" stroke-width="6"/><circle cx="${Math.cos(a) * 48}" cy="${Math.sin(a) * 48}" r="8"/>`; }).join('')}<circle r="34"/></g>
+      <circle cx="-12" cy="-6" r="10" fill="#fff"/><circle cx="12" cy="-6" r="10" fill="#fff"/><circle cx="-9" cy="-4" r="5" fill="${NAVY2}"/><circle cx="15" cy="-4" r="5" fill="${NAVY2}"/><path d="M-12,12 Q2,22 14,10" fill="none" stroke="${NAVY2}" stroke-width="4" stroke-linecap="round"/></g>
+      <g id="gota"><path d="M0,-30 C10,-16 22,0 22,14 C22,28 12,36 0,36 C-12,36 -22,28 -22,14 C-22,0 -10,-16 0,-30Z" fill="${MOCO}" stroke="${MOCO2}" stroke-width="4"/></g></defs>`);
+    const cols = ['#8E5FD6', '#3BB37A', '#F28C28', '#5B8DEF', '#E25B7A', '#3BB37A', '#8E5FD6', '#F28C28'];
+    s.vir = cols.map((c, i) => { const side = i % 2, y = F(150 + i * 108, 330 + i * 150), x = side ? s.xR(y) - 44 : s.xL(y) + 44;
+      const g = G(s.f, `<circle class="halo" r="58" fill="rgba(214,226,110,.35)" stroke="rgba(214,226,110,.9)" stroke-width="4"/><circle class="ring" r="50" fill="none" stroke="#fff" stroke-width="5"/><use href="#virus" color="${c}"/>${i === 2 ? `<path d="M-26,-40 L-26,-62 L-13,-50 L0,-66 L13,-50 L26,-62 L26,-40Z" fill="#FFC93C" stroke="#C98A00" stroke-width="3"/>` : ''}`);
+      return { g, x, y, side }; });
+    s.drips = G(s.f, [0, 1, 2, 3].map(() => '<use href="#gota"/>').join(''));
+    s.p200 = pill(s.f, '+200 virus', F(58, 56), RED, '#fff', 900);
+    s.rino = G(s.f, ''); { const p = pill(s.rino, 'Rinovirus: el más común', F(34, 34), NAVY2, '#FFE9A8', 800); s.rinoW = p.w; }
+    s.rinoLine = G(s.f, `<line stroke="#FFE9A8" stroke-width="5" stroke-dasharray="8 7"/>`).firstChild;
+    s.flujo = G(s.f, ''); pill(s.flujo, 'FLUJO NASAL', F(54, 54), NAVY2, MOCO, 900); G(s.flujo, `<path d="M-22,48 L22,48 L0,84Z" fill="${MOCO}"/>`);
+    s.palito = G(s.f, `<rect x="-200" y="0" width="400" height="34" rx="17" fill="#E8C792" stroke="#B8955A" stroke-width="5"/>`);
+  }
+  // ===== 4. Bajada al pecho y rayos X =====
+  { const s = SC.pecho = scene(); seed = 31;
+    const xc = F(960, 540);
+    s.strip = G(s.b); s.stripF = G(s.f);
+    // garganta (0..H)
+    const N3 = SC.nariz, tap = y => eIO(cl(y / (H * .45)));
+    const gx = y => lerp(N3.xL(H + y), xc - F(210, 170) - 30 * Math.sin(y / 120), tap(y)), gx2 = y => lerp(N3.xR(H + y), xc + F(210, 170) + 30 * Math.sin(y / 130 + 1), tap(y));
+    const pl = [], pr = []; for (let y = -20; y <= H + 20; y += 20) { pl.push([gx(y), y]); pr.push([gx2(y), y]); }
+    let rings = ''; for (let y = H * .45; y < H; y += 70) rings += `<path d="M${gx(y) + 6},${y} Q${xc},${y + 26} ${gx2(y) - 6},${y}" fill="none" stroke="#F3B3BD" stroke-width="10" stroke-linecap="round"/>`;
+    G(s.strip, `<rect y="0" width="${W}" height="${H}" fill="url(#nbg2)"/><defs><linearGradient id="nbg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C1630"/><stop offset="1" stop-color="#6B2340"/></linearGradient></defs>
+      <path d="M${pl.map(p => p.join(',')).join(' L')} L-20,${H + 20} L-20,-20Z" fill="#E99AA5"/><path d="M${pr.map(p => p.join(',')).join(' L')} L${W + 20},${H + 20} L${W + 20},-20Z" fill="#E99AA5"/>
+      <path d="M${pl.map(p => p.join(',')).join(' L')}" fill="none" stroke="#C9677C" stroke-width="9"/><path d="M${pr.map(p => p.join(',')).join(' L')}" fill="none" stroke="#C9677C" stroke-width="9"/>${rings}`);
+    // pecho (H..2H): árbol bronquial
+    const y0 = H, top = y0 + F(40, 120), split = y0 + F(380, 640);
+    const br = [`M${xc},${y0 - 30} L${xc},${split}`, `M${xc},${split} C${xc - 60},${split + 60} ${xc - F(260, 180)},${split + 90} ${xc - F(380, 280)},${split + F(260, 420)}`, `M${xc},${split} C${xc + 60},${split + 60} ${xc + F(260, 180)},${split + 90} ${xc + F(380, 280)},${split + F(260, 420)}`,
+      `M${xc - F(200, 140)},${split + F(95, 140)} C${xc - F(230, 160)},${split + F(170, 260)} ${xc - F(200, 150)},${split + F(260, 420)} ${xc - F(170, 120)},${split + F(330, 560)}`, `M${xc + F(200, 140)},${split + F(95, 140)} C${xc + F(230, 160)},${split + F(170, 260)} ${xc + F(200, 150)},${split + F(260, 420)} ${xc + F(170, 120)},${split + F(330, 560)}`];
+    s.blobs = [[xc - F(300, 220), split + F(170, 280)], [xc + F(300, 220), split + F(170, 280)], [xc - F(190, 135), split + F(260, 430)], [xc + F(190, 135), split + F(260, 430)], [xc, split - F(120, 200)]];
+    const lungs = `<path d="M${xc - 40},${top + 60} C${xc - F(420, 300)},${top} ${xc - F(560, 420)},${top + F(380, 700)} ${xc - F(470, 360)},${y0 + H - F(40, 160)} C${xc - F(300, 200)},${y0 + H - F(10, 100)} ${xc - 60},${y0 + H - F(80, 200)} ${xc - 40},${top + 60}Z"/><path d="M${xc + 40},${top + 60} C${xc + F(420, 300)},${top} ${xc + F(560, 420)},${top + F(380, 700)} ${xc + F(470, 360)},${y0 + H - F(40, 160)} C${xc + F(300, 200)},${y0 + H - F(10, 100)} ${xc + 60},${y0 + H - F(80, 200)} ${xc + 40},${top + 60}Z"/>`;
+    const blobSvg = (f, s2) => s.blobs.map(([x, y]) => `<path class="bl" data-x="${x}" data-y="${y}" d="${smooth(blobPts(F(30, 32), 9, .22))}" fill="${f}" stroke="${s2}" stroke-width="5"/>`).join('');
+    G(s.strip, `<rect y="${y0}" width="${W}" height="${H}" fill="#5C1C33"/><g fill="rgba(243,185,193,.28)">${lungs}</g>${br.map(d => `<path d="${d}" fill="none" stroke="#E99AA5" stroke-width="${F(70, 64)}" stroke-linecap="round"/>`).join('')}${br.map(d => `<path d="${d}" fill="none" stroke="#7A2A43" stroke-width="${F(44, 40)}" stroke-linecap="round"/>`).join('')}`);
+    s.blobN = G(s.strip, blobSvg(MOCO, MOCO2));
+    G(s.strip, `<defs><clipPath id="xclip"><rect id="xrect" x="0" y="${y0}" width="${W}" height="0"/></clipPath></defs>`);
+    s.xray = G(s.strip, `<rect y="${y0}" width="${W}" height="${H}" fill="#0B1733"/>${Array.from({ length: 24 }, (_, i) => `<line x1="0" x2="${W}" y1="${y0 + i * 80}" y2="${y0 + i * 80}" stroke="rgba(120,170,255,.08)" stroke-width="2"/>`).join('')}<g fill="rgba(120,170,255,.14)" stroke="rgba(150,200,255,.5)" stroke-width="4">${lungs}</g>${br.map(d => `<path d="${d}" fill="none" stroke="rgba(150,200,255,.65)" stroke-width="${F(70, 64)}" stroke-linecap="round"/>`).join('')}${br.map(d => `<path d="${d}" fill="none" stroke="#0F2347" stroke-width="${F(44, 40)}" stroke-linecap="round"/>`).join('')}`, { 'clip-path': 'url(#xclip)' });
+    s.blobX = G(s.xray, blobSvg('#D7E46A', '#F5FFB0'));
+    s.scan = G(s.strip, `<rect x="0" y="-6" width="${W}" height="12" fill="#6FF3FF"/><rect x="0" y="-40" width="${W}" height="80" fill="rgba(111,243,255,.18)"/>`);
+    s.labels = G(s.strip, [['NARIZ', -H + F(260, 470)], ['GARGANTA', F(260, 470)], ['PECHO', H + F(260, 470)]].map(([l, y]) => txt(l, F(70, 60), y, F(60, 62), '#fff', 900, 'start', `letter-spacing="3" ${outl(10)}`)).join(''));
+    s.cells = G(s.f, Array.from({ length: 6 }, () => `<g class="cel"><circle r="24" fill="#fff" stroke="#BFD7FF" stroke-width="6"/><circle r="8" fill="#BFD7FF"/></g>`).join(''));
+    s.flemas = G(s.f, ''); pill(s.flemas, 'FLEMAS', F(54, 54), NAVY2, MOCO, 900);
+    s.espesa = G(s.f, ''); pill(s.espesa, 'más espesa', F(34, 36), '#fff', NAVY, 800);
+    s.q = G(s.f, txt('?', 0, 0, F(220, 200), '#fff', 900, 'middle', outl(14)));
+    s.tos = G(s.f, txt('¡TOS!', 0, 0, F(190, 170), '#fff', 900, 'middle', outl(16)));
+    s.burst = G(s.f, Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2; return `<line x1="${Math.cos(a) * 120}" y1="${Math.sin(a) * 120}" x2="${Math.cos(a) * 200}" y2="${Math.sin(a) * 200}" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`; }).join(''));
+    s.arcs = G(s.f, [0, 1, 2].map(() => `<path d="M-160,0 Q0,-90 160,0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`).join(''));
+    s.speed = G(s.f, [0, 1, 2, 3, 4].map(() => `<line y1="0" y2="70" stroke="rgba(255,255,255,.7)" stroke-width="6" stroke-linecap="round"/>`).join(''));
+  }
+  // ===== 5. Así se siente: sala, iconos, 2 a 3 resfriados =====
+  { const s = SC.sint = scene(); seed = 41;
+    const fy = F(820, 1500);
+    let tis = ''; for (let i = 0; i < 6; i++) tis += `<path d="${smooth(blobPts(26, 8, .3))}" transform="translate(${F(600, 220) + i * 38 + rnd() * 10} ${fy - 30 - (i % 2) * 22})" fill="#fff" stroke="#C9D3E3" stroke-width="4"/>`;
+    G(s.b, `<rect width="${W}" height="${fy}" fill="#EDF2F8"/><rect y="${fy - 180}" width="${W}" height="18" fill="#DCE5F0"/><rect y="${fy}" width="${W}" height="${H - fy}" fill="#E6D7C3"/>${Array.from({ length: 8 }, (_, i) => `<line x1="0" x2="${W}" y1="${fy + 40 + i * 50}" y2="${fy + 40 + i * 50}" stroke="#D8C6AE" stroke-width="3"/>`).join('')}
+      <g transform="translate(${F(110, 640)} ${F(110, 900)})"><rect width="340" height="330" rx="10" fill="url(#cielo)" stroke="#fff" stroke-width="14"/><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22325F"/><stop offset="1" stop-color="#3B4F8A"/></linearGradient></defs><circle cx="260" cy="70" r="34" fill="#FFF2C2"/><circle cx="90" cy="90" r="4" fill="#fff"/><circle cx="160" cy="50" r="3" fill="#fff"/><circle cx="60" cy="200" r="3" fill="#fff"/><line x1="170" y1="0" x2="170" y2="330" stroke="#fff" stroke-width="10"/><rect x="-40" y="-20" width="60" height="380" rx="14" fill="#F8C9CF"/><rect x="320" y="-20" width="60" height="380" rx="14" fill="#F8C9CF"/></g>
+      <g transform="translate(${F(280, 40)} ${fy - 300})"><rect x="20" y="0" width="760" height="200" rx="40" fill="${NAVY}"/><rect x="0" y="140" width="800" height="130" rx="30" fill="${BLUE}"/><rect x="-30" y="80" width="90" height="200" rx="40" fill="#2F67B8"/><rect x="740" y="80" width="90" height="200" rx="40" fill="#2F67B8"/><path d="${smooth(blobPts(1, 10, .12, 150, 70))}" transform="translate(300 140)" fill="#F6B8C0" stroke="#E08C99" stroke-width="5"/><ellipse cx="610" cy="110" rx="80" ry="50" fill="#fff" stroke="#DCE5F0" stroke-width="5"/><rect x="60" y="268" width="20" height="40" fill="#5B4636"/><rect x="720" y="268" width="20" height="40" fill="#5B4636"/></g>
+      <g transform="translate(${F(1160, 900)} ${fy - 470})"><line x1="0" y1="40" x2="0" y2="470" stroke="#5B6472" stroke-width="10"/><path d="M-70,40 L70,40 L45,-40 L-45,-40Z" fill="#FFE3A3"/><circle cx="0" cy="60" r="90" fill="rgba(255,227,163,.25)"/></g>
+      <g transform="translate(0 0)"><rect x="${F(560, 180)}" y="${fy - 18}" width="440" height="22" rx="6" fill="#A9805A"/>${tis}<rect x="${F(860, 480)}" y="${fy - 74}" width="54" height="58" rx="8" fill="${RED}"/><path d="M${F(914, 534)},${fy - 62} q24,4 0,30" fill="none" stroke="${RED}" stroke-width="8"/></g>`);
+    s.steam = G(s.b, [0, 1].map(() => '<path fill="none" stroke="rgba(150,160,175,.7)" stroke-width="6" stroke-linecap="round"/>').join(''));
+    s.steamX = F(887, 507); s.steamY = fy - 82;
+    const icon = (glyph, label) => `<circle r="${F(86, 88)}" fill="#fff" stroke="#DCE5F0" stroke-width="6"/>${glyph}${txt(label, 0, F(132, 134), F(38, 40), NAVY2, 800)}`;
+    const gTos = `<path d="M-38,-18 q22,-10 42,0" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/><path d="M-44,8 q30,-12 56,0" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/><path d="M-36,34 q20,-8 36,0" fill="none" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/>${txt('¡cof!', 22, -46, 28, RED, 900)}`;
+    const gFle = `<path d="M0,-52 C16,-30 40,-6 40,18 C40,42 22,54 0,54 C-22,54 -40,42 -40,18 C-40,-6 -16,-30 0,-52Z" fill="${MOCO}" stroke="${MOCO2}" stroke-width="6"/>`;
+    const gNar = `<path d="M-6,-54 C-14,-20 -40,6 -40,24 C-40,40 -22,42 -10,34 C-4,44 10,44 16,34 C28,42 44,38 40,22 C36,4 10,-22 6,-54Z" fill="#F4C3B0" stroke="#C98B76" stroke-width="5"/><path d="M-14,44 C-10,52 -6,60 -10,66 C-14,72 -22,68 -20,60Z" fill="#7FB3FF"/><path d="M18,48 C22,56 24,64 20,70 C16,74 10,70 12,62Z" fill="#7FB3FF"/>`;
+    s.icons = [G(s.f, icon(gTos, 'Tos')), G(s.f, icon(gFle, 'Flemas')), G(s.f, icon(gNar, 'Flujo nasal'))];
+    const cw = F(640, 900), ch = 210;
+    s.card = G(s.f, `<rect x="${-cw / 2}" y="${-ch / 2}" width="${cw}" height="${ch}" rx="28" fill="#fff" stroke="#DCE5F0" stroke-width="5"/>
+      <g transform="translate(${-cw / 2 + 95} 0)"><rect x="-55" y="-50" width="110" height="105" rx="16" fill="#fff" stroke="${NAVY}" stroke-width="7"/><rect x="-55" y="-50" width="110" height="30" rx="12" fill="${RED}"/>${txt('AÑO', 0, 18, 30, NAVY, 900)}</g>`);
+    s.num = G(s.card, txt('2', -cw / 2 + 185, -10, 110, RED, 900, 'start'));
+    G(s.card, txt('resfriados al año', -cw / 2 + 185, 62, 34, NAVY2, 800, 'start') + txt('en adultos', -cw / 2 + 185 + F(330, 330), 62, 34, '#6B7280', 700, 'start'));
+  }
+  // ===== 6. Producto =====
+  { const s = SC.prod = scene();
+    G(s.b, `<rect width="${W}" height="${H}" fill="#FFF4F5"/><path d="${smooth(blobPts(1, 12, .1, F(560, 560), F(470, 640)))}" transform="translate(${F(1380, 540)} ${F(560, 1180)})" fill="#FFDCE0"/>`);
+    const bh = F(330, 360), bw = bh * 588 / 1432; s.bh = bh;
+    s.shadow = G(s.f, `<ellipse rx="${bw * .7}" ry="12" fill="rgba(23,41,90,.25)"/>`);
+    s.box = G(s.f, `<image href="../recursos/caja-bronkitose-frente.png" x="${-bw / 2}" y="${-bh}" width="${bw}" height="${bh}"/>`);
+    s.snap = G(s.f, Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<line x1="${Math.cos(a) * 40}" y1="${Math.sin(a) * 40}" x2="${Math.cos(a) * 80}" y2="${Math.sin(a) * 80}" stroke="#FFC93C" stroke-width="9" stroke-linecap="round"/>`; }).join('') + `<path d="M0,-30 L8,-8 L30,0 L8,8 L0,30 L-8,8 L-30,0 L-8,-8Z" fill="#FFC93C"/>`);
+    const tx = F(110, 540), anc = F('start', 'middle');
+    s.title = G(s.f, txt('Bronkitose', tx, F(200, 320), F(92, 96), NAVY, 900, anc) + txt('Mielimón-Saz', tx, F(270, 395), F(52, 54), RED, 900, anc));
+    s.chip = G(s.f, ''); { const p = pill(s.chip, 'Jarabe herbolario', F(36, 38), '#fff', NAVY, 800); s.chipW = p.w; }
+    const plant = { euc: `<g fill="#6FA8A0" stroke="#3E7A72" stroke-width="4"><ellipse cx="-14" cy="-8" rx="13" ry="34" transform="rotate(-30 -14 -8)"/><ellipse cx="16" cy="-14" rx="13" ry="34" transform="rotate(25 16 -14)"/><ellipse cx="2" cy="20" rx="12" ry="30" transform="rotate(-8 2 20)"/></g><line x1="0" y1="-40" x2="2" y2="48" stroke="#3E7A72" stroke-width="5"/>`,
+      gor: `<ellipse cx="-12" cy="10" rx="24" ry="40" fill="#A8BE95" stroke="#6E8A5B" stroke-width="4" transform="rotate(-20 -12 10)"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${18}" cy="${-36 + i * 16}" r="9" fill="#F2C230" stroke="#C99A10" stroke-width="3"/>`).join('')}`,
+      sau: `<ellipse cx="0" cy="22" rx="40" ry="18" fill="#4E8A47"/>${[[-20, -10], [0, -20], [20, -10], [-12, 8], [12, 8], [0, -2], [-28, 4], [28, 4], [0, 18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#D9D2B0" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="#F2D36B"/>`).join('')}`,
+      bug: `${[0, 120, 240].map(a => `<path d="M0,0 C-26,-16 -24,-46 0,-52 C24,-46 26,-16 0,0Z" fill="#D6359A" stroke="#A01F72" stroke-width="3" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="#fff"/>` };
+    const plants = [['euc', 'Eucalipto'], ['gor', 'Gordolobo'], ['sau', 'Saúco'], ['bug', 'Bugambilia']];
+    const pos = F([[180, 450], [540, 450], [180, 620], [540, 620]], [[150, 560], [600, 560], [150, 740], [600, 740]]);
+    s.plants = plants.map(([k, n], i) => G(s.f, `<circle r="66" fill="#fff" stroke="#EBD5DA" stroke-width="5"/>${plant[k]}${txt(n, 86, 2, F(40, 42), NAVY2, 800, 'start')}`, { 'data-x': pos[i][0], 'data-y': pos[i][1] }));
+    const cw = F(800, 960), ch = F(330, 300), cx = F(110 + 400, 540), cy = F(560, 690);
+    s.card = G(s.f, `<rect x="${-cw / 2}" y="${-ch / 2}" width="${cw}" height="${ch}" rx="28" fill="#fff" stroke="#EBD5DA" stroke-width="5"/>${txt('Indicación sintomática', -cw / 2 + 40, -ch / 2 + 50, 30, RED, 800, 'start')}`);
+    s.cardPos = [cx, cy];
+    const L = ['Auxiliar para el alivio de los', 'síntomas del resfriado común como:'];
+    G(s.card, L.map((l, i) => txt(l, -cw / 2 + 40, -ch / 2 + 115 + i * 60, F(42, 44), NAVY2, 700, 'start')).join(''));
+    s.k = G(s.card, `<text x="${-cw / 2 + 40}" y="${-ch / 2 + 235}" font-size="${F(46, 48)}" font-weight="900" dominant-baseline="middle"><tspan id="kt1" fill="${NAVY2}">tos, </tspan><tspan id="kt2" fill="${NAVY2}">flemas </tspan><tspan fill="${NAVY2}">y </tspan><tspan id="kt3" fill="${NAVY2}">flujo nasal.</tspan></text>`);
+    s.frasco = G(s.f, ''); pill(s.frasco, 'Frasco de 240 ml + vaso dosificador de 20 ml', F(30, 30), NAVY2, '#FFE9A8', 800);
+  }
+  // ===== 7. Uso responsable =====
+  { const s = SC.uso = scene();
+    G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/>`);
+    s.lupa = G(s.f, `<line x1="70" y1="70" x2="150" y2="150" stroke="${NAVY2}" stroke-width="30" stroke-linecap="round"/><circle r="100" fill="rgba(173,216,255,.28)" stroke="${NAVY}" stroke-width="20"/><path d="M-50,-40 A60,60 0 0 1 -10,-70" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="10" stroke-linecap="round"/>`);
+    s.sigue = G(s.f, ''); pill(s.sigue, 'Sigue la etiqueta', F(40, 42), '#fff', RED, 900);
+    const cw = F(640, 960), ch = F(560, 420); s.cw = cw; s.ch = ch;
+    s.card = G(s.f, `<rect x="0" y="0" width="${cw}" height="${ch}" rx="30" fill="#fff" stroke="#DCE5F0" stroke-width="5"/>`);
+    s.title = G(s.card, txt('Ve al médico si:', 44, 72, F(54, 56), RED, 900, 'start'));
+    const ic = [`<rect x="-34" y="-30" width="68" height="64" rx="10" fill="#fff" stroke="${NAVY}" stroke-width="6"/><rect x="-34" y="-30" width="68" height="18" rx="8" fill="${RED}"/>${txt('10+', 0, 14, 26, NAVY, 900)}`,
+      `<rect x="-9" y="-40" width="18" height="56" rx="9" fill="#fff" stroke="${NAVY}" stroke-width="5"/><circle cy="24" r="17" fill="${RED}" stroke="${NAVY}" stroke-width="5"/><rect x="-4" y="-10" width="8" height="30" fill="${RED}"/>`,
+      `<path d="M-36,-14 q30,-14 56,0 q16,8 0,18" fill="none" stroke="${BLUE}" stroke-width="8" stroke-linecap="round"/><path d="M-36,10 q26,-10 46,0" fill="none" stroke="${BLUE}" stroke-width="8" stroke-linecap="round"/><path d="M-30,30 q20,-8 34,0" fill="none" stroke="${BLUE}" stroke-width="8" stroke-linecap="round"/>`];
+    const rows = [['Los síntomas duran', 'más de 10 días'], ['La fiebre dura', 'más de 4 días'], ['Te cuesta respirar', '']];
+    s.rows = rows.map((r, i) => G(s.card, `<circle r="50" fill="#F3F6FB"/>${ic[i]}${txt(r[0], 80, r[1] ? -18 : 0, F(36, 38), NAVY2, 800, 'start')}${r[1] ? txt(r[1], 80, 26, F(36, 38), NAVY2, 800, 'start') : ''}`, { 'data-y': F(180, 170) + i * F(128, 104) }));
+  }
+  // ===== 8. Cierre =====
+  { const s = SC.cierre = scene(); seed = 51;
+    s.bg = G(s.b, `<rect width="${W}" height="${H}" fill="#F3F6FB"/>`); s.white = G(s.b, `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`);
+    s.tissue = G(s.f, `<path d="${smooth(blobPts(1, 11, .18, 150, 105))}" fill="#fff" stroke="#C9D3E3" stroke-width="6"/><path d="M-60,-20 q30,20 60,0 M-20,30 q30,14 70,-6" fill="none" stroke="#DCE5F0" stroke-width="6" stroke-linecap="round"/>`);
+    s.achu = G(s.f, txt('achú', 0, 0, 58, NAVY, 900, 'middle', outl(8, '#fff')));
+    s.logo = G(s.f, `<image href="../../marca/logos/logo-1-color-recortado.png" x="${-F(760, 820) / 2}" y="${-F(760, 820) * 407 / 927 / 2}" width="${F(760, 820)}" height="${F(760, 820) * 407 / 927}"/>`);
+    const bh = F(360, 300), bw = bh * 588 / 1432;
+    s.box = G(s.f, `<ellipse cx="0" cy="0" rx="${bw * .7}" ry="12" fill="rgba(23,41,90,.2)"/><image href="../recursos/caja-bronkitose-frente.png" x="${-bw / 2}" y="${-bh}" width="${bw}" height="${bh}"/>`);
+    const tx = F(620, 540);
+    s.texts = G(s.f, txt('Bronkitose Mielimón-Saz', tx, F(640, 700), F(56, 58), NAVY, 900) + txt('Perm. Sanit. No. 006RH2013 SSA', tx, F(700, 762), F(28, 30), '#5B6472', 700) + txt('Permiso de publicidad COFEPRIS: pendiente', tx, F(742, 806), F(26, 28), '#9AA3B2', 700));
+  }
+  // ===== 9. Fuentes =====
+  { const s = SC.fuentes = scene();
+    G(s.b, `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`);
+    const lines = F(['Cleveland Clinic · clevelandclinic.org', 'MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. · medlineplus.gov', 'CDC, Centros para el Control y la Prevención de Enfermedades', 'de EE. UU. · cdc.gov', 'Etiqueta de Bronkitose Mielimón-Saz'],
+      ['Cleveland Clinic', 'clevelandclinic.org', 'MedlinePlus, Biblioteca Nacional', 'de Medicina de EE. UU. · medlineplus.gov', 'CDC, Centros para el Control y la', 'Prevención de Enfermedades de EE. UU.', 'cdc.gov', 'Etiqueta de Bronkitose Mielimón-Saz']);
+    const bullet = F([1, 1, 1, 0, 1], [1, 0, 1, 0, 1, 0, 0, 1]);
+    let y = F(330, 520), h = txt('Fuentes', F(140, 80), F(230, 400), F(66, 70), NAVY, 900, 'start');
+    lines.forEach((l, i) => { if (bullet[i] && i) y += F(20, 30); h += (bullet[i] ? `<circle cx="${F(152, 92)}" cy="${y}" r="8" fill="${RED}"/>` : '') + txt(l, F(180, 120), y, F(32, 36), '#263449', 600, 'start'); y += F(54, 52); });
+    G(s.f, h);
+  }
+}
+
+// ---------- cuadro ----------
+const SHAKES = [];
+const tm = {};
+function renderFrame(t) {
+  if (!tm.ok) {
+    Object.assign(tm, { ok: 1, litro: T('gancho', 'litro'), resf: T('giro', 'resfr'), turbo: T('giro', 'turbo'), pero: T('giro', 'pero'), moco: T('giro', 'moco'), ene: T('giro', 'enemigo'), esc: T('giro', 'escudo'),
+      v200: T('nariz', '200'), virus: T('nariz', 'virus'), rino: T('nariz', 'resfriado'), atrapa: T('nariz', 'atrapa'), fab: T('nariz', 'fabrica'), nariz2: T('nariz', 'nariz', 2),
+      flema: T('pecho', 'flema'), espeso: T('pecho', 'espeso'), comb: T('pecho', 'combatir'), saca: T('pecho', 'saca'), tos: T('pecho', 'tos'),
+      sTos: T('sintomas', 'tos'), sFle: T('sintomas', 'flemas'), sFlu: T('sintomas', 'flujo'), dos: T('sintomas', 'dos'), tres: T('sintomas', 'tres'),
+      ten: T('producto', 'tenemos'), bro: T('producto', 'bronkitose'), herb: T('producto', 'herbolario'), euc: T('producto', 'eucalipto'), gor: T('producto', 'gordolobo'), sau: T('producto', 'sauco'), bug: T('producto', 'bugambilia'), aux: T('producto', 'auxiliar'), pTos: T('producto', 'tos'), pFle: T('producto', 'flemas'), pFlu: T('producto', 'flujo'),
+      eti: T('uso', 'etiqueta'), si: T('uso', 'si'), d10: T('uso', '10'), fie: T('uso', 'fiebre'), cue: T('uso', 'cuesta'), med: T('uso', 'medico'),
+      achu: Math.max(T('cierre', 'achu'), 69.35), cbro: T('cierre', 'bronkitose'), est: T('cierre', 'estamos') });
+  }
+  $('reloj').textContent = t.toFixed(2);
+  const eyes = eyesAt(t), mouth = mouthAt(t);
+  for (const k in SC) show(SC[k], 0);
+  A1.hide(); A3.hide(); A6.hide(); fuente('', 0, 0, 0);
+  let shake = 0;
+
+  // ----- 1 y 2: gancho y giro (0 – 12.2) -----
+  if (t < 4.75) show(SC.gancho, 1);
+  if (t < 12.2) {
+    const s = SC.gancho;
+    // Ania primer plano
+    const P1 = F([1260, 560], [540, 900]);
+    let tilt = 0, sc = 1, dy = 0, ey = eyes, mo = mouth;
+    if (t < .32) { const k = eIO(prog(t, 0, .32)); tilt = -7 * k; sc = 1 + .04 * k; dy = -12 * k; ey = t > .1 ? 'medio' : 'abiertos'; mo = 1; }
+    else if (t < .45) { const k = eOut(prog(t, .32, .13)); tilt = lerp(-7, 8, k); sc = lerp(1.04, 1.11, k); dy = -12 * (1 - k); ey = 'cerrados'; mo = 4; }
+    else if (t < 1.1) { const k = eIO(prog(t, .45, .65)); tilt = lerp(8, 1, k); sc = lerp(1.11, 1, k); ey = t < .95 ? 'cerrados' : 'medio'; mo = t < .8 ? 4 : t < .95 ? 2 : 0; }
+    else tilt = 1.5 * Math.sin(2 * Math.PI * .3 * (t - 1.1));
+    if (t >= .34 && t < .8) shake = 16 * (1 - prog(t, .34, .46));
+    // transición al plano medio (4.55 – 5.25) y cambio a la pose 6 en «Pero»
+    const tP = tm.pero - .08;
+    if (t < tP + .12) {
+      const k = eIO(prog(t, 4.55, .7)), P2 = F([1480, 300], [760, 1060]);
+      const x = lerp(P1[0], P2[0], k), y = lerp(P1[1] + dy, P2[1], k), sz = lerp(sc, F(.42, .38), k);
+      if (t > 1.1) tilt = 1.5 * Math.sin(2 * Math.PI * .3 * (t - 1.1));
+      A3.face(ey, mo, tilt); A3.place(...NOSE.pose3, x, y, sz, t < tP ? 1 : 1 - prog(t, tP, .12));
+    }
+    // salpicón y limpiaparabrisas
+    const C = F([760, 470], [540, 720]), Rr = F(300, 330);
+    if (t >= .36 && t < 1.7) {
+      const k = lerp(.1, 1, eBack(prog(t, .36, .14), 2.5)); tr(s.splat.firstChild ? s.splatIn : s.splatIn, C[0], C[1] + 25 * eOut(prog(t, .5, 1)), k);
+      s.splatIn.querySelectorAll('.drip').forEach((d, i) => d.setAttribute('height', 10 + (120 + i * 40) * eOut(prog(t, .45 + i * .08, 1.1))));
+      s.splatIn.querySelectorAll('.drop').forEach((d, i) => { const a = +d.dataset.a, r = Rr * (.95 + .5 * ((i * 37) % 10) / 10) * eOut(prog(t, .37, .3)); d.setAttribute('cx', Math.cos(a) * r); d.setAttribute('cy', Math.sin(a) * r); });
+      const piv = [W / 2, H + F(150, 250)], a = t < 1.0 ? -100 : t > 1.45 ? 100 : lerp(-80, 80, eIO(prog(t, 1.0, .45)));
+      const pts = [piv]; for (let g = a; g <= 100; g += 4) { const r = g * Math.PI / 180; pts.push([piv[0] + 5000 * Math.sin(r), piv[1] - 5000 * Math.cos(r)]); }
+      $('s1cp').setAttribute('d', 'M' + pts.map(p => p.map(v => v.toFixed(0)).join(',')).join(' L') + 'Z');
+      op(s.splat, 1);
+      if (t >= .95 && t < 1.55) { op(s.wiper, 1); tr(s.wiper, piv[0], piv[1], 1, lerp(-80, 80, eIO(prog(t, 1.0, .45)))); } else op(s.wiper, 0);
+    } else { op(s.splat, 0); op(s.wiper, 0); }
+    if (t >= .33 && t < 1.25) { op(s.achu, 1); tr(s.achu, ...F([560, 300], [540, 400]), pop(t, .33, .3, 2.2) * out(t, 1.0, .2), -8); } else op(s.achu, 0);
+    // cartón, medidor y gota/escudo
+    const c = SC.carton;
+    if (t >= tm.litro - .1) {
+      show(c, 1);
+      const k = eIO(prog(t, 4.6, .6)), a0 = F([440, 520], [250, 650]), a1 = F([400, 600], [300, 700]);
+      const lvl = t < tm.resf ? .35 : lerp(.35, 1, eIO(prog(t, tm.resf, 1.4))), shk = cl((lvl - .85) / .15) * 4 * Math.sin(t * 32);
+      const sc2 = pop(t, tm.litro - .1, .4) * lerp(F(1, .85), F(1.25, 1.05), k) * out(t, tP, .25);
+      tr(c.c, lerp(a0[0], a1[0], k), lerp(a0[1], a1[1], k), sc2, shk);
+      $('nivel').setAttribute('y', -14 - 86 * lvl); $('nivel').setAttribute('height', 86 * lvl);
+      c.spill.querySelectorAll('.sp').forEach((d, i) => { const ts = tm.resf + 1.3 + i * .35, p = prog(t, ts, .7); if (t > ts && p < 1) { d.style.display = ''; d.setAttribute('transform', `translate(${lerp(a0[0], a1[0], k) + (i - 1) * 50 * sc2} ${lerp(a0[1], a1[1], k) - 300 * sc2 + 380 * eIn(p) * sc2}) scale(${sc2})`); } else d.style.display = 'none'; });
+      op(c.badge, t < 5.0 ? 1 : 1 - prog(t, 5.0, .3)); tr(c.badge, ...F([440, 760], [720, 470]), pop(t, tm.litro + .1, .4));
+      if (t < 5.2) fuente('Fuente: Cleveland Clinic', ...F([440, 812], [720, 530]), pop(t, tm.litro + .2, .3) * (t < 5 ? 1 : 1 - prog(t, 5, .3)), 'center');
+      const gk = pop(t, tm.turbo - .25, .45) * out(t, tP, .25); op(c.gauge, gk > .01 ? 1 : 0); tr(c.gauge, ...F([860, 560], [800, 640]), F(1, .85) * gk);
+      c.gauge.querySelector('#aguja').setAttribute('transform', `rotate(${lerp(-85, 62, eBack(prog(t, tm.turbo - .1, .6), 2)) + (t > tm.turbo + .5 ? 3 * Math.sin(t * 40) : 0)})`);
+    }
+  }
+  if (t >= 4.55 && t < 12.6) {
+    const s = SC.giro; show(s, t < 4.75 ? prog(t, 4.55, .2) : 1);
+    const tP = tm.pero - .08, P2 = F([1480, 300], [760, 1060]), s6 = F(.84, .76);
+    if (t >= tP) {
+      const z = t < 11.9 ? 1 : lerp(1, 3.4, eIn(prog(t, 11.9, .3)));
+      A6.face(eyesAt(t), mouthAt(t)); A6.place(...NOSE.pose6, P2[0], P2[1], s6 * (.92 + .08 * eBack(prog(t, tP, .25))) * z, t < 12.12 ? 1 : 1 - prog(t, 12.12, .16));
+    }
+    const Dp = F([620, 520], [540, 600]), tE = tm.esc - .15;
+    const dk = pop(t, tm.moco - .1, .4); op(s.drop, t < tE ? (dk > .01 ? 1 : 0) : 0);
+    const sq = prog(t, tE - .12, .12); tr(s.drop, Dp[0], Dp[1], F(1, .9) * dk, 0, F(1, .9) * dk * (1 + .35 * sq), F(1, .9) * dk * (1 - .5 * sq));
+    op(s.ene, t > tm.ene - .15 && t < tE + .3 ? 1 - prog(t, tE, .3) : 0); tr(s.ene, Dp[0], Dp[1] - F(230, 220), pop(t, tm.ene - .15, .35));
+    s.ene.querySelector('#tacha').setAttribute('width', 340 * eOut(prog(t, tm.ene + .3, .3)));
+    const sk = pop(t, tE, .45, 2.2); op(s.shield, sk > .01 ? 1 : 0); tr(s.shield, Dp[0], Dp[1], F(1, .9) * sk);
+    s.shield.querySelector('#brillo').setAttribute('x', lerp(-300, 260, eIO(prog(t, tE + .4, .5))));
+    op(s.escudo, sk > .01 ? 1 : 0); tr(s.escudo, Dp[0], Dp[1] + F(235, 215), pop(t, tE + .15, .4));
+    s.stars.querySelectorAll('.st').forEach((e, i) => { const k = pop(t, tE + .15 + i * .07, .3, 2.5) * out(t, tE + 1.2 + i * .1, .3); e.setAttribute('transform', `translate(${Dp[0] + +e.dataset.x} ${Dp[1] + +e.dataset.y}) scale(${k}) rotate(${t * 60})`); });
+  }
+
+  // ----- 3. Nariz (12.1 – 23.4) -----
+  if (t >= 12.1 && t < 24.6) {
+    const s = SC.nariz, P2 = F([1480, 300], [760, 1060]);
+    const r = t < 12.6 ? Math.hypot(W, H) * 1.1 * eIn(prog(t, 12.1, .45)) : 99999;
+    const off = t < 22.95 ? 0 : -H * eIO(prog(t, 22.95, 2.5)) * 2;
+    for (const d of [s.bd, s.fd]) { d.style.display = 'block'; d.style.opacity = 1; d.style.clipPath = r < 9999 ? `circle(${r.toFixed(0)}px at ${P2[0]}px ${P2[1]}px)` : 'none'; d.style.transform = `translateY(${off.toFixed(1)}px)`; }
+    // moco y cilios
+    const d = 16 + 10 * eOut(prog(t, tm.atrapa, .4)) + 22 * eIO(prog(t, tm.fab, 1.6));
+    s.mucus.querySelectorAll('path').forEach(p => p.setAttribute('stroke-width', 2 * d));
+    let cp = ''; for (let y = 10; y < H; y += 28) { for (const side of [0, 1]) { const x = side ? s.xR(y) : s.xL(y), dir = side ? -1 : 1, a = Math.sin(t * 6 + y * .05 + side) * .5; cp += `M${(x + dir * 4).toFixed(1)},${y} l${(dir * 22 * Math.cos(a)).toFixed(1)},${(22 * Math.sin(a)).toFixed(1)} `; } }
+    s.cilia.setAttribute('d', cp);
+    s.vir.forEach((v, i) => {
+      const t0 = tm.virus - .25 + i * .22, land = t0 + .75;
+      if (t < t0) { op(v.g, 0); return; } op(v.g, 1);
+      const k = eOut(prog(t, t0, .75)), sx = F(960, 540) + (v.side ? 70 : -70);
+      const x = lerp(sx, v.x, k) + 30 * Math.sin(t * 9 + i) * (1 - k), y = lerp(-90, v.y, k);
+      const q = prog(t, land, .25), sq = t > land ? (1 - q) : 0;
+      v.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(6 * Math.sin(t * 3 + i)).toFixed(1)}) scale(${(1 + .25 * sq).toFixed(3)} ${(1 - .2 * sq).toFixed(3)})`);
+      const ring = v.g.querySelector('.ring'); op(ring, t > land ? 1 - q : 0); ring.setAttribute('r', 46 + 40 * q);
+      op(v.g.querySelector('.halo'), prog(t, Math.max(land, tm.atrapa), .4));
+    });
+    s.drips.querySelectorAll('use').forEach((u, k) => { const st = tm.fab + .3 + k * .45; if (t < st) { op(u, 0); return; } const ph = ((t - st) / 1.6) % 1; op(u, 1); u.setAttribute('transform', `translate(${(F(960, 540) + 30 * Math.sin(ph * 6 + k)).toFixed(1)} ${(-60 + (H + 140) * ph).toFixed(1)}) scale(${1 + .3 * (k % 2)})`); });
+    const pk = pop(t, tm.v200 - .1, .4); op(s.p200, pk > .01 ? 1 : 0); tr(s.p200, ...F([960, 112], [540, 330]), pk);
+    if (t < 22.95) fuente('Fuente: MedlinePlus y CDC', ...F([960, 160], [540, 380]), pop(t, tm.v200 + .1, .3), 'center');
+    const cv = s.vir[2], rk = pop(t, tm.rino, .4) * out(t, tm.atrapa + 1.2, .3); op(s.rino, rk > .01 ? 1 : 0);
+    const lx = cv.x + F(240, 250), ly = cv.y - F(10, 0); tr(s.rino, lx + s.rinoW / 2 - 40, ly, rk);
+    op(s.rinoLine, rk > .5 ? 1 : 0); s.rinoLine.setAttribute('x1', cv.x + 50); s.rinoLine.setAttribute('y1', cv.y); s.rinoLine.setAttribute('x2', lx - 40); s.rinoLine.setAttribute('y2', ly);
+    const fk = pop(t, tm.nariz2 - .1, .4); op(s.flujo, fk > .01 ? 1 : 0); tr(s.flujo, ...F([960, 720], [540, 1040]), fk);
+    // Ania en miniatura sobre un abatelenguas
+    if (t < 22.95) {
+      const e = eOut(prog(t, 12.45, .6)), N = F([1740, 640], [900, 860]), sm = F(.2, .16), bob = 10 * Math.sin(t * 2.2);
+      const nx = lerp(W + 300, N[0], e), ny = N[1] + bob;
+      A3.face(eyesAt(t), mouthAt(t), 2 * Math.sin(t * 1.3)); A3.place(...NOSE.pose3, nx, ny, sm);
+      op(s.palito, 1); tr(s.palito, nx - F(20, 15), ny + (2436 - 480) * sm, F(.85, .7));
+    } else op(s.palito, 0);
+  }
+
+  // ----- 4. Pecho (22.95 – 33.8) -----
+  if (t >= 22.95 && t < 33.8) {
+    const s = SC.pecho; show(s, 1);
+    const sy = lerp(H, -H, eIO(prog(t, 22.95, 2.5)));
+    let ty = 0, blur = 0; if (t > 33.3) { ty = -H * eIn(prog(t, 33.3, .45)); blur = 12 * prog(t, 33.3, .45); }
+    for (const d of [s.bd, s.fd]) { d.style.transform = `translateY(${ty.toFixed(1)}px)`; d.style.filter = blur ? `blur(${blur.toFixed(1)}px)` : ''; }
+    tr(s.strip, 0, sy, 1);
+    const tS = Math.max(tm.flema - .2, 25.55), scanY = H + H * eIO(prog(t, tS, .7));
+    s.strip.querySelector('#xrect').setAttribute('height', t > tS ? scanY - H : 0);
+    op(s.scan, t > tS && t < tS + .8 ? 1 : 0); tr(s.scan, 0, scanY, 1);
+    const tT = tm.tos, up = eIn(prog(t, tT + .1, .8));
+    for (const grp of [s.blobN, s.blobX]) grp.querySelectorAll('.bl').forEach((b, i) => { b.setAttribute('transform', `translate(${b.dataset.x} ${(+b.dataset.y - up * F(700, 900)).toFixed(1)}) scale(${1 + .05 * Math.sin(t * 4 + i)})`); });
+    if (t > tT + .1) { s.blobN.setAttribute('opacity', 1 - up); s.blobX.setAttribute('opacity', 1 - up); }
+    else { s.blobN.setAttribute('opacity', 1); s.blobX.setAttribute('opacity', 1); }
+    // Ania baja por el tubo y luego se queda a un lado
+    const sm = F(.2, .16);
+    if (t < 25.5) { const k = prog(t, 22.95, 2.5); A3.face(eyesAt(t), mouthAt(t), -10); A3.place(...NOSE.pose3, F(960, 540) + 40 * Math.sin(t * 5), F(260, 520) + 120 * Math.sin(Math.PI * k), sm);
+      op(s.speed, 1); s.speed.querySelectorAll('line').forEach((l, i) => { const x = F(960, 540) - 120 + i * 60, y = (F(100, 300) + ((t * 900 + i * 137) % 400)) ; l.setAttribute('transform', `translate(${x} ${y})`); }); }
+    else { op(s.speed, 0); const e = eOut(prog(t, 25.5, .5)); A3.face(eyesAt(t), mouthAt(t), 1.5 * Math.sin(t)); A3.place(...NOSE.pose3, lerp(F(960, 540), F(1700, 880), e), lerp(F(330, 640), F(600, 380), e) + ty, sm); }
+    // en pantalla, el pecho ocupa 0..H tras la bajada
+    const blobS = s.blobs.map(([x, y]) => [x, y + sy]);
+    const fk = pop(t, Math.max(tm.flema + .35, 26.1), .4) * out(t, tT, .25); op(s.flemas, fk > .01 ? 1 : 0); tr(s.flemas, blobS[0][0] - F(40, 20), blobS[0][1] - F(110, 100) + ty, fk);
+    const ek = pop(t, tm.espeso, .4) * out(t, tT, .25); op(s.espesa, ek > .01 ? 1 : 0); tr(s.espesa, blobS[0][0] - F(40, 20), blobS[0][1] - F(45, 40) + ty, ek);
+    s.cells.querySelectorAll('.cel').forEach((c, i) => { const t0 = tm.comb + i * .1; if (t < t0 || t > tT + .5) { op(c, 0); return; } op(c, 1); const b = blobS[i % 5], k = eOut(prog(t, t0, 1)), sx = i % 2 ? W + 60 : -60, syy = b[1] + (i - 3) * 50;
+      c.setAttribute('transform', `translate(${lerp(sx, b[0] + Math.cos(i * 2) * 60, k) + 8 * Math.sin(t * 7 + i)} ${lerp(syy, b[1] + Math.sin(i * 2) * 60, k) + ty})`); });
+    const qk = pop(t, tm.saca, .4) * out(t, tT - .1, .2); op(s.q, qk > .01 ? 1 : 0); tr(s.q, ...F([1460, 330], [820, 300]), qk, 10 * Math.sin(t * 3));
+    const tk = pop(t, tT - .05, .35, 2.4) * out(t, tT + 1.0, .3); op(s.tos, tk > .01 ? 1 : 0); tr(s.tos, ...F([960, 300], [540, 520]), tk, -6);
+    const bk = prog(t, tT - .05, .5); op(s.burst, t > tT - .05 && bk < 1 ? 1 - bk : 0); tr(s.burst, F(960, 540), H * .55 + ty, .7 + bk * .8);
+    s.arcs.querySelectorAll('path').forEach((a, i) => { const p = prog(t, tT + i * .2, .9); op(a, p > 0 && p < 1 ? 1 - p : 0); a.setAttribute('transform', `translate(${F(960, 540)} ${(H * .75 - p * H * .7 + ty).toFixed(1)}) scale(${1 + p * .6})`); });
+    if (t > tT - .05 && t < tT + .4) shake = Math.max(shake, 14 * (1 - prog(t, tT - .05, .45)));
+    if (t >= 25.5 && t < 33.3) fuente('Fuente: Cleveland Clinic', ...F([1872, 40], [56, 300]), prog(t, 25.6, .3), F('right', 'left'));
+  }
+
+  // ----- 5. Así se siente (33.35 – 43.6) -----
+  if (t >= 33.35 && t < 43.6) {
+    const s = SC.sint, ty = t < 33.8 ? H * (1 - eOut(prog(t, 33.35, .45))) : 0, blur = t < 33.8 ? 12 * (1 - prog(t, 33.35, .45)) : 0;
+    show(s, t < 43.2 ? 1 : 1 - prog(t, 43.2, .35));
+    for (const d of [s.bd, s.fd]) { d.style.transform = `translateY(${ty.toFixed(1)}px)`; d.style.filter = blur ? `blur(${blur.toFixed(1)}px)` : ''; }
+    s.steam.querySelectorAll('path').forEach((p, i) => { let d = `M${s.steamX + i * 18},${s.steamY}`; for (let k = 1; k <= 6; k++) d += ` L${(s.steamX + i * 18 + 10 * Math.sin(t * 4 + k + i * 2)).toFixed(1)},${s.steamY - k * 14}`; p.setAttribute('d', d); });
+    const e = eOut(prog(t, 33.6, .65)), N = F([1580, 330], [820, 1150]), sm = F(.36, .32), hop = -18 * Math.abs(Math.sin(prog(t, 33.6, .65) * Math.PI * 3)) * (1 - e);
+    A3.face(eyesAt(t), mouthAt(t), 1.5 * Math.sin(t * .9)); A3.place(...NOSE.pose3, lerp(W + 400, N[0], e), N[1] + hop + ty, sm, t < 43.2 ? 1 : 1 - prog(t, 43.2, .35));
+    const ip = F([[650, 250], [900, 250], [1150, 250]], [[200, 520], [540, 520], [880, 520]]);
+    [tm.sTos, tm.sFle, tm.sFlu].forEach((tt, i) => { const k = pop(t, tt - .12, .4); op(s.icons[i], k > .01 ? 1 : 0); tr(s.icons[i], ip[i][0], ip[i][1] + ty, k); });
+    const ck = pop(t, tm.dos - .15, .45); op(s.card, ck > .01 ? 1 : 0); tr(s.card, ...F([900, 560], [540, 860]).map((v, j) => j ? v + ty : v), ck);
+    s.num.firstChild.textContent = t < tm.tres - .05 ? '2' : '2 a 3';
+    fuente('Fuente: CDC y MedlinePlus', ...F([900, 680], [540, 980]), pop(t, tm.dos + .2, .3) * (t < 43.2 ? 1 : 0), 'center');
+  }
+
+  // ----- 6. Producto (43.2 – 60.95) y 7. Uso (60.35 – 69.45) -----
+  if (t >= 43.2 && t < 69.45) {
+    const s = SC.prod, z = t < 43.7 ? lerp(1.06, 1, eOut(prog(t, 43.2, .5))) : 1;
+    show(s, t < 43.55 ? prog(t, 43.2, .35) : 1, `scale(${z})`);
+    const s1 = F(.62, .62), base = F([1380, 1062], [540, 1600]), top = base[1] - (1420 - 749) * s1;
+    const a1 = t < 60.35 ? 1 : 1 - prog(t, 60.35, .25);
+    if (a1 > 0) { A1.face(eyesAt(t), mouthAt(t)); A1.place(590, 1420, base[0], base[1], s1 * (.92 + .08 * eBack(prog(t, 43.35, .35))), a1); }
+    const hand = [base[0] + (1020 - 590) * s1, base[1] - (1420 - 230) * s1], sk = prog(t, tm.ten - .1, .4);
+    op(s.snap, sk > 0 && sk < 1 ? 1 - sk : 0); tr(s.snap, hand[0], hand[1], .5 + sk * .8, sk * 40);
+    // caja: cae al mostrador y luego vuela a la escena 7
+    const tB = tm.bro - .25, bx = F(1180, 330), fall = eIn(prog(t, tB, .45)), land = prog(t, tB + .45, .35);
+    let x = bx, y = lerp(-60, top + 8, fall), sxx = 1, syy = 1, bsc = 1;
+    if (t > tB + .45 && land < 1) { const q = eBack(land, 2.4); sxx = 1 + .12 * (1 - q); syy = 1 - .16 * (1 - q); }
+    const fly = eIO(prog(t, 60.35, .6)), U = F([430, 800], [260, 690]), uh = F(560, 420) / s.bh;
+    x = lerp(x, U[0], fly); y = lerp(y, U[1], fly); bsc = lerp(1, uh, fly);
+    const showBox = t >= tB && t < 69.45;
+    op(s.box, showBox ? (t < 69.2 ? 1 : 1 - prog(t, 69.2, .25)) : 0); s.box.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(bsc * sxx).toFixed(4)} ${(bsc * syy).toFixed(4)})`);
+    op(s.shadow, t > tB + .4 && fly < .05 ? 1 : 0); tr(s.shadow, bx, top + 8, 1);
+    const fade6 = t < 60.35 ? 1 : 1 - prog(t, 60.35, .3);
+    const tk = pop(t, tB + .35, .45) * fade6; op(s.title, tk > .01 ? 1 : 0); s.title.setAttribute('transform', `translate(${F(0, 540) * (1 - tk)} ${F(0, 330) * (1 - tk)}) scale(${tk})`);
+    const ck = pop(t, tm.herb - .3, .4) * fade6; op(s.chip, ck > .01 ? 1 : 0); tr(s.chip, F(110 + s.chipW / 2, 540), F(330, 455), ck);
+    const outP = out(t, tm.aux - .2, .3);
+    [tm.euc, tm.gor, tm.sau, tm.bug].forEach((tt, i) => { const k = pop(t, tt - .12, .4) * outP; const p = s.plants[i]; op(p, k > .01 ? 1 : 0); tr(p, +p.dataset.x, +p.dataset.y, k); });
+    const kk = pop(t, tm.aux - .05, .45) * fade6; op(s.card, kk > .01 ? 1 : 0); tr(s.card, s.cardPos[0], s.cardPos[1], kk);
+    [[tm.pTos, 'kt1'], [tm.pFle, 'kt2'], [tm.pFlu, 'kt3']].forEach(([tt, id]) => s.card.querySelector('#' + id).setAttribute('fill', t >= tt - .05 ? RED : NAVY2));
+    const fr = pop(t, 58.3, .4) * out(t, 60.2, .25); op(s.frasco, fr > .01 ? 1 : 0); tr(s.frasco, F(800, 540), F(790, 1015), fr);
+    if (t >= 60.35) {
+      const u = SC.uso; show(u, t < 60.6 ? prog(t, 60.35, .25) : t < 69.2 ? 1 : 1 - prog(t, 69.2, .25));
+      const L = eOut(prog(t, tm.eti - .7, .9)), boxTop = U[1] - F(560, 420);
+      op(u.lupa, t > tm.eti - .7 ? 1 : 0); tr(u.lupa, lerp(U[0] + F(260, 220), U[0] + F(40, 20), L), lerp(boxTop - 40, boxTop + F(380, 250), L), F(1, .8));
+      const sg = pop(t, tm.eti, .4); op(u.sigue, sg > .01 ? 1 : 0); tr(u.sigue, U[0], F(boxTop - 46, U[1] + 48), sg);
+      const C = F([800, 220], [60, 790]), ck2 = pop(t, tm.si - .1, .45); op(u.card, ck2 > .01 ? 1 : 0);
+      u.card.setAttribute('transform', `translate(${C[0] + u.cw / 2 * (1 - ck2)} ${C[1] + u.ch / 2 * (1 - ck2)}) scale(${ck2})`);
+      const pulse = 1 + .08 * Math.sin(Math.PI * prog(t, tm.med - .1, .5)); u.title.setAttribute('transform', `translate(${44 * (1 - pulse)} ${72 * (1 - pulse)}) scale(${pulse})`);
+      [tm.d10, tm.fie, tm.cue].forEach((tt, i) => { const r = u.rows[i], k = pop(t, tt - .3, .4); op(r, k > .01 ? 1 : 0); tr(r, 90, +r.dataset.y, k); });
+      const e6 = eOut(prog(t, 60.5, .5)), N6 = F([1720, 470], [880, 430]), s6 = F(.62, .45);
+      A6.face(eyesAt(t), mouthAt(t)); A6.place(...NOSE.pose6, lerp(W + 400, N6[0], e6), N6[1], s6, t < 69.2 ? 1 : 1 - prog(t, 69.2, .25));
+      fuente('Fuente: MedlinePlus', ...F([1120, 728], [1000, C[1] + 52]), pop(t, tm.d10, .3) * (t < 69.2 ? 1 : 0), F('center', 'right'));
+    }
+  }
+
+  // ----- 8. Cierre (69.2 – 76.4) -----
+  if (t >= 69.2 && t < 76.5) {
+    const s = SC.cierre; show(s, t < 69.45 ? prog(t, 69.2, .25) : t < 76.1 ? 1 : 1 - prog(t, 76.1, .35));
+    const tA = tm.achu, tC = tm.cbro - .15, k = eIO(prog(t, tC, .65));
+    op(s.white, k);
+    const N0 = F([1060, 520], [540, 880]), N1 = F([1530, 330], [770, 1080]), s0 = F(.75, .7), sE = F(.38, .36);
+    let tilt = 0, ey = eyesAt(t), mo = mouthAt(t);
+    if (t < tA) { const q = eIO(prog(t, tA - .35, .35)); tilt = -6 * q; ey = t > tA - .2 ? 'medio' : ey; mo = 1; }
+    else if (t < tA + .55) { tilt = lerp(-6, 5, eOut(prog(t, tA, .12))); ey = 'cerrados'; mo = 4; }
+    else if (t < tA + 1.25) { tilt = lerp(5, 0, eIO(prog(t, tA + .55, .4))); if (t > tA + .75 && t < tA + 1.2) ey = 'guino'; }
+    A3.face(ey, mo, tilt); A3.place(...NOSE.pose3, lerp(N0[0], N1[0], k), lerp(N0[1], N1[1], k), lerp(s0, sE, k) * (1 + (t > tA && t < tA + .3 ? .05 * Math.sin(Math.PI * prog(t, tA, .3)) : 0)), t < 76.1 ? 1 : 1 - prog(t, 76.1, .35));
+    const tk = pop(t, tA - .06, .25, 2.2) * out(t, tA + .6, .2); op(s.tissue, tk > .01 ? 1 : 0); tr(s.tissue, N0[0] + F(10, 10), N0[1] + F(70, 66), tk * F(1, .95), -8);
+    const ak = pop(t, tA, .3) * out(t, tA + .7, .2); op(s.achu, ak > .01 ? 1 : 0); tr(s.achu, N0[0] - F(230, 200), N0[1] - F(150, 190), ak, -10);
+    const lk = pop(t, tC + .2, .5) * (1 + .05 * Math.sin(Math.PI * prog(t, tm.est, .5))); op(s.logo, lk > .01 ? 1 : 0); tr(s.logo, ...F([620, 380], [540, 420]), lk);
+    const bk = pop(t, tC + .45, .45); op(s.box, bk > .01 ? 1 : 0); tr(s.box, ...F([1170, 800], [170, 1185]), bk);
+    const xk = pop(t, tC + .6, .4); op(s.texts, xk > .01 ? 1 : 0); s.texts.setAttribute('opacity', cl(xk));
+  }
+
+  // ----- 9. Fuentes (76.1 – 80) -----
+  if (t >= 76.1) {
+    const s = SC.fuentes; show(s, prog(t, 76.1, .35));
+    A3.face(eyesAt(t), 0, 1.5 * Math.sin(t)); A3.place(...NOSE.pose3, ...F([1660, 560], [820, 1150]), F(.3, .26), prog(t, 76.2, .35));
+  }
+
+  // ----- capa de interfaz -----
+  const lg = t < tm.cbro - .15 ? 1 : t < 76.1 ? 1 - prog(t, tm.cbro - .15, .3) : prog(t, 76.1, .35);
+  $('logo').style.opacity = cl(lg); $('logo').style.display = lg > .001 ? 'block' : 'none';
+  if (t < 76.05) subs(t); else subs(-1);
+  const lgl = prog(t, 43.35, .3); $('legal').style.opacity = lgl; $('legal').style.display = lgl > .001 ? 'block' : 'none';
+  const sx = shake ? shake * Math.sin(t * 95) : 0, syk = shake ? shake * Math.cos(t * 77) : 0;
+  $('world').style.transform = shake ? `translate(${sx.toFixed(1)}px,${syk.toFixed(1)}px)` : '';
+}
+
+(async () => {
+  await document.fonts.ready;
+  build();
+  const imgs = [...document.querySelectorAll('img')];
+  await Promise.all(imgs.map(i => i.complete ? i.decode().catch(() => { }) : new Promise(r => { i.onload = () => i.decode().then(r, r); i.onerror = r; })));
+  for (const src of ['../recursos/caja-bronkitose-frente.png', '../../marca/logos/logo-1-color-recortado.png']) { const i = new Image(); i.src = src; await i.decode().catch(() => { }); }
+  window.renderFrame = renderFrame; renderFrame(Number(Q.get('t') || 0));
+  window.READY = true;
+})();
+}
+</script>
+</body>
+</html>
