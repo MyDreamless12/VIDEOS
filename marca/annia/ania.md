@@ -60,37 +60,7 @@ a.pose({ ...w, t, ojos: eyesAt(t), boca: mouthAt(t) }).place(x, yPies + w.bob * 
 - Al moverla con `place()`, el cuerpo se inclina según la velocidad y la cola se queda un poco atrás.
 - `Ania.caminar(fase)` mece la cadera y los hombros y dobla la rodilla al dar el paso.
 
-## Perfil y espalda (`ania-vistas.js`)
-
-Hay que cargarlo después de `ania.js`.
-
-```js
-const p = Ania.perfil(svgPadre);           // mira a la derecha; escala negativa = mira a la izquierda
-const w = Ania.caminarPerfil(fase);        // ciclo de paso de lado
-p.pose({ ...w, t, ojos, boca }).place(x, yPies + w.bob * escala, escala);
-const e = Ania.espalda(svgPadre);          // mismas posturas que la vista de frente
-e.pose({ t, izq: 'saludo' }).place(x, yPies, escala);
-```
-
-- **Perfil:** cabeza nueva dibujada en su estilo, con ojos (abiertos, medio, cerrados) y 5 aperturas de boca para hablar. Brazos `cerca` y `lejos`, piernas `pCerca` y `pLejos` como `[cadera°, rodilla°, escala, giro del pie°]`; los valores negativos van hacia adelante.
-- **Espalda:** costura y martingala de la bata y la cola al frente.
-- `ania-giro.png` muestra las cuatro vistas. `ania-giro/` tiene un video corto donde camina de perfil, gira, saluda, se voltea y regresa.
-
-## Ania en 3D (`3d/`)
-
-- `3d/ania3d.py`: script de Blender que construye a Ania en 3D con sombreado tipo caricatura y contorno. Su cara es la del dibujo original, proyectada de frente sobre una cabeza con su misma silueta.
-- `3d/ania3d.blend`: archivo editable de Blender.
-- `3d/render/`: vistas de frente, tres cuartos, perfil y espalda.
-- `3d/ania3d-giro.mp4`: giro de 360°.
-
-Para volver a generarlo (Blender 4.0):
-
-```bash
-blender -b --factory-startup --python marca/annia/3d/ania3d.py -- marca/annia/3d/render/ania3d vistas 1200
-```
-
 ## Límites
 
 - En la vista de frente, las orejas y las cejas no se mueven por separado (son parte de la cabeza original).
-- El cambio entre vistas (frente ↔ perfil ↔ espalda) es un giro rápido de caricatura, no una rotación continua; para una rotación continua está el modelo 3D.
-- El modelo 3D todavía no tiene esqueleto para animarlo: es una base para vistas, giros y para que un animador 3D lo arme.
+- Ania se usa solo de frente, en 2D: no tiene vistas de perfil ni de espaldas.
