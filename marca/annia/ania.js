@@ -25,22 +25,50 @@
     pulgar: `<path d="M-40,-24 L-40,-78 Q-40,-96 -24,-96 Q-8,-96 -8,-78 L-8,-24Z" fill="${FUR}"/><ellipse cx="-24" cy="-86" rx="8" ry="8" fill="${FUR3}"/><path d="M-48,-30 L34,-30 C52,-30 54,40 36,46 L-48,46 C-58,40 -58,-30 -48,-30Z" fill="${FUR}"/><path d="M14,-12 L46,-12 M14,8 L48,8 M14,28 L44,28" stroke="${FUR3}" stroke-width="5" stroke-linecap="round"/>`,
     bolsa: `<g class="b"><g transform="translate(0 24)">${BOLSA}</g></g><path d="M-40,-30 L36,-30 C52,-30 54,36 36,40 L-40,40 C-54,36 -54,-30 -40,-30Z" fill="${FUR}"/><path d="M-20,-30 L-20,-6 M0,-30 L0,-4 M20,-30 L20,-6" stroke="${FUR3}" stroke-width="5" stroke-linecap="round"/>`
   };
+  // ---------- utilidades de curvas ----------
+  const dir = a => { const r = a * Math.PI / 180; return [-Math.sin(r), Math.cos(r)]; };
+  function hermite(P0, T0, P1, T1, n, out, u0, u1) {
+    for (let i = 0; i <= n; i++) {
+      if (out.length && i === 0) continue;
+      const s = i / n, s2 = s * s, s3 = s2 * s;
+      const h00 = 2 * s3 - 3 * s2 + 1, h10 = s3 - 2 * s2 + s, h01 = -2 * s3 + 3 * s2, h11 = s3 - s2;
+      const d00 = 6 * s2 - 6 * s, d10 = 3 * s2 - 4 * s + 1, d01 = -6 * s2 + 6 * s, d11 = 3 * s2 - 2 * s;
+      const p = [h00 * P0[0] + h10 * T0[0] + h01 * P1[0] + h11 * T1[0], h00 * P0[1] + h10 * T0[1] + h01 * P1[1] + h11 * T1[1]];
+      let t = [d00 * P0[0] + d10 * T0[0] + d01 * P1[0] + d11 * T1[0], d00 * P0[1] + d10 * T0[1] + d01 * P1[1] + d11 * T1[1]];
+      const L = Math.hypot(t[0], t[1]) || 1; t = [t[0] / L, t[1] / L];
+      out.push({ p, t, n: [-t[1], t[0]], u: u0 + (u1 - u0) * s });
+    }
+  }
+  // Curva suave que pasa por la raíz, la articulación y el extremo (sin bisagra visible).
+  function extremidad(S, E, W, L1, L2, n = 12) {
+    const T0 = [(E[0] - S[0]) * .9, (E[1] - S[1]) * .9], T1 = [(W[0] - S[0]) * .5, (W[1] - S[1]) * .5], T2 = [(W[0] - E[0]) * .9, (W[1] - E[1]) * .9];
+    const out = [], k = L1 / (L1 + L2);
+    hermite(S, T0, E, T1, n, out, 0, k); hermite(E, T1, W, T2, n, out, k, 1);
+    return out;
+  }
+  const f1 = v => v.toFixed(1);
+  function contorno(C, ancho, tapa = true) {
+    const L = C.map(c => { const w = ancho(c.u); return [c.p[0] + c.n[0] * w, c.p[1] + c.n[1] * w]; });
+    const R = C.map(c => { const w = ancho(c.u); return [c.p[0] - c.n[0] * w, c.p[1] - c.n[1] * w]; });
+    let d = `M${f1(L[0][0])},${f1(L[0][1])}` + L.slice(1).map(q => ` L${f1(q[0])},${f1(q[1])}`).join('') + R.reverse().map(q => ` L${f1(q[0])},${f1(q[1])}`).join('');
+    if (tapa) { const c = C[0], w = ancho(0); for (let i = 1; i < 12; i++) { const ph = Math.PI * (1 - i / 12); d += ` L${f1(c.p[0] + w * (c.n[0] * Math.cos(ph) - c.t[0] * Math.sin(ph)))},${f1(c.p[1] + w * (c.n[1] * Math.cos(ph) - c.t[1] * Math.sin(ph)))}`; } }
+    return d + 'Z';
+  }
+  const linea = (C, u0, u1, off) => { const P = C.filter(c => c.u >= u0 && c.u <= u1); return P.map((c, i) => `${i ? 'L' : 'M'}${f1(c.p[0] + c.n[0] * off(c.u))},${f1(c.p[1] + c.n[1] * off(c.u))}`).join(' '); };
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const ANCHO_BRAZO = u => u < .5 ? lerp(58, 50, u / .5) : u < .88 ? lerp(50, 43, (u - .5) / .38) : lerp(43, 47, (u - .88) / .12);
+  const ANCHO_PIERNA = u => u < .5 ? lerp(78, 54, Math.pow(u / .5, .8)) : u < .72 ? lerp(54, 58, (u - .5) / .22) : lerp(58, 43, (u - .72) / .28);
+
   function brazo(lado) {
     const g = document.createElementNS(NS, 'g');
-    g.innerHTML = `<g class="sup"><g class="ant" transform="translate(0 320)">
-          <path d="M-50,-16 C-52,100 -48,200 -43,292 L43,292 C48,200 52,100 50,-16 C34,-32 -34,-32 -50,-16Z" fill="${COAT}" ${st()}/>
-          <path d="M-43,268 L43,268" ${st(4)}/><path d="M22,0 C28,100 28,200 24,262" stroke="${LINING}" stroke-width="11" fill="none" stroke-linecap="round" opacity=".7"/>
-          <g class="mano" transform="translate(0 290)">${Object.entries(MANOS).map(([k, v]) => `<g data-m="${k}" style="display:none">${k === 'bolsa' && lado < 0 ? v.replace('<g class="b">', '<g class="b" transform="scale(-1 1)">') : v}</g>`).join('')}</g></g>
-        <path d="M-58,-48 C-62,100 -57,232 -51,336 L51,336 C57,232 62,100 58,-48 C38,-70 -38,-70 -58,-48Z" fill="${COAT}" ${st()}/>
-        <path d="M28,-40 C36,100 36,230 31,330" stroke="${LINING}" stroke-width="12" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+    g.innerHTML = `<path class="manga" fill="${COAT}" ${st()}/><path class="forro" fill="none" stroke="${LINING}" stroke-width="11" stroke-linecap="round" opacity=".7"/><path class="puno" fill="none" ${st(4)}/>
+      <g class="mano">${Object.entries(MANOS).map(([k, v]) => `<g data-m="${k}" style="display:none">${k === 'bolsa' && lado < 0 ? v.replace('<g class="b">', '<g class="b" transform="scale(-1 1)">') : v}</g>`).join('')}</g>`;
     return g;
   }
   function pierna() {
     const g = document.createElementNS(NS, 'g');
-    g.innerHTML = `<g class="cad"><g class="pan" transform="translate(0 430)">
-          <path d="M-56,-20 C-64,80 -62,200 -50,330 C-46,380 -44,410 -44,436 L44,436 C44,410 46,380 50,330 C62,200 64,80 56,-20Z" fill="${PANT}"/><path d="M20,-10 C34,80 36,200 28,330 C26,380 24,410 22,436 L44,436 C44,410 46,380 50,330 C62,200 64,80 56,-20Z" fill="${PANT2}"/>
-          <g class="zap" transform="translate(0 430)"><path d="M-58,-10 C-80,20 -92,60 -86,96 L80,96 C86,60 76,20 56,-10 C30,-24 -30,-24 -58,-10Z" fill="${SHOE}"/><path d="M34,-16 C60,8 74,46 70,84 L80,96 C86,60 76,20 56,-10Z" fill="${SHOE2}"/><path d="M-88,72 L82,72 L80,98 L-86,98Z" fill="${SHOE2}"/><path d="M-30,10 L-6,24 M-34,32 L-10,46" stroke="${SHOE2}" stroke-width="9" stroke-linecap="round"/></g></g>
-        <g class="mus"><path d="M-74,-60 C-76,-120 76,-120 74,-60 C76,90 68,280 56,436 L-56,436 C-68,280 -76,90 -74,-60Z" fill="${PANT}"/><path d="M34,-80 C44,110 42,290 30,436 L56,436 C68,280 76,90 74,-60Z" fill="${PANT2}"/></g></g>`;
+    g.innerHTML = `<path class="pant" fill="${PANT}"/><path class="somb" fill="none" stroke="${PANT2}" stroke-width="30" stroke-linecap="round" opacity=".9"/>
+      <g class="zap"><path d="M-58,-10 C-80,20 -92,60 -86,96 L80,96 C86,60 76,20 56,-10 C30,-24 -30,-24 -58,-10Z" fill="${SHOE}"/><path d="M34,-16 C60,8 74,46 70,84 L80,96 C86,60 76,20 56,-10Z" fill="${SHOE2}"/><path d="M-88,72 L82,72 L80,98 L-86,98Z" fill="${SHOE2}"/><path d="M-30,10 L-6,24 M-34,32 L-10,46" stroke="${SHOE2}" stroke-width="9" stroke-linecap="round"/></g>`;
     return g;
   }
 
@@ -56,8 +84,9 @@
     const body = document.createElementNS(NS, 'g'); body.setAttribute('transform', 'translate(-850 -2430)'); root.appendChild(body);
     body.innerHTML = `<ellipse class="sombra" cx="850" cy="2426" rx="330" ry="30" fill="#000" opacity=".12"/>
       <g class="cola"><path class="c2" d="" fill="none" stroke="${FUR2}" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><path class="c1" d="" fill="none" stroke="${FUR}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <path d="M716,1380 L944,1380 C952,1440 950,1500 944,1560 C890,1586 770,1586 716,1560 C710,1500 708,1440 716,1380Z" fill="${PANT}"/>
       <g class="pierna-izq"></g><g class="pierna-der"></g>
+      <path d="M716,1380 L944,1380 C952,1440 950,1500 944,1560 C890,1586 770,1586 716,1560 C710,1500 708,1440 716,1380Z" fill="${PANT}"/>
+      <g class="sup">
       <path d="M736,780 C716,960 722,1200 744,1404 C800,1424 860,1424 916,1404 C938,1200 944,960 924,780Z" fill="${TOP}"/>
       <path d="M752,1300 C800,1280 860,1280 908,1300 C860,1292 800,1292 752,1300Z" fill="#3A6FB6" opacity=".7"/>
       <path d="M742,600 C746,660 742,720 728,786 L830,930 L932,786 C918,720 914,660 918,600Z" fill="${FUR}"/>
@@ -72,55 +101,85 @@
         <g class="gafete" transform="translate(952 1050)"><rect x="-50" y="-76" width="100" height="152" rx="14" fill="${GREY}"/><g transform="translate(0 -18)">${PIN(1.25)}</g><text x="0" y="50" font-size="21" font-weight="800" fill="#245AA8" text-anchor="middle" font-family="Inter,sans-serif">Dra. Ania</text></g>
       </g>
       <g class="esteto" style="display:none"><path d="M760,780 C700,880 700,980 760,1060 M900,780 C930,860 920,960 880,1000" fill="none" stroke="#1E1E1E" stroke-width="16" stroke-linecap="round"/><path d="M760,1060 C770,1110 800,1130 820,1150" fill="none" stroke="#1E1E1E" stroke-width="12" stroke-linecap="round"/><circle cx="830" cy="1160" r="24" fill="#9AA3AD" stroke="#1E1E1E" stroke-width="8"/></g>
-      <g class="cabeza"></g>`;
-    const head = body.querySelector('.cabeza');
+      <g class="brazos"></g>
+      <g class="cabeza"></g></g>`;
+    const head = body.querySelector('.cabeza'), sup = body.querySelector('.sup');
     const imgs = {};
     for (const o of OJOS) for (let m = 0; m < 5; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; head.appendChild(i); imgs[o + '-' + m] = i; }
     const legs = [pierna(), pierna()];
     legs.forEach((L, i) => { L.setAttribute('transform', `translate(${i ? 905 : 755} 1470) scale(${i ? -1 : 1} 1)`); body.querySelector(i ? '.pierna-der' : '.pierna-izq').appendChild(L); });
     const arms = [brazo(1), brazo(-1)];
-    body.insertBefore(arms[0], head); body.insertBefore(arms[1], head);
+    arms.forEach(a => body.querySelector('.brazos').appendChild(a));
     const cache = {}; let cur = null;
     const set = (k, v, f) => { if (cache[k] !== v) { cache[k] = v; f(v); } };
+    // ---------- resortes: inercia y asentamiento suave ----------
+    const RS = {}; let dt = null, tPrev = null;
+    function res(nombre, meta, f, z) {
+      const s = RS[nombre]; if (!s || dt == null) { RS[nombre] = { x: meta, v: 0 }; return meta; }
+      const w = 2 * Math.PI * f, n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+      for (let i = 0; i < n; i++) { const a = w * w * (meta - s.x) - 2 * z * w * s.v; s.v += a * h; s.x += s.v * h; }
+      return s.x;
+    }
     function ponBrazo(i, spec, wig = 0) {
-      const [s, e, m, h] = typeof spec === 'string' ? BRAZOS[spec] : spec, a = arms[i];
-      a.setAttribute('transform', `translate(${i ? 1036 : 624} 862) scale(${i ? -1 : 1} 1)`);
-      a.querySelector('.sup').setAttribute('transform', `rotate(${(s + wig).toFixed(2)})`);
-      a.querySelector('.ant').setAttribute('transform', `translate(0 320) rotate(${e.toFixed(2)})`);
-      const mano = a.querySelector('.mano'); mano.setAttribute('transform', `translate(0 290) rotate(${(h - s - wig - e).toFixed(2)}) scale(1.28)`);
+      let [s, e, m, h] = typeof spec === 'string' ? BRAZOS[spec] : spec, a = arms[i];
+      s = res('s' + i, s + wig * .3, 3.2, .55); e = res('e' + i, e + wig, 3.6, .5); h = res('h' + i, h + wig * .6, 4, .55);
+      const respira = cache.resp || 0;
+      a.setAttribute('transform', `translate(${i ? 1036 : 624} ${(862 - respira * 6).toFixed(1)}) scale(${i ? -1 : 1} 1)`);
+      const d1 = dir(s), d2 = dir(s + e), S = [0, 0], E = [d1[0] * 320, d1[1] * 320], W = [E[0] + d2[0] * 290, E[1] + d2[1] * 290];
+      const C = extremidad(S, E, W, 320, 290);
+      a.querySelector('.manga').setAttribute('d', contorno(C, ANCHO_BRAZO));
+      a.querySelector('.forro').setAttribute('d', linea(C, .05, .86, u => ANCHO_BRAZO(u) * .5));
+      const cu = C.find(c => c.u >= .9) || C[C.length - 1], wc = ANCHO_BRAZO(cu.u);
+      a.querySelector('.puno').setAttribute('d', `M${f1(cu.p[0] - cu.n[0] * wc)},${f1(cu.p[1] - cu.n[1] * wc)} L${f1(cu.p[0] + cu.n[0] * wc)},${f1(cu.p[1] + cu.n[1] * wc)}`);
+      const mano = a.querySelector('.mano'); mano.setAttribute('transform', `translate(${f1(W[0])} ${f1(W[1])}) rotate(${h.toFixed(2)}) scale(1.28)`);
       set('m' + i, m, v => mano.querySelectorAll('[data-m]').forEach(n => n.style.display = n.dataset.m === v ? '' : 'none'));
     }
     function ponPierna(i, spec) {
-      const [h, k, m] = typeof spec === 'string' ? PIERNAS[spec] : spec, L = legs[i];
-      L.querySelector('.cad').setAttribute('transform', `rotate(${h.toFixed(2)})`);
-      L.querySelector('.mus').setAttribute('transform', `scale(1 ${(m ?? 1).toFixed(3)})`);
-      L.querySelector('.pan').setAttribute('transform', `translate(0 ${(430 * (m ?? 1)).toFixed(1)}) rotate(${k.toFixed(2)})`);
+      let [hh, k, m] = typeof spec === 'string' ? PIERNAS[spec] : spec, L = legs[i];
+      hh = res('ph' + i, hh, 4.5, .7); k = res('pk' + i, k, 4.5, .7); m = res('pm' + i, m ?? 1, 4.5, .7);
+      const d1 = dir(hh), d2 = dir(hh + k), H = [0, 0], K = [d1[0] * 430 * m, d1[1] * 430 * m], A = [K[0] + d2[0] * 430, K[1] + d2[1] * 430];
+      const C = extremidad(H, K, A, 430 * m, 430);
+      L.querySelector('.pant').setAttribute('d', contorno(C, ANCHO_PIERNA));
+      L.querySelector('.somb').setAttribute('d', linea(C, .08, .97, u => ANCHO_PIERNA(u) * .62));
+      L.querySelector('.zap').setAttribute('transform', `translate(${f1(A[0])} ${f1(A[1])}) rotate(${((hh + k) * .35).toFixed(2)})`);
     }
-    function cola(t = 0, amp = 1) {
+    function cola(t = 0, amp = 1, lag = 0) {
       const base = [30, 8, -20, -48, -72, -88, -92, -80, -40, 18, 76], L = 64;
       let x = 990, y = 1420; const P = [[x, y]];
-      base.forEach((b, i) => { const a = (b + amp * 9 * Math.sin(t * 2.2 - i * .45) * (i / base.length)) * Math.PI / 180; x += Math.cos(a) * L * (i > 8 ? .7 : 1); y += Math.sin(a) * L * (i > 8 ? .7 : 1); P.push([x, y]); });
+      base.forEach((b, i) => { const a = (b + amp * 9 * Math.sin(t * 2.2 - i * .45) * (i / base.length) - lag * (i / base.length)) * Math.PI / 180; x += Math.cos(a) * L * (i > 8 ? .7 : 1); y += Math.sin(a) * L * (i > 8 ? .7 : 1); P.push([x, y]); });
       let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
       for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; }
       body.querySelector('.cola .c1').setAttribute('d', d); body.querySelector('.cola .c2').setAttribute('d', d);
     }
+    let est = { sway: 0, cad: 0, t: 0, amp: 1 }, xPrev = null, sPrev = 1;
     const r = {
       g: root,
       // p: { ojos: abiertos|medio|cerrados|guino, boca: 0..4, tilt, izq, der (postura o [hombro, codo, mano, ángulo]), wigI, wigD,
-      //      pIzq, pDer (postura o [cadera, rodilla, escala del muslo]), t (para la cola), cola (amplitud), estetoscopio, gafete, sombra }
+      //      pIzq, pDer (postura o [cadera, rodilla, escala del muslo]), t (segundos: activa respiración, inercia y cola),
+      //      cola (amplitud), cadera (desplazamiento lateral de la cadera), giro (balanceo del torso), estetoscopio, gafete, sombra }
       pose(p = {}) {
+        const t = p.t; dt = (t != null && tPrev != null && t > tPrev && t - tPrev < .2) ? t - tPrev : null; if (t != null) tPrev = t;
         const k = (p.ojos || 'abiertos') + '-' + (p.boca ?? 0);
         if (cur !== k) { if (cur) imgs[cur].style.visibility = 'hidden'; imgs[k].style.visibility = 'visible'; cur = k; }
-        head.setAttribute('transform', `rotate(${(p.tilt || 0).toFixed(2)} 850 680)`);
+        const tt = t || 0;
+        cache.resp = t != null ? (Math.sin(tt * 2.1) + 1) / 2 : 0;
+        const idle = t != null ? 1.1 * Math.sin(tt * .9) + .5 * Math.sin(tt * 1.7 + 1) : 0;
+        est.sway = (p.giro || 0) + idle * (p.quieta === false ? 0 : 1); est.cad = p.cadera || 0; est.t = tt; est.amp = p.cola ?? 1;
+        const tilt = res('tilt', (p.tilt || 0) - est.sway * .6, 2.2, .42);
+        head.setAttribute('transform', `rotate(${tilt.toFixed(2)} 850 680)`);
         ponBrazo(0, p.izq || 'abajo', p.wigI || 0); ponBrazo(1, p.der || 'abajo', p.wigD || 0);
         ponPierna(0, p.pIzq || 'de_pie'); ponPierna(1, p.pDer || 'de_pie');
-        cola(p.t || 0, p.cola ?? 1);
         set('est', !!p.estetoscopio, v => body.querySelector('.esteto').style.display = v ? '' : 'none');
         set('gaf', p.gafete !== false, v => body.querySelector('.gafete').style.display = v ? '' : 'none');
         set('som', p.sombra !== false, v => body.querySelector('.sombra').style.display = v ? '' : 'none');
         return r;
       },
       place(x, y, s = 1, o = 1, rot = 0) {
+        const vx = dt && xPrev != null ? (x - xPrev) / (s * dt) : 0; xPrev = x; sPrev = s;
+        const lean = res('lean', Math.max(-5, Math.min(5, vx * .0022)), 1.5, .6);
+        const ang = est.sway + lean, br = 1 + .007 * (cache.resp || 0);
+        sup.setAttribute('transform', `translate(${est.cad.toFixed(1)} 0) rotate(${ang.toFixed(2)} 830 1480) translate(830 1480) scale(1 ${br.toFixed(4)}) translate(-830 -1480)`);
+        cola(est.t, est.amp, res('colalag', lean * 6, 1.2, .35));
         root.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(4)})`);
         root.setAttribute('opacity', Math.max(0, Math.min(1, o)).toFixed(3)); root.style.display = o <= .001 ? 'none' : '';
         return r;
@@ -131,13 +190,13 @@
     r.pose();
     return r;
   };
-  // Ciclo de caminata de frente: fase en ciclos (1 = dos pasos). Devuelve piernas, brazos, rebote (en unidades de diseño) e inclinación.
+  // Ciclo de caminata de frente con vaivén de cadera y hombros. fase en ciclos (1 = dos pasos).
   window.Ania.caminar = (fase, braceo = 1) => {
-    const a = fase * Math.PI * 2, s = Math.sin(a), l = Math.max(0, s), rr = Math.max(0, -s);
+    const a = fase * Math.PI * 2, s = Math.sin(a), l = Math.max(0, s), rr = Math.max(0, -s), c = Math.cos(a);
     return {
-      pIzq: [3 + 4 * l, -34 * l, 1 - .14 * l], pDer: [3 + 4 * rr, -34 * rr, 1 - .14 * rr],
-      izq: [10 + 14 * braceo * s, -10 - 12 * braceo * Math.max(0, s), 'relajada', 8], der: [10 - 14 * braceo * s, -10 - 12 * braceo * Math.max(0, -s), 'relajada', 8],
-      bob: -Math.abs(Math.cos(a)) * 26, tilt: 2.5 * s
+      pIzq: [3 + 5 * l, -40 * l, 1 - .17 * l], pDer: [3 + 5 * rr, -40 * rr, 1 - .17 * rr],
+      izq: [12 + 16 * braceo * s, -14 - 16 * braceo * Math.max(0, s), 'relajada', 6 + 10 * s], der: [12 - 16 * braceo * s, -14 - 16 * braceo * Math.max(0, -s), 'relajada', 6 - 10 * s],
+      bob: -Math.abs(c) * 30 + 8, tilt: 3 * s, cadera: 14 * s, giro: -2.2 * s, quieta: false
     };
   };
   window.Ania.BRAZOS = BRAZOS;
