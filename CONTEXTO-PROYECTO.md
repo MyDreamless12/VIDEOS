@@ -126,7 +126,7 @@ marca/
   personajes/
     rodrigo.js                ← don Rodrigo Durán
     rodrigo-ficha.html/.png
-referencias/analisis/         ← análisis cuadro por cuadro de los 4 videos de referencia
+referencias/analisis/         ← análisis de los videos de referencia (00–04: primera tanda; 05: segunda tanda de animación)
 guia-visual/index.html        ← guía visual de las técnicas de las referencias (abrir en el navegador)
 bronkitose/                   ← anuncio 1: jarabe Bronkitose
 consulta-24h/                 ← anuncio 2: consulta médica 24 horas
@@ -477,6 +477,23 @@ Lo que se tomó de los videos de referencia (análisis completo en `referencias/
 | D | Spot de Ania «Revisión gratis» | 16:9, 14 s | marca: aspecto de Ania y logo |
 
 Los videos no están en el repositorio; los tiene el cliente.
+
+**Segunda tanda de referencias de animación** (2 de diciembre de 2026; análisis completo en `referencias/analisis/05-referencias-animacion-2.md`):
+
+| Clave | Video | Formato | Uso |
+|---|---|---|---|
+| R5 | «¿Por qué el gancho del metro está suelto?» | 9:16, 31 s | animación de fondo: un objeto que viaja entre escenas |
+| R6 | «El AirTag es un detective en tu bolsillo» | 9:16, 57 s | animación de fondo: metáforas y datos grandes |
+| R7 | «La viróloga que se curó con un virus» | 9:16, 63 s | animación de fondo: células, línea de tiempo y antes/después |
+| R8 | «¿Por qué el fentanilo sienta tan bien?» | 9:16, 54 s | animación de fondo: emociones y órganos con cara, llave y cerradura |
+
+De estas referencias se toma la técnica para ilustrar el tema **detrás de Ania**, que sigue siendo la protagonista que explica:
+
+- **Fórmula:** gancho con pregunta o afirmación imposible, giro, de 3 a 6 pasos con una metáfora cada uno, dato grande con su fuente, remate y cierre.
+- **Ritmo:** cambia algo cada 1 o 2 s y la escena cada 3 a 8 s; voz de ~200 ppm.
+- **Transiciones sin cortes:** zoom a través de un objeto, acercamiento con desenfoque, destello de color, barrido con desenfoque de movimiento, y el objeto que viaja a la siguiente escena.
+- **Recursos visuales:** órganos, células y emociones con cara; llave y cerradura; ondas de señal; etiquetas tipo píldora; contadores; líneas de tiempo; calendario; antes y después a escala.
+- **Subtítulos de esas referencias:** palabra actual en blanco, anteriores en gris y palabra clave con recuadro de selección. Hoy el motor usa el amarillo; se puede cambiar si el cliente lo prefiere.
 
 **Principios que usamos:**
 
