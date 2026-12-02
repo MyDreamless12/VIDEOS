@@ -91,6 +91,9 @@ Estas son instrucciones explícitas del cliente durante la conversación:
     - Después autorizó instalar lo necesario («lo puedes instalar»).
     - Los 4 videos de referencia **no** están en el repositorio por esa razón.
 12. **No empezar la producción hasta tener la voz lista** (indicación del primer anuncio).
+13. **Bocas de Ania:** se usan las de sus videos originales, con colmillos y la lengua que se mueve (2 de diciembre de 2026). Detalle: `marca/annia/sprites/bocas/LEEME.md`.
+14. **Ania con lentes:** cuando se pida, seguir el modelo de `marca/annia/referencias/lentes/`: lentes rectangulares grandes, en el rojo de la marca.
+15. **Animación de fondo:** para las escenas explicativas detrás de Ania, tomar como referencia los videos de animación que envió el cliente (sección 8). Ania sigue siendo la protagonista que explica todo.
 
 ---
 
@@ -112,6 +115,8 @@ marca/
     poses-annia-Abril.ai      ← archivo original del diseñador
     poses-sin-fondo/          ← las 6 poses originales en PNG y SVG
     sprites/                  ← poses 1, 3 y 6 con ojos y bocas (y la cabeza que usa ania.js)
+    sprites/bocas/            ← 11 bocas sacadas de los videos originales de Ania (colmillos y lengua) y su ritmo
+    referencias/lentes/       ← modelo de Ania con lentes rojos
     ania.js · ania.md         ← Ania articulada y su guía de uso
     ania-ficha.html/.png      ← ficha de posturas
     hoja-de-modelo.html/.png  ← hoja de modelo: poses originales, versión articulada, expresiones, paleta y reglas
@@ -315,7 +320,7 @@ PYTHON=.venv/bin/python herramientas/preparar_locucion.sh <anuncio>
   - `build()` dibuja las escenas una vez.
   - `frame(t)` coloca todo en el segundo `t` y devuelve `{ shake, logo, legal, subs }`.
 - **Sincroniza todo con la voz:** `T('escena', 'palabra')` da el segundo en que se dice una palabra; para la segunda aparición, `T('escena', 'palabra', 2)`.
-- **Ania habla sola** si le pasas `ojos: eyesAt(t), boca: mouthAt(t), t` en cada cuadro.
+- **Ania habla sola** si le pasas `ojos: eyesAt(t), boca: bocaAt(t), t` en cada cuadro: cambia de boca unas 10 veces por segundo, con colmillos y lengua, como en sus videos originales. (`mouthAt(t)` da 0–4 y es para las poses fijas antiguas.)
 - **Diseña las dos versiones a la vez:** `F(valor16x9, valor9x16)` elige el valor según el formato.
 - Detalle de todas las funciones: sección 7.
 
@@ -405,7 +410,7 @@ a.pose({ t, ojos: eyesAt(t), boca: mouthAt(t), izq: 'saludo', der: 'bolsa' }).pl
 - **Caminar:** `Ania.caminar(fase)` da piernas, brazos, rebote y vaivén para un paso.
 - **Expresión:**
   - `ojos`: `abiertos`, `medio`, `cerrados`, `guino`.
-  - `boca`: 0 a 4.
+  - `boca`: una de las 11 bocas sacadas de los videos originales de Ania, con colmillos y lengua (`Ania.BOCAS`). Con el motor, `bocaAt(t)` la hace hablar con el ritmo de sus videos (detalle en `marca/annia/sprites/bocas/LEEME.md`). Un número 0–4 sigue funcionando.
   - `tilt`: ladeo de la cabeza.
   - `enfasis` (0–1): asiente para remarcar una palabra.
   - `orejas`: grados, o `[izq, der]`.
@@ -594,6 +599,11 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 14. **Proporciones del cuerpo:** pidió piernas más anchas arriba y cintura marcada, como en los dibujos originales, con diseño de serie animada. **Entregado:** el cuerpo nuevo y la prueba v2.
 15. **Chilena v2:** pidió el video de la chilena con esta versión de Ania y la voz de DULA. **Entregado:** `domicilio/pruebas/*-v2.mp4`.
 16. **Este archivo** (2 dic): para que el equipo genere videos con los recursos.
+17. **Kit de la mascota** (2 dic): un ZIP con los diseños de Ania para usarlos en un chat de Claude (`marca/annia/kit-doctora-ania.zip`).
+18. **Bocas y lentes** (2 dic):
+    - Envió 4 videos originales de Ania y pidió extraer el movimiento de la boca, los colmillos y la lengua para los videos futuros. **Entregado:** 11 bocas y su ritmo (`marca/annia/sprites/bocas/`).
+    - También pidió guardar el modelo con lentes como referencia. **Entregado:** `marca/annia/referencias/lentes/`.
+19. **Más referencias de animación** (2 dic): envió 4 videos explicativos (metros, AirTag, virus que cura, placer) como referencia para las animaciones de fondo; Ania sigue siendo la protagonista que explica.
 
 ---
 

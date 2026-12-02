@@ -67,6 +67,50 @@
   const FOOT1 = [590, 1420], COUNTER1 = 749;   // pose 1: base del mostrador y su superficie (px del sprite)
   const BLINKS = []; { let b = 2.4, k = 0; while (b < 300) { BLINKS.push(b); b += 3.1 + (k++ * .7) % 1.3; } }
   function eyesAt(t) { for (const b of BLINKS) { const k = Math.round((t - b) * FPS); if (k === 0 || k === 3) return 'medio'; if (k === 1 || k === 2) return 'cerrados'; } return 'abiertos'; }
+  // ---------- bocas con el ritmo de los videos originales de Ania ----------
+  // Mientras habla, la boca cambia de forma cada 2–4 cuadros (≈10 veces por segundo), con las probabilidades de transición
+  // medidas en los videos originales (marca/annia/sprites/bocas/movimiento-original.json), con preferencia por la forma
+  // que corresponde a la letra que se dice (l/t/n/d/r → lengua, o/u → o, m/b/p → cerrada, e/i → dientes, s/f → dientes chica)
+  // y por la energía de la voz. En las pausas, boca cerrada.
+  const FORMAS = ['cerrada', 'dientes', 'dientes-chica', 'o', 'lengua', 'abierta', 'muy-abierta'];
+  const TRANS = [[0, .18, .11, .11, .21, .18, .21], [.05, 0, 0, .12, .26, .35, .19], [.12, .12, 0, 0, .24, .29, .24], [.07, .07, 0, 0, .24, .49, .12],
+    [.09, .16, .02, .05, 0, .52, .16], [.13, .19, .04, .09, .34, 0, .21], [.06, .27, .06, .14, .23, .23, 0]];
+  const PISTA_LETRA = c => 'lntdr'.includes(c) ? { lengua: 3.5 } : c === 'o' ? { o: 2, 'muy-abierta': 1.8 } : c === 'u' ? { o: 3.5 } : 'mbp'.includes(c) ? { cerrada: 5 } :
+    'eiy'.includes(c) ? { dientes: 2.2 } : 'szxfvc'.includes(c) ? { 'dientes-chica': 3, dientes: 1.5 } : c === 'a' || /[0-9]/.test(c) ? { abierta: 1.6, 'muy-abierta': 1.5 } : { abierta: 1.2 };
+  let BOCAS_T = null;
+  function construirBocas() {
+    const N = Math.ceil((D.duracion || 0) * FPS) + 2, out = new Array(N).fill('cerrada');
+    const letra = new Array(N).fill(null), habla = new Array(N).fill(false);
+    const P = D.palabras || [];
+    P.forEach((p, i) => {
+      const L = norm(p.w) || 'a', pes = [...L].map(c => 'aeiou'.includes(c) || /[0-9]/.test(c) ? 2 : 1), tot = pes.reduce((a, b) => a + b, 0);
+      let t = p.t0; [...L].forEach((c, k) => { const d = (p.t1 - p.t0) * pes[k] / tot; for (let f = Math.round(t * FPS); f < Math.round((t + d) * FPS) && f < N; f++) { letra[f] = c; habla[f] = true; } t += d; });
+      const sig = P[i + 1]; if (sig && sig.t0 - p.t1 < .16) for (let f = Math.round(p.t1 * FPS); f < Math.round(sig.t0 * FPS) && f < N; f++) habla[f] = true;
+    });
+    let s = 9173; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    let f = 0, cur = 0, lengua = 0;
+    while (f < N) {
+      if (!habla[f]) { out[f++] = 'cerrada'; cur = 0; continue; }
+      const e = D.boca ? (D.boca[Math.min(D.boca.length - 1, f)] || 0) : .5, pista = PISTA_LETRA(letra[f] || 'a');
+      const w = FORMAS.map((nom, j) => {
+        let v = TRANS[cur][j] + .01; if (j === cur) v = 0;
+        v *= pista[nom] || 1;
+        if (e < .2) v *= { 'muy-abierta': .2, abierta: .6, lengua: 1.5, 'dientes-chica': 2, cerrada: 1.5 }[nom] || 1;
+        if (e > .65) v *= { 'muy-abierta': 1.8, abierta: 1.3 }[nom] || 1;
+        return v;
+      });
+      let r = rnd() * w.reduce((a, b) => a + b, 0), j = 0; while (j < w.length - 1 && (r -= w[j]) > 0) j++;
+      let nom = FORMAS[j];
+      if (nom === 'lengua') nom = 'lengua-' + (1 + (lengua = (lengua + 1 + (rnd() < .3 ? 1 : 0)) % 3));
+      else if (nom === 'abierta' && e > .55) nom = 'abierta-2';
+      else if (nom === 'dientes' && e > .6) nom = 'dientes-2';
+      const hold = nom === 'cerrada' ? 2 : (r = rnd()) < .7 ? 2 : r < .92 ? 3 : 4;
+      for (let k = 0; k < hold && f < N && habla[f]; k++) out[f++] = nom;
+      cur = j;
+    }
+    return out;
+  }
+  function bocaAt(t) { if (!BOCAS_T) BOCAS_T = construirBocas(); return BOCAS_T[Math.min(BOCAS_T.length - 1, Math.max(0, Math.round(t * FPS)))]; }
   function mouthAt(t) { const v = D.boca[Math.min(D.boca.length - 1, Math.max(0, Math.round(t * FPS)))] || 0; return v < .13 ? 0 : Math.min(4, 1 + Math.floor(v * 3.99)); }
 
   // ---------- subtítulos, fuente, leyenda y logo ----------
@@ -88,7 +132,7 @@
   const fuenteEl = $('fuente'); fuenteEl.style.fontSize = F(24, 26) + 'px';
   function fuente(text, x, y, o, anchor = 'left') { if (o <= .001) { fuenteEl.style.display = 'none'; return; } fuenteEl.style.display = 'block'; fuenteEl.textContent = text; fuenteEl.style.opacity = cl(o); fuenteEl.style.left = x + 'px'; fuenteEl.style.top = y + 'px'; fuenteEl.style.transform = anchor === 'right' ? 'translateX(-100%)' : anchor === 'center' ? 'translateX(-50%)' : ''; }
 
-  const M = { $, C, FMT, V, W, H, F, D, SP, FPS, NS, COL, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, out, norm, T, inicio, fin, setSeed, rnd, smooth, blobPts, svg, G, tr, op, txt, outl, pill, scene, show, actor, NOSE, FOOT1, COUNTER1, eyesAt, mouthAt, fuente };
+  const M = { $, C, FMT, V, W, H, F, D, SP, FPS, NS, COL, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, out, norm, T, inicio, fin, setSeed, rnd, smooth, blobPts, svg, G, tr, op, txt, outl, pill, scene, show, actor, NOSE, FOOT1, COUNTER1, eyesAt, mouthAt, bocaAt, fuente };
 
   // ---------- arranque ----------
   window.arrancar = async escenas => {

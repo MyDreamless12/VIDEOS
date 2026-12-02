@@ -38,7 +38,7 @@ window.CONFIG = {
 <script src="../../herramientas/motor.js"></script>
 <script>
 arrancar(M => {
-  const { $, V, W, H, F, COL, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, actor, NOSE, eyesAt, mouthAt } = M;
+  const { $, V, W, H, F, COL, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, actor, NOSE, eyesAt, mouthAt, bocaAt } = M;
   const { NAVY, NAVY2, RED, BLUE } = COL, YE = '#FFD43B', NV = '#1B2A4E', GREEN = '#1E9E6A', OL = '#3A3A3A';
   const LOGO = '../../marca/logos/logo-1-color-recortado.png', SPR = '../../marca/annia/sprites/';
   const DUR = 43, SC = {}, tm = {};
@@ -278,7 +278,7 @@ arrancar(M => {
       // ventana de Ania
       const pk = eBack(prog(t, .25, .45)), po = 1 - prog(t, tm.IR - .2, .2);
       pip.style.display = po > .001 ? 'block' : 'none'; pip.style.opacity = po; pip.style.transform = `scale(${pk.toFixed(3)})`;
-      { const { TC, TI } = tm, p = { t, ojos: eyesAt(t), boca: mouthAt(t), piernas: false, sombra: false };
+      { const { TC, TI } = tm, p = { t, ojos: eyesAt(t), boca: bocaAt(t), piernas: false, sombra: false };
         p.izq = brazoA(t, [[0, 'abajo'], [.15, 'explica'], [tm.recibe, 'senalar'], [3.4, 'explica'], [TC - .15, 'celebra'], [tm.y2, 'explica'], [TI - .05, 'pensar'], [tm.eso, 'explica']]);
         p.der = brazoA(t, [[0, 'abajo'], [.15, 'presenta'], [3.4, 'explica'], [TC - .15, 'celebra'], [tm.y2, 'abajo'], [TI - .05, 'pensar'], [tm.eso, 'cadera']]);
         p.wigI = t > TC && t < tm.y2 ? 9 * Math.sin(t * 15) : 0; p.wigD = t > TC && t < tm.y2 ? 9 * Math.sin(t * 15 + 1.5) : 0;
@@ -310,7 +310,7 @@ arrancar(M => {
       if (t > 19.05 && t < 19.2) shake = 7;
       const ak = pop(t, 19.8, .4) * (1 - eIn(prog(t, tm.tranq - .35, .25))); op(s.ay, ak > .01 ? 1 : 0); tr(s.ay, hc.x + F(310, 210), hc.y - F(260, 300), ak, -3);
       { const xs = F(1620, 850), ys = F(1018, 1630), sa = F(.37, .42), w0 = tm.tranq - .15, w1 = tm.tranq + .45, X0 = W + 220;
-        const xA = t < w1 ? lerp(X0, xs, eOut(prog(t, w0, w1 - w0))) : xs, pA = { t, ojos: eyesAt(t), boca: mouthAt(t) };
+        const xA = t < w1 ? lerp(X0, xs, eOut(prog(t, w0, w1 - w0))) : xs, pA = { t, ojos: eyesAt(t), boca: bocaAt(t) };
         let yA = ys;
         if (t < w1) { const w = Ania.caminar((X0 - xA) / (760 * sa)); Object.assign(pA, w); yA += w.bob * sa; }
         else { pA.izq = brazoA(t, [[0, 'abajo'], [w1, 'presenta'], [tm.farm1 - .2, 'explica']]); pA.der = brazoA(t, [[0, 'abajo'], [w1, 'saludo'], [tm.farm1 - .2, 'cadera']]); pA.wigD = t < tm.farm1 - .2 ? 12 * Math.sin(t * 15) : 0; pA.tilt = -5; pA.enfasis = pulso(t, tm.tranq) + pulso(t, tm.farm1 + .1); }
@@ -323,7 +323,7 @@ arrancar(M => {
       s.far.setAttribute('transform', `translate(${(-(t * 50) % s.farW).toFixed(1)} 0)`); s.near.setAttribute('transform', `translate(${(-(t * 150) % 600).toFixed(1)} 0)`); s.dash.setAttribute('transform', `translate(${(-(t * 600) % 220).toFixed(1)} 0)`);
       const ent = eOut(prog(t, tm.S2 + .25, .6)), sal = eIn(prog(t, tm.S3 - .2, .5));
       { const sa = F(.34, .34), xM = lerp(-F(660, 520), F(760, 470), ent) + sal * (W + 500), yM = s.rd + F(64, 86) + 280 * sa + 4 * Math.sin(t * 22);
-        const pA = { t, ojos: eyesAt(t), boca: mouthAt(t), piernas: false, sombra: false, cola: 1.6, der: [41, 64, 'puno', 100] };
+        const pA = { t, ojos: eyesAt(t), boca: bocaAt(t), piernas: false, sombra: false, cola: 1.6, der: [41, 64, 'puno', 100] };
         pA.izq = brazoA(t, [[0, 'abajo'], [tm.S2 + .45, 'saludo'], [tm.serv - .25, 'explica'], [tm.sin - .15, 'pulgar'], [tm.hor + .2, 'abajo']]);
         pA.wigI = t > tm.S2 + .55 && t < tm.serv - .25 ? 12 * Math.sin(t * 15) : 0; pA.enfasis = pulso(t, tm.sin, .4) + pulso(t, tm.serv, .4) * .6;
         if (t > tm.sin + .1 && t < tm.sin + .6) pA.ojos = 'guino';
@@ -349,7 +349,7 @@ arrancar(M => {
       const bl = t > tm.llevamos + .3 && t < tm.puerta + .2; s.bell.setAttribute('opacity', bl ? (Math.sin(t * 40) > 0 ? 1 : .4) : 1);
       const dk = pop(t, tm.llevamos + .5, .35, 2.2), df = prog(t, tm.puerta + .3, .25); op(s.ding, dk > .01 && df < 1 ? 1 - df : 0); tr(s.ding, s.dx + s.dw / 2 + F(150, 120), s.dt + F(120, 80), dk, 8 + 6 * Math.sin(t * 30));
       const mk = pop(t, tm.cierre + .05, .45); op(s.medico, mk > .01 ? 1 : 0); tr(s.medico, ...F([1290, 110], [540, 400]), mk);
-      { const xA = F(590, 300), yA = s.gr + F(16, 22), sa = F(.37, .42), pA = { t, ojos: eyesAt(t), boca: mouthAt(t) };
+      { const xA = F(590, 300), yA = s.gr + F(16, 22), sa = F(.37, .42), pA = { t, ojos: eyesAt(t), boca: bocaAt(t) };
         pA.izq = brazoA(t, [[0, 'abajo'], [tm.cierre - .1, 'explica']]);
         pA.der = brazoA(t, [[0, 'bolsa'], [tm.puerta - .1, [62, -22, 'bolsa', 0]], [tm.cierre - .1, 'bolsa']]);
         if (t > tm.casa2 + .2 && t < tm.casa2 + .7) pA.ojos = 'guino';
@@ -366,7 +366,7 @@ arrancar(M => {
       const bk = pop(t, tm.FIN + .5, .5) * (1 + .03 * Math.sin(Math.PI * prog(t, tm.estamos, .5))); op(s.badge, bk > .01 ? 1 : 0); tr(s.badge, ...F([960, 510], [540, 660]), bk, -2);
       { const xA = F(1650, 840), gy = F(1062, 1720), sa = F(.34, .34), mk = eOut(prog(t, tm.FIN + .15, .5));
         s.moto.place(xA - F(150, 140) * sa / .34, gy + 280 * sa, sa, 0, t, mk);
-        const pA = { t, ojos: eyesAt(t), boca: mouthAt(t), der: 'bolsa' };
+        const pA = { t, ojos: eyesAt(t), boca: bocaAt(t), der: 'bolsa' };
         pA.izq = brazoA(t, [[0, 'abajo'], [tm.estamos - .2, 'saludo']]); pA.wigI = t > tm.estamos ? 12 * Math.sin(t * 15) : 0;
         if (t > tm.estamos + .9 && t < tm.estamos + 1.4) pA.ojos = 'guino';
         pA.enfasis = pulso(t, tm.estamos, .4);

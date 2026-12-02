@@ -84,6 +84,11 @@
   // Base de cada oreja que se queda fija debajo de la oreja que se mueve (la oreja parece doblarse desde su base).
   const BASES = 'M520,277 L717,195 L790,160 L790,122 L717,157 L520,239Z M830,150 L892,175 L1130,280 L1130,242 L892,137 L830,112Z';
   let CONTADOR = 0;
+  // Bocas originales (sprites/bocas/), su caja en la cabeza y cuánto abren (para el asentimiento al hablar).
+  const BOCAS = ['cerrada', 'dientes', 'dientes-2', 'dientes-chica', 'o', 'lengua-1', 'lengua-2', 'lengua-3', 'abierta', 'abierta-2', 'muy-abierta'];
+  const BOCA_CAJA = [600, 440, 960, 660];
+  const APERTURA = { cerrada: 0, 'dientes-chica': 1, dientes: 1.5, 'dientes-2': 2, o: 2, 'lengua-1': 1.5, 'lengua-2': 1.5, 'lengua-3': 1.5, abierta: 2.5, 'abierta-2': 3, 'muy-abierta': 4 };
+  const BOCA_NUM = ['cerrada', 'lengua-1', 'abierta', 'abierta-2', 'muy-abierta'];
   // Tics de las orejas: momentos fijos, distintos para cada oreja (se ven naturales, no periódicos).
   const TICS = [[], []]; { for (let i = 0; i < 2; i++) { let t = i ? 2.6 : 1.4, k = 0; while (t < 400) { TICS[i].push(t); t += 2.4 + ((k++ * (i ? 1.37 : .83)) % 2.9); } } }
   const tic = (i, t) => { for (const a of TICS[i]) { if (t >= a && t < a + .09) return 1; if (a > t) break; } return 0; };
@@ -124,7 +129,11 @@
       <g class="oi"><image href="${H0}" width="1720" height="682" clip-path="url(#aoi${id})"/></g><g class="od"><image href="${H0}" width="1720" height="682" clip-path="url(#aod${id})"/></g>
       <g class="cara" clip-path="url(#acara${id})"></g>`;
     const cara = head.querySelector('.cara'), orejas = [head.querySelector('.oi'), head.querySelector('.od')];
-    for (const o of OJOS) for (let m = 0; m < 5; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
+    for (const o of OJOS) for (let m = 0; m < 1; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
+    // Bocas sacadas de los videos originales de Ania (colmillos y lengua): se ponen sobre la cara con la boca cerrada original.
+    const bocas = {};
+    for (const b of BOCAS) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}bocas/${b}.png`); i.setAttribute('x', BOCA_CAJA[0]); i.setAttribute('y', BOCA_CAJA[1]); i.setAttribute('width', BOCA_CAJA[2] - BOCA_CAJA[0]); i.setAttribute('height', BOCA_CAJA[3] - BOCA_CAJA[1]); i.style.visibility = 'hidden'; cara.appendChild(i); bocas[b] = i; }
+    let bocaCur = null;
     const legs = [pierna(), pierna()];
     legs.forEach((L, i) => { L.setAttribute('transform', `translate(${i ? 912 : 748} 1470) scale(${i ? -1 : 1} 1)`); body.querySelector(i ? '.pierna-der' : '.pierna-izq').appendChild(L); });
     const arms = [brazo(1), brazo(-1)];
@@ -189,21 +198,25 @@
     let est = { sway: 0, cad: 0, t: 0, amp: 1 }, xPrev = null, yPrev = null, sPrev = 1;
     const r = {
       g: root,
-      // p: { ojos: abiertos|medio|cerrados|guino, boca: 0..4, tilt, izq, der (postura o [hombro, codo, mano, ángulo]), wigI, wigD,
+      // p: { ojos: abiertos|medio|cerrados|guino, boca: nombre de boca (Ania.BOCAS; con el motor, bocaAt(t)) o 0..4, tilt, izq, der (postura o [hombro, codo, mano, ángulo]), wigI, wigD,
       //      pIzq, pDer (postura o [cadera, rodilla, escala del muslo]), t (segundos: activa respiración, inercia y cola),
       //      cola (amplitud), cadera (desplazamiento lateral de la cadera), giro (balanceo del torso), estetoscopio, gafete, sombra,
       //      enfasis (0..1: asiente con la cabeza al remarcar una palabra), orejas (grados hacia afuera, o [izq, der]; negativo = hacia adentro),
       //      estira (1 = normal; >1 se estira, <1 se aplasta, p. ej. al agacharse antes de brincar), piernas (false = ocultarlas, p. ej. sentada en la motoneta) }
       pose(p = {}) {
         const t = p.t; dt = (t != null && tPrev != null && t > tPrev && t - tPrev < .2) ? t - tPrev : null; if (t != null) tPrev = t;
-        const k = (p.ojos || 'abiertos') + '-' + (p.boca ?? 0);
+        // boca: nombre de una boca original (BOCAS) o número 0..4 (compatibilidad: 0 cerrada … 4 muy abierta)
+        const bo = typeof p.boca === 'string' ? (BOCAS.includes(p.boca) ? p.boca : 'cerrada') : (BOCA_NUM[Math.round(p.boca ?? 0)] || 'cerrada');
+        const k = (p.ojos || 'abiertos') + '-0';
         if (cur !== k) { if (cur) imgs[cur].style.visibility = 'hidden'; imgs[k].style.visibility = 'visible'; cur = k; }
+        const kb = bo === 'cerrada' ? null : bo;
+        if (bocaCur !== kb) { if (bocaCur) bocas[bocaCur].style.visibility = 'hidden'; if (kb) bocas[kb].style.visibility = 'visible'; bocaCur = kb; }
         const tt = t || 0;
         cache.resp = t != null ? (Math.sin(tt * 2.1) + 1) / 2 : 0;
         const idle = t != null ? 1.1 * Math.sin(tt * .9) + .5 * Math.sin(tt * 1.7 + 1) : 0;
         est.sway = (p.giro || 0) + idle * (p.quieta === false ? 0 : 1); est.cad = p.cadera || 0; est.t = tt; est.amp = p.cola ?? 1;
         est.tilt = res('tilt', (p.tilt || 0) - est.sway * .6, 2.2, .42);
-        est.nod = res('nod', (p.boca ?? 0) * 1.6 + (p.enfasis || 0) * 16, 5, .55);
+        est.nod = res('nod', (APERTURA[bo] || 0) * 1.6 + (p.enfasis || 0) * 16, 5, .55);
         est.orejas = p.orejas || 0; est.estira = p.estira || 1;
         ponBrazo(0, p.izq || 'abajo', p.wigI || 0); ponBrazo(1, p.der || 'abajo', p.wigD || 0);
         ponPierna(0, p.pIzq || 'de_pie'); ponPierna(1, p.pDer || 'de_pie');
@@ -257,5 +270,6 @@
   window.Ania.BRAZOS = BRAZOS;
   window.Ania.PIERNAS = PIERNAS;
   // Rutas de las 20 imágenes de la cabeza, para precargarlas antes de renderizar.
-  window.Ania.imagenes = (spr = '../../marca/annia/sprites/') => OJOS.flatMap(o => [0, 1, 2, 3, 4].map(m => `${spr}pose3-cabeza-${o}-${m}.png`));
+  window.Ania.imagenes = (spr = '../../marca/annia/sprites/') => [...OJOS.map(o => `${spr}pose3-cabeza-${o}-0.png`), ...BOCAS.map(b => `${spr}bocas/${b}.png`)];
+  window.Ania.BOCAS = BOCAS;
 })();

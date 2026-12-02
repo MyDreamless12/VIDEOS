@@ -1,0 +1,142 @@
+{
+ "caja": [
+  600,
+  440,
+  960,
+  660
+ ],
+ "bocas": {
+  "cerrada": {
+   "video": 3,
+   "segundo": 10.133,
+   "cuadro": 304,
+   "escala": 0.975,
+   "giro": 2.0,
+   "ajuste": [
+    1,
+    2
+   ],
+   "ncc_nariz": 0.956
+  },
+  "dientes": {
+   "video": 1,
+   "segundo": 8.9,
+   "cuadro": 267,
+   "escala": 0.851,
+   "giro": -0.5,
+   "ajuste": [
+    0,
+    1
+   ],
+   "ncc_nariz": 0.915
+  },
+  "dientes-2": {
+   "video": 1,
+   "segundo": 8.933,
+   "cuadro": 268,
+   "escala": 0.851,
+   "giro": -0.5,
+   "ajuste": [
+    0,
+    0
+   ],
+   "ncc_nariz": 0.914
+  },
+  "dientes-chica": {
+   "video": 1,
+   "segundo": 14.733,
+   "cuadro": 442,
+   "escala": 1.043,
+   "giro": 2.0,
+   "ajuste": [
+    0,
+    1
+   ],
+   "ncc_nariz": 0.935
+  },
+  "o": {
+   "video": 3,
+   "segundo": 9.133,
+   "cuadro": 274,
+   "escala": 0.975,
+   "giro": 0,
+   "ajuste": [
+    0,
+    2
+   ],
+   "ncc_nariz": 0.952
+  },
+  "lengua-1": {
+   "video": 4,
+   "segundo": 14.367,
+   "cuadro": 431,
+   "escala": 0.911,
+   "giro": -0.5,
+   "ajuste": [
+    1,
+    2
+   ],
+   "ncc_nariz": 0.912
+  },
+  "lengua-2": {
+   "video": 1,
+   "segundo": 14.567,
+   "cuadro": 437,
+   "escala": 0.975,
+   "giro": 2.0,
+   "ajuste": [
+    -1,
+    2
+   ],
+   "ncc_nariz": 0.974
+  },
+  "lengua-3": {
+   "video": 1,
+   "segundo": 11.6,
+   "cuadro": 348,
+   "escala": 0.911,
+   "giro": -0.5,
+   "ajuste": [
+    1,
+    2
+   ],
+   "ncc_nariz": 0.869
+  },
+  "abierta": {
+   "video": 1,
+   "segundo": 8.233,
+   "cuadro": 247,
+   "escala": 0.851,
+   "giro": -0.5,
+   "ajuste": [
+    0,
+    1
+   ],
+   "ncc_nariz": 0.914
+  },
+  "abierta-2": {
+   "video": 4,
+   "segundo": 2.6,
+   "cuadro": 78,
+   "escala": 0.911,
+   "giro": -0.5,
+   "ajuste": [
+    0,
+    2
+   ],
+   "ncc_nariz": 0.972
+  },
+  "muy-abierta": {
+   "video": 3,
+   "segundo": 12.267,
+   "cuadro": 368,
+   "escala": 0.975,
+   "giro": -0.5,
+   "ajuste": [
+    1,
+    2
+   ],
+   "ncc_nariz": 0.952
+  }
+ }
+}

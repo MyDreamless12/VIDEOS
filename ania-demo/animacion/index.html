@@ -32,7 +32,7 @@ window.CONFIG = { sprites: '../../marca/annia/sprites/', precargar: ['../../marc
 <script src="../../herramientas/motor.js"></script>
 <script>
 arrancar(M => {
-  const { V, W, H, F, COL, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, eyesAt, mouthAt } = M;
+  const { V, W, H, F, COL, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, eyesAt, mouthAt, bocaAt } = M;
   const { NAVY, NAVY2, RED, BLUE } = COL, YE = '#FFD43B', NV = '#1B2A4E', OL = '#3A3A3A';
   const DUR = 14, tm = {}; let S;
   const BR = Ania.BRAZOS, spec = p => typeof p === 'string' ? BR[p] : p;
@@ -67,7 +67,7 @@ arrancar(M => {
   function caminando(t) { return t < T1 || (t > tm.cam + .1 && t < tm.sal - .15); }
   function frame(t) {
     show(S, 1); const A = S.ania, sc = S.sc;
-    let x = posX(t), bob = 0, p = { t, ojos: eyesAt(t), boca: mouthAt(t) };
+    let x = posX(t), bob = 0, p = { t, ojos: eyesAt(t), boca: bocaAt(t) };
     if (caminando(t)) {
       const ph = t < T1 ? t * 1.5 : (t - tm.cam) * .95, w = Ania.caminar(ph);
       Object.assign(p, w); bob = w.bob * sc;

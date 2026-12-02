@@ -23,20 +23,23 @@ P.forEach(([f, n, w, h], i) => { const cx = 310 + i * 505, H = 470, k = Math.min
 
 // 2. Versión articulada
 panel(50, 870, 3100, 860); T(90, 932, '2. Versión articulada (la que se anima: marca/annia/ania.js)', 40, 900);
-const A = [['De pie', {}], ['Saludo', { izq: 'saludo', boca: 2 }], ['Explica', { izq: 'explica', der: 'presenta', boca: 3 }], ['Señala', { izq: 'cadera', der: 'senalar', boca: 1 }],
-  ['Pulgar arriba', { der: 'pulgar', ojos: 'guino' }], ['¡Celebra!', { izq: 'celebra', der: 'celebra', ojos: 'cerrados', boca: 4 }], ['Con la bolsa', { izq: 'saludo', der: 'bolsa', estetoscopio: true }], ['Caminando', { ...Ania.caminar(.25) }]];
+const A = [['De pie', {}], ['Saludo', { izq: 'saludo', boca: 'abierta' }], ['Explica', { izq: 'explica', der: 'presenta', boca: 'lengua-1' }], ['Señala', { izq: 'cadera', der: 'senalar', boca: 'dientes' }],
+  ['Pulgar arriba', { der: 'pulgar', ojos: 'guino' }], ['¡Celebra!', { izq: 'celebra', der: 'celebra', ojos: 'cerrados', boca: 'muy-abierta' }], ['Con la bolsa', { izq: 'saludo', der: 'bolsa', estetoscopio: true }], ['Caminando', { ...Ania.caminar(.25) }]];
 A.forEach(([n, p], i) => { const x = 250 + i * 385, g = el('g'); Ania(g, { sprites: SPR }).pose(p).place(x, 1640 + (n === 'Caminando' ? Ania.caminar(.25).bob * .26 : 0), .26); T(x, 1700, n, 28, 700, '#4B5568', 'middle'); });
 
-// 3. Expresiones (cabeza original: 4 ojos × 5 bocas)
-panel(50, 1760, 1640, 760); T(90, 1822, '3. Expresiones: 4 estados de ojos × 5 aperturas de boca', 40, 900);
-const OJ = [['abiertos', 'Abiertos'], ['medio', 'Parpadeo'], ['cerrados', 'Feliz / cerrados'], ['guino', 'Guiño']];
-OJ.forEach(([o, n], r) => {
-  T(100, 1955 + r * 155, n, 26, 700, '#4B5568');
-  for (let m = 0; m < 5; m++) {
-    const x = 420 + m * 250, y = 1882 + r * 155, w = 230, h = 150, sv = el('svg', { x, y, width: w, height: h, viewBox: '520 240 600 390' });
-    const im = document.createElementNS(NS, 'image'); im.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); im.setAttribute('width', 1720); im.setAttribute('height', 682); sv.appendChild(im);
-    if (r === 0) T(x + w / 2, 1874, 'boca ' + m, 22, 700, '#8A94A6', 'middle');
-  }
+// 3. Bocas originales (sacadas de los videos de Ania) y ojos
+panel(50, 1760, 1640, 760); T(90, 1822, '3. Bocas de los videos originales (colmillos y lengua) y ojos', 40, 900);
+const BOC = (window.Ania && Ania.BOCAS) || [];
+BOC.forEach((b, i) => {
+  const x = 90 + (i % 6) * 262, y = 1850 + Math.floor(i / 6) * 205, w = 240, h = 160, sv = el('svg', { x, y, width: w, height: h, viewBox: '610 410 340 226' });
+  const base = document.createElementNS(NS, 'image'); base.setAttribute('href', `${SPR}pose3-cabeza-abiertos-0.png`); base.setAttribute('width', 1720); base.setAttribute('height', 682); sv.appendChild(base);
+  if (b !== 'cerrada') { const im = document.createElementNS(NS, 'image'); im.setAttribute('href', `${SPR}bocas/${b}.png`); im.setAttribute('x', 600); im.setAttribute('y', 440); im.setAttribute('width', 360); im.setAttribute('height', 220); sv.appendChild(im); }
+  T(x + w / 2, y + h + 26, b, 22, 700, '#4B5568', 'middle');
+});
+[['abiertos', 'Abiertos'], ['medio', 'Parpadeo'], ['cerrados', 'Feliz'], ['guino', 'Guiño']].forEach(([o, n], i) => {
+  const x = 90 + i * 262, y = 1850 + 2 * 205, w = 240, h = 100, sv = el('svg', { x, y: y - 10, width: w, height: h, viewBox: '520 200 600 250' });
+  const im = document.createElementNS(NS, 'image'); im.setAttribute('href', `${SPR}pose3-cabeza-${o}-0.png`); im.setAttribute('width', 1720); im.setAttribute('height', 682); sv.appendChild(im);
+  T(x + w / 2, y + h + 14, 'ojos: ' + n, 22, 700, '#4B5568', 'middle');
 });
 
 // 4. Paleta
@@ -49,7 +52,7 @@ C.forEach(([n, c], i) => { const x = 1770 + (i % 6) * 228, y = 1860 + Math.floor
 panel(1720, 2150, 1430, 370); T(1760, 2212, '5. Reglas de diseño', 40, 900);
 ['Unas 3.5 cabezas de alto; cabeza grande con ojos verdes y delineado oscuro.', 'Hombros angostos, cintura marcada; cadera y muslos anchos que se afinan al tobillo.',
  'Bata blanca entallada que se abre abajo; gafete «Dra. Ania» con pin rojo y cruz.', 'Filipina y pantalón azules, tenis rojos, cola larga gris que se afina en la punta.',
- 'Movimiento natural: curvas sin bisagras, inercia, respiración, orejas y cola vivas.', 'Siempre de frente y en 2D. Habla a adultos; nunca invita a niños a tomar medicamento.'
+ 'Al hablar cambia de boca ≈10 veces por segundo, como en sus videos (colmillos y lengua).', 'Siempre de frente y en 2D. Habla a adultos; nunca invita a niños a tomar medicamento.'
 ].forEach((t, i) => T(1770, 2272 + i * 42, '• ' + t, 25, 600, '#17295A'));
 window.READY = true;
 </script></body></html>

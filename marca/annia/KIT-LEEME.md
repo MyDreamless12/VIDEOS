@@ -17,10 +17,12 @@ kit-doctora-ania/
     ania.js                     personaje articulado (cabeza original + cuerpo animable)
     ania.md                     guía completa de uso
     moto.js                     motoneta de reparto
-    sprites/                    cabezas con ojos y bocas (y poses fijas 1, 3 y 6)
+    sprites/                    cabezas con ojos (y poses fijas 1, 3 y 6)
+    sprites/bocas/              11 bocas de los videos originales (colmillos y lengua) y su ritmo
     ejemplo.html                ejemplo que se abre en el navegador
   logos/logo-1-color-recortado.png
   otros-personajes/           ← don Rodrigo Durán (rodrigo.js y su ficha)
+  referencias/lentes/         ← modelo de Ania con lentes rojos
 ```
 
 **Para probar el ejemplo:** descomprime el kit y abre `articulada/ejemplo.html` en Chrome o Edge. Ania entra caminando, saluda, explica, señala un letrero y brinca. Variantes:
@@ -49,7 +51,7 @@ kit-doctora-ania/
    - respiración y peso que pasa de un pie a otro;
    - orejas y cola siempre vivas;
    - estirar y aplastar al brincar.
-4. **Su cara es la del diseñador:** ojos abiertos, parpadeo, ojos cerrados de felicidad y guiño, con 5 aperturas de boca para hablar.
+4. **Su cara es la del diseñador:** ojos abiertos, parpadeo, ojos cerrados de felicidad y guiño. Al hablar usa las 11 bocas de sus videos originales, con colmillos y lengua, y cambia de boca unas 10 veces por segundo.
 5. **Le habla a adultos.** En anuncios de medicamentos nunca invita a niños a tomarlos.
 6. **Paleta:**
 
@@ -88,7 +90,7 @@ Ania se dibuja con código dentro de una página HTML (SVG):
 - **Piernas** (`pIzq`, `pDer`): `de_pie`, `paso`, `sentado`, `cuclillas`, `cruzada`. `Ania.caminar(fase)` da un paso completo.
 - **Cara:**
   - `ojos`: `abiertos`, `medio`, `cerrados`, `guino`.
-  - `boca`: 0 a 4.
+  - `boca`: nombre de boca (`Ania.BOCAS`: `abierta`, `lengua-1`, `dientes`, `o`, `muy-abierta`…) o 0 a 4.
   - `tilt`: ladea la cabeza.
   - `enfasis`: asiente.
   - `orejas`: grados.

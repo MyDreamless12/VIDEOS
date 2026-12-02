@@ -2,7 +2,7 @@
 
 `ania.js` arma a Ania lista para animar:
 
-- **Cabeza:** la original del diseñador (`sprites/pose3-cabeza-*.png`), con 4 estados de ojos × 5 aperturas de boca.
+- **Cabeza:** la original del diseñador (`sprites/pose3-cabeza-*.png`), con 4 estados de ojos. Las **bocas** son 11 formas con colmillos y lengua, sacadas de los videos originales de Ania (`sprites/bocas/`, ver su `LEEME.md`).
 - **Cuerpo:** vectorial y articulado: cuello, bata con gafete, filipina, brazos con patitas, piernas con zapatos y una cola que se mueve sola.
 
 La ficha de posturas está en `ania-ficha.png` (se genera abriendo `ania-ficha.html`). La demostración está en `ania-demo/`.
@@ -11,12 +11,12 @@ La ficha de posturas está en `ania-ficha.png` (se genera abriendo `ania-ficha.h
 
 ```js
 const a = Ania(svgPadre, { sprites: '../../marca/annia/sprites/' });
-a.pose({ ojos: 'abiertos', boca: 2, izq: 'saludo', der: 'bolsa', t }).place(x, yPies, escala);
+a.pose({ ojos: 'abiertos', boca: 'abierta', izq: 'saludo', der: 'bolsa', t }).place(x, yPies, escala);
 ```
 
 - `place(x, y, escala, opacidad, giro)`: `(x, y)` es el punto entre los pies. A escala 1 mide 2430 px de alto: ~0.4 en 16:9 y ~0.48 en 9:16.
 - `ojos`: `abiertos`, `medio`, `cerrados` (sonrisa con ojos cerrados al reír o celebrar), `guino`.
-- `boca`: 0 (sonrisa cerrada) a 4 (muy abierta). Con el motor común: `boca: mouthAt(t)`, `ojos: eyesAt(t)` para hablar y parpadear.
+- `boca`: `cerrada`, `dientes`, `dientes-2`, `dientes-chica`, `o`, `lengua-1`, `lengua-2`, `lengua-3`, `abierta`, `abierta-2`, `muy-abierta` (lista en `Ania.BOCAS`). Con el motor común, **`boca: bocaAt(t)`** hace que hable con el ritmo de sus videos originales (cambia de boca ≈10 veces por segundo y mueve la lengua), y `ojos: eyesAt(t)` la hace parpadear. Un número 0–4 sigue funcionando.
 - `tilt`: inclinación de la cabeza en grados.
 - `t`: tiempo en segundos para el vaivén de la cola. `cola`: amplitud (0 = quieta).
 - `estetoscopio: true`, `gafete: false`, `sombra: false`.
@@ -48,10 +48,10 @@ Postura o `[cadera°, rodilla°, escala del muslo]`: `de_pie`, `paso`, `sentado`
 
 ```js
 const w = Ania.caminar(t * 1.2);
-a.pose({ ...w, t, ojos: eyesAt(t), boca: mouthAt(t) }).place(x, yPies + w.bob * escala, escala);
+a.pose({ ...w, t, ojos: eyesAt(t), boca: bocaAt(t) }).place(x, yPies + w.bob * escala, escala);
 ```
 
-`Ania.imagenes(rutaSprites)` da las 20 imágenes de la cabeza, para ponerlas en `CONFIG.precargar`.
+`Ania.imagenes(rutaSprites)` da las imágenes de la cabeza y de las bocas, para ponerlas en `CONFIG.precargar`.
 
 ## Diseño del cuerpo
 
@@ -73,6 +73,10 @@ Proporciones tomadas del dibujo original (pose 6, de pie), con acabado de serie 
 - **Cabeza con retraso:** al moverse en vertical, la cabeza sigue al cuerpo con un leve rezago y rebota al detenerse.
 - **Bata con vuelo:** se queda un poco atrás al desplazarse y se mece con la cadera.
 - **Gestos al hablar:** la cabeza asiente levemente según la apertura de la boca. `enfasis` (0 a 1) la hace asentir más para remarcar una palabra.
+
+## Con lentes
+
+Cuando se pida un video de Ania con lentes, el modelo de referencia está en `referencias/lentes/` (lentes rectangulares grandes, rojo de la marca `#FD4C56`, micas transparentes).
 
 ## Límites
 
