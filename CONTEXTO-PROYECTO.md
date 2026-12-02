@@ -1,0 +1,610 @@
+# Contexto del proyecto: anuncios animados de Farmacias 24 Horas con la Doctora Ania
+
+Este archivo reúne todo lo que se decidió, se investigó y se produjo en la conversación de trabajo con Claude (del 30 de noviembre al 2 de diciembre de 2026). Sirve para que cualquier persona del equipo, o una nueva sesión de Claude, pueda seguir haciendo videos con los mismos recursos, reglas y herramientas.
+
+- **Repositorio:** `MyDreamless12/VIDEOS` en GitHub, rama `claude/laughing-thompson-bkp0ww`. Todo lo de este archivo está en esa rama; todavía no está unido a `main`.
+- **Idioma de trabajo:** español de México.
+- **Si trabajan con Claude Code:** el archivo `CLAUDE.md` de la raíz le indica que lea este documento al empezar.
+
+---
+
+## Índice
+
+1. [Resumen en un minuto](#1-resumen-en-un-minuto)
+2. [La marca y los personajes](#2-la-marca-y-los-personajes)
+3. [Reglas y decisiones que no se deben cambiar](#3-reglas-y-decisiones-que-no-se-deben-cambiar)
+4. [Mapa del repositorio](#4-mapa-del-repositorio)
+5. [Anuncios producidos](#5-anuncios-producidos)
+6. [Cómo hacer un video nuevo, paso a paso](#6-cómo-hacer-un-video-nuevo-paso-a-paso)
+7. [Referencia técnica](#7-referencia-técnica)
+8. [Estilo visual y de animación](#8-estilo-visual-y-de-animación)
+9. [Normatividad mexicana que aplica](#9-normatividad-mexicana-que-aplica)
+10. [Pendientes y mejoras abiertas](#10-pendientes-y-mejoras-abiertas)
+11. [Historial de la conversación](#11-historial-de-la-conversación)
+12. [Cuentas, costos y enlaces](#12-cuentas-costos-y-enlaces)
+
+---
+
+## 1. Resumen en un minuto
+
+- Hacemos **anuncios animados cortos** para **Farmacias 24 Horas** (farmacia con servicio médico). La protagonista y narradora es la mascota, la **Doctora Ania**, una gata gris con bata.
+- **Cada anuncio se entrega en dos versiones:** horizontal **16:9** (1920×1080, pantallas de las salas de espera de las sucursales) y vertical **9:16** (1080×1920, redes sociales).
+- **La voz** es siempre la voz clonada **DULA** en Fish Audio.
+- **Lo más importante es el gancho** (los primeros 2 a 6 segundos). Los anuncios deben ser entretenidos y durar menos de 3 minutos; hasta ahora duran entre 34 y 80 s.
+- **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
+- **Hay cuatro anuncios de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio y la chilena de don Rodrigo (servicio a domicilio). Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
+- **Ania ya es un personaje articulado en 2D** (`marca/annia/ania.js`) que camina, gesticula, habla, mueve las orejas y brinca con movimientos naturales. Es la versión que se usa de aquí en adelante.
+
+---
+
+## 2. La marca y los personajes
+
+### Farmacias 24 Horas
+
+- Cadena mexicana de farmacias con medicamento y servicio médico (consulta). Lema del logo: «Farmacias 24 horas Contigo». Cierre hablado que usamos: «Farmacias 24 Horas: ¡estamos contigo!».
+- **Logo elegido para los videos:** `marca/logos/logo-1-color-recortado.png` (a color, sobre fondo blanco). Los demás logos están en `marca/logos/` (blanco con azules, rojo con blanco, gris). En `bronkitose/comparativa-logos.jpg` se ven comparados.
+- **Paleta usada:** azul marino `#245AA8`, azul oscuro `#17295A`, rojo `#FD4E57`, azul claro `#4680CF`, amarillo de acento `#FFD43B`/`#FFD93D`, fondo claro `#F3F6FB`/`#EAF2FB`.
+
+### Doctora Ania
+
+- Gata gris de ojos verdes, con bata blanca y gafete «Dra. Ania» (pin rojo con cruz blanca), filipina azul, pantalón azul y tenis rojos. Tiene cola larga y orejas con interior durazno.
+- **Nombre:** el cliente la escribió «Annia» al principio. En los videos usamos «Ania», como dice su gafete en los dibujos. **Falta confirmar la ortografía oficial.**
+- **Dibujos originales del diseñador:** `marca/annia/poses-annia-Abril.ai` (Illustrator) y sus 6 poses sin fondo en `marca/annia/poses-sin-fondo/` (PNG y SVG):
+  1. en el mostrador saludando
+  2. con teléfono, guiñando
+  3. de pie saludando
+  4. en motoneta de reparto
+  5. en escritorio escribiendo
+  6. de pie pensativa
+- **Proporciones del original** (medidas en la pose 6): cabeza grande, hombros angostos, cintura marcada, cadera y muslos anchos que se afinan hasta tobillos finos, tenis redondeados.
+- **Versión articulada (la vigente):** `marca/annia/ania.js`.
+  - Usa la cabeza original del diseñador (4 estados de ojos × 5 aperturas de boca) sobre un cuerpo vectorial animable redibujado con sus colores y proporciones.
+  - Guía de uso: `marca/annia/ania.md`. Ficha de posturas: `marca/annia/ania-ficha.png`.
+- **Motoneta de reparto articulada:** `marca/annia/moto.js`, dibujada en el estilo de la pose 4, con las mismas medidas que Ania (ella se sienta en el asiento).
+- **Poses fijas antiguas** (`marca/annia/sprites/`): poses 1, 3 y 6 con parpadeo, guiño y 5 bocas. Las usan los anuncios de Bronkitose, consulta 24 h e INAPAM, hechos antes de la versión articulada.
+
+### Don Rodrigo Durán
+
+- Personaje creado para estos anuncios: señor de unos 60 años, canoso, con bigote, playera amarilla con detalles azul marino (los colores del Club América **sin escudo ni patrocinadores**), pantalón caqui y zapatos cafés.
+- No habla: la única voz es la de DULA.
+- **Archivo:** `marca/personajes/rodrigo.js`. Ficha: `marca/personajes/rodrigo-ficha.png`. Puede celebrar, alzar la credencial INAPAM, hacer pulgar arriba, saludar, dar una chilena, caer, sentarse y poner cara de dolor o de mareo. También puede llevar bolsa de hielo, curita en el bigote y gota de sudor.
+- Si «Rodrigo Durán» es una persona real, hace falta su permiso por escrito para usar su nombre.
+
+---
+
+## 3. Reglas y decisiones que no se deben cambiar
+
+Estas son instrucciones explícitas del cliente durante la conversación:
+
+1. **Ania es la protagonista y narradora** de todos los videos y da las explicaciones.
+2. **Las transiciones y la animación explicativa** se toman de los videos de referencia (pops elásticos, subtítulos palabra por palabra, transformaciones de forma, iris, zooms y movimientos de cámara verticales).
+3. **El gancho del inicio es lo más importante.** Los anuncios deben ser muy entretenidos y durar menos de 3 minutos.
+4. **Siempre dos versiones:** 16:9 para las sucursales y 9:16 para redes.
+5. **Voz: DULA** (Fish Audio) en todos los anuncios.
+6. **Respetar todas las normas** de publicidad y salud. En anuncios con datos de salud, poner las fuentes al final para que la gente sepa de dónde viene la información.
+7. **Ania solo en 2D y de frente** (decisión del 1 de diciembre de 2026). Se probaron y **descartaron** un modelo 3D y las vistas de perfil y de espaldas. No volver a proponerlos salvo que el cliente los pida.
+8. **Movimientos naturales, no de títere:** brazos y piernas que se doblan en curva, inercia, respiración y peso.
+9. **El cuerpo de Ania sigue las proporciones de los dibujos originales:** piernas anchas arriba y cintura marcada, con acabado de serie animada.
+10. **Los anuncios cómicos son bienvenidos.** Por ejemplo, el de la chilena: el cliente da la idea general y pide que se mejore y complete.
+11. **Instalar herramientas y subir videos:**
+    - Al inicio el cliente pidió autorización previa para instalar herramientas y no subir sus videos a servicios externos o de pago.
+    - Después autorizó instalar lo necesario («lo puedes instalar»).
+    - Los 4 videos de referencia **no** están en el repositorio por esa razón.
+12. **No empezar la producción hasta tener la voz lista** (indicación del primer anuncio).
+
+---
+
+## 4. Mapa del repositorio
+
+```
+CONTEXTO-PROYECTO.md          ← este archivo
+CLAUDE.md                     ← indicación para Claude Code: leer este archivo
+herramientas/                 ← herramientas comunes para todos los anuncios
+  motor.js                    ← motor de animación (subtítulos, logo, texto legal, voz → boca, utilidades)
+  render_video.js             ← captura la página cuadro por cuadro → MP4 (o fotos fijas para revisar)
+  generar_videos.sh           ← renderiza 16:9 y 9:16 y les pone el audio
+  transcribir.py              ← transcribe la locución con tiempos por palabra (faster-whisper)
+  alinear_locucion.py         ← alinea el guion con la transcripción y calcula la apertura de boca
+  preparar_locucion.sh        ← todo lo anterior en un paso: audio → tiempos → datos.js
+marca/
+  logos/                      ← logotipos de Farmacias 24 Horas
+  annia/
+    poses-annia-Abril.ai      ← archivo original del diseñador
+    poses-sin-fondo/          ← las 6 poses originales en PNG y SVG
+    sprites/                  ← poses 1, 3 y 6 con ojos y bocas (y la cabeza que usa ania.js)
+    ania.js · ania.md         ← Ania articulada y su guía de uso
+    ania-ficha.html/.png      ← ficha de posturas
+    moto.js                   ← motoneta de reparto articulada
+  personajes/
+    rodrigo.js                ← don Rodrigo Durán
+    rodrigo-ficha.html/.png
+referencias/analisis/         ← análisis cuadro por cuadro de los 4 videos de referencia
+guia-visual/index.html        ← guía visual de las técnicas de las referencias (abrir en el navegador)
+bronkitose/                   ← anuncio 1: jarabe Bronkitose
+consulta-24h/                 ← anuncio 2: consulta médica 24 horas
+inapam/                       ← anuncio 3: consulta a $25 con credencial INAPAM
+domicilio/                    ← anuncio 4: la chilena de don Rodrigo (servicio a domicilio)
+ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
+```
+
+Cada carpeta de anuncio tiene la misma estructura:
+
+```
+<anuncio>/
+  guion.json                  ← texto por escena, tal como sale en subtítulos (entrada para la alineación)
+  guion.md                    ← guion, gancho, escenas y pendientes legales
+  audio/locucion-dula-v1.mp3  ← voz de DULA
+  audio/tiempos-dula-v1.json  ← tiempos por palabra y apertura de boca por cuadro
+  animacion/index.html        ← las escenas (se abre con ?fmt=16x9 o ?fmt=9x16)
+  animacion/datos.js          ← tiempos + datos de los sprites (se genera)
+  pruebas/                    ← videos renderizados
+```
+
+---
+
+## 5. Anuncios producidos
+
+| # | Carpeta | Tema | Duración | Versión vigente | Ania |
+|---|---|---|---|---|---|
+| 1 | `bronkitose/` | Jarabe herbolario Bronkitose Mielimón-Saz | 80 s | `pruebas/bronkitose-ania-*-v1.mp4` | poses fijas |
+| 2 | `consulta-24h/` | Consulta médica las 24 horas | 34 s | `pruebas/consulta-24h-ania-*-v1.mp4` | poses fijas |
+| 3 | `inapam/` | Consulta a $25 (antes $50) con credencial INAPAM | 38 s | `pruebas/inapam-rodrigo-*-v1.mp4` | poses fijas |
+| 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
+| — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
+| — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
+
+Todos son **pruebas**: ninguno está listo para publicarse hasta completar los datos legales de la sección 10.
+
+El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se escriben con letra para que se pronuncien bien; en `guion.json` van con número porque así salen en los subtítulos.
+
+### 5.1 Bronkitose Mielimón-Saz (`bronkitose/`)
+
+- **Producto:** jarabe herbolario de CMD, frasco de 240 ml. Mezcla de eucalipto, gordolobo, saúco y bugambilia. Indicación literal de la caja: «Auxiliar para el alivio de los síntomas del resfriado común como: tos, flemas, flujo nasal».
+- **Público:** adultos con síntomas de resfriado. No se dirige a niños.
+- **Gancho:** Ania estornuda («¡Achú!»), la pantalla se «salpica» y pregunta: «¿Sabías que tu cuerpo fabrica cerca de un litro de moco al día?».
+- **Escenas:**
+  1. gancho
+  2. giro «el moco es tu escudo»
+  3. dentro de la nariz
+  4. bajada al pecho (flema)
+  5. así se siente el resfriado
+  6. producto
+  7. uso responsable
+  8. cierre
+  9. fuentes
+- **Guion completo, investigación, leyendas obligatorias y fuentes:** `bronkitose/guion.md` (copia del documento original).
+- **Locución enviada a DULA:**
+
+> [excited] ¡Achú!… [pause] ¿Sabías que tu cuerpo fabrica cerca de un litro de moco al día? Y cuando te resfrías, tu cuerpo se pone en modo turbo. Pero ojo: el moco no es tu enemigo… [emphasis] ¡es tu escudo! [pause] Más de doscientos virus pueden causarte un resfriado. Cuando entran, tu nariz los atrapa en el moco… y fabrica más y más para sacarlos. Por eso la nariz no para. [pause] Más abajo, en el pecho, se forma la flema: un moco más espeso, porque está ayudando a combatir la infección. ¿Y cómo la saca tu cuerpo? [excited] ¡Con tos! [pause] Por eso el resfriado se siente así: tos, flemas y flujo nasal. ¡Y un adulto se resfría, en promedio, de dos a tres veces al año! [pause] Para esas molestias, en Farmacias veinticuatro Horas tenemos Bronkitose Mielimón-Saz: un jarabe herbolario, mezcla de eucalipto, gordolobo, saúco y bugambilia, auxiliar para el alivio de los síntomas del resfriado común como tos, flemas y flujo nasal. [pause] Tómalo como indica la etiqueta. Y si los síntomas duran más de diez días, la fiebre más de cuatro, o te cuesta respirar, ve al médico. [pause] ¡Achú!… Bronkitose, en Farmacias veinticuatro Horas. [excited] ¡Estamos contigo! Consulte a su médico.
+
+- **Recurso:** `bronkitose/recursos/caja-bronkitose-frente.png`, recortada de una foto del cliente (se ve algo borrosa; conviene un render limpio de la caja).
+- **Técnica:** este anuncio tiene su propio motor dentro de `animacion/index.html`, anterior al motor común. Sus herramientas específicas están en `bronkitose/herramientas/`:
+  - `annia_sprites.py`: generó los sprites de las poses 1, 3 y 6.
+  - `annia_rig.py` y `prueba_gancho.py`: primeras pruebas.
+
+### 5.2 Consulta médica 24 horas (`consulta-24h/`)
+
+- **Gancho:** de noche, un reloj marca 3:07 a.m. y el letrero de la puerta dice «CERRADO». Con «¡Aquí no!», Ania saluda, el letrero gira a «ABIERTO 24 HORAS» y la farmacia se ilumina.
+- **Escenas:**
+  1. noche
+  2. reloj de 24 horas con fiebre, tos y dolor
+  3. sucursal de día, de noche y de madrugada
+  4. tres pasos: llegas, te atiende un médico, la farmacia ahí mismo
+  5. cierre «La salud no tiene horario. Nosotros tampoco.»
+- **Detalle y pendientes:** `consulta-24h/guion.md`.
+- **Locución:**
+
+> Son las tres de la mañana… te sientes muy mal… y todo está cerrado. [pause] ¿Todo? [excited] ¡Aquí no! [pause] Porque la fiebre, la tos o un dolor no esperan a que amanezca. [pause] En Farmacias veinticuatro Horas tienes consulta médica las veinticuatro horas del día: de día, de noche y de madrugada. [pause] Llegas, te atiende un médico, y si necesitas medicamento, la farmacia está ahí mismo. [pause] La salud no tiene horario. [emphasis] Nosotros tampoco. [pause] Farmacias veinticuatro Horas: [excited] ¡estamos contigo!
+
+### 5.3 Consulta a mitad de precio con credencial INAPAM (`inapam/`)
+
+- **Idea del cliente:** con la credencial INAPAM la consulta pasa de $50 a $25. El protagonista es don Rodrigo Durán, con playera estilo Club América.
+- **Gancho:** narración de futbol. Estadio, confeti y «¡GOOOL!». Ania narra desde una ventana «EN VIVO»; el marcador pasa de «? : ?» a «$50 → $25» y don Rodrigo alza su credencial como tarjeta de árbitro.
+- **Escenas:**
+  1. estadio
+  2. «ya cumplió sus 60», con la credencial saliendo de la cartera
+  3. la credencial parte la etiqueta de $50 y aparece la de $25
+  4. en el mostrador
+  5. cierre «Cuida tu salud… y tu bolsillo»
+- **Detalle y pendientes:** `inapam/guion.md`.
+- **Locución:**
+
+> [excited] ¡Goooool! ¡Golazo de don Rodrigo Durán! [pause] ¿Ganó su equipo? [pause] No… [excited] ¡pagó su consulta a mitad de precio! [pause] Don Rodrigo ya cumplió sus sesenta… y en su cartera nunca falta su credencial del INAPAM. [pause] En Farmacias veinticuatro Horas, la consulta médica cuesta cincuenta pesos. Pero si presentas tu credencial INAPAM… [excited] ¡pagas solo veinticinco! [pause] Solo muéstrala al pedir tu consulta. Así de fácil: misma consulta, [emphasis] mitad de precio. [pause] Cuida tu salud… y tu bolsillo. Farmacias veinticuatro Horas: [excited] ¡estamos contigo!
+
+### 5.4 La chilena de don Rodrigo: servicio a domicilio (`domicilio/`)
+
+- **Idea del cliente** (cómica): don Rodrigo está en un estadio, le dan un pase, mete un gol de chilena pero se lesiona; la caída debe verse muy graciosa, con sonido de multitud de estadio. En su casa quiere ir por medicamento para el dolor y no puede. Ahí entra el comercial: servicio a domicilio sin costo extra, de 10 de la mañana a 10 de la noche.
+- **Lo que se agregó a la idea:**
+  - Ania narra «EN VIVO».
+  - En el aire, don Rodrigo se queda flotando de cabeza, feliz, antes de caer.
+  - La caída lleva «¡CRAC!», rebote, estrellitas, ojos de espiral, el «¡uuuy!» del público y el silbatazo.
+  - En casa: bolsa de hielo, una curita en el bigote, el periódico que dice «¡GOLAZO!» y «¡Ay, mi espalda!».
+  - Ania llega en motoneta y suena el timbre («¡DING DONG!»).
+  - Se agregó «si el dolor no se quita, consulta a tu médico».
+- **Versión 2 (vigente):** usa la Ania articulada en todas sus apariciones: narración, sala, motoneta, puerta y cierre.
+- **Sonido:** voz más multitud del estadio y efectos, mezclados con `domicilio/audio/mezclar.py` en `domicilio/audio/mezcla-v1.wav`.
+- **Detalle y pendientes:** `domicilio/guion.md`.
+- **Locución:** se grabó **en 4 partes** para dejar tiempo a la chilena y a la caída. Se unen con pausas en `locucion-dula-v1.wav`; la parte 1 empieza en 0.30 s, la 2 en 7.55 s, la 3 en 12.35 s y la 4 en 21.05 s.
+
+> 1. [excited] ¡Atención! Don Rodrigo recibe el pase… se acomoda… y… [excited] ¡chilena! [pause] ¡Goooool!
+> 2. Y… [pause] ¡ay! [pause] Eso sí dolió.
+> 3. Ya en casa… a don Rodrigo le duele hasta el bigote. Quiere ir por algo para el dolor… pero no puede ni levantarse.
+> 4. ¡Tranquilo, don Rodrigo! En Farmacias veinticuatro Horas tenemos servicio a domicilio… [excited] ¡sin costo extra! [pause] De diez de la mañana a diez de la noche, te llevamos tu pedido hasta la puerta de tu casa. [pause] Y si el dolor no se quita, consulta a tu médico. [pause] Farmacias veinticuatro Horas: [excited] ¡estamos contigo!
+
+### 5.5 Demostraciones de Ania
+
+- **`ania-demo/`:** Ania camina, saluda, explica con las patitas, señala un letrero y celebra. La v2 tiene ya los movimientos naturales.
+
+> [excited] ¡Hola! Soy la Doctora Ania. [pause] Ahora ya puedo caminar… [pause] saludarte… [pause] explicarte todo con mis patitas… [pause] señalar lo más importante… [pause] [excited] ¡y celebrar contigo! [pause] ¡Nos vemos en el próximo video!
+
+- **`ania-prueba/`:** orejas que se mueven, brinco con estirar y aplastar, y gestos al hablar. La v2 tiene el cuerpo con las proporciones originales. Es la versión de Ania que hay que usar de aquí en adelante.
+
+> [excited] ¡Hola otra vez! [pause] ¿Notas algo diferente? [pause] Ahora camino con más estilo… [pause] muevo mis orejitas… [pause] y cuando algo me emociona… [excited] ¡brinco de alegría! [pause] ¡Nos vemos muy pronto!
+
+---
+
+## 6. Cómo hacer un video nuevo, paso a paso
+
+### 6.1 Instalar lo necesario (una sola vez)
+
+- **Node.js** 18 o más reciente y **Playwright con Chromium**, en la raíz del repositorio:
+
+```bash
+npm init -y && npm install playwright && npx playwright install chromium
+```
+
+- **ffmpeg** (en Ubuntu: `sudo apt install ffmpeg`; en Mac: `brew install ffmpeg`).
+- **Python 3.10 o más reciente** con numpy, faster-whisper y Pillow (Pillow solo hace falta para regenerar sprites). Conviene un entorno virtual:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install numpy faster-whisper pillow
+```
+
+- **Fish Audio:** acceso a la cuenta donde está la voz DULA (sección 12).
+
+### 6.2 Escribir el guion y el gancho
+
+Fórmula que funcionó en los cuatro anuncios:
+
+1. **Gancho de 2 a 6 s:** una situación sorprendente o graciosa que ya está en acción (un estornudo, las 3 de la mañana con todo cerrado, un gol narrado, una chilena). Remátala con un giro («¿Todo? ¡Aquí no!», «¿Ganó su equipo? No… ¡pagó su consulta a mitad de precio!»).
+2. **El problema o la explicación:** cada idea, una imagen que llega justo con su palabra.
+3. **El servicio o producto:** dicho claro y con un sello o rótulo que lo refuerce.
+4. **Cómo se usa o se pide:** en tres pasos como máximo.
+5. **Cierre de marca:** logo y «Farmacias 24 Horas: ¡estamos contigo!».
+6. **Leyendas legales y fuentes** (sección 9).
+
+Guarda el texto por escena en `<anuncio>/guion.json`, tal como debe salir en subtítulos:
+
+```json
+{"escenas": [
+ ["gancho", "Son las 3 de la mañana… te sientes muy mal… y todo está cerrado. ¿Todo? ¡Aquí no!"],
+ ["cierre", "La salud no tiene horario. Nosotros tampoco. Farmacias 24 Horas: ¡estamos contigo!"]
+]}
+```
+
+### 6.3 Generar la voz de DULA (Fish Audio)
+
+- **Voz:** DULA, id `d5874cae210847d8929e853c57baf23d`. **Modelo:** `s2.1-pro`.
+- **Escribe los números con letra:** «veinticuatro», «diez de la mañana». Así los pronuncia bien.
+- **Etiquetas que funcionan:** `[excited]`, `[pause]`, `[emphasis]`, `[soft]`, `[laughing]`, `[sighing]`, `[whispering]`, `[long pause]`.
+- **Si hay gags o acción sin voz** (como la chilena), genera la voz en partes y únelas con pausas usando ffmpeg (`adelay` + `amix`), como en `domicilio/`.
+- **Costo:** 1 crédito por byte de texto (un anuncio de 30 a 40 s cuesta unos 600 créditos). Un efecto de sonido generado cuesta 5,000; la biblioteca de efectos es gratuita.
+- **Archivo:** descarga el MP3 a `<anuncio>/audio/locucion-dula-v1.mp3`.
+- **Escúchala siempre:** nombres de marca y onomatopeyas pueden salir mal («Bronkitose Mielimón-Saz» y «¡Achú!» están por confirmar).
+
+### 6.4 Preparar la locución para la animación
+
+Un solo comando transcribe la voz, la alinea con el guion y escribe `audio/tiempos-dula-v1.json` y `animacion/datos.js`:
+
+```bash
+PYTHON=.venv/bin/python herramientas/preparar_locucion.sh <anuncio>
+```
+
+- La primera vez descarga el modelo de reconocimiento de voz (~1.5 GB).
+- Imprime cada escena con su tiempo: revisa que las palabras coincidan con el guion.
+- `datos.js` deja disponibles los tiempos de cada palabra (`window.TIEMPOS`), que el motor usa para los subtítulos, la boca y la sincronía de cada animación.
+
+### 6.5 Animar
+
+- **Copia como punto de partida** `ania-prueba/animacion/index.html` (anuncio sencillo con Ania articulada) o `domicilio/animacion/index.html` (anuncio completo con varias escenas, don Rodrigo, motoneta y transiciones).
+- La página carga, en este orden: `datos.js`, los personajes (`marca/annia/ania.js`, `moto.js`, `marca/personajes/rodrigo.js`), `window.CONFIG` y `herramientas/motor.js`.
+- Después llama a `arrancar(M => ({ build() {...}, frame(t) {...} }))`:
+  - `build()` dibuja las escenas una vez.
+  - `frame(t)` coloca todo en el segundo `t` y devuelve `{ shake, logo, legal, subs }`.
+- **Sincroniza todo con la voz:** `T('escena', 'palabra')` da el segundo en que se dice una palabra; para la segunda aparición, `T('escena', 'palabra', 2)`.
+- **Ania habla sola** si le pasas `ojos: eyesAt(t), boca: mouthAt(t), t` en cada cuadro.
+- **Diseña las dos versiones a la vez:** `F(valor16x9, valor9x16)` elige el valor según el formato.
+- Detalle de todas las funciones: sección 7.
+
+### 6.6 Revisar con fotos fijas
+
+```bash
+node herramientas/render_video.js <anuncio>/animacion/index.html 16x9 fijas /tmp/revision 1.0 5.5 12.3
+node herramientas/render_video.js <anuncio>/animacion/index.html 9x16 fijas /tmp/revision 1.0 5.5 12.3
+```
+
+- Genera una foto por cada segundo indicado, con un reloj en la esquina.
+- Revisa sobre todo el gancho, cada transición (que no se vean dos escenas o dos Anias a la vez) y que nada tape los subtítulos, el logo o el texto legal.
+- También puedes abrir `index.html?fmt=9x16&t=5.5` en el navegador para ver un instante.
+
+### 6.7 Sonido (opcional, recomendado para anuncios cómicos)
+
+`domicilio/audio/mezclar.py` es el ejemplo:
+
+- carga la voz;
+- coloca la multitud y los efectos en segundos exactos;
+- sintetiza golpes, «boing», silbatazo, «crac», claxon y timbre;
+- escribe `mezcla-v1.wav`.
+
+Copia el script y ajusta los tiempos. Los efectos de estadio vienen de la biblioteca gratuita de Fish Audio.
+
+### 6.8 Render final
+
+```bash
+herramientas/generar_videos.sh <anuncio> <anuncio>/pruebas <nombre> <duración_s> v1 [audio]
+```
+
+- Renderiza 16:9 y 9:16 en paralelo, normaliza el volumen (−16 LUFS) y escribe `<nombre>-16x9-v1.mp4` y `<nombre>-9x16-v1.mp4`.
+- Si no indicas `[audio]`, usa `audio/locucion-dula-v1.mp3`. Para anuncios con efectos, pasa la mezcla.
+- Tarda unos 3 a 4 minutos por cada 40 s de video.
+
+### 6.9 Lista de revisión antes de entregar
+
+- [ ] El gancho se entiende sin sonido y en los primeros 3 segundos.
+- [ ] Cada imagen llega con su palabra; los subtítulos coinciden con la voz.
+- [ ] Ania aparece una sola vez a la vez, sin saltos entre escenas.
+- [ ] Nada tapa los subtítulos, el logo ni el texto legal, en las dos versiones.
+- [ ] La voz se escuchó completa: nombres, números y onomatopeyas bien pronunciados.
+- [ ] Leyendas legales, condiciones de la promoción y fuentes, según la sección 9.
+- [ ] Datos sin confirmar marcados como «pendiente» en el texto legal, nunca inventados.
+
+---
+
+## 7. Referencia técnica
+
+### 7.1 Motor común (`herramientas/motor.js`)
+
+- **`window.CONFIG`:**
+  - `sprites`: ruta a `marca/annia/sprites/`;
+  - `legal`: texto legal fijo abajo;
+  - `precargar`: imágenes a cargar antes de empezar. Con Ania articulada, agrega `...Ania.imagenes(ruta)`.
+- **Utilidades que recibe `arrancar`** (objeto `M`):
+  - Medidas y formato: `W`, `H`, `V` (true en vertical), `F(a, b)`.
+  - Colores de la marca: `COL`.
+  - Curvas de movimiento: `lerp`, `prog`, `eOut`, `eIn`, `eIO`, `eBack`; `pop(t, t0, d)` para aparecer con rebote y `out(t, t1)` para desaparecer.
+  - Dibujo SVG: `G(padre, html)`, `tr(el, x, y, escala, giro)`, `op(el, opacidad)`, `txt(...)`, `pill(...)` para rótulos con fondo; `scene()` crea una escena con capa de fondo y de frente, y `show(escena, opacidad, transformación)` la muestra.
+  - Voz: `T`, `inicio`, `fin`, `eyesAt(t)`, `mouthAt(t)`.
+  - Números aleatorios repetibles: `setSeed`, `rnd`.
+  - Poses fijas antiguas: `actor('pose3')` y `NOSE`/`FOOT1` como puntos de anclaje.
+- **Lo que devuelve `frame(t)`:** `logo` (opacidad de la placa del logo), `legal` (opacidad del texto legal), `subs` (false para ocultar subtítulos) y `shake` (temblor de cámara en píxeles).
+- **Posiciones fijas:**
+
+| Elemento | 16:9 | 9:16 |
+|---|---|---|
+| Subtítulos | arriba en y=818, ancho 1500 (x=210), letra 58 | arriba en y=1215, ancho 980, letra 64 |
+| Texto legal | pegado abajo, ancho 1620 | arriba en y=1458, ancho 960 |
+| Logo | esquina superior izquierda (44, 34) | (56, 150) |
+
+  La palabra que se está diciendo sale en amarillo `#FFD93D`, con contorno azul oscuro.
+
+### 7.2 Ania articulada (`marca/annia/ania.js`)
+
+Guía completa en `marca/annia/ania.md`. Lo básico:
+
+```js
+const a = Ania(svgPadre, { sprites: '../../marca/annia/sprites/' });
+a.pose({ t, ojos: eyesAt(t), boca: mouthAt(t), izq: 'saludo', der: 'bolsa' }).place(x, yPies, escala);
+```
+
+- **Escala:** ~0.37–0.41 en 16:9 y ~0.42–0.48 en 9:16. `(x, y)` es el punto entre los pies.
+- **Brazos** (`izq`, `der`): `abajo`, `saludo`, `explica`, `presenta`, `senalar`, `pulgar`, `cadera`, `celebra`, `bolsa`, `pensar`, o `[hombro°, codo°, mano, ángulo°]`. Las manos son `abierta`, `relajada`, `puno`, `senala`, `pulgar` y `bolsa`. `wigI`/`wigD` suman un balanceo para saludar.
+- **Piernas** (`pIzq`, `pDer`): `de_pie`, `paso`, `sentado`, `cuclillas`, `cruzada`, o `[cadera°, rodilla°, escala del muslo]`. `piernas: false` las oculta (sentada en la motoneta).
+- **Caminar:** `Ania.caminar(fase)` da piernas, brazos, rebote y vaivén para un paso.
+- **Expresión:**
+  - `ojos`: `abiertos`, `medio`, `cerrados`, `guino`.
+  - `boca`: 0 a 4.
+  - `tilt`: ladeo de la cabeza.
+  - `enfasis` (0–1): asiente para remarcar una palabra.
+  - `orejas`: grados, o `[izq, der]`.
+  - `estira`: estirar o aplastar.
+- **Movimiento natural automático** si pasas `t` en cada cuadro: inercia, respiración, peso, tics de orejas, cabeza con retraso, bata y cola con vuelo.
+- **Accesorios:** `estetoscopio`, `gafete`, `sombra`.
+- **Puntos útiles:** `a.mano(i, x, y)` y `a.cabeza()` dan coordenadas en pantalla, para que un objeto salga de su mano.
+
+### 7.3 Motoneta (`marca/annia/moto.js`)
+
+```js
+const m = Ania.moto(gDetras, gDelante);   // gDetras se dibuja antes que Ania y gDelante después
+m.place(x, piso + 280 * escala, escala, distanciaRecorrida, t, opacidad);
+ania.pose({ piernas: false, der: [41, 64, 'puno', 100], ... }).place(x, piso + 280 * escala, escala);
+```
+
+Con el mismo `(x, y, escala)`, Ania queda sentada con una pata en el manubrio. Las ruedas giran según la distancia; hay humo, líneas de velocidad y una bandera que ondea.
+
+### 7.4 Don Rodrigo (`marca/personajes/rodrigo.js`)
+
+```js
+const r = Rodrigo(svgPadre);
+r.pose({ izq: 'gol', der: 'tarjeta', ojos: 'feliz', cejas: 'alegre', boca: 'grito' }).place(x, yPies, escala);
+```
+
+- **Brazos:** `abajo`, `gol`, `tarjeta` (credencial arriba), `pulgar`, `mostrar`, `saludo`, `cadera`, o `[hombro, codo, mano, ángulo]`.
+- **Piernas** (`pIzq`, `pDer`): `de_pie`, `sentado`, `cuclillas`, `aire`, `patada`, `recogida`.
+- **Expresión:**
+  - `ojos`: `abiertos`, `medio`, `cerrados`, `feliz`, `guino`, `mareado` (con `giro`), `dolor`, `sorpresa`.
+  - `cejas`: `normal`, `dolor`, `arriba`, `alegre`, `duda`, `serio`.
+  - `boca`: `cerrada`, `sonrisa`, `o`, `grito`, `dolor`, `ondulada`.
+- **Accesorios:** `hielo`, `curita`, `sudor`, `sombra`.
+- **Colocar:** `place` usa los pies como referencia; `placeC` usa la cadera, para giros en el aire.
+- **Puntos útiles:** `mano(i, x, y)`, `cabeza()`, `pie(i)`.
+- **Credencial genérica:** `Rodrigo.credencial(ancho)`. Es un dibujo propio; no usa el logo oficial del INAPAM.
+- **La chilena completa,** cuadro por cuadro, está en `domicilio/animacion/index.html` (funciones `centroR`, `rotR`, `poseR`).
+
+### 7.5 Captura y render
+
+- `render_video.js` abre la página en Chromium a 1920×1080 o 1080×1920. Espera a que `window.READY` sea verdadero, llama a `renderFrame(t)` en cada cuadro a 30 fps y manda las capturas a ffmpeg (H.264, crf 18).
+- **Tipografía:** Inter si está instalada; si no, la sans-serif del sistema. Es provisional: conviene definir la tipografía oficial de la marca.
+
+### 7.6 Herramientas de sprites (solo si hay que regenerarlos)
+
+- Los sprites ya están hechos en `marca/annia/sprites/`.
+- Para regenerarlos:
+  1. Exporta las poses de `poses-sin-fondo/*.svg` a PNG con Chromium (al doble, y la pose 3 al cuádruple), quitando antes el círculo rosa de fondo: un grupo con máscara de opacidad 0.3.
+  2. Corre `bronkitose/herramientas/annia_sprites.py`.
+- La Ania articulada solo usa las cabezas de la pose 3 (`pose3-cabeza-*.png`).
+
+---
+
+## 8. Estilo visual y de animación
+
+Lo que se tomó de los videos de referencia (análisis completo en `referencias/analisis/` y guía visual en `guia-visual/index.html`).
+
+**Los 4 videos de referencia:**
+
+| Clave | Video | Formato | Uso |
+|---|---|---|---|
+| A | «Ya sabes por qué te suenan las tripas» | 9:16, 32 s | explicativo: técnica de animación |
+| B | «Bolas de acero» (hipnagogia) | 9:16, 48 s | explicativo: técnica de animación |
+| C | Spot de Ania «Día del Niño» | 16:9, 13 s | marca: aspecto de Ania y logo |
+| D | Spot de Ania «Revisión gratis» | 16:9, 14 s | marca: aspecto de Ania y logo |
+
+Los videos no están en el repositorio; los tiene el cliente.
+
+**Principios que usamos:**
+
+- **Texto sincronizado con la voz:** subtítulos palabra por palabra y cada gráfico llega con la palabra que lo nombra.
+- **Ningún plano quieto:** parpadeos, guiños, respiración, balanceos, cola y orejas.
+- **Entradas y salidas:** aparecer con pop elástico (`pop`) y salir encogiéndose.
+- **Pocos cortes secos:** enlazar con iris, zooms hacia dentro o fuera, deslizamientos de cámara, cortinillas (como la deportiva con el logo) y transformaciones de forma.
+- **Una idea, un objeto visual:** reloj, sello, etiqueta de precio partida, marcador, credencial.
+- **Cierre en la marca:** logo grande, lema, el servicio en un recuadro rojo y Ania despidiéndose con un guiño.
+- **Rasgos propios:** de las referencias solo se toman principios (ritmo, sincronía, jerarquía), no personajes, planos ni textos.
+
+---
+
+## 9. Normatividad mexicana que aplica
+
+Lo que se investigó y se aplicó en los guiones. Antes de publicar, el área regulatoria del cliente debe confirmar cada punto.
+
+### 9.1 Remedios herbolarios y medicamentos (Bronkitose)
+
+Reglamento de la Ley General de Salud en materia de Publicidad (RLGSMP):
+
+- **«Consulte a su médico»** (art. 43): en voz y en pantalla.
+- **Leyenda precautoria** (art. 45): la que fije COFEPRIS. Si no fijó ninguna: «Este producto no ha demostrado científicamente tener propiedades preventivas ni curativas».
+- **Forma de las leyendas** (art. 10): al menos la cuarta parte de la duración, horizontales, en colores contrastantes; la hablada, al mismo ritmo y volumen que el anuncio.
+- **Qué se puede decir** (arts. 44 y 45): solo el efecto sintomático de la etiqueta, sin «cura», sin usos ni dosis distintos de los autorizados, sin testimonios engañosos, sin promociones y sin caricaturas que induzcan a menores. Por eso Ania le habla a adultos.
+- **Permiso** (art. 79, fr. IV): la publicidad al público requiere permiso de publicidad de COFEPRIS.
+- **Mascota caricaturizada:** usar a Ania en publicidad de un remedio herbolario no tiene regla específica, pero roza el art. 44 (fracciones VI y VII). Debe aprobarlo el área regulatoria.
+- Tabla completa con enlaces: `bronkitose/guion.md`, sección «Leyendas y requisitos».
+
+### 9.2 Servicios médicos (consulta 24 h, INAPAM)
+
+- **Médico responsable** (LGS art. 83 y RLGSMP art. 19): la publicidad de servicios médicos debe mostrar el nombre del médico, la institución que expidió su título y su número de cédula profesional.
+- **Contenido** (RLGSMP arts. 6, 9, 16 y 18):
+  - describir el servicio y cómo se accede;
+  - sin exagerar ni prometer resultados (diagnóstico, curación);
+  - las afirmaciones categóricas deben poder comprobarse (art. 87, fr. VI).
+- **Permiso o aviso:** falta confirmar con COFEPRIS si este tipo de anuncio necesita permiso (art. 79, fr. I) o solo aviso (art. 86, fr. I).
+- **Afirmaciones que hay que confirmar con la empresa:**
+  - que el servicio existe en todas las sucursales donde se mostrará el video (si no, agregar «en sucursales participantes»);
+  - que la farmacia está en el mismo lugar que el consultorio;
+  - los precios vigentes.
+
+### 9.3 Promociones (INAPAM a $25, domicilio sin costo extra)
+
+- **Condiciones** (Ley Federal de Protección al Consumidor, arts. 46 a 48): indicar las condiciones, la vigencia y dónde aplica. Si no se dice la vigencia, se presume indefinida.
+- **Domicilio:** además, días, zona de cobertura, monto mínimo y cómo se pide (teléfono o WhatsApp).
+- **Credencial INAPAM:** es para personas de 60 años o más. Confirmar si la empresa tiene convenio con el INAPAM.
+
+### 9.4 Marcas y personas
+
+- **Club América:** usamos sus colores pero no el escudo, el uniforme oficial ni el nombre. Usarlos requiere autorización del club.
+- **INAPAM:** no se usa su logotipo oficial; la credencial del video es un dibujo genérico.
+- **Personas reales:** si el nombre de un personaje es de una persona real, hace falta su autorización por escrito.
+
+### 9.5 Cómo se marca lo pendiente
+
+El texto legal de cada anuncio (`legal` en `CONFIG`) dice «pendiente» en lo que falta. **Nunca inventar** números de cédula, permisos, precios ni condiciones.
+
+Textos legales actuales:
+
+- **Consulta 24 h:** «Médico responsable: nombre, institución que expidió el título y cédula profesional (pendientes) · Aviso de publicidad COFEPRIS: pendiente».
+- **INAPAM:** «Consulta médica: $50. Con credencial INAPAM vigente: $25. Vigencia y sucursales participantes: pendientes · Médico responsable: … (pendientes) · Aviso de publicidad COFEPRIS: pendiente».
+- **Domicilio:** «Servicio a domicilio sin costo extra, de 10:00 a.m. a 10:00 p.m. Días, zona de cobertura, monto mínimo y sucursales participantes: pendientes · Teléfono para pedidos: pendiente · Los medicamentos de venta con receta requieren receta médica · Aviso de publicidad COFEPRIS: pendiente».
+
+---
+
+## 10. Pendientes y mejoras abiertas
+
+### Datos que debe dar el cliente (bloquean la publicación)
+
+| Anuncio | Falta |
+|---|---|
+| Todos | Ortografía oficial: «Ania» o «Annia». Permiso o aviso de publicidad de COFEPRIS y su número. |
+| Bronkitose | Etiqueta trasera: dosis por edad, edad mínima, contraindicaciones y si dice «sin azúcar». Leyenda precautoria de COFEPRIS. Quién tramita el permiso (CMD o Farmacias 24 Horas). Visto bueno para usar a Ania en un remedio herbolario. Render o foto limpia de la caja y el frasco. Escuchar la pronunciación de «Bronkitose Mielimón-Saz» y «¡Achú!». |
+| Consulta 24 h | Médico responsable: nombre, institución del título y cédula. Confirmar que todas las sucursales tienen consulta 24 h y que la farmacia está en el mismo lugar. |
+| INAPAM | Precio regular vigente ($50) y precio con credencial ($25 total). Vigencia y sucursales. Convenio con el INAPAM. Médico responsable. Permiso para usar el nombre «Rodrigo Durán» si es real. |
+| Domicilio | Días, zona de cobertura, monto mínimo y sucursales. Teléfono, WhatsApp o app para pedidos (conviene que Ania también lo diga). Cómo se maneja la receta en el reparto. |
+
+### Mejoras de producción sugeridas
+
+- **Pasar a la Ania articulada** los anuncios de Bronkitose, consulta 24 h e INAPAM, que aún usan las poses fijas.
+- **Música de fondo:** ningún anuncio la tiene. El de la chilena tiene efectos y multitud.
+- **Revisar la mezcla de la chilena de oído.** Claude no puede escuchar el audio: los niveles se ajustaron por medición.
+- **Tipografía oficial de la marca** en lugar de Inter o sans-serif.
+- **INAPAM:**
+  - en vertical, el texto legal ocupa 4 renglones;
+  - hacia el segundo 32, el corazón se cruza un instante con el logo.
+- **Unir esta rama a `main`** en GitHub cuando el equipo lo apruebe.
+
+---
+
+## 11. Historial de la conversación
+
+Resumen cronológico de lo que pidió el cliente y lo que se entregó.
+
+1. **Análisis de 4 videos de referencia** (30 nov):
+   - Pidió analizarlos cuadro por cuadro para planear un video animado original.
+   - Condiciones: no inventar detalles, no instalar ni subir videos a servicios externos sin autorización, no escribir guion todavía. Se eligió el modelo *medium* de Whisper para transcribir.
+   - **Entregado:** 4 informes y un comparativo (`referencias/analisis/`).
+2. **Guía visual** del análisis: publicada como página y copiada en `guia-visual/index.html`.
+3. **Primer guion:**
+   - Con la foto de la caja de Bronkitose, explicó que Ania es la mascota de la empresa: protagonista y narradora, con su propia animación. Las transiciones y la animación explicativa se toman de los videos explicativos.
+   - Pidió investigar el producto y el público, un gran gancho, menos de 3 minutos y muy entretenido.
+   - **Entregado:** el guion de Bronkitose (`bronkitose/guion.md`).
+4. **Normas, fuentes y formatos:** pidió respetar todas las normas, poner las fuentes al final y hacer versión 16:9 (sucursales) y 9:16 (redes).
+5. **Recursos de marca:** envió los 5 logos, las 6 poses de Ania y el archivo `.ai`; luego pidió clonar el repositorio. Antes preguntó si Ania iba a caminar y mover manos y ojos, y si podíamos diseñar sus movimientos sin el diseñador.
+6. **Voz:**
+   - Pidió esperar a que la voz estuviera lista y canceló una acción que se adelantó.
+   - Luego indicó usar su voz clonada **DULA** en Fish Audio.
+   - **Entregado:** el anuncio de Bronkitose en 16:9 y 9:16 (v1, 80 s).
+7. **Consulta médica 24 horas:** pidió un segundo anuncio de prueba, con buen gancho y voz de DULA. **Entregado:** `consulta-24h/` (v1).
+8. **INAPAM:** pidió el anuncio de la consulta de $50 a $25 con credencial INAPAM, con un avatar nuevo, don Rodrigo Durán (unos 60 años, bigote, canoso, playera del Club América). **Entregado:** `inapam/` (v1) y el personaje.
+9. **La chilena:** dio la idea cómica del estadio, la chilena, la lesión y el servicio a domicilio de 10 a 22 h, con sonido de estadio, y pidió mejorarla y completarla. Mandó la imagen de Ania en moto como apoyo. **Entregado:** `domicilio/` (v1).
+10. **Ania articulada:** pidió diseñar a Ania para que pudiera moverse, caminar, sonreír y mover las manos. **Entregado:** `marca/annia/ania.js` y la demostración `ania-demo/`.
+11. **Movimientos naturales, perfiles, espalda y 3D:**
+    - Pidió movimientos más naturales (no de títere), Ania de perfil y de espaldas, y una versión 3D.
+    - Se instaló Blender y se entregaron las tres cosas.
+12. **Descarte (1 dic):** pidió descartar el 3D, los perfiles y la espalda, y seguir solo con Ania 2D de frente con las articulaciones naturales. Se borraron del repositorio; siguen en el historial de git.
+13. **Prueba de Ania mejorada:** pidió una prueba de Ania 2D mejorada por Claude. **Entregado:** `ania-prueba/` con orejas que se mueven, estirar y aplastar, cabeza con retraso, bata con vuelo y gestos al hablar.
+14. **Proporciones del cuerpo:** pidió piernas más anchas arriba y cintura marcada, como en los dibujos originales, con diseño de serie animada. **Entregado:** el cuerpo nuevo y la prueba v2.
+15. **Chilena v2:** pidió el video de la chilena con esta versión de Ania y la voz de DULA. **Entregado:** `domicilio/pruebas/*-v2.mp4`.
+16. **Este archivo** (2 dic): para que el equipo genere videos con los recursos.
+
+---
+
+## 12. Cuentas, costos y enlaces
+
+- **Fish Audio:**
+  - Cuenta del cliente («My Team», plan Plus, ciclo hasta el 1 de enero de 2027) con la voz clonada DULA (`d5874cae210847d8929e853c57baf23d`).
+  - El equipo necesita acceso a esa cuenta, o a su API, para generar voz con DULA.
+  - Saldo al 2 de diciembre de 2026: **241,513 créditos**.
+  - Gasto aproximado: unos 3,500 créditos de voz en todos los anuncios y demostraciones, y 5,000 de un efecto de sonido generado («¡uuuy!» del público).
+- **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
+- **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
+  - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
+  - Guion de Bronkitose: https://claude.ai/artifact/KiynninbsazmJKMsRHYgn8 (copia en `bronkitose/guion.md`).
+- **Fuera del repositorio** (los tiene el cliente):
+  - los 4 videos de referencia;
+  - la foto original de la caja de Bronkitose.
