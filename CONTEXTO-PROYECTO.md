@@ -114,6 +114,9 @@ marca/
     sprites/                  ← poses 1, 3 y 6 con ojos y bocas (y la cabeza que usa ania.js)
     ania.js · ania.md         ← Ania articulada y su guía de uso
     ania-ficha.html/.png      ← ficha de posturas
+    hoja-de-modelo.html/.png  ← hoja de modelo: poses originales, versión articulada, expresiones, paleta y reglas
+    ejemplo.html              ← ejemplo autónomo que se abre en el navegador
+    KIT-LEEME.md              ← instrucciones del kit de la mascota (ZIP para usar en un chat de Claude)
     moto.js                   ← motoneta de reparto articulada
   personajes/
     rodrigo.js                ← don Rodrigo Durán

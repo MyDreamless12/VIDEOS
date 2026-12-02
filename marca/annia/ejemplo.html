@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Doctora Ania · ejemplo de animación</title>
+<!-- Ejemplo mínimo y autónomo de la Doctora Ania articulada. Ábrelo en Chrome o Edge desde esta misma carpeta
+     (necesita ania.js, moto.js y la carpeta sprites/ junto a él).
+     ?fmt=16x9 (por omisión) o ?fmt=9x16 · ?t=4.5 congela ese segundo.
+     También se puede capturar a MP4 con herramientas/render_video.js del repositorio (expone window.renderFrame). -->
+<style>
+html,body{margin:0;background:#1b2a4e;height:100%;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif}
+#escena{background:#EAF2FB;box-shadow:0 10px 40px rgba(0,0,0,.4);max-width:100vw;max-height:100vh}
+</style>
+</head>
+<body>
+<svg id="escena"></svg>
+<script src="ania.js"></script>
+<script src="moto.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('fmt') === '9x16';
+const W = V ? 1080 : 1920, H = V ? 1920 : 1080, F = (a, b) => V ? b : a;
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('escena');
+svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svg.style.width = V ? 'auto' : '100vw'; svg.style.height = V ? '100vh' : 'auto';
+const G = (html = '') => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; svg.appendChild(g); return g; };
+const lerp = (a, b, u) => a + (b - a) * u, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, t0, d) => cl((t - t0) / d);
+const eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eOut = x => 1 - Math.pow(1 - x, 3);
+const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
+
+// Fondo: farmacia
+const piso = F(1000, 1560);
+G(`<rect width="${W}" height="${H}" fill="#EAF2FB"/><rect y="${piso - 20}" width="${W}" height="${H - piso + 20}" fill="#D6E2F0"/><rect y="${piso - 26}" width="${W}" height="10" fill="#C9D3E3"/>
+  ${[0, 1, 2].map(i => `<rect x="${F(1250, 560)}" y="${F(300, 520) + i * 170}" width="${F(580, 440)}" height="14" rx="4" fill="#C9D3E3"/>` + [0, 1, 2, 3, 4, 5, 6].map(k => `<rect x="${F(1270, 580) + k * 78}" y="${F(300, 520) + i * 170 - 70 - (k * 13 % 30)}" width="48" height="${70 + (k * 13 % 30)}" rx="6" fill="${['#FD4E57', '#4680CF', '#fff', '#7ED3B2', '#FFD43B'][(k + i) % 5]}" stroke="#9FB6D3" stroke-width="3"/>`).join('')).join('')}`);
+const capa = G(), frente = G();
+const ania = Ania(capa, { sprites: 'sprites/' });
+const globo = G(''); frente.appendChild(globo);
+
+// Boca simulada (en un anuncio real sale de la voz de DULA: mouthAt(t) del motor del repositorio)
+const HABLA = [[1.6, 3.4], [4.2, 6.6], [7.6, 9.2]];
+const boca = t => { for (const [a, b] of HABLA) if (t > a && t < b) return Math.round(2 + 2 * Math.sin(t * 23) * Math.sin(t * 7.3)); return 0; };
+const PARPADEOS = [2.2, 5.3, 8.4, 10.9];
+const ojos = t => { for (const b of PARPADEOS) { const k = Math.round((t - b) * 30); if (k === 0 || k === 3) return 'medio'; if (k === 1 || k === 2) return 'cerrados'; } return 'abiertos'; };
+const BR = Ania.BRAZOS, spec = p => typeof p === 'string' ? BR[p] : p;
+function brazo(t, seq, d = .3) {
+  let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
+  const c = spec(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], d); if (k >= 1) return c;
+  const p = spec(seq[i - 1][1]), e = eIO(k); return [lerp(p[0], c[0], e), lerp(p[1], c[1], e), e < .5 ? p[2] : c[2], lerp(p[3], c[3], e)];
+}
+
+const DUR = 12, sc = F(.35, .48), X0 = -250, X1 = F(700, 540);
+window.renderFrame = t => {
+  let x = X1, y = piso, p = { t, ojos: ojos(t), boca: boca(t) };
+  if (t < 1.5) {                                   // entra caminando
+    x = lerp(X0, X1, eOut(t / 1.5)); const w = Ania.caminar((x - X0) / (760 * sc)); Object.assign(p, w); y += w.bob * sc;
+  } else {
+    p.izq = brazo(t, [[0, 'abajo'], [1.5, 'saludo'], [4.1, 'explica'], [7.5, 'senalar'], [9.6, 'celebra'], [11.2, 'abajo']]);
+    p.der = brazo(t, [[0, 'abajo'], [4.1, 'presenta'], [7.5, 'cadera'], [9.6, 'celebra'], [11.2, 'pulgar']]);
+    p.wigI = t > 1.6 && t < 4 ? 13 * Math.sin(t * 15) : 0;
+    p.tilt = t > 4.1 && t < 7.4 ? 5 : 0;
+    p.enfasis = pulso(t, 4.4) + pulso(t, 7.7);
+    if (t > 3.5 && t < 3.9) p.ojos = 'guino';
+    // brinco con anticipación
+    if (t > 9.3 && t < 9.6) { const k = eIO(prog(t, 9.3, .3)); p.pIzq = p.pDer = [lerp(6, 14, k), lerp(-5, -34, k), lerp(1, .78, k)]; p.estira = 1 - .08 * k; y += 60 * k * sc; }
+    if (t >= 9.6 && t < 10.3) { const u = (t - 9.6) / .7; y -= 4 * u * (1 - u) * F(100, 200); p.pIzq = p.pDer = [8, -30 * Math.sin(Math.PI * u), .9]; p.ojos = 'cerrados'; p.boca = 4; }
+    if (t > 11.2 && t < 11.7) p.ojos = 'guino';
+  }
+  ania.pose(p).place(x, y, sc);
+  // globo de texto que señala
+  const g = t > 7.5 && t < 9.4 ? eOut(prog(t, 7.6, .35)) : 0;
+  globo.innerHTML = g ? `<g transform="translate(${F(330, 250)} ${F(330, 560)}) scale(${g.toFixed(3)}) rotate(-4)"><rect x="-200" y="-90" width="400" height="180" rx="30" fill="#fff" stroke="#3A3A3A" stroke-width="6"/><text y="-12" text-anchor="middle" font-size="44" font-weight="900" fill="#FD4E57">¡Tu salud</text><text y="44" text-anchor="middle" font-size="44" font-weight="900" fill="#17295A">primero!</text></g>` : '';
+};
+// Precarga las 20 cabezas para que no parpadee al cambiar de expresión
+Promise.all(Ania.imagenes('sprites/').map(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }))).then(() => {
+  window.READY = true;
+  const fija = Q.get('t');
+  if (fija != null) return window.renderFrame(Number(fija));
+  if (Q.get('fmt') && navigator.webdriver) return window.renderFrame(0);   // captura automática: la controla render_video.js
+  const t0 = performance.now(); const loop = () => { window.renderFrame(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop();
+});
+</script>
+</body>
+</html>
