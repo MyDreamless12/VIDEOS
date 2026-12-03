@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Prueba de sincronía de la boca de Ania (Progela)</title>
 <!-- Acercamiento a la cara de Ania con la locución de Progela, para revisar la sincronía de la boca y la lengua.
-     A la derecha se ve la palabra, el sonido que se dice y la forma de la boca articulada (marca/annia/ania.js). Solo 16:9. -->
+     A la derecha se ve la palabra, el sonido que se dice y la boca elegida (herramientas/visemas.py). Solo 16:9. -->
 <style>
 html,body{margin:0;overflow:hidden}
 #stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#EAF2FB}
@@ -48,10 +48,9 @@ arrancar(M => {
     const P = D.palabras; let w = null;
     for (let i = 0; i < P.length; i++) if (t >= P[i].t0 - .05 && t < (i + 1 < P.length ? Math.min(P[i + 1].t0 - .05, P[i].t1 + .3) : P[i].t1 + .3)) w = P[i];
     const f = (D.fonemas || []).find(f => t + .04 >= f.t0 && t + .04 < f.t1);
-    const NOM = { m: 'labios apretados', f: 'dientes sobre el labio', s: 'dientes juntos', ch: 'labios adelante', y: 'lengua alta', l: 'lengua arriba', n: 'lengua atrás de los dientes', d: 'lengua entre los dientes', r: 'lengua aletea', k: 'lengua al fondo', silencio: 'cerrada', respiro: 'toma aire', a: 'abierta', e: 'abierta a lo ancho', i: 'sonrisa estirada', o: 'redonda', u: 'trompita' };
     palabra.textContent = (f ? f.pal : w ? w.w : '').replace(/[¿?¡!.,:;…]/g, '');
     sonido.textContent = f ? NOMBRE[f.f] || f.f : '·';
-    boca.textContent = typeof b === 'object' ? NOM[b.nombre] || b.nombre : b;
+    boca.textContent = b;
     return { logo: 1, legal: 0 };
   }
   return { build, frame };

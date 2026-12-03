@@ -28,7 +28,7 @@ const A = [['De pie', {}], ['Saludo', { izq: 'saludo', boca: 'abierta' }], ['Exp
 A.forEach(([n, p], i) => { const x = 250 + i * 385, g = el('g'); Ania(g, { sprites: SPR }).pose(p).place(x, 1640 + (n === 'Caminando' ? Ania.caminar(.25).bob * .26 : 0), .26); T(x, 1700, n, 28, 700, '#4B5568', 'middle'); });
 
 // 3. Bocas originales (sacadas de los videos de Ania) y ojos
-panel(50, 1760, 1640, 760); T(90, 1822, '3. Bocas de los videos originales (referencia de la boca articulada) y ojos', 40, 900);
+panel(50, 1760, 1640, 760); T(90, 1822, '3. Bocas de los videos originales (colmillos y lengua) y ojos', 40, 900);
 const BOC = (window.Ania && Ania.BOCAS) || [];
 BOC.forEach((b, i) => {
   const x = 90 + (i % 6) * 262, y = 1850 + Math.floor(i / 6) * 205, w = 240, h = 160, sv = el('svg', { x, y, width: w, height: h, viewBox: '610 410 340 226' });
@@ -52,7 +52,7 @@ C.forEach(([n, c], i) => { const x = 1770 + (i % 6) * 228, y = 1860 + Math.floor
 panel(1720, 2150, 1430, 370); T(1760, 2212, '5. Reglas de diseño', 40, 900);
 ['Unas 3.5 cabezas de alto; cabeza grande con ojos verdes y delineado oscuro.', 'Hombros angostos, cintura marcada; cadera y muslos anchos que se afinan al tobillo.',
  'Bata blanca entallada que se abre abajo; gafete «Dra. Ania» con pin rojo y cruz.', 'Filipina y pantalón azules, tenis rojos, cola larga gris que se afina en la punta.',
- 'Al hablar, la boca sigue la voz sonido por sonido, en el estilo de sus videos (colmillos y lengua).', 'Siempre de frente y en 2D. Habla a adultos; nunca invita a niños a tomar medicamento.'
+ 'Al hablar cambia de boca ≈10 veces por segundo, como en sus videos (colmillos y lengua).', 'Siempre de frente y en 2D. Habla a adultos; nunca invita a niños a tomar medicamento.'
 ].forEach((t, i) => T(1770, 2272 + i * 42, '• ' + t, 25, 600, '#17295A'));
 window.READY = true;
 </script></body></html>

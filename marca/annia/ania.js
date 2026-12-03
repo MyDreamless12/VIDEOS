@@ -19,6 +19,7 @@
   const una = (x, y, a, L) => `<path d="M-3.4,-3 L0,8 L3.4,-3Z" fill="#3A3A3A" transform="translate(${x} ${y}) rotate(${a}) translate(0 ${L - 2})"/>`;
   const yema = (x, y, a, L) => `<ellipse cx="0" cy="${L - 10}" rx="6.5" ry="6" fill="${FUR3}" transform="translate(${x} ${y}) rotate(${a})"/>`;
   // ---------- manos articuladas ----------
+  const cl01 = v => Math.max(0, Math.min(1, v));
   // Cada mano es un conjunto de números (palma, 4 dedos y pulgar), calcados de las patitas dibujadas en el estilo de los originales. Al cambiar de mano cada
   // número viaja con un resorte: los dedos se doblan o se estiran poco a poco, en vez de cambiar de dibujo de golpe.
   //   w, yb: medio ancho y fondo de la palma · d: 4 dedos [x, y, ángulo, largo, grosor, estirado 0..1] (de izquierda a derecha)
@@ -120,224 +121,14 @@
   const BASES = 'M520,277 L717,195 L790,160 L790,122 L717,157 L520,239Z M830,150 L892,175 L1130,280 L1130,242 L892,137 L830,112Z';
   let CONTADOR = 0;
   const CUELLO = 50;   // la cabeza baja 50 unidades sobre el cuerpo: cuello corto como en los dibujos originales
-  // Nombres de las 11 bocas originales (sprites/bocas/, sacadas de sus videos): siguen sirviendo como nombres de visema.
+  // Bocas originales (sprites/bocas/), su caja en la cabeza y cuánto abren (para el asentimiento al hablar).
   const BOCAS = ['cerrada', 'dientes', 'dientes-2', 'dientes-chica', 'o', 'lengua-1', 'lengua-2', 'lengua-3', 'abierta', 'abierta-2', 'muy-abierta'];
+  const BOCA_CAJA = [600, 440, 960, 660];
+  const APERTURA = { cerrada: 0, 'dientes-chica': 1, dientes: 1.5, 'dientes-2': 2, o: 2, 'lengua-1': 1.5, 'lengua-2': 1.5, 'lengua-3': 1.5, abierta: 2.5, 'abierta-2': 3, 'muy-abierta': 4 };
   const BOCA_NUM = ['cerrada', 'lengua-1', 'abierta', 'abierta-2', 'muy-abierta'];
   // Tics de las orejas: momentos fijos, distintos para cada oreja (se ven naturales, no periódicos).
   const TICS = [[], []]; { for (let i = 0; i < 2; i++) { let t = i ? 2.6 : 1.4, k = 0; while (t < 400) { TICS[i].push(t); t += 2.4 + ((k++ * (i ? 1.37 : .83)) % 2.9); } } }
   const tic = (i, t) => { for (const a of TICS[i]) { if (t >= a && t < a + .09) return 1; if (a > t) break; } return 0; };
-
-  // ================= boca articulada =================
-  // Calcada de la boca original del diseñador (línea en «W», su sombra y la marca de la barbilla, medidas píxel por píxel)
-  // y de las 11 bocas de sus videos (interior oscuro, colmillos, dientes y lengua rosa, con sus mismos colores).
-  // Se controla con números, así que puede tomar cualquier forma intermedia:
-  //   ab abre la mandíbula (0 cerrada … 1 muy abierta) · an ancho (−1 trompita/redonda … 0 normal … 1 sonrisa estirada)
-  //   ds dientes de arriba · di dientes de abajo · ly altura de la lengua (0 abajo … 1 tocando arriba) · lx lengua a un lado
-  //   lf punta de la lengua entre los dientes · la lengua recogida al fondo · lb labio de abajo bajo los dientes (f)
-  //   ap labios apretados (m, b, p) · so sonrisa de las comisuras (−1 seria … 1 sonriente)
-  const B_LIN = '#383736', B_SOM = '#7C7A77', B_HUE = '#1E1E1E', B_LEN = '#F893A5', B_LEN2 = '#EC8399';
-  const LAB_I = [[688, 497.5], [692, 512], [700, 527], [712, 537], [726, 542.5], [738, 543.8], [750, 541.5], [762, 535.5], [771, 527], [779, 518]];
-  const GR_I = [2.5, 4, 5, 5.5, 6.5, 7, 7.5, 9, 11, 13];
-  const LAB_D = [[779, 518], [790, 523.5], [804, 531.5], [818, 535.5], [834, 536.2], [848, 534], [862, 528.5], [874, 521], [884, 511], [893, 501], [901, 497.6], [907.5, 497]];
-  const GR_D = [13, 14, 13.5, 14, 14.5, 14.5, 14.5, 14, 13.5, 9, 4, 0.8];
-  // Bigotes medidos en el dibujo original (marca/annia/limpiar_cabeza.py): [x, y, grosor] de la raíz a la punta.
-  const BIGOTES = { ia: [[606.4, 450.9, 7.2], [597.4, 449.7, 7.2], [588.6, 448.2, 7.2], [579.9, 445.3, 7.2], [571.2, 443, 6.8], [562.5, 440.7, 6], [553.6, 439, 5.5], [544.8, 437.5, 5.2], [535.8, 436.7, 4.4], [526.8, 435.7, 3.5], [517.7, 435.5, 2.4], [508.6, 435.6, 1.4], [505.4, 436.2, 1]],
-    ib: [[607.1, 478.9, 3.5], [598.3, 481.1, 5], [589.3, 483, 6.1], [580.4, 485.1, 6.9], [571.8, 487.7, 7.2], [563.1, 490.4, 7.2], [554.6, 493.5, 7], [546.2, 496.6, 6.2], [537.9, 500, 5.6], [529.5, 503.5, 5.5], [521.4, 507.4, 5.2], [513.6, 511.9, 4.6], [505.4, 515.9, 4.2], [497.7, 520.6, 3.5], [490, 525.4, 2.8], [482.4, 530.6, 2.1], [475, 536.2, 1.5], [469.9, 539.5, 1]],
-    da: [[1030, 417.8, 6.2], [1038.5, 414.5, 7], [1047.1, 411.4, 7.2], [1055.8, 409.1, 6.9], [1064.5, 406.7, 6.3], [1073.3, 404.6, 5.5], [1082.2, 403.2, 5], [1091.1, 402.2, 4.2], [1100.2, 401.4, 3.4], [1109.3, 401.2, 2.5], [1118.4, 401, 1.6], [1124.5, 401.2, 1]],
-    db: [[1030.5, 446.8, 5.5], [1039.6, 448.6, 6.3], [1048.5, 450.8, 7], [1057.3, 453.2, 7.2], [1065.9, 456, 7.2], [1074.4, 459, 6.9], [1082.9, 462.2, 6.4], [1091.2, 465.6, 5.7], [1099.5, 469.2, 5.1], [1107.5, 473.2, 4.8], [1115.5, 477.4, 4.2], [1123.5, 481.6, 3.9], [1131.3, 486.2, 3.4], [1138.9, 491.1, 2.8], [1146.6, 496, 2.2], [1154, 501.5, 1.6], [1161.3, 507.2, 1]] };
-  const cl01 = v => Math.max(0, Math.min(1, v)), sstep = (a, b, x) => { const u = cl01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
-  // muestras de una curva Catmull-Rom por los puntos P, con su grosor interpolado
-  function muestras(P, Gr, n = 48) {
-    const m = P.length - 1, out = [];
-    for (let k = 0; k <= n; k++) {
-      const u = k / n * m, i = Math.min(m - 1, Math.floor(u)), f = u - i, p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(m, i + 2)];
-      const c = j => .5 * (2 * p1[j] + (-p0[j] + p2[j]) * f + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * f * f + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * f * f * f);
-      out.push([c(0), c(1), Gr[i] + (Gr[i + 1] - Gr[i]) * f]);
-    }
-    return out;
-  }
-  const M_I = muestras(LAB_I, GR_I), M_D = muestras(LAB_D, GR_D);
-  const enS = (M, s) => { const u = cl01(s) * (M.length - 1), i = Math.min(M.length - 2, Math.floor(u)), f = u - i; return [0, 1, 2].map(j => M[i][j] + (M[i + 1][j] - M[i][j]) * f); };
-  const pth = (P, cerrar = true) => P.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join('') + (cerrar ? 'Z' : '');
-  // Un arco del labio de arriba entre s0 y s1, deformado: devuelve centro, grosor y borde de abajo de cada punto.
-  function arco(M, s0, s1, despl, gros, n = 30) {
-    const C = [];
-    for (let k = 0; k <= n; k++) { const s = s0 + (s1 - s0) * k / n, [x, y, w] = enS(M, s), [dx, dy] = despl(s); C.push({ s, p: [x + dx, y + dy], w: Math.max(.6, w * gros(s, k / n)) }); }
-    C.forEach((c, i) => { const a = C[Math.max(0, i - 1)].p, b = C[Math.min(C.length - 1, i + 1)].p, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; c.n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; });
-    return C;
-  }
-  const bordeArco = C => pth([...C.map(c => [c.p[0] - c.n[0] * c.w / 2, c.p[1] - c.n[1] * c.w / 2]), ...C.slice().reverse().map(c => [c.p[0] + c.n[0] * c.w / 2, c.p[1] + c.n[1] * c.w / 2])]);
-  const abajo = c => [c.p[0] + c.n[0] * c.w / 2, c.p[1] + c.n[1] * c.w / 2];
-  function bigote(P) {   // trazo afinado de un bigote
-    const C = P.map((q, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { p: q, n: [-(b[1] - a[1]) / L, (b[0] - a[0]) / L] }; });
-    const L = C.map(c => [c.p[0] + c.n[0] * c.p[2] / 2, c.p[1] + c.n[1] * c.p[2] / 2]), R = C.map(c => [c.p[0] - c.n[0] * c.p[2] / 2, c.p[1] - c.n[1] * c.p[2] / 2]);
-    return pth([...L, ...R.reverse()]);
-  }
-  // Dibuja la boca con los valores q dentro del grupo g (piezas creadas en crearBoca).
-  function crearBoca(g, id) {
-    g.innerHTML = `<defs><clipPath id="ahue${id}"><path class="hc"/></clipPath></defs>
-      <g class="bigotes">${Object.entries(BIGOTES).map(([k, P]) => `<path class="bg-${k}" d="${bigote(P)}" fill="${B_LIN}"/>`).join('')}</g>
-      <path class="sombra" fill="${B_SOM}"/><path class="aprieta" fill="none" stroke="${B_SOM}" stroke-width="4.5" stroke-linecap="round"/>
-      <path class="hueco" fill="${B_HUE}"/>
-      <g clip-path="url(#ahue${id})"><path class="lengua" fill="${B_LEN}"/><path class="surco" fill="none" stroke="${B_LEN2}" stroke-width="3" stroke-linecap="round"/>
-        <path class="dinf" fill="#fff"/><path class="zinf" fill="none" stroke="${B_SOM}" stroke-width="2" stroke-linejoin="round"/>
-        <path class="dsup" fill="#fff"/><path class="zsup" fill="none" stroke="${B_SOM}" stroke-width="2" stroke-linejoin="round"/>
-        <path class="colm" fill="#fff" stroke="${B_SOM}" stroke-linejoin="round"/></g>
-      <path class="punta" fill="${B_LEN}"/><path class="labinf" fill="none" stroke="${B_LIN}" stroke-width="3.2" stroke-linecap="round"/>
-      <path class="labio" fill="${B_LIN}"/><path class="pico" fill="${B_LIN}"/>
-      <path class="filtro" d="M779.6,507.5 L779.6,517" stroke="${B_LIN}" stroke-width="5.5" stroke-linecap="round"/>
-      <path class="barbilla" fill="${B_LIN}"/>`;
-    const e = {}; for (const k of ['hc', 'sombra', 'aprieta', 'hueco', 'lengua', 'surco', 'dinf', 'zinf', 'dsup', 'zsup', 'colm', 'punta', 'labinf', 'labio', 'pico', 'barbilla']) e[k] = g.querySelector('.' + k);
-    e.big = Object.keys(BIGOTES).map(k => [k, g.querySelector('.bg-' + k)]);
-    return e;
-  }
-  function dibujarBoca(e, q, t = 0) {
-    const ab = cl01(q.ab || 0), an = Math.max(-1, Math.min(1, q.an || 0)), r = Math.max(0, -an), w = Math.max(0, an);
-    const ds = cl01(q.ds || 0), di = cl01(q.di || 0), ly = cl01(q.ly || 0), lx = Math.max(-1, Math.min(1, q.lx || 0)), lf = cl01(q.lf || 0), la = cl01(q.la || 0), lb = cl01(q.lb || 0), ap = cl01(q.ap || 0);
-    const so = Math.max(-1, Math.min(1, q.so || 0)), sp = Math.max(0, so), sn = Math.max(0, -so);
-    // labio de arriba: con la boca redonda las comisuras se recogen hacia el centro; al sonreír suben y se estiran
-    const sI0 = .32 * r, sD1 = 1 - .6 * r;
-    const cI = [-6 * w - 3 * sp + 2 * sn, -5.5 * w - 12 * sp + 12 * sn + 3 * r], cD = [6.5 * w + 3 * sp - 2 * sn, -6 * w - 12 * sp + 12 * sn + 3 * r];
-    const LI = arco(M_I, sI0, 1, s => { const k = Math.pow(1 - s, 2); return [cI[0] * k, cI[1] * k - 3 * ap * Math.sin(Math.PI * s)]; },
-      (s, u) => (1 + .15 * ap) * (1 - .5 * r * (1 - s)) * (sI0 > .01 ? sstep(0, .2, u) * .85 + .15 : 1));
-    const LD = arco(M_D, 0, sD1, s => { const k = s * s; return [cD[0] * k, cD[1] * k - 3 * ap * Math.sin(Math.PI * s)]; },
-      (s, u) => (1 + .15 * ap) * (1 - .55 * r * s) * (sD1 < .99 ? sstep(1, .8, u) * .85 + .15 : 1));
-    e.labio.setAttribute('d', bordeArco(LI) + bordeArco(LD));
-    // borde de abajo del labio (techo del hueco): izquierda hasta el centro y luego derecha
-    const T = [...LI.filter(c => c.s > .25).map(abajo).filter(p => p[0] < 780), ...LD.map(abajo).filter(p => p[0] > 780)];
-    const topAt = x => { if (x <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (x <= T[i][0]) { const a = T[i - 1], b = T[i], f = (x - a[0]) / ((b[0] - a[0]) || 1); return a[1] + (b[1] - a[1]) * f; } return T[T.length - 1][1]; };
-    // sombras bajo cada lóbulo
-    const somI = LI.filter(c => c.s > .25 && c.s < .97), somD = LD.filter(c => c.s > .04);
-    const hSI = c => 7 * Math.sin(Math.PI * cl01((c.s - .25) / .72)), hSD = c => 3 + 14 * sstep(0, .85, c.s) * (1 - .45 * sstep(.92, 1, c.s));
-    e.sombra.setAttribute('d', (somI.length > 1 ? pth([...somI.map(abajo), ...somI.slice().reverse().map(c => { const p = abajo(c), h = hSI(c); return [p[0] + c.n[0] * h, p[1] + c.n[1] * h]; })]) : '') +
-      (somD.length > 1 ? pth([...somD.map(abajo), ...somD.slice().reverse().map(c => { const p = abajo(c), h = hSD(c) * (1 - .5 * r); return [p[0] + c.n[0] * h, p[1] + c.n[1] * h]; })]) : ''));
-    e.aprieta.setAttribute('d', `M754,${(551 - 2 * ap).toFixed(1)} Q782,${(559 - 2 * ap).toFixed(1)} 813,${(549 - 2 * ap).toFixed(1)}`); e.aprieta.setAttribute('opacity', (ap * .9).toFixed(3));
-    // hueco: entre el labio de arriba y la curva de la mandíbula
-    const xc = 784, eW = cl01(ab * 1.6 + w * .3);
-    let xl = xc - (14 + 44 * eW) * (1 - .45 * r), xr = xc + (30 + 58 * eW) * (1 - .6 * r);
-    xl = Math.max(xl, T[0][0] + 3); xr = Math.min(xr, T[T.length - 1][0] - 3);
-    const dep = (ab > .001 ? 1.5 + 70 * Math.pow(ab, .75) : 0) + lb * 4, abierta = dep > 2.2;
-    const xb = (xl + xr) / 2 + 3, yb = topAt(xb) + dep, EL = [xl, topAt(xl)], ER = [xr, topAt(xr)], hx = .5 - .42 * r;
-    const C1 = [xl + (xb - xl) * hx - 12 * r, EL[1] + (yb - EL[1]) / .75], C2 = [xr - (xr - xb) * hx + 12 * r, ER[1] + (yb - ER[1]) / .75];
-    const B = []; for (let k = 0; k <= 24; k++) { const u = k / 24, v = 1 - u; B.push([v * v * v * EL[0] + 3 * v * v * u * C1[0] + 3 * v * u * u * C2[0] + u * u * u * ER[0], v * v * v * EL[1] + 3 * v * v * u * C1[1] + 3 * v * u * u * C2[1] + u * u * u * ER[1]]); }
-    const botAt = x => { let best = B[0]; for (const p of B) if (Math.abs(p[0] - x) < Math.abs(best[0] - x)) best = p; return best[1]; };
-    const top = []; for (let x = xl; x <= xr + .01; x += Math.max(1, (xr - xl) / 30)) top.push([x, topAt(x)]);
-    const hue = abierta ? pth([...top, ...B.slice().reverse()]) : '';
-    e.hueco.setAttribute('d', hue); e.hc.setAttribute('d', hue || 'M0,0Z');
-    // dientes: banda de arriba colgando del labio y banda de abajo sobre la mandíbula, con su línea en zigzag
-    // (si las dos bandas se juntan, se encuentran en una sola línea en zigzag, como en las bocas «dientes» originales)
-    const hU = ds * (6 + 12 * Math.min(1, ab / .35)), hD = di * dep * .62, junta = hU + hD >= dep - 1.5;
-    const zig = (f, sgn) => { const P = []; let k = 0; for (let x = xr; x >= xl - .01; x -= 6, k++) P.push([x, f(x) + sgn * (k % 2 ? -1.8 : 1.3)]); return P; };
-    const linSup = junta ? x => topAt(x) + (botAt(x) - topAt(x)) * hU / (hU + hD) : x => topAt(x) + hU;
-    const zs = zig(linSup, 1), zi = junta ? zs : zig(x => botAt(x) - hD, -1);
-    e.dsup.setAttribute('d', abierta && ds > .05 ? pth([...top.map(p => [p[0], p[1] - 3]), ...zs]) : '');
-    e.zsup.setAttribute('d', abierta && ds > .05 ? pth(zs, false) : '');
-    e.dinf.setAttribute('d', abierta && di > .05 ? pth([...B.map(p => [p[0], p[1] + 3]), ...zi.slice().reverse()]) : '');
-    e.zinf.setAttribute('d', abierta && di > .05 && !junta ? pth(zi, false) : '');
-    // colmillos de arriba (siempre que la boca abre) y de abajo (con la boca bien abierta)
-    let colm = '';
-    if (abierta) {
-      const L = (9 + 6 * Math.min(1, ab / .5)) * (1 - r);
-      if (L > 3) for (const x of [xb - 32, xb + 28]) if (x > xl + 6 && x < xr - 6) colm += `M${(x - 4.5).toFixed(1)},${(topAt(x - 4.5) - 3).toFixed(1)}L${(x + 4.5).toFixed(1)},${(topAt(x + 4.5) - 3).toFixed(1)}L${(x + .8).toFixed(1)},${(topAt(x) + L).toFixed(1)}Z`;
-      const oi = cl01((ab - .25) * 5) * (1 - di) * (1 - r);
-      if (oi > .3) for (const x of [xb - 24, xb + 22]) if (x > xl + 8 && x < xr - 8) colm += `M${(x - 3.5).toFixed(1)},${(botAt(x) + 3).toFixed(1)}L${(x + 3.5).toFixed(1)},${(botAt(x) + 3).toFixed(1)}L${x.toFixed(1)},${(botAt(x) - 7 * oi).toFixed(1)}Z`;
-    }
-    e.colm.setAttribute('d', colm); e.colm.setAttribute('stroke-width', ds > .3 || di > .3 ? 1.6 : 0);
-    // lengua: en reposo es un montículo abajo; sube hasta tocar arriba (l, n, t, r), se recoge al fondo (k, g, j)
-    if (abierta) {
-      // (con la boca redonda, con los dientes juntos o con la f, la lengua queda atrás y casi no se ve)
-      const cx = xb + 2 + lx * 14, base = yb + 14, y0 = yb - (7 + 20 * Math.min(1, ab / .6)) + 16 * r + 20 * Math.max(lb, Math.min(ds, di)), y1 = topAt(cx) + 4 + hU * .6;
-      let yt = y0 + (Math.min(y0, y1) - y0) * ly; yt += (Math.min(yt, yb - dep * .55) - yt) * la;
-      const hw = (34 - 17 * ly) * (1 + .3 * la);
-      const kk = (base - yt) * (.25 + .3 * ly), ka = hw * (.8 - .25 * ly);
-      e.lengua.setAttribute('d', `M${(cx - hw * 1.5).toFixed(1)},${base.toFixed(1)}C${(cx - hw * 1.5).toFixed(1)},${(yt + kk).toFixed(1)} ${(cx - ka).toFixed(1)},${yt.toFixed(1)} ${cx.toFixed(1)},${yt.toFixed(1)}C${(cx + ka).toFixed(1)},${yt.toFixed(1)} ${(cx + hw * 1.5).toFixed(1)},${(yt + kk).toFixed(1)} ${(cx + hw * 1.5).toFixed(1)},${base.toFixed(1)}Z`);
-      e.surco.setAttribute('d', ly > .3 ? `M${cx.toFixed(1)},${(yt + 7).toFixed(1)}L${(cx + lx * 2).toFixed(1)},${(yt + 7 + (base - yt) * .35).toFixed(1)}` : ''); e.surco.setAttribute('opacity', (cl01((ly - .3) * 2) * .7).toFixed(2));
-      const yp = botAt(cx);
-      e.punta.setAttribute('d', lf > .02 ? `M${(cx - 12).toFixed(1)},${(yp - 3).toFixed(1)}C${(cx - 11).toFixed(1)},${(yp + 6 * lf).toFixed(1)} ${(cx + 11).toFixed(1)},${(yp + 6 * lf).toFixed(1)} ${(cx + 12).toFixed(1)},${(yp - 3).toFixed(1)}Z` : '');
-    } else { e.lengua.setAttribute('d', ''); e.surco.setAttribute('d', ''); e.punta.setAttribute('d', ''); }
-    e.labinf.setAttribute('d', abierta && lb > .02 ? pth(B, false) : ''); e.labinf.setAttribute('opacity', lb.toFixed(3));
-    // pico bajo el centro de la «W» (solo con la boca cerrada)
-    const pk = enS(M_D, .27), po = cl01(1 - (dep - 1.5) / 6);
-    e.pico.setAttribute('d', po > .02 ? `M${(pk[0] - 9).toFixed(1)},${(pk[1] + 4).toFixed(1)}L${(pk[0] + 7).toFixed(1)},${(pk[1] + 4).toFixed(1)}L${(pk[0] + 1).toFixed(1)},${(pk[1] + 20 - 3 * ap).toFixed(1)}Z` : '');
-    e.pico.setAttribute('opacity', po.toFixed(3));
-    // barbilla: baja con la mandíbula
-    const bx = 790 + (xb - 786) * .4, by = 568 + Math.max(0, dep - 6) * .95 - 3 * ap - 2 * lb;
-    e.barbilla.setAttribute('d', `M${(bx - 19).toFixed(1)},${(by + 1).toFixed(1)}C${(bx - 10).toFixed(1)},${(by - 7).toFixed(1)} ${(bx + 9).toFixed(1)},${(by - 8).toFixed(1)} ${(bx + 19).toFixed(1)},${(by - 3).toFixed(1)}C${(bx + 9).toFixed(1)},${(by + 6).toFixed(1)} ${(bx - 9).toFixed(1)},${(by + 7).toFixed(1)} ${(bx - 19).toFixed(1)},${(by + 1).toFixed(1)}Z`);
-    // bigotes: suben al sonreír o al estirar la boca, bajan y se juntan con la boca redonda; un leve vaivén al hablar
-    const th = 3.2 * w + 2.8 * sp - 2 * sn - 2.6 * r - 1.4 * ab;
-    for (const [k, el] of e.big) {
-      const izq = k[0] === 'i', ab2 = k[1] === 'b', P = BIGOTES[k][0], a = (th * (ab2 ? 1.2 : 1) + .5 * Math.sin(t * 1.3 + (ab2 ? 1 : 0) + (izq ? 0 : 2))) * (izq ? 1 : -1);
-      el.setAttribute('transform', `rotate(${a.toFixed(2)} ${P[0]} ${P[1]})`);
-    }
-  }
-  // ---------- de la voz a la boca: coarticulación ----------
-  // Cada sonido tiene un objetivo (valores de la boca) y una «dominancia» por valor: la m, b y p mandan en cerrar los labios,
-  // la l, n, t y r en subir la lengua, las vocales en abrir. En cada instante la boca es el promedio de los sonidos cercanos
-  // pesado por su dominancia y su cercanía (modelo de Cohen y Massaro): así anticipa la vocal que viene, pasa por posiciones
-  // intermedias y nunca salta de golpe.
-  const PARAMS = ['ab', 'an', 'ds', 'di', 'ly', 'lx', 'lf', 'la', 'lb', 'ap'];
-  const VISEMAS = {
-    silencio: {}, respiro: { ab: .05, ds: .35 },
-    a: { ab: .6, an: .1 }, e: { ab: .42, an: .45, ds: .85, di: .6, ly: .15 }, i: { ab: .3, an: .7, ds: .9, di: .8, ly: .2 },
-    o: { ab: .6, an: -.9 }, u: { ab: .34, an: -1 },
-    m: { ap: 1 }, f: { ab: .05, an: .1, ds: 1, lb: 1 }, s: { ab: .07, an: .35, ds: 1, di: 1 }, ch: { ab: .1, an: -.35, ds: 1, di: 1 },
-    y: { ab: .18, an: .25, ds: .6, di: .3, ly: .85 }, l: { ab: .3, ly: 1 }, n: { ab: .2, ds: .2, ly: .95 },
-    d: { ab: .16, ds: .5, ly: .6, lf: 1 }, r: { ab: .24, ly: .9 }, k: { ab: .26, ds: .2, la: 1 },
-    // las 11 bocas originales, para los anuncios que las piden por nombre
-    cerrada: {}, dientes: { ab: .38, an: .35, ds: .9, di: .8 }, 'dientes-2': { ab: .45, an: .45, ds: .9, di: .8 }, 'dientes-chica': { ab: .08, an: .3, ds: 1, di: 1 },
-    'lengua-1': { ab: .36, ly: 1, lx: -.5 }, 'lengua-2': { ab: .42, ly: 1, lx: .1 }, 'lengua-3': { ab: .36, ly: .9, lx: .55 },
-    abierta: { ab: .5, an: .1 }, 'abierta-2': { ab: .68, an: .05 }, 'muy-abierta': { ab: 1, an: -.4 }
-  };
-  const DOM = {
-    m: { ab: 12, ap: 12, an: 2, ds: 3, di: 3, lb: 3, ly: .2, lx: .2, lf: .2, la: .2 }, f: { ab: 6, lb: 8, ds: 6, an: 1, ly: .3, lf: .3, la: .3 },
-    s: { ab: 1.6, ds: 4, di: 4, an: 1.2, ly: .4, lf: 1, la: .4 }, ch: { ab: 1.6, ds: 4, di: 4, an: 2, ly: .4, lf: 1, la: .4 }, y: { ly: 4, ab: .8, ds: 2, di: 1 },
-    l: { ly: 5, lf: 5, lx: 3, ab: .5, an: .4, ds: 1 }, k: { la: 3, ab: .3, an: .25, ds: .3, di: .3, ly: .3 },
-    vocal: { ab: 1.6, an: 1.2 }
-  };
-  DOM.n = DOM.d = DOM.r = DOM.l;
-  const claseDe = (s, prev) => 'aeiou'.includes(s) ? s : 'bpm'.includes(s) ? 'm' : s === 'f' ? 'f' : s === 'ch' ? 'ch' : s === 'y' ? 'y' : s === 'l' ? 'l' :
-    s === 'n' || s === 't' ? 'n' : s === 'd' ? (prev && 'aeiour'.includes(prev) ? 'd' : 'n') : s === 'r' || s === 'rr' ? 'r' : 'kgj'.includes(s) ? 'k' : 's';
-  const VOC_ = 'aeiou';
-  function segmentos(D) {
-    if (D._segBoca) return D._segBoca;
-    const F = (D.fonemas || []).slice().sort((a, b) => a.t0 - b.t0), E = D.boca || [], S = [];
-    const ener = f => { if (f.e != null) return f.e; let s = 0, n = 0; for (let k = Math.floor(f.t0 * 30); k <= Math.ceil(f.t1 * 30) && k < E.length; k++) { s += E[k] || 0; n++; } return n ? s / n : .5; };
-    const sil = (t0, t1, largo) => { if (t1 - t0 < .04) return; if (largo && t1 - t0 > .3) { S.push({ k: 'silencio', t0, t1: t1 - .17, tau: .07 }); S.push({ k: 'respiro', t0: t1 - .17, t1: t1 - .03, tau: .05 }); } else S.push({ k: largo ? 'silencio' : 'respiro', t0, t1, tau: .06 }); };
-    if (F.length) sil(-5, F[0].t0, true);
-    F.forEach((f, i) => {
-      const prev = i ? F[i - 1] : null, k = claseDe(f.f, prev && prev.t1 > f.t0 - .08 ? prev.f : null), base = VISEMAS[k], v = {};
-      let h1 = Math.sin(i * 12.9898) * 43758.5453; h1 -= Math.floor(h1); let h2 = Math.sin(i * 78.233) * 12543.11; h2 -= Math.floor(h2);
-      for (const p of PARAMS) v[p] = base[p] || 0;
-      if (VOC_.includes(k)) {
-        const e = ener(f), fuerte = cl01((e - .72) / .22);
-        v.ab = Math.min(1, v.ab * (.7 + .6 * e) * (f.tonica ? 1.18 : 1) * (1 + .08 * (h1 * 2 - 1)));
-        if (k === 'a') { v.ab = Math.min(1, v.ab + .3 * fuerte); v.an += -.45 * fuerte; }
-        if (k === 'o') v.ab = Math.min(1, v.ab + .2 * fuerte);
-        v.an += .06 * (h2 * 2 - 1);
-      }
-      if ('lnrdy'.includes(k)) v.lx = .55 * (h2 * 2 - 1);
-      S.push({ k, v, dom: DOM[k] || (VOC_.includes(k) ? DOM.vocal : {}), t0: f.t0, t1: Math.max(f.t1, f.t0 + .03), tau: VOC_.includes(k) ? .055 : .045, rr: f.f === 'rr' });
-      const sig = F[i + 1]; if (sig) sil(f.t1, sig.t0, sig.t0 - f.t1 > .45); else sil(f.t1, f.t1 + 30, true);
-    });
-    return (D._segBoca = S);
-  }
-  function hablar(D, t, adelanto = .04) {
-    const S = segmentos(D), te = t + adelanto, num = {}, den = {};
-    for (const p of PARAMS) { num[p] = 0; den[p] = 0; }
-    let mejor = null, gm = 0, rr = 0;
-    for (const s of S) {
-      if (s.t1 < te - .5 || s.t0 > te + .5) continue;
-      const c = (s.t0 + s.t1) / 2, h = (s.t1 - s.t0) / 2, d = Math.max(0, Math.abs(te - c) - .5 * h), g = Math.exp(-(d / s.tau) * (d / s.tau));
-      const v = s.v || VISEMAS[s.k], dm = s.dom || {}, base = s.k === 'silencio' ? 2.5 : s.k === 'respiro' ? 1.5 : 1;
-      for (const p of PARAMS) { const wgt = g * (dm[p] ?? base); num[p] += wgt * (v[p] || 0); den[p] += wgt; }
-      if (g > gm) { gm = g; mejor = s.k; }
-      if (s.rr && te >= s.t0 && te < s.t1) rr = 1;
-    }
-    const o = { voz: 1, nombre: mejor || 'silencio' };
-    for (const p of PARAMS) o[p] = den[p] > 1e-6 ? num[p] / den[p] : 0;
-    if (rr) { const k = Math.round(te * 30) % 3; o.ly = Math.min(1, o.ly + [0, .14, -.12][k]); o.lx += [-.35, .3, 0][k]; }   // la rr vibra (ciclo de 3 cuadros)
-    return o;
-  }
 
   window.Ania = function (parent, opts = {}) {
     const SPR = opts.sprites || '../../marca/annia/sprites/';
@@ -367,8 +158,7 @@
     const head = body.querySelector('.cabeza'), sup = body.querySelector('.sup');
     const imgs = {};
     // Orejas recortadas del dibujo original para que se muevan; la cara se dibuja sin ellas encima.
-    // cabeza sin boca ni bigotes (sprites/cabeza-limpia/): la boca y los bigotes se dibujan en vector encima
-    const id = ++CONTADOR, CL = `${SPR}cabeza-limpia/`, H0 = `${CL}pose3-cabeza-abiertos-0.png`;
+    const id = ++CONTADOR, H0 = `${SPR}pose3-cabeza-abiertos-0.png`;
     head.innerHTML = `<defs><clipPath id="aoi${id}"><path d="${OREJA_I[1]}"/></clipPath><clipPath id="aod${id}"><path d="${OREJA_D[1]}"/></clipPath>
         <clipPath id="abase${id}"><path d="${BASES}"/></clipPath>
         <clipPath id="acara${id}"><path clip-rule="evenodd" d="M-200,-200 H1920 V900 H-200Z ${OREJA_I[0]} ${OREJA_D[0]}"/></clipPath></defs>
@@ -376,10 +166,11 @@
       <g class="oi"><image href="${H0}" width="1720" height="682" clip-path="url(#aoi${id})"/></g><g class="od"><image href="${H0}" width="1720" height="682" clip-path="url(#aod${id})"/></g>
       <g class="cara" clip-path="url(#acara${id})"></g>`;
     const cara = head.querySelector('.cara'), orejas = [head.querySelector('.oi'), head.querySelector('.od')];
-    for (const o of OJOS) for (let m = 0; m < 1; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${CL}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
-    // Boca articulada y bigotes, en vector sobre la cara (ver «boca articulada» arriba).
-    const gBoca = document.createElementNS(NS, 'g'); cara.appendChild(gBoca);
-    const boca = crearBoca(gBoca, id); let bocaClave = null;
+    for (const o of OJOS) for (let m = 0; m < 1; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
+    // Bocas sacadas de los videos originales de Ania (colmillos y lengua): se ponen sobre la cara con la boca cerrada original.
+    const bocas = {};
+    for (const b of BOCAS) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}bocas/${b}.png`); i.setAttribute('x', BOCA_CAJA[0]); i.setAttribute('y', BOCA_CAJA[1]); i.setAttribute('width', BOCA_CAJA[2] - BOCA_CAJA[0]); i.setAttribute('height', BOCA_CAJA[3] - BOCA_CAJA[1]); i.style.visibility = 'hidden'; cara.appendChild(i); bocas[b] = i; }
+    let bocaCur = null;
     const legs = [pierna(), pierna()];
     legs.forEach((L, i) => { L.setAttribute('transform', `translate(${i ? 912 : 748} 1470) scale(${i ? -1 : 1} 1)`); body.querySelector(i ? '.pierna-der' : '.pierna-izq').appendChild(L); });
     const arms = [brazo(1), brazo(-1)];
@@ -461,31 +252,25 @@
     let est = { sway: 0, cad: 0, t: 0, amp: 1 }, xPrev = null, yPrev = null, sPrev = 1;
     const r = {
       g: root,
-      // p: { ojos: abiertos|medio|cerrados|guino, boca: con el motor, bocaAt(t) (o un visema de Ania.VISEMAS, o valores {ab, an, …}),
-      //      sonrisa (−1 seria … 0 como el dibujo … 1 sonriente; se suma a la boca), tilt, izq, der (postura o [hombro, codo, mano, ángulo]), wigI, wigD,
+      // p: { ojos: abiertos|medio|cerrados|guino, boca: nombre de boca (Ania.BOCAS; con el motor, bocaAt(t)) o 0..4, tilt, izq, der (postura o [hombro, codo, mano, ángulo]), wigI, wigD,
       //      pIzq, pDer (postura o [cadera, rodilla, escala del muslo]), t (segundos: activa respiración, inercia y cola),
       //      cola (amplitud), cadera (desplazamiento lateral de la cadera), giro (balanceo del torso), estetoscopio, gafete, sombra,
       //      enfasis (0..1: asiente con la cabeza al remarcar una palabra), orejas (grados hacia afuera, o [izq, der]; negativo = hacia adentro),
       //      estira (1 = normal; >1 se estira, <1 se aplasta, p. ej. al agacharse antes de brincar), piernas (false = ocultarlas, p. ej. sentada en la motoneta) }
       pose(p = {}) {
         const t = p.t; dt = (t != null && tPrev != null && t > tPrev && t - tPrev < .2) ? t - tPrev : null; if (t != null) tPrev = t;
+        // boca: nombre de una boca original (BOCAS) o número 0..4 (compatibilidad: 0 cerrada … 4 muy abierta)
+        const bo = typeof p.boca === 'string' ? (BOCAS.includes(p.boca) ? p.boca : 'cerrada') : (BOCA_NUM[Math.round(p.boca ?? 0)] || 'cerrada');
         const k = (p.ojos || 'abiertos') + '-0';
         if (cur !== k) { if (cur) imgs[cur].style.visibility = 'hidden'; imgs[k].style.visibility = 'visible'; cur = k; }
-        // boca: valores de la boca articulada (Ania.hablar o bocaAt del motor), nombre de un visema (Ania.VISEMAS, que incluye
-        // las 11 bocas originales) o número 0..4 (compatibilidad: 0 cerrada … 4 muy abierta)
-        const bIn = p.boca, q = {};
-        const obj = bIn && typeof bIn === 'object' ? bIn : VISEMAS[typeof bIn === 'string' ? bIn : BOCA_NUM[Math.round(bIn ?? 0)]] || {};
-        for (const kk of PARAMS) q[kk] = obj[kk] || 0;
-        // las bocas por nombre cambian de golpe: un resorte rápido les da posiciones intermedias (la que viene de la voz ya es suave)
-        if (!obj.voz) for (const kk of PARAMS) q[kk] = res('b' + kk, q[kk], 9, .8);
-        q.so = res('bso', (p.sonrisa ?? 0) + (obj.so || 0), 3, .8);
-        dibujarBoca(boca, q, t || 0);
+        const kb = bo === 'cerrada' ? null : bo;
+        if (bocaCur !== kb) { if (bocaCur) bocas[bocaCur].style.visibility = 'hidden'; if (kb) bocas[kb].style.visibility = 'visible'; bocaCur = kb; }
         const tt = t || 0;
         cache.resp = t != null ? (Math.sin(tt * 2.1) + 1) / 2 : 0; cache.vivo = t != null;
         const idle = t != null ? 1.1 * Math.sin(tt * .9) + .5 * Math.sin(tt * 1.7 + 1) : 0;
         est.sway = (p.giro || 0) + idle * (p.quieta === false ? 0 : 1); est.cad = p.cadera || 0; est.t = tt; est.amp = p.cola ?? 1;
         est.tilt = res('tilt', (p.tilt || 0) - est.sway * .6, 2.2, .42);
-        est.nod = res('nod', q.ab * 6.4 + (p.enfasis || 0) * 16, 5, .55);
+        est.nod = res('nod', (APERTURA[bo] || 0) * 1.6 + (p.enfasis || 0) * 16, 5, .55);
         est.orejas = p.orejas || 0; est.estira = p.estira || 1;
         ponBrazo(0, p.izq || 'abajo', p.wigI || 0); ponBrazo(1, p.der || 'abajo', p.wigD || 0);
         ponPierna(0, p.pIzq || 'de_pie'); ponPierna(1, p.pDer || 'de_pie');
@@ -540,10 +325,6 @@
   window.Ania.BRAZOS = BRAZOS;
   window.Ania.PIERNAS = PIERNAS;
   // Rutas de las 20 imágenes de la cabeza, para precargarlas antes de renderizar.
-  window.Ania.imagenes = (spr = '../../marca/annia/sprites/') => OJOS.map(o => `${spr}cabeza-limpia/pose3-cabeza-${o}-0.png`);
+  window.Ania.imagenes = (spr = '../../marca/annia/sprites/') => [...OJOS.map(o => `${spr}pose3-cabeza-${o}-0.png`), ...BOCAS.map(b => `${spr}bocas/${b}.png`)];
   window.Ania.BOCAS = BOCAS;
-  window.Ania.VISEMAS = VISEMAS;
-  window.Ania.PARAMS_BOCA = PARAMS;
-  // Boca de cada instante a partir de la voz (TIEMPOS con «fonemas» de herramientas/visemas.py); el motor la usa en bocaAt(t).
-  window.Ania.hablar = hablar;
 })();

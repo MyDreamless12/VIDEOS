@@ -81,6 +81,7 @@ Desde el primer cuadro ya hay acción: una cápsula de gel gigante, brillante, e
 - `audio/mezclar.py`: efectos y mezcla.
 - `animacion/index.html`: escenas, sobre el motor común `herramientas/motor.js` y la Ania articulada `marca/annia/ania.js`.
 - `animacion/boca.html`: acercamiento a la cara de Ania con la palabra, el sonido y la boca de cada momento, para revisar la sincronía.
-- `pruebas/progela-capsulas-gel-{16x9,9x16}-v3.mp4`: videos de prueba vigentes, con la boca y las manos articuladas (17 sonidos y posiciones intermedias, sílaba tónica, barbilla y bigotes), gestos (seria con el «no» y mientras la tableta tarda, sonrisa en «¡listo!» y al despedirse) y la cuenta con los dedos «aire, humedad, sabor».
-- `pruebas/progela-capsulas-gel-{16x9,9x16}-v2.mp4`: boca sincronizada sonido por sonido con las 11 bocas originales. La v1 tenía la boca con el ritmo aproximado de los originales.
-- `pruebas/progela-prueba-boca-16x9-v2.mp4`: la prueba de sincronía de cerca con la boca articulada (la v1, con las 11 bocas originales).
+- `pruebas/progela-capsulas-gel-{16x9,9x16}-v4.mp4`: videos de prueba vigentes: la boca de la v2 con las manos articuladas, y Ania cuenta con los dedos «aire, humedad, sabor».
+- `pruebas/progela-capsulas-gel-{16x9,9x16}-v3.mp4`: prueba con una boca vectorial articulada, **descartada** por el cliente.
+- `pruebas/progela-capsulas-gel-{16x9,9x16}-v2.mp4`: la boca sincronizada sonido por sonido (`herramientas/visemas.py`). La v1 tenía la boca con el ritmo aproximado de los originales.
+- `pruebas/progela-prueba-boca-16x9-v1.mp4`: la prueba de sincronía de cerca (la v2 es la de la boca articulada descartada).
