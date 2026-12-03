@@ -145,6 +145,9 @@
       o: `<ellipse cx="350" cy="386" rx="17" ry="21" fill="#6A2E2E" ${st(4.5)}/><path d="M338,398 Q350,392 362,398 Q350,406 338,398Z" fill="#E07A7A"/>`,
       dolor: `<path d="M306,368 L394,368 Q400,392 386,402 L314,402 Q300,392 306,368Z" fill="#fff" ${st(4.5)}/><path d="M309,385 L391,385 M328,368 L328,402 M350,368 L350,402 M372,368 L372,402" stroke="${OL}" stroke-width="3"/>`,
       ondulada: `<path d="M310,386 q10,-11 20,0 t20,0 t20,0 t20,0" fill="none" ${st(4.5)}/>`,
+      habla1: `<path d="M326,376 Q350,372 374,376 Q370,396 350,398 Q330,396 326,376Z" fill="#6A2E2E" ${st(4)}/><path d="M330,377 Q350,380 370,377 L368,384 Q350,386 332,384Z" fill="#fff"/>`,
+      habla2: `<path d="M318,372 Q350,370 382,372 Q378,406 350,408 Q322,406 318,372Z" fill="#6A2E2E" ${st(4.5)}/><path d="M322,373 Q350,376 378,373 L376,383 Q350,386 324,383Z" fill="#fff"/><path d="M334,400 Q350,392 366,400 Q350,408 334,400Z" fill="#E07A7A"/>`,
+      habla3: `<path d="M310,368 Q350,368 390,368 Q386,422 350,426 Q314,422 310,368Z" fill="#6A2E2E" ${st(4.5)}/><path d="M314,369 Q350,372 386,369 L384,381 Q350,385 316,381Z" fill="#fff"/><path d="M330,414 Q350,398 370,414 Q350,426 330,414Z" fill="#E07A7A"/>`,
       grito: `<path d="M296,364 Q350,368 404,364 Q398,442 350,446 Q302,442 296,364Z" fill="#6A2E2E" ${st(4.5)}/><path d="M304,366 Q350,370 396,366 L394,380 Q350,384 306,380Z" fill="#fff"/><path d="M318,430 Q350,408 382,430 Q350,450 318,430Z" fill="#E07A7A"/>`
     };
     const arms = [brazo(1, P), brazo(-1, P)];
@@ -169,12 +172,13 @@
     }
     const r = {
       g: root,
-      // p: { izq, der: nombre de postura o [hombro, codo, mano, ángulo]; ojos; cejas; boca; tilt; wigI; wigD }
+      // p: { izq, der: nombre de postura o [hombro, codo, mano, ángulo]; ojos; cejas; boca; habla (0..4); tilt; wigI; wigD }
       pose(p = {}) {
         ponBrazo(0, p.izq || 'abajo', p.wigI || 0); ponBrazo(1, p.der || 'abajo', p.wigD || 0);
         set('ojos', p.ojos || 'abiertos', v => H('.ojos').innerHTML = ojo(302, 262, v === 'guino' ? 'abiertos' : v, -1) + ojo(398, 262, v === 'guino' ? 'feliz' : v, 1));
         set('cejas', p.cejas || 'normal', v => { const c = CEJAS[v]; H('.cejas').innerHTML = ceja(300, 222, c[0][0], c[0][1], -1) + ceja(400, 222, c[1][0], c[1][1], 1); });
-        set('boca', p.boca || 'cerrada', v => H('.boca').innerHTML = BOCAS[v]);
+        // habla: 0..4 (apertura al hablar, sincronizada con la voz) tiene prioridad sobre boca
+        set('boca', p.habla > 0 ? ['cerrada', 'habla1', 'habla2', 'habla3', 'grito'][Math.min(4, Math.round(p.habla))] : (p.boca || 'cerrada'), v => H('.boca').innerHTML = BOCAS[v]);
         head.setAttribute('transform', `rotate(${(p.tilt || 0).toFixed(2)} 350 420) translate(350 420) scale(1.14) translate(-350 -420)`);
         ponPierna(0, p.pIzq || 'de_pie'); ponPierna(1, p.pDer || 'de_pie');
         set('sombra', p.sombra !== false, v => body.querySelector('.sombra').style.display = v ? '' : 'none');

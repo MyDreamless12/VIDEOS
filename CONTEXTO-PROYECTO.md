@@ -67,9 +67,21 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 ### Don Rodrigo Durán
 
 - Personaje creado para estos anuncios: señor de unos 60 años, canoso, con bigote, playera amarilla con detalles azul marino (los colores del Club América **sin escudo ni patrocinadores**), pantalón caqui y zapatos cafés.
-- No habla: la única voz es la de DULA.
+- **Habla desde el 3 de diciembre de 2026** con la voz «Rick» de Fish Audio (pedido del cliente: «al tío Rigo ponle la de Rick»). En los anuncios anteriores no hablaba. Tiene bocas para hablar (`habla: 0..4`) y pijama con gorro de dormir.
 - **Archivo:** `marca/personajes/rodrigo.js`. Ficha: `marca/personajes/rodrigo-ficha.png`. Puede celebrar, alzar la credencial INAPAM, hacer pulgar arriba, saludar, dar una chilena, caer, sentarse y poner cara de dolor o de mareo. También puede llevar bolsa de hielo, curita en el bigote y gota de sudor.
 - Si «Rodrigo Durán» es una persona real, hace falta su permiso por escrito para usar su nombre.
+
+### El elenco de apoyo (3 dic)
+
+Personajes para los próximos anuncios, cada uno con su voz de Fish Audio. Guía completa en `marca/personajes/ELENCO.md`, ficha en `marca/personajes/elenco-ficha.png` y presentación en `elenco/pruebas/`.
+
+- **Don Rodrigo («tío Rigo»):** voz «Rick».
+- **Doña Lupita:** su esposa, abuelita mandona y cariñosa; voz «Señora then».
+- **Beto:** el sobrino hipocondriaco que todo lo busca en internet; voz «Mexicano».
+- **Marisol:** la de la farmacia, con uniforme azul; voz «Mexicana».
+- **Don Chema:** el compadre gruñón que «nunca se enferma»; voz «ABUELO».
+
+Todos se dibujan con `marca/personajes/persona.js` (salvo don Rodrigo, `rodrigo.js`), en el mismo estilo y con la misma estructura. La Doctora Ania sigue siendo la protagonista y la narradora.
 
 ---
 
@@ -133,6 +145,8 @@ marca/
   personajes/
     rodrigo.js                ← don Rodrigo Durán (también en pijama, con gorro de dormir)
     rodrigo-ficha.html/.png
+    persona.js                ← doña Lupita, Beto, Marisol y don Chema (el elenco de apoyo)
+    ELENCO.md · elenco-ficha.html/.png ← guía y ficha del elenco con la voz de cada uno
 referencias/analisis/         ← análisis de los videos de referencia (00–04: primera tanda; 05: segunda tanda de animación)
 guia-visual/index.html        ← guía visual de las técnicas de las referencias (abrir en el navegador)
 bronkitose/                   ← anuncio 1: jarabe Bronkitose
@@ -140,6 +154,7 @@ consulta-24h/                 ← anuncio 2: consulta médica 24 horas
 inapam/                       ← anuncio 3: consulta a $25 con credencial INAPAM
 domicilio/                    ← anuncio 4: la chilena de don Rodrigo (servicio a domicilio)
 progela/                      ← anuncio 5: cómo funcionan las cápsulas de gel (Progela), explicativo para redes
+elenco/                       ← presentación del elenco: cada personaje habla con su voz
 nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
@@ -513,6 +528,17 @@ r.pose({ izq: 'gol', der: 'tarjeta', ojos: 'feliz', cejas: 'alegre', boca: 'grit
 - **Credencial genérica:** `Rodrigo.credencial(ancho)`. Es un dibujo propio; no usa el logo oficial del INAPAM.
 - **La chilena completa,** cuadro por cuadro, está en `domicilio/animacion/index.html` (funciones `centroR`, `rotR`, `poseR`).
 
+### 7.4 b Elenco de apoyo (`marca/personajes/persona.js`)
+
+```js
+const p = Persona(svgPadre, 'lupita');   // 'lupita' | 'beto' | 'marisol' | 'chema'
+p.pose({ der: 'cadera', ojos: 'molesto', cejas: 'serio', habla: mouthAt(t) }).place(x, yPies, escala);
+```
+
+- **Misma API que don Rodrigo:** `pose`, `place`, `placeC`, `mano` y `cabeza`. La estatura de cada personaje ya va en la escala.
+- **Hablar:** `habla` (0–4) mueve la boca y tiene prioridad sobre `boca`. Con el motor: `habla: mouthAt(t)` solo durante el turno de ese personaje. También funciona en don Rodrigo.
+- **Detalle de expresiones, brazos y voces:** `marca/personajes/ELENCO.md`.
+
 ### 7.5 Captura y render
 
 - `render_video.js` abre la página en Chromium a 1920×1080 o 1080×1920. Espera a que `window.READY` sea verdadero, llama a `renderFrame(t)` en cada cuadro a 30 fps y manda las capturas a ffmpeg (H.264, crf 18).
@@ -640,6 +666,7 @@ Textos legales actuales:
 | Consulta 24 h | Médico responsable: nombre, institución del título y cédula. Confirmar que todas las sucursales tienen consulta 24 h y que la farmacia está en el mismo lugar. |
 | INAPAM | Precio regular vigente ($50) y precio con credencial ($25 total). Vigencia y sucursales. Convenio con el INAPAM. Médico responsable. Permiso para usar el nombre «Rodrigo Durán» si es real. |
 | Domicilio | Días, zona de cobertura, monto mínimo y sucursales. Teléfono, WhatsApp o app para pedidos (conviene que Ania también lo diga). Cómo se maneja la receta en el reparto. |
+| Elenco | Confirmar cuál «Rick» es la de los «me gusta» del cliente y que «tío Ligo» es don Rodrigo. Derechos de uso comercial de las voces públicas de Fish Audio (sobre todo «Rick», que imita a un personaje y a su actor de doblaje). |
 | Servicio nocturno | Médico responsable y cédula. Confirmar precios, horarios (¿$50 de 8:30 a.m. a 11:50 p.m.?), que todas las sucursales tienen servicio nocturno y farmacia ahí mismo, y si el descuento INAPAM aplica de noche. Visto bueno a la mención del 9-1-1 (versión larga). Escuchar la voz (`drama-3`) y confirmar que suena a DULA PRO. |
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 
@@ -709,6 +736,13 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Voz:** DULA PRO feliz y emocionada, que no suene robótica.
     - **Versiones:** la vertical más corta para redes y la horizontal más larga y explicativa para las salas de espera. Don Rodrigo, como apoyo, a criterio de Claude.
     - **Entregado:** `nocturno/` con los borreguitos de don Rodrigo; vertical de 32 s y horizontal de 101 s, voz con el modelo `drama-3`.
+25. **Oído por medición** (3 dic): preguntó si Claude podía descargar una herramienta para escuchar el audio.
+    - No existe: Claude no tiene oído.
+    - **Entregado:** `herramientas/escuchar_voz.py`, que verifica si es la misma voz (WavLM), mide la entonación y dibuja la curva de entonación.
+    - Se descartó un detector de emociones por poco confiable. El calificador de naturalidad UTMOS quedó bloqueado por permisos, porque ejecuta código descargado de GitHub.
+26. **Elenco con voces** (3 dic):
+    - **Pedido:** crear personajes para los próximos videos, cada uno con una voz de Fish Audio; al «tío Ligo» (se entendió tío Rigo, don Rodrigo) la voz «Rick» de sus «me gusta». Los demás, a criterio de Claude.
+    - **Entregado:** doña Lupita, Beto, Marisol y don Chema (`persona.js`), y don Rodrigo con bocas para hablar; guía `marca/personajes/ELENCO.md`, ficha y video de presentación `elenco/`.
 
 ---
 

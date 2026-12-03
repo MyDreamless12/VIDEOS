@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El elenco de Farmacias 24 Horas: personajes y voces</title>
+<!-- Presentación del elenco: la Doctora Ania presenta a don Rodrigo, doña Lupita, Beto, Marisol y don Chema; cada uno habla
+     con su voz de Fish Audio y la boca sincronizada. Motor común en herramientas/motor.js; ?fmt=16x9 o ?fmt=9x16. -->
+<style>
+html,body{margin:0;background:#E3EEFB;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#E3EEFB}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;display:none}
+#fuente{position:absolute;display:none}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(23,41,90,.15)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script src="../../marca/annia/ania.js"></script>
+<script src="../../marca/personajes/rodrigo.js"></script>
+<script src="../../marca/personajes/persona.js"></script>
+<script>
+window.CONFIG = { sprites: '../../marca/annia/sprites/', precargar: ['../../marca/logos/logo-1-color-recortado.png', ...Ania.imagenes('../../marca/annia/sprites/')] };
+</script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { W, H, V, F, COL, lerp, prog, eOut, eIO, eBack, pop, G, tr, op, txt, pill, scene, show, eyesAt, bocaAt, mouthAt } = M;
+  const { NAVY, NAVY2, RED } = COL, YE = '#FFD43B', OL = '#3A3A3A', SPR = '../../marca/annia/sprites/', LOGO = '../../marca/logos/logo-1-color-recortado.png';
+  const DUR = 77.4, S = {};
+  // turnos de habla (segundos), tal como se armó audio/locucion-elenco-v1.wav
+  const TURNOS = { ania1: [.3, 8.72], rodrigo: [9.27, 22.67], lupita: [23.22, 34.86], beto: [35.41, 46.08], marisol: [46.63, 56.86], chema: [57.41, 67.93], ania2: [68.33, 76.07] };
+  const ORDEN = ['rodrigo', 'lupita', 'beto', 'marisol', 'chema'];
+  const VOCES = { rodrigo: ['Don Rodrigo «tío Rigo»', 'Rick'], lupita: ['Doña Lupita', 'Señora then'], beto: ['Beto', 'Mexicano'], marisol: ['Marisol', 'Mexicana'], chema: ['Don Chema', 'ABUELO'] };
+  const habla = (k, t) => { const [a, b] = TURNOS[k]; return t >= a && t <= b; };
+  const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
+  const RB = []; { let b = 1.3, k = 0; while (b < 90) { RB.push(b); b += 2.6 + (k++ * .9) % 1.7; } }
+  const parpadeo = (t, base, d = 0) => { if (base !== 'abiertos') return base; for (const b of RB) { const k = Math.round((t - b - d) * 30); if (k >= 0 && k <= 3) return k === 0 || k === 3 ? 'medio' : 'cerrados'; } return base; };
+  // lugar de cada personaje en la fila y escala
+  const X0 = F([700, 930, 1160, 1390, 1620], [150, 345, 540, 735, 930]), PIE = F(960, 1700), ESC = F(.4, .3), ESC2 = F(.52, .42), PIE2 = F(1045, 1840);
+
+  function build() {
+    const s = S.esc = scene();
+    G(s.b, `<defs><linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FD"/><stop offset="1" stop-color="#C9DCF3"/></linearGradient>
+      <radialGradient id="foco"><stop offset="0" stop-color="#FFF6CF" stop-opacity=".85"/><stop offset="1" stop-color="#FFF6CF" stop-opacity="0"/></radialGradient></defs>
+      <rect width="${W}" height="${H}" fill="url(#pared)"/>${Array.from({ length: 30 }, (_, i) => `<rect x="${i * 80}" y="0" width="40" height="${H}" fill="#fff" opacity=".18"/>`).join('')}
+      <rect y="${F(900, 1600)}" width="${W}" height="${H - F(900, 1600)}" fill="#AFC3DD"/><rect y="${F(900, 1600)}" width="${W}" height="14" fill="#8FA6C6"/>`);
+    s.focos = ORDEN.map(() => G(s.b, `<ellipse cx="0" cy="0" rx="${F(200, 160)}" ry="${F(600, 520)}" fill="url(#foco)"/>`));
+    s.titulo = G(s.b, ''); pill(s.titulo, 'El elenco de Farmacias 24 Horas', F(46, 44), '#fff', NAVY, 900, 34, 18);
+    s.ania = Ania(G(s.b, ''), { sprites: SPR });
+    s.pg = ORDEN.map(() => G(s.b, ''));
+    s.per = ORDEN.map((k, i) => k === 'rodrigo' ? Rodrigo(s.pg[i]) : Persona(s.pg[i], k));
+    s.cartel = G(s.f, '');
+    s.final = G(s.f, `<rect x="-330" y="-150" width="660" height="300" rx="40" fill="#fff" stroke="${NAVY2}" stroke-width="6"/><image href="${LOGO}" x="-280" y="-122" width="560" height="245"/>`);
+  }
+  function cartel(k) {
+    const [n, v] = VOCES[k]; S.esc.cartel.innerHTML = '';
+    const g = G(S.esc.cartel, ''); pill(g, n, F(54, 50), '#fff', NAVY, 900, 34, 18);
+    const g2 = G(S.esc.cartel, '', { transform: `translate(0 ${F(78, 74)})` }); pill(g2, `Voz: «${v}» · Fish Audio`, F(32, 32), NAVY2, YE, 800, 24, 12);
+  }
+
+  function frame(t) {
+    const s = S.esc; show(s, 1);
+    const fin = t > TURNOS.ania2[0];
+    tr(s.titulo, W / 2, F(80, 340), pop(t, .2, .5) * (1 - prog(t, TURNOS.rodrigo[0] - .4, .3)));
+    // Ania, la anfitriona
+    { const p = { t, ojos: eyesAt(t), boca: habla('ania1', t) || habla('ania2', t) ? bocaAt(t) : 'cerrada' };
+      p.izq = t < TURNOS.ania1[1] ? 'saludo' : fin ? 'saludo' : 'abajo'; p.der = t > 4.5 && t < TURNOS.ania1[1] ? 'presenta' : fin ? 'explica' : 'abajo';
+      p.wigI = (t < 3 || t > TURNOS.ania2[1] - 2.5) ? 12 * Math.sin(t * 13) : 0; p.tilt = fin || t < TURNOS.ania1[1] ? 0 : 7;
+      // se ríe con los chistes
+      if ([TURNOS.rodrigo[1] - 2, TURNOS.beto[1] - 1.2, TURNOS.chema[1] - 1].some(a => t > a && t < a + .9)) { p.ojos = 'cerrados'; p.boca = 'abierta'; }
+      s.ania.pose(p).place(F(260, 540), F(1000, 1060), F(.34, .26)); }
+    // los cinco personajes: en la fila a oscuras hasta su turno; al hablar dan un paso al frente
+    let quien = null;
+    ORDEN.forEach((k, i) => {
+      const [a, b] = TURNOS[k], P = s.per[i], g = s.pg[i];
+      const presentado = t > a - .4, adelante = eIO(prog(t, a - .4, .45)) * (1 - eIO(prog(t, b + .1, .45))), luz = presentado ? .25 + .75 * prog(t, a - .4, .4) : .25;
+      g.style.filter = `brightness(${luz.toFixed(2)})`;
+      const hab = habla(k, t), lvl = hab ? mouthAt(t) : 0;
+      const pose = { ojos: parpadeo(t, 'abiertos', i * .7), habla: lvl, tilt: hab ? 3 * Math.sin(t * 2.3) : 0 };
+      if (k === 'rodrigo') Object.assign(pose, { izq: hab ? 'saludo' : 'abajo', wigI: hab && t < a + 2 ? 10 * Math.sin(t * 14) : 0, der: hab && t > b - 3 ? 'pulgar' : 'abajo', cejas: 'alegre', boca: 'sonrisa' });
+      if (k === 'lupita') Object.assign(pose, { der: 'cadera', izq: hab && t > a + 3.4 && t < a + 7 ? [70, -60, 'abierta', 40] : 'abajo', cejas: hab && t > a + 3.4 && t < a + 7 ? 'serio' : 'alegre', ojos: hab && t > a + 3.4 && t < a + 7 ? 'molesto' : pose.ojos, boca: 'sonrisa' });
+      if (k === 'beto') Object.assign(pose, { der: 'telefono', izq: hab && t > a + 5 && t < a + 7.5 ? [150, 20, 'abierta', 170] : 'abajo', ojos: hab && t > a + 5 && t < a + 7.5 ? 'sorpresa' : pose.ojos, cejas: hab && t < a + 8 ? 'arriba' : 'normal', wigI: hab && t > a + 5 && t < a + 7.5 ? 14 * Math.sin(t * 30) : 0 });
+      if (k === 'marisol') Object.assign(pose, { izq: hab && t < a + 2.5 ? 'saludo' : 'abajo', wigI: hab && t < a + 2.5 ? 12 * Math.sin(t * 13) : 0, der: hab && t > a + 6 ? 'explica' : 'abajo', cejas: 'alegre', boca: 'sonrisa' });
+      if (k === 'chema') Object.assign(pose, { izq: 'cadera', der: hab && t > b - 3 ? [60, -40, 'abierta', 40] : 'abajo', cejas: 'serio', boca: 'molesta', ojos: hab && t > a + 3 && t < a + 4.4 ? 'cerrados' : pose.ojos });
+      if (fin) Object.assign(pose, { izq: 'saludo', wigI: 12 * Math.sin(t * 13 + i), boca: 'sonrisa', ojos: k === 'chema' ? 'abiertos' : 'feliz', cejas: 'alegre' });
+      if (k === 'rodrigo' && fin) pose.ojos = 'feliz';
+      P.pose(pose);
+      const x = X0[i], y = lerp(PIE, PIE2, adelante), sc = lerp(ESC, ESC2, adelante) * (1 + .04 * eBack(prog(t, a - .4, .4)) * (1 - prog(t, a, .3)));
+      P.place(x + (V ? (i - 2) * -40 * adelante : 0), y, sc);
+      const kf = adelante; op(s.focos[i], kf); tr(s.focos[i], x, y - F(300, 240));
+      if (adelante > .5) quien = k;
+      // el que habla va adelante de los demás
+      if (adelante > .01) s.pg[i].parentNode.appendChild(s.pg[i]);
+    });
+    // letrero con el nombre y la voz
+    if (quien) { const [a, b] = TURNOS[quien]; if (s.cartel.dataset.k !== quien) { cartel(quien); s.cartel.dataset.k = quien; }
+      const kc = pop(t, a - .2, .45) * (1 - prog(t, b - .1, .3)); op(s.cartel, kc > .01 ? 1 : 0); tr(s.cartel, F(1160, 540), F(110, 250), kc); } else op(s.cartel, 0);
+    // final: logo
+    const kl = pop(t, TURNOS.ania2[0] + .2, .5); op(s.final, kl > .01 ? 1 : 0); tr(s.final, F(1160, 540), F(250, 330), kl * F(.75, .6));
+    return { logo: 1 - prog(t, TURNOS.ania2[0], .3), legal: 0, subs: t < DUR - .3 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>
