@@ -34,7 +34,7 @@ kit-doctora-ania/
 
 - Gata gris de ojos verdes, mascota y presentadora de **Farmacias 24 Horas** («Farmacias 24 horas Contigo»).
 - **Bata blanca** con gafete «Dra. Ania» (pin rojo con cruz blanca), **filipina y pantalón azules** y **tenis rojos**. Tiene cola larga y orejas con interior durazno.
-- **Es la protagonista y narradora** de todos los videos. Su voz es **DULA** (voz clonada en Fish Audio).
+- **Es la protagonista y narradora** de todos los videos. Su voz es **DULA PRO** (voz clonada en Fish Audio).
 - **Nombre:** se usa «Ania», como en su gafete. El cliente también lo escribió «Annia»; falta confirmar la ortografía oficial.
 
 ## Reglas de diseño
@@ -112,8 +112,8 @@ Detalles y ejemplos en `articulada/ania.md`. El ejemplo completo está en `artic
 1. Sube este ZIP (o al menos `LEEME.md`, `CONTEXTO-PROYECTO.md`, `hoja-de-modelo.png` y `articulada/ania.js`).
 2. Pídele el guion y el gancho, o la escena en HTML usando `ania.js` como en `ejemplo.html`.
 3. Para ver la escena, guarda el HTML dentro de la carpeta `articulada/` del kit y ábrelo en el navegador. Necesita los sprites que están ahí.
-4. Para convertirla en MP4 con la voz de DULA, se usan las herramientas del repositorio (sección 6 de `CONTEXTO-PROYECTO.md`) o Claude Code.
+4. Para convertirla en MP4 con la voz de DULA PRO, se usan las herramientas del repositorio (sección 6 de `CONTEXTO-PROYECTO.md`) o Claude Code.
 
 **Ejemplo de pedido:**
 
-> Con el kit de la Doctora Ania (adjunto), escribe el guion y el gancho de un anuncio de 30 s sobre [tema] para Farmacias 24 Horas. Ania narra con la voz DULA y el anuncio va en 16:9 y 9:16. Respeta las reglas de diseño y la normatividad del `CONTEXTO-PROYECTO.md`, y marca como «pendiente» cualquier dato legal que no tengamos. Después arma la escena en HTML con `ania.js`, como en `ejemplo.html`.
+> Con el kit de la Doctora Ania (adjunto), escribe el guion y el gancho de un anuncio de 30 s sobre [tema] para Farmacias 24 Horas. Ania narra con la voz DULA PRO y el anuncio va en 16:9 y 9:16. Respeta las reglas de diseño y la normatividad del `CONTEXTO-PROYECTO.md`, y marca como «pendiente» cualquier dato legal que no tengamos. Después arma la escena en HTML con `ania.js`, como en `ejemplo.html`.

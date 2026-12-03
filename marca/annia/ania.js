@@ -14,16 +14,40 @@
 
   // Patitas: muñeca en el origen, dedos hacia +y.
   const dedo = (x, y, r = 17) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}" fill="${FUR}"/>`;
+  // Patitas en el estilo de los dibujos originales: dedos redondeados, uñitas oscuras, almohadillas y contorno fino.
+  // Marco local: origen en la muñeca, +y hacia la punta de los dedos.
+  const silueta = (formas, encima = '') => `<g fill="${LINE}" stroke="${LINE}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">${formas}</g><g fill="${FUR}">${formas}</g>${encima}`;
+  const cap = (x, y, a, L, r) => `<rect x="${-r}" y="0" width="${2 * r}" height="${L}" rx="${r}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+  const una = (x, y, a, L) => `<path d="M-3.4,-3 L0,8 L3.4,-3Z" fill="#3A3A3A" transform="translate(${x} ${y}) rotate(${a}) translate(0 ${L - 2})"/>`;
+  const yema = (x, y, a, L) => `<ellipse cx="0" cy="${L - 10}" rx="6.5" ry="6" fill="${FUR3}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+  const raya = (d, w = 3.5) => `<path d="${d}" fill="none" stroke="${FUR3}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const DEDOS_A = [[-26, 62, 16, 44], [-9, 66, 5, 52], [9, 66, -5, 52], [26, 62, -16, 44]];
+  const PUNO_CUERPO = `<path d="M-36,-6 C-42,20 -42,46 -36,62 L36,62 C42,46 42,20 36,-6 C20,-14 -20,-14 -36,-6Z"/>` + [-24, -8, 8, 24].map(x => `<circle cx="${x}" cy="64" r="12.5"/>`).join('');
+  const PUNO_DET = raya('M-16,46 L-16,74 M0,48 L0,76 M16,46 L16,74') + raya('M-34,38 C-12,46 12,46 34,38', 3) + `<path d="M24,0 C30,20 30,42 26,58 C34,44 36,20 32,-2Z" fill="${FUR2}" opacity=".7"/>`;
+  // pulgar que sale del costado y envuelve los dedos doblados (forma parte de la silueta; solo su borde inferior se marca)
+  const PULGAR_FORMA = `<path d="M-44,6 C-30,2 -2,4 14,12 C22,16 22,30 13,33 C-4,36 -26,34 -44,32Z"/>`;
+  const PULGAR_BORDE = `<path d="M-38,33 C-20,35 -2,35 13,33 C21,30 22,18 15,13" fill="none" stroke="${LINE}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="9" cy="22" rx="5" ry="6" fill="${FUR3}"/>`;
+  const PUNO = silueta(PUNO_CUERPO + PULGAR_FORMA, PUNO_DET + PULGAR_BORDE);
   const MANOS = {
-    abierta: `${dedo(-36, 92)}${dedo(-13, 108)}${dedo(13, 108)}${dedo(36, 92)}<ellipse cx="-50" cy="46" rx="15" ry="20" fill="${FUR}" transform="rotate(-30 -50 46)"/>
-      <path d="M-44,-4 C-54,36 -48,74 -32,92 L32,92 C48,74 54,36 44,-4 C26,-16 -26,-16 -44,-4Z" fill="${FUR}"/>
-      <path d="M0,46 C18,46 30,58 30,70 C30,84 16,88 0,82 C-16,88 -30,84 -30,70 C-30,58 -18,46 0,46Z" fill="${FUR3}"/>
-      ${[[-36, 98], [-13, 114], [13, 114], [36, 98]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="9" fill="${FUR3}"/><path d="M${x - 4},${y + 16} L${x},${y + 30} L${x + 4},${y + 16}Z" fill="#3A3A3A"/>`).join('')}`,
-    relajada: `<path d="M-40,-4 C-48,40 -44,84 -26,104 C-8,116 8,116 26,104 C44,84 48,40 40,-4 C24,-16 -24,-16 -40,-4Z" fill="${FUR}"/><path d="M-14,70 C-14,90 -12,100 -10,106 M8,72 C8,92 8,102 6,108" stroke="${FUR3}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30,10 C40,40 42,70 32,92" stroke="${FUR2}" stroke-width="12" fill="none" stroke-linecap="round" opacity=".6"/>`,
-    puno: `<path d="M-42,-6 C-48,30 -46,62 -32,78 C-14,88 14,88 32,78 C46,62 48,30 42,-6 C24,-16 -24,-16 -42,-6Z" fill="${FUR}"/><path d="M-20,58 L-20,80 M0,60 L0,84 M20,58 L20,80" stroke="${FUR3}" stroke-width="5" stroke-linecap="round"/><path d="M-40,18 C-20,10 0,14 8,26 C0,36 -22,36 -40,32Z" fill="${FUR2}"/>`,
-    senala: `<path d="M-14,60 L-14,132 Q-14,146 0,146 Q14,146 14,132 L14,60Z" fill="${FUR}"/><ellipse cx="0" cy="136" rx="8" ry="8" fill="${FUR3}"/><path d="M-42,-6 C-48,30 -46,62 -32,78 C-14,88 14,88 32,78 C46,62 48,30 42,-6 C24,-16 -24,-16 -42,-6Z" fill="${FUR}"/><path d="M20,58 L20,80 M32,50 L32,70" stroke="${FUR3}" stroke-width="5" stroke-linecap="round"/><path d="M-40,18 C-20,10 0,14 8,26 C0,36 -22,36 -40,32Z" fill="${FUR2}"/>`,
-    pulgar: `<path d="M-40,-24 L-40,-78 Q-40,-96 -24,-96 Q-8,-96 -8,-78 L-8,-24Z" fill="${FUR}"/><ellipse cx="-24" cy="-86" rx="8" ry="8" fill="${FUR3}"/><path d="M-48,-30 L34,-30 C52,-30 54,40 36,46 L-48,46 C-58,40 -58,-30 -48,-30Z" fill="${FUR}"/><path d="M14,-12 L46,-12 M14,8 L48,8 M14,28 L44,28" stroke="${FUR3}" stroke-width="5" stroke-linecap="round"/>`,
-    bolsa: `<g class="b"><g transform="translate(0 24)">${BOLSA}</g></g><path d="M-40,-30 L36,-30 C52,-30 54,36 36,40 L-40,40 C-54,36 -54,-30 -40,-30Z" fill="${FUR}"/><path d="M-20,-30 L-20,-6 M0,-30 L0,-4 M20,-30 L20,-6" stroke="${FUR3}" stroke-width="5" stroke-linecap="round"/>`
+    // abierta: palma hacia el frente, dedos separados (saludo, explicar, presentar)
+    abierta: silueta(DEDOS_A.map(d => cap(d[0], d[1], d[2], d[3], 10.5)).join('') + cap(-34, 24, 58, 40, 11) +
+      `<path d="M-36,-4 C-44,22 -42,52 -30,70 C-18,80 18,80 30,70 C42,52 44,22 36,-4 C20,-12 -20,-12 -36,-4Z"/>`,
+      `<path d="M0,30 C14,30 24,40 24,52 C24,64 14,68 0,64 C-14,68 -24,64 -24,52 C-24,40 -14,30 0,30Z" fill="${FUR3}"/>` +
+      DEDOS_A.map(d => yema(...d) + una(...d)).join('') + yema(-34, 24, 58, 40) + una(-34, 24, 58, 40)),
+    // relajada: cuelga suelta, dedos un poco doblados y el pulgar asomando por delante
+    relajada: silueta(`<path d="M-34,-4 C-40,22 -40,52 -34,72 C-28,92 -14,104 2,104 C18,104 30,94 34,76 C40,54 40,24 34,-4 C18,-12 -18,-12 -34,-4Z"/>` +
+      [[-20, 92], [-6, 99], [8, 99], [21, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11"/>`).join('') + cap(30, 22, -22, 40, 10),
+      raya('M-13,82 L-13,101 M1,84 L1,105 M15,82 L15,100') + `<path d="M24,2 C30,30 30,58 24,80 C32,64 34,34 30,0Z" fill="${FUR2}" opacity=".7"/>`),
+    puno: PUNO,
+    // senala: índice estirado (con uñita) y los demás dedos doblados
+    senala: silueta(`<path d="M-34,-6 C-40,20 -40,44 -34,58 L34,58 C40,44 40,20 34,-6 C18,-14 -18,-14 -34,-6Z"/>` + [-2, 14, 28].map(x => `<circle cx="${x}" cy="60" r="11.5"/>`).join('') + cap(-20, 36, 0, 96, 11) + `<path d="M-40,0 C-46,16 -40,30 -26,42 C-18,44 -14,38 -16,30 C-22,20 -26,10 -28,0Z"/>`,
+      yema(-20, 36, 0, 96) + una(-20, 36, 0, 96) + raya('M6,44 L6,70 M21,42 L21,68') + raya('M-8,36 C6,42 20,42 34,36', 3) +
+      `<path d="M-38,10 C-32,22 -26,32 -14,40" fill="none" stroke="${LINE}" stroke-width="3.5" stroke-linecap="round"/>`),
+    // pulgar: puño que sigue al antebrazo, dedos doblados vistos de frente y el pulgar hacia arriba (lado +x)
+    pulgar: silueta(cap(24, 16, -90, 56, 12.5) + `<path d="M-36,-4 C-42,20 -42,50 -34,66 C-26,78 22,80 30,66 C36,50 36,20 30,-4 C14,-12 -20,-12 -36,-4Z"/>` +
+      [[22, 70], [6, 76], [-10, 76], [-26, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9.5"/>`).join(''),
+      raya('M14,28 C14,50 15,64 17,76 M-2,30 L-2,80 M-18,28 C-18,50 -19,64 -21,74') + `<ellipse cx="68" cy="16" rx="7" ry="8" fill="${FUR3}"/>` + raya('M28,8 C34,12 36,16 36,22', 3)),
+    bolsa: `<g class="b"><g transform="translate(0 24)">${BOLSA}</g></g>` + PUNO
   };
   // ---------- utilidades de curvas ----------
   const dir = a => { const r = a * Math.PI / 180; return [-Math.sin(r), Math.cos(r)]; };
@@ -74,7 +98,7 @@
 
   const BRAZOS = {
     abajo: [17, -22, 'relajada', 0], saludo: [95, 75, 'abierta', 182], senalar: [84, 6, 'senala', 90], presenta: [58, 32, 'abierta', 118],
-    pulgar: [28, -124, 'pulgar', 0], cadera: [40, -86, 'puno', -40], bolsa: [6, -4, 'bolsa', 0], celebra: [150, 20, 'puno', 172], explica: [22, -96, 'abierta', 150], pensar: [26, -150, 'puno', 170]
+    pulgar: [28, -124, 'pulgar', -96], cadera: [40, -86, 'puno', -40], bolsa: [6, -4, 'bolsa', 0], celebra: [150, 20, 'puno', 172], explica: [24, -128, 'abierta', 172], pensar: [26, -150, 'puno', 170]
   };
   const PIERNAS = { de_pie: [6, -5, 1], paso: [4, -26, .88], sentado: [18, -20, .3], cuclillas: [14, -28, .74], cruzada: [-10, 6, 1] };
 
@@ -84,6 +108,7 @@
   // Base de cada oreja que se queda fija debajo de la oreja que se mueve (la oreja parece doblarse desde su base).
   const BASES = 'M520,277 L717,195 L790,160 L790,122 L717,157 L520,239Z M830,150 L892,175 L1130,280 L1130,242 L892,137 L830,112Z';
   let CONTADOR = 0;
+  const CUELLO = 50;   // la cabeza baja 50 unidades sobre el cuerpo: cuello corto como en los dibujos originales
   // Bocas originales (sprites/bocas/), su caja en la cabeza y cuánto abren (para el asentimiento al hablar).
   const BOCAS = ['cerrada', 'dientes', 'dientes-2', 'dientes-chica', 'o', 'lengua-1', 'lengua-2', 'lengua-3', 'abierta', 'abierta-2', 'muy-abierta'];
   const BOCA_CAJA = [600, 440, 960, 660];
@@ -100,19 +125,19 @@
     body.innerHTML = `<ellipse class="sombra" cx="850" cy="2426" rx="330" ry="30" fill="#000" opacity=".12"/>
       <g class="cola"><path class="c1" d="" fill="${FUR}" stroke="#6E6A66" stroke-width="4" stroke-linejoin="round"/><path class="c2" d="" fill="none" stroke="${FUR2}" stroke-width="11" stroke-linecap="round" opacity=".9"/></g>
       <g class="pierna-izq"></g><g class="pierna-der"></g>
-      <path d="M752,1320 C718,1372 666,1416 648,1482 C660,1520 700,1540 742,1546 C784,1552 812,1560 830,1580 C848,1560 876,1552 918,1546 C960,1540 1000,1520 1012,1482 C994,1416 942,1372 908,1320Z" fill="${PANT}"/><path d="M906,1330 C938,1372 988,1418 1004,1482 C996,1506 980,1522 958,1530 C960,1464 938,1392 906,1330Z" fill="${PANT2}" opacity=".8"/>
+      <g class="caderas"><path d="M752,1320 C718,1372 666,1416 648,1482 C660,1520 700,1540 742,1546 C784,1552 812,1560 830,1580 C848,1560 876,1552 918,1546 C960,1540 1000,1520 1012,1482 C994,1416 942,1372 908,1320Z" fill="${PANT}"/><path d="M906,1330 C938,1372 988,1418 1004,1482 C996,1506 980,1522 958,1530 C960,1464 938,1392 906,1330Z" fill="${PANT2}" opacity=".8"/></g>
       <g class="sup">
       <path d="M736,780 C720,900 716,1000 742,1120 C758,1190 768,1240 762,1290 C754,1340 746,1380 742,1414 C800,1430 860,1430 918,1414 C914,1380 906,1340 898,1290 C892,1240 902,1190 918,1120 C944,1000 940,900 924,780Z" fill="${TOP}"/>
       <path d="M904,800 C928,920 926,1030 908,1130 C896,1190 890,1240 896,1290 C902,1340 912,1380 918,1414 C914,1380 906,1340 898,1290 C892,1240 902,1190 918,1120 C944,1000 940,900 924,780Z" fill="${TOP2}"/><path d="M764,1268 C800,1252 860,1252 896,1268" fill="none" stroke="${TOP2}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M742,600 C746,660 742,720 728,786 L830,930 L932,786 C918,720 914,660 918,600Z" fill="${FUR}"/>
+      <path d="M752,630 C756,680 748,740 732,790 L830,930 L928,790 C912,740 904,680 908,630Z" fill="${FUR}"/>
       <path d="M880,620 C884,690 900,740 932,786 L900,840 C890,770 878,700 868,640Z" fill="${FUR2}"/>
       <path d="M760,800 L830,940 L900,800 L912,830 L830,1000 L748,830Z" fill="${TOP}"/>
       <g class="bata">
-        <path d="M728,786 C708,800 690,812 668,828 C640,846 630,876 634,916 C642,1000 668,1100 688,1180 C698,1224 696,1262 684,1310 C666,1370 636,1470 616,1610 C664,1620 696,1616 718,1604 C740,1530 770,1440 796,1380 C792,1250 788,1120 790,1000 C774,930 752,860 728,786Z" fill="${COAT}" ${st()}/>
-        <path d="M932,786 C952,800 970,812 992,828 C1020,846 1030,876 1026,916 C1018,1000 992,1100 972,1180 C962,1224 964,1262 976,1310 C994,1370 1024,1470 1044,1610 C996,1620 964,1616 942,1604 C920,1530 890,1440 864,1380 C868,1250 872,1120 870,1000 C886,930 908,860 932,786Z" fill="${COAT}" ${st()}/>
+        <path d="M728,786 C708,800 690,812 668,828 C640,846 630,876 634,916 C642,1000 668,1100 688,1180 C698,1224 696,1262 684,1310 C660,1370 612,1470 590,1612 C646,1624 692,1618 718,1604 C740,1530 770,1440 796,1380 C792,1250 788,1120 790,1000 C774,930 752,860 728,786Z" fill="${COAT}" ${st()}/>
+        <path d="M932,786 C952,800 970,812 992,828 C1020,846 1030,876 1026,916 C1018,1000 992,1100 972,1180 C962,1224 964,1262 976,1310 C1000,1370 1048,1470 1070,1612 C1014,1624 968,1618 942,1604 C920,1530 890,1440 864,1380 C868,1250 872,1120 870,1000 C886,930 908,860 932,786Z" fill="${COAT}" ${st()}/>
         <path d="M728,786 L700,850 L728,862 L742,960 C760,900 772,850 744,800Z" fill="${COAT}" ${st(4.5)}/><path d="M932,786 L960,850 L932,862 L918,960 C900,900 888,850 916,800Z" fill="${COAT}" ${st(4.5)}/>
         <path d="M782,1010 C778,1140 784,1280 792,1390" stroke="${LINING}" stroke-width="12" fill="none" stroke-linecap="round" opacity=".8"/><path d="M878,1010 C882,1140 876,1280 868,1390" stroke="${LINING}" stroke-width="12" fill="none" stroke-linecap="round" opacity=".8"/>
-        <path d="M692,1330 C678,1410 664,1490 652,1590 M968,1330 C982,1410 996,1490 1008,1590" stroke="${LINING}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/><path d="M692,1198 C714,1208 734,1212 754,1212 M968,1198 C946,1208 926,1212 906,1212" fill="none" stroke="${LINE}" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+        <path d="M690,1330 C672,1410 650,1490 632,1590 M970,1330 C988,1410 1010,1490 1028,1590" stroke="${LINING}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/><path d="M692,1198 C714,1208 734,1212 754,1212 M968,1198 C946,1208 926,1212 906,1212" fill="none" stroke="${LINE}" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
         <g class="gafete" transform="translate(952 1050)"><rect x="-50" y="-76" width="100" height="152" rx="14" fill="${GREY}"/><g transform="translate(0 -18)">${PIN(1.25)}</g><text x="0" y="50" font-size="21" font-weight="800" fill="#245AA8" text-anchor="middle" font-family="Inter,sans-serif">Dra. Ania</text></g>
       </g>
       <g class="esteto" style="display:none"><path d="M760,780 C700,880 700,980 760,1060 M900,780 C930,860 920,960 880,1000" fill="none" stroke="#1E1E1E" stroke-width="16" stroke-linecap="round"/><path d="M760,1060 C770,1110 800,1130 820,1150" fill="none" stroke="#1E1E1E" stroke-width="12" stroke-linecap="round"/><circle cx="830" cy="1160" r="24" fill="#9AA3AD" stroke="#1E1E1E" stroke-width="8"/></g>
@@ -159,12 +184,15 @@
       a.querySelector('.forro').setAttribute('d', linea(C, .05, .86, u => ANCHO_BRAZO(u) * .5));
       const cu = C.find(c => c.u >= .9) || C[C.length - 1], wc = ANCHO_BRAZO(cu.u);
       a.querySelector('.puno').setAttribute('d', `M${f1(cu.p[0] - cu.n[0] * wc)},${f1(cu.p[1] - cu.n[1] * wc)} L${f1(cu.p[0] + cu.n[0] * wc)},${f1(cu.p[1] + cu.n[1] * wc)}`);
-      const mano = a.querySelector('.mano'); mano.setAttribute('transform', `translate(${f1(W[0])} ${f1(W[1])}) rotate(${h.toFixed(2)}) scale(1.28)`);
+      const mano = a.querySelector('.mano'); mano.setAttribute('transform', `translate(${f1(W[0])} ${f1(W[1])}) rotate(${h.toFixed(2)}) scale(1.3)`);
       set('m' + i, m, v => mano.querySelectorAll('[data-m]').forEach(n => n.style.display = n.dataset.m === v ? '' : 'none'));
     }
     function ponPierna(i, spec) {
       let [hh, k, m] = typeof spec === 'string' ? PIERNAS[spec] : spec, L = legs[i];
       hh = res('ph' + i, hh, 4.5, .7); k = res('pk' + i, k, 4.5, .7); m = res('pm' + i, m ?? 1, 4.5, .7);
+      // la cadera se mece con el cuerpo (y la bata encima); el pie se queda en su lugar
+      const cad = est.cad || 0; hh += (i ? -cad : cad) / 860 * 57.3;
+      L.setAttribute('transform', `translate(${(i ? 912 : 748) + cad} 1470) scale(${i ? -1 : 1} 1)`);
       const d1 = dir(hh), d2 = dir(hh + k), H = [0, 0], K = [d1[0] * 430 * m, d1[1] * 430 * m], A = [K[0] + d2[0] * 430, K[1] + d2[1] * 430];
       const C = extremidad(H, K, A, 430 * m, 430);
       L.querySelector('.pant').setAttribute('d', contorno(C, ANCHO_PIERNA));
@@ -232,7 +260,7 @@
         const cl = (v, a, b) => Math.max(a, Math.min(b, v));
         // la cabeza sigue al cuerpo con un leve retraso (y rebota al detenerse)
         const yd = y / s, lagY = cl(res('hy', yd, 3, .45) - yd, -35, 35);
-        head.setAttribute('transform', `translate(0 ${(lagY * .7 + (est.nod || 0)).toFixed(2)}) rotate(${((est.tilt || 0) + (est.nod || 0) * .12).toFixed(2)} 850 680) translate(850 680) scale(1.06) translate(-850 -680)`);
+        head.setAttribute('transform', `translate(0 ${(CUELLO + lagY * .7 + (est.nod || 0)).toFixed(2)}) rotate(${((est.tilt || 0) + (est.nod || 0) * .12).toFixed(2)} 850 680) translate(850 680) scale(1.06) translate(-850 -680)`);
         // orejas: tics de gato, reaccionan al movimiento vertical y a p.orejas (grados hacia afuera)
         [0, 1].forEach(i => {
           const meta = (est.t != null ? 7 * tic(i, est.t) : 0) + cl(-vy * .004, -5, 7) + (Array.isArray(est.orejas) ? est.orejas[i] : (est.orejas || 0));
@@ -242,10 +270,11 @@
         // estirar al moverse rápido en vertical y aplastar al aterrizar
         const st = res('st', (1 + cl(Math.abs(vy) * .00005, 0, .09)) * (est.estira || 1), 4, .3);
         // la bata se queda atrás al desplazarse y se mece con la cadera
-        const kb = res('bata', cl(-vx * .0012, -3.5, 3.5) - (est.cad || 0) * .06, 2, .3);
+        const kb = res('bata', cl(-vx * .0006, -1.2, 1.2) - (est.cad || 0) * .02, 2, .3);
         body.querySelector('.bata').setAttribute('transform', `translate(830 800) skewX(${kb.toFixed(2)}) translate(-830 -800)`);
         const lean = res('lean', Math.max(-5, Math.min(5, vx * .0022)), 1.5, .6);
         const ang = est.sway + lean, br = 1 + .007 * (cache.resp || 0);
+        body.querySelector('.caderas').setAttribute('transform', `translate(${est.cad.toFixed(1)} 0)`);
         sup.setAttribute('transform', `translate(${est.cad.toFixed(1)} 0) rotate(${ang.toFixed(2)} 830 1480) translate(830 1480) scale(1 ${br.toFixed(4)}) translate(-830 -1480)`);
         cola(est.t, est.amp, res('colalag', lean * 6, 1.2, .35));
         root.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${(s / Math.sqrt(st)).toFixed(4)} ${(s * st).toFixed(4)})`);

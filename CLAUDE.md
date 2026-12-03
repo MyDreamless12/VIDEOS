@@ -6,5 +6,5 @@ Lo esencial:
 
 - Responde y escribe en español de México.
 - La Doctora Ania es la protagonista y narradora. Usa la versión articulada 2D de frente (`marca/annia/ania.js`, guía en `marca/annia/ania.md`). El 3D y las vistas de perfil o espalda se descartaron: no las propongas salvo que te las pidan.
-- Cada anuncio va en dos versiones, 16:9 y 9:16, con la voz DULA de Fish Audio. El gancho de los primeros segundos es lo más importante.
+- Cada anuncio va en dos versiones, 16:9 y 9:16, con la voz **DULA PRO** de Fish Audio (id `d98ebd0dc1b24d758655e27fdaaba7bf`; la voz «DULA» anterior ya no se usa). El gancho de los primeros segundos es lo más importante.
 - Nunca inventes datos legales (cédulas, permisos, precios, condiciones): márcalos como «pendiente».

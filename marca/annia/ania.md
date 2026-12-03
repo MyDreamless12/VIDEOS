@@ -61,6 +61,9 @@ Proporciones tomadas del dibujo original (pose 6, de pie), con acabado de serie 
 - **Bata:** entallada en la cintura; se abre abajo como falda y deja ver los muslos.
 - **Postura:** de pie, en «A» con los pies un poco separados. En reposo, los brazos quedan ligeramente separados del cuerpo para que se lea la cintura.
 - **Acabado:** contorno fino en el pantalón y los tenis, sombreado plano en filipina, pantalón y cola, y la cola se afina hacia la punta. La cabeza original va 6% más grande para acercarse a la proporción del dibujo.
+- **Patitas (3 dic):** redibujadas en el estilo de los dibujos originales: dedos redondeados, uñitas oscuras, almohadilla en la palma, nudillos marcados y contorno fino. El puño lleva el pulgar envolviendo los dedos, el índice que señala tiene su uñita, y en «pulgar arriba» y «explica» la muñeca sigue al antebrazo como una muñeca real.
+- **Cuello corto (3 dic):** la cabeza va 50 unidades más abajo (constante `CUELLO` en `ania.js`), como en los dibujos originales.
+- **La bata cubre la cadera (3 dic):** la bata es más amplia abajo y la cadera se mece junto con ella al caminar (los pies no se deslizan); el vuelo de la bata es más suave, así que el pantalón solo asoma por debajo del dobladillo.
 
 ## Movimientos naturales
 

@@ -29,7 +29,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 
 - Hacemos **anuncios animados cortos** para **Farmacias 24 Horas** (farmacia con servicio médico). La protagonista y narradora es la mascota, la **Doctora Ania**, una gata gris con bata.
 - **Cada anuncio se entrega en dos versiones:** horizontal **16:9** (1920×1080, pantallas de las salas de espera de las sucursales) y vertical **9:16** (1080×1920, redes sociales).
-- **La voz** es siempre la voz clonada **DULA** en Fish Audio.
+- **La voz** es la voz clonada **DULA PRO** en Fish Audio (desde el 3 de diciembre de 2026). Los anuncios anteriores usan la primera versión, «DULA».
 - **Lo más importante es el gancho** (los primeros 2 a 6 segundos). Los anuncios deben ser entretenidos y durar menos de 3 minutos; hasta ahora duran entre 34 y 80 s.
 - **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
 - **Hay cuatro anuncios de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio y la chilena de don Rodrigo (servicio a domicilio). Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
@@ -80,7 +80,7 @@ Estas son instrucciones explícitas del cliente durante la conversación:
 2. **Las transiciones y la animación explicativa** se toman de los videos de referencia (pops elásticos, subtítulos palabra por palabra, transformaciones de forma, iris, zooms y movimientos de cámara verticales).
 3. **El gancho del inicio es lo más importante.** Los anuncios deben ser muy entretenidos y durar menos de 3 minutos.
 4. **Siempre dos versiones:** 16:9 para las sucursales y 9:16 para redes.
-5. **Voz: DULA** (Fish Audio) en todos los anuncios.
+5. **Voz: DULA PRO** (Fish Audio) en todos los videos desde el 3 de diciembre de 2026. Antes se usaba «DULA»; esa voz ya no se usa para videos nuevos.
 6. **Respetar todas las normas** de publicidad y salud. En anuncios con datos de salud, poner las fuentes al final para que la gente sepa de dónde viene la información.
 7. **Ania solo en 2D y de frente** (decisión del 1 de diciembre de 2026). Se probaron y **descartaron** un modelo 3D y las vistas de perfil y de espaldas. No volver a proponerlos salvo que el cliente los pida.
 8. **Movimientos naturales, no de títere:** brazos y piernas que se doblan en curva, inercia, respiración y peso.
@@ -141,8 +141,8 @@ Cada carpeta de anuncio tiene la misma estructura:
 <anuncio>/
   guion.json                  ← texto por escena, tal como sale en subtítulos (entrada para la alineación)
   guion.md                    ← guion, gancho, escenas y pendientes legales
-  audio/locucion-dula-v1.mp3  ← voz de DULA
-  audio/tiempos-dula-v1.json  ← tiempos por palabra y apertura de boca por cuadro
+  audio/locucion-dulapro-v1.mp3  ← voz de DULA PRO (los anuncios anteriores tienen locucion-dula-v1.mp3)
+  audio/tiempos-dulapro-v1.json  ← tiempos por palabra y apertura de boca por cuadro
   animacion/index.html        ← las escenas (se abre con ?fmt=16x9 o ?fmt=9x16)
   animacion/datos.js          ← tiempos + datos de los sprites (se genera)
   pruebas/                    ← videos renderizados
@@ -268,7 +268,7 @@ npm init -y && npm install playwright && npx playwright install chromium
 python3 -m venv .venv && .venv/bin/pip install numpy faster-whisper pillow
 ```
 
-- **Fish Audio:** acceso a la cuenta donde está la voz DULA (sección 12).
+- **Fish Audio:** acceso a la cuenta donde está la voz DULA PRO (sección 12).
 
 ### 6.2 Escribir el guion y el gancho
 
@@ -290,19 +290,19 @@ Guarda el texto por escena en `<anuncio>/guion.json`, tal como debe salir en sub
 ]}
 ```
 
-### 6.3 Generar la voz de DULA (Fish Audio)
+### 6.3 Generar la voz de DULA PRO (Fish Audio)
 
-- **Voz:** DULA, id `d5874cae210847d8929e853c57baf23d`. **Modelo:** `s2.1-pro`.
+- **Voz:** **DULA PRO**, id `d98ebd0dc1b24d758655e27fdaaba7bf`. **Modelo:** `s2.1-pro`. (La voz anterior, «DULA», `d5874cae210847d8929e853c57baf23d`, ya no se usa.)
 - **Escribe los números con letra:** «veinticuatro», «diez de la mañana». Así los pronuncia bien.
 - **Etiquetas que funcionan:** `[excited]`, `[pause]`, `[emphasis]`, `[soft]`, `[laughing]`, `[sighing]`, `[whispering]`, `[long pause]`.
 - **Si hay gags o acción sin voz** (como la chilena), genera la voz en partes y únelas con pausas usando ffmpeg (`adelay` + `amix`), como en `domicilio/`.
 - **Costo:** 1 crédito por byte de texto (un anuncio de 30 a 40 s cuesta unos 600 créditos). Un efecto de sonido generado cuesta 5,000; la biblioteca de efectos es gratuita.
-- **Archivo:** descarga el MP3 a `<anuncio>/audio/locucion-dula-v1.mp3`.
+- **Archivo:** descarga el MP3 a `<anuncio>/audio/locucion-dulapro-v1.mp3`.
 - **Escúchala siempre:** nombres de marca y onomatopeyas pueden salir mal («Bronkitose Mielimón-Saz» y «¡Achú!» están por confirmar).
 
 ### 6.4 Preparar la locución para la animación
 
-Un solo comando transcribe la voz, la alinea con el guion y escribe `audio/tiempos-dula-v1.json` y `animacion/datos.js`:
+Un solo comando transcribe la voz, la alinea con el guion y escribe `audio/tiempos-dulapro-v1.json` y `animacion/datos.js`:
 
 ```bash
 PYTHON=.venv/bin/python herramientas/preparar_locucion.sh <anuncio>
@@ -353,7 +353,7 @@ herramientas/generar_videos.sh <anuncio> <anuncio>/pruebas <nombre> <duración_s
 ```
 
 - Renderiza 16:9 y 9:16 en paralelo, normaliza el volumen (−16 LUFS) y escribe `<nombre>-16x9-v1.mp4` y `<nombre>-9x16-v1.mp4`.
-- Si no indicas `[audio]`, usa `audio/locucion-dula-v1.mp3`. Para anuncios con efectos, pasa la mezcla.
+- Si no indicas `[audio]`, usa `audio/locucion-dulapro-v1.mp3` (o `locucion-dula-v1.mp3` en los anuncios anteriores). Para anuncios con efectos, pasa la mezcla.
 - Tarda unos 3 a 4 minutos por cada 40 s de video.
 
 ### 6.9 Lista de revisión antes de entregar
@@ -405,6 +405,7 @@ a.pose({ t, ojos: eyesAt(t), boca: mouthAt(t), izq: 'saludo', der: 'bolsa' }).pl
 ```
 
 - **Escala:** ~0.37–0.41 en 16:9 y ~0.42–0.48 en 9:16. `(x, y)` es el punto entre los pies.
+- **Diseño (3 dic):** patitas en el estilo de los dibujos originales (dedos redondeados, uñitas, almohadilla, nudillos y contorno fino), cuello corto (la cabeza va 50 unidades más abajo que antes) y bata que siempre cubre la cadera, también al caminar.
 - **Brazos** (`izq`, `der`): `abajo`, `saludo`, `explica`, `presenta`, `senalar`, `pulgar`, `cadera`, `celebra`, `bolsa`, `pensar`, o `[hombro°, codo°, mano, ángulo°]`. Las manos son `abierta`, `relajada`, `puno`, `senala`, `pulgar` y `bolsa`. `wigI`/`wigD` suman un balanceo para saludar.
 - **Piernas** (`pIzq`, `pDer`): `de_pie`, `paso`, `sentado`, `cuclillas`, `cruzada`, o `[cadera°, rodilla°, escala del muslo]`. `piernas: false` las oculta (sentada en la motoneta).
 - **Caminar:** `Ania.caminar(fase)` da piernas, brazos, rebote y vaivén para un paso.
@@ -621,14 +622,15 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - Envió 4 videos originales de Ania y pidió extraer el movimiento de la boca, los colmillos y la lengua para los videos futuros. **Entregado:** 11 bocas y su ritmo (`marca/annia/sprites/bocas/`).
     - También pidió guardar el modelo con lentes como referencia. **Entregado:** `marca/annia/referencias/lentes/`.
 19. **Más referencias de animación** (2 dic): envió 4 videos explicativos (metros, AirTag, virus que cura, placer) como referencia para las animaciones de fondo; Ania sigue siendo la protagonista que explica.
+20. **Últimos ajustes de diseño y voz nueva** (3 dic): pidió mejorar las manos (en algunas tomas no se veían naturales), acortar el cuello, que la bata quede encima de la cadera, y usar la nueva voz **DULA PRO** de ahora en adelante en todos los videos. **Entregado:** patitas redibujadas en el estilo del original, cuello más corto, bata que cubre la cadera, y la prueba `ania-prueba/pruebas/*-v4.mp4` con DULA PRO.
 
 ---
 
 ## 12. Cuentas, costos y enlaces
 
 - **Fish Audio:**
-  - Cuenta del cliente («My Team», plan Plus, ciclo hasta el 1 de enero de 2027) con la voz clonada DULA (`d5874cae210847d8929e853c57baf23d`).
-  - El equipo necesita acceso a esa cuenta, o a su API, para generar voz con DULA.
+  - Cuenta del cliente («My Team», plan Plus, ciclo hasta el 1 de enero de 2027) con la voz clonada **DULA PRO** (`d98ebd0dc1b24d758655e27fdaaba7bf`), la oficial desde el 3 de diciembre de 2026. La anterior, DULA (`d5874cae210847d8929e853c57baf23d`), ya no se usa.
+  - El equipo necesita acceso a esa cuenta, o a su API, para generar voz con DULA PRO.
   - Saldo al 2 de diciembre de 2026: **241,513 créditos**.
   - Gasto aproximado: unos 3,500 créditos de voz en todos los anuncios y demostraciones, y 5,000 de un efecto de sonido generado («¡uuuy!» del público).
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
