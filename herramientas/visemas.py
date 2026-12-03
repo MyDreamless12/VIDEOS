@@ -2,7 +2,10 @@
 
 Uso: python3 visemas.py <audio> <tiempos.json> [--fps 30] [--adelanto 0.04]
   - <tiempos.json> es el que escribe alinear_locucion.py (palabras con su escena y tiempos, y la energía «boca»).
-    Se le agregan «fonemas» (cada sonido con su inicio, fin y boca) y «visemas» (la boca de cada cuadro).
+    Se le agregan «fonemas» (cada sonido con su inicio, fin, palabra, fuerza de la voz «e» y si es la vocal tónica)
+    y «visemas» (el nombre de la boca original más parecida en cada cuadro, para las páginas que lo muestran).
+  - La boca articulada de Ania (marca/annia/ania.js, Ania.hablar) usa los «fonemas»: mezcla la forma de cada sonido con la
+    de sus vecinos (coarticulación), así que pasa por posiciones intermedias y se adelanta a la vocal que viene.
   - Necesita torch y transformers. El modelo de alineación (wav2vec2 en español, el mismo que usa WhisperX)
     se descarga la primera vez en $MODELOS_ALINEACION, o en $WHISPER_MODELOS, o en la caché de Hugging Face.
 
@@ -62,6 +65,24 @@ def fonemas(pal):
         if c == 'x': out.append(('ks', i, 1)); i += 1; continue
         out.append(({'z': 's', 'v': 'b', 'w': 'u', 'ü': 'u', 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ñ': 'n'}.get(c, c), i, 1)); i += 1
     return out
+
+
+FUERTE, ACENTO = set('aeoáéó'), set('áéíóú')
+def tonica(pal):
+    """Índice de la letra de la vocal tónica: la que lleva tilde; si no hay, la penúltima sílaba si la palabra termina
+    en vocal, n o s, y si no, la última. Dos vocales fuertes seguidas son sílabas distintas (hiato)."""
+    for i, c in enumerate(pal):
+        if c in ACENTO: return i
+    nuc, i = [], 0
+    while i < len(pal):
+        if pal[i] in VOC:
+            j = i
+            while j + 1 < len(pal) and pal[j + 1] in VOC and not (pal[j] in FUERTE and pal[j + 1] in FUERTE): j += 1
+            nuc.append((i, j)); i = j + 1
+        else: i += 1
+    if not nuc: return -1
+    a, b = nuc[-2] if len(nuc) > 1 and (pal[-1] in VOC or pal[-1] in 'ns') else nuc[-1]
+    return next((a + o for o, c in enumerate(pal[a:b + 1]) if c in FUERTE), b)
 
 
 # ---------- alineación forzada CTC ----------
@@ -129,8 +150,9 @@ def main():
             for hab in texto_hablado(p['w']):
                 tl = [next(it)[1] for _ in [c for c in hab if c in vocab]]
                 if not tl: continue
-                for (s, i, n) in fonemas(''.join(c for c in hab if c in vocab)):
-                    fon.append(dict(f=s, t0=round(tl[i], 3), pal=p['w'], acento=any(c in 'áéíóú' for c in hab[i:i + n])))
+                limpia = ''.join(c for c in hab if c in vocab); ti = tonica(limpia)
+                for (s, i, n) in fonemas(limpia):
+                    fon.append(dict(f=s, t0=round(tl[i], 3), pal=p['w'], acento=any(c in 'áéíóú' for c in hab[i:i + n]), tonica=i <= ti < i + n and s in 'aeiou'))
     fon = [f for f in fon if f['f'] != 'h']      # la «h» no suena: el sonido anterior sigue hasta el siguiente
     # En p, t, k, b, d, g el modelo marca la letra al soltar el aire; los labios o la lengua cierran unos 50 ms antes
     # (medido en la voz de DULA PRO: la energía baja de -60 a 0 ms y sube de golpe después). Se adelanta ese cierre.
@@ -179,7 +201,10 @@ def main():
         n = int(round(((f['t0'] + f['t1']) / 2 - a.adelanto) * fps))
         if 0 <= n < N and (quien[n] < 0 or prioridad(fon[quien[n]]['f']) < pr):
             nl += 1; vis[n] = boca_de(f, ene[n], f['t1'] - f['t0'], nl); quien[n] = i
-    TJ['fonemas'] = [dict(f=f['f'], t0=f['t0'], t1=f['t1'], pal=f['pal']) for f in fon]
+    for f in fon:      # fuerza media de la voz durante el sonido (0..1)
+        a0, a1 = int(f['t0'] * fps), max(int(f['t0'] * fps) + 1, int(np.ceil(f['t1'] * fps)))
+        f['e'] = round(float(ene[a0:a1].mean()) if a1 <= len(ene) else .5, 2)
+    TJ['fonemas'] = [dict(f=f['f'], t0=f['t0'], t1=f['t1'], pal=f['pal'], e=f['e'], **({'tonica': 1} if f['tonica'] else {})) for f in fon]
     TJ['visemas'] = vis
     json.dump(TJ, open(a.tiempos, 'w'), ensure_ascii=False, indent=0)
     from collections import Counter

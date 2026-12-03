@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Doctora Ania: manos articuladas</title>
+<!-- Hoja de diseño de las manos articuladas (ania.js): cada forma de mano y las posiciones intermedias al cambiar de una a otra. Captura: ver hoja-manos.png. -->
+<style>
+body{margin:0;background:#F3F6FA;font-family:Inter,Arial,sans-serif;color:#17295A;width:1800px}
+h1{font-size:40px;margin:26px 40px 4px} p.sub{font-size:20px;margin:0 40px 14px;color:#51607A} h2{font-size:26px;margin:22px 40px 8px}
+.fila{display:flex;flex-wrap:wrap;gap:14px;margin:0 40px}
+.par{background:#fff;border-radius:16px;padding:10px 10px 8px;box-shadow:0 1px 4px #0001}
+.par .imgs{display:flex;gap:6px} .par svg{display:block;border-radius:10px;background:#E7EEF8}
+.par .et{font-size:17px;font-weight:700;text-align:center;margin-top:6px} .par .et small{display:block;font-weight:500;color:#71809A;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Doctora Ania · manos articuladas</h1>
+<p class="sub">Los dedos se doblan y se estiran poco a poco. Al cambiar de mano, cada dedo viaja a su lugar con un resorte (con un pequeño desfase entre dedos), y la mano se queda un poco atrás cuando el brazo gira rápido.</p>
+<h2>Formas de mano</h2><div class="fila" id="formas"></div>
+<h2>Mano derecha (en espejo), bolsa y en su pose real</h2><div class="fila" id="otras"></div>
+<h2>Posiciones intermedias (cuadro por cuadro, a 30 por segundo)</h2><div class="fila" id="inter"></div>
+<script src="ania.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg', SPR = 'sprites/', W = 170, H = 190;
+function celda(pasos, lado = 0) {   // pasos: [[pose, segundos], ...] aplicados en orden, cuadro por cuadro
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', W); s.setAttribute('height', H); document.body.appendChild(s);
+  const a = Ania(s, { sprites: SPR }); let t = 0;
+  for (const [p, dur] of pasos) { const n = Math.max(1, Math.round(dur * 30)); for (let k = 0; k < n; k++) { a.pose({ ...p, t, quieta: false }).place(0, 0, 1); t += 1 / 30; } }
+  const m = a.mano(lado, 0, 40), e = 300;
+  s.setAttribute('viewBox', `${m.x - e / 2} ${m.y - e * H / W / 2} ${e} ${e * H / W}`); s.remove(); return s;
+}
+function par(dest, et, sub, celdas) {
+  const d = document.createElement('div'); d.className = 'par'; const i = document.createElement('div'); i.className = 'imgs'; celdas.forEach(c => i.appendChild(c)); d.appendChild(i);
+  d.insertAdjacentHTML('beforeend', `<div class="et">${et}<small>${sub}</small></div>`); document.getElementById(dest).appendChild(d);
+}
+const brazo = m => [95, 75, m, 182];
+const FORMAS = [['abierta', 'saludar, presentar'], ['suave', 'nueva: mano natural al hablar'], ['relajada', 'colgando'], ['puno', 'puño'], ['senala', 'señalar (o «uno»)'], ['dos', 'nueva: contar dos'], ['tres', 'nueva: contar tres'], ['cuatro', 'nueva: contar cuatro'], ['pulgar', 'pulgar arriba']];
+for (const [m, s] of FORMAS) par('formas', m, s, [celda([[{ izq: m === 'pulgar' ? Ania.BRAZOS.pulgar : brazo(m) }, .1]])]);
+const der = m => [95, 75, m, -182];
+for (const [et, s, p, l] of [['abierta', 'mano derecha', { der: der('abierta') }, 1], ['senala', 'mano derecha', { der: der('senala') }, 1], ['dos', 'mano derecha', { der: der('dos') }, 1],
+  ['bolsa', 'izquierda', { izq: 'bolsa' }, 0], ['bolsa', 'derecha', { der: 'bolsa' }, 1], ['explica', 'pose «explica»', { izq: 'explica' }, 0], ['cadera', 'pose «cadera»', { izq: 'cadera' }, 0], ['pensar', 'pose «pensar»', { izq: 'pensar' }, 0]])
+  par('otras', et, s, [celda([[p, .1]], l)]);
+for (const [a, b, s] of [['abierta', 'puno', 'se cierra en puño'], ['puno', 'senala', 'sale el índice'], ['suave', 'abierta', 'de hablar a abrir la mano'], ['senala', 'dos', 'cuenta: uno, dos']])
+  par('inter', `${a} → ${b}`, s, [0, 1, 2, 3, 4, 6, 9].map(k => celda([[{ izq: brazo(a) }, .6], [{ izq: brazo(b) }, k / 30]])));
+document.fonts.ready.then(() => Promise.all([...document.querySelectorAll('image')].map(i => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = i.getAttribute('href'); })))).then(() => { window.READY = true; });
+</script>
+</body>
+</html>

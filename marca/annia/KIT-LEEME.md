@@ -10,6 +10,8 @@ kit-doctora-ania/
   CONTEXTO-PROYECTO.md        ← todo el contexto del proyecto: marca, reglas, anuncios, voz, normatividad
   hoja-de-modelo.png          ← poses originales, versión articulada, expresiones, paleta y reglas
   ficha-posturas.png          ← las posturas de la versión articulada
+  hoja-bocas.png              ← la boca articulada: sonidos, gestos y posiciones intermedias
+  hoja-manos.png              ← las manos articuladas: formas y posiciones intermedias
   originales/                 ← dibujos del diseñador
     poses-annia-Abril.ai        archivo de Illustrator
     poses-sin-fondo/            6 poses en PNG (sin fondo) y SVG
@@ -17,8 +19,9 @@ kit-doctora-ania/
     ania.js                     personaje articulado (cabeza original + cuerpo animable)
     ania.md                     guía completa de uso
     moto.js                     motoneta de reparto
-    sprites/                    cabezas con ojos (y poses fijas 1, 3 y 6)
-    sprites/bocas/              11 bocas de los videos originales (colmillos y lengua) y su ritmo
+    sprites/cabeza-limpia/      la cabeza con sus 4 estados de ojos, sin boca ni bigotes (ania.js los dibuja en vector)
+    sprites/                    poses fijas 1, 3 y 6 (antiguas)
+    sprites/bocas/              11 bocas de los videos originales (colmillos y lengua): referencia de la boca articulada
     ejemplo.html                ejemplo que se abre en el navegador
   logos/logo-1-color-recortado.png
   otros-personajes/           ← don Rodrigo Durán (rodrigo.js y su ficha)
@@ -51,7 +54,7 @@ kit-doctora-ania/
    - respiración y peso que pasa de un pie a otro;
    - orejas y cola siempre vivas;
    - estirar y aplastar al brincar.
-4. **Su cara es la del diseñador:** ojos abiertos, parpadeo, ojos cerrados de felicidad y guiño. Al hablar usa las 11 bocas de sus videos originales, con colmillos y lengua, sincronizadas con la voz sonido por sonido (en el repositorio, `herramientas/visemas.py`).
+4. **Su cara es la del diseñador:** ojos abiertos, parpadeo, ojos cerrados de felicidad y guiño. La boca es articulada y calcada de las 11 bocas de sus videos originales, con colmillos y lengua: tiene 17 sonidos, pasa poco a poco de uno a otro, puede sonreír o ponerse seria, y la barbilla y los bigotes se mueven con ella. Se sincroniza con la voz sonido por sonido (en el repositorio, `herramientas/visemas.py`). Ver `hoja-bocas.png`.
 5. **Le habla a adultos.** En anuncios de medicamentos nunca invita a niños a tomarlos.
 6. **Paleta:**
 
@@ -86,11 +89,12 @@ Ania se dibuja con código dentro de una página HTML (SVG):
 ```
 
 - **`place(x, y, escala)`:** `(x, y)` es el punto entre sus pies. Escala ~0.35–0.41 en 16:9 y ~0.42–0.48 en 9:16.
-- **Brazos** (`izq`, `der`): `abajo`, `saludo`, `explica`, `presenta`, `senalar`, `pulgar`, `cadera`, `celebra`, `bolsa`, `pensar`.
+- **Brazos** (`izq`, `der`): `abajo`, `saludo`, `explica`, `presenta`, `senalar`, `pulgar`, `cadera`, `celebra`, `bolsa`, `pensar`, o `[hombro°, codo°, mano, ángulo°]`. Manos: `abierta`, `suave`, `relajada`, `puno`, `senala`, `dos`, `tres`, `cuatro`, `pulgar`, `bolsa`; los dedos se doblan poco a poco al cambiar de mano (ver `hoja-manos.png`).
 - **Piernas** (`pIzq`, `pDer`): `de_pie`, `paso`, `sentado`, `cuclillas`, `cruzada`. `Ania.caminar(fase)` da un paso completo.
 - **Cara:**
   - `ojos`: `abiertos`, `medio`, `cerrados`, `guino`.
-  - `boca`: nombre de boca (`Ania.BOCAS`: `abierta`, `lengua-1`, `dientes`, `o`, `muy-abierta`…) o 0 a 4.
+  - `boca`: un sonido (`Ania.VISEMAS`: `a`, `e`, `i`, `o`, `u`, `m`, `f`, `l`, `r`…), el nombre de una boca original (`Ania.BOCAS`: `abierta`, `lengua-1`, `dientes`, `o`, `muy-abierta`…) o 0 a 4.
+  - `sonrisa`: −1 seria … 1 sonriente.
   - `tilt`: ladea la cabeza.
   - `enfasis`: asiente.
   - `orejas`: grados.

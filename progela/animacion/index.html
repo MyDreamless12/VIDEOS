@@ -52,6 +52,8 @@ arrancar(M => {
   const blur = (s, px) => { s.bd.style.filter = px > .2 ? `blur(${px.toFixed(1)}px)` : ''; };
   const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
   const BR = Ania.BRAZOS, spec = p => typeof p === 'string' ? BR[p] : p;
+  // el mismo brazo con otra mano (para contar con los dedos o hablar con la mano suave)
+  const conMano = (b, m) => { const c = spec(b); return [c[0], c[1], m, c[3]]; }, DOS = conMano(SEN, 'dos'), TRES = conMano(SEN, 'tres'), SUAVE = conMano(PRES, 'suave');
   function brazo(t, seq, d = .3) {
     let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
     const c = spec(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], d); if (k >= 1) return c;
@@ -412,9 +414,12 @@ arrancar(M => {
       [tm.caps - .15, 'abajo'], [tm.menos - .15, 'explica'], [tm.escudo + .1, 'abajo'], [tm.esconde - .1, 'explica'], [tm.lisita - .1, 'abajo'], [tm.prog + .1, 'cadera'], [tm.exp - .1, 'pulgar'],
       [tm.cierre, 'abajo'], [tm.estamos - .15, 'saludo'], [tm.consulta - .15, 'explica'], [tm.medico + .5, 'saludo']]);
     p.der = brazo(t, [[0, PRES], [tm.no - .15, NO], [tm.bon + .05, 'explica'], [tm.polvo - .25, SEN], [tm.sell - .15, 'pulgar'], [tm.tab - .25, SEN], [tm.desh - .1, 'abajo'], [tm.la - .15, PRES], [tm.listo - .12, 'celebra'],
-      [tm.dato + .15, 'abajo'], [tm.caps - .15, SEN], [tm.menos - .15, 'pulgar'], [tm.tab2 - .15, PRES], [tm.capa - .25, PRES], [tm.aire - .15, SEN], [tm.esconde - .1, 'abajo'], [tm.lisita - .15, 'pulgar'],
-      [tm.traga - .1, PRES], [tm.progela - .15, PRES], [tm.exp - .1, 'abajo'], [tm.cierre, PRES], [tm.estamos - .15, 'cadera'], [tm.consulta - .15, 'abajo']]);
+      [tm.dato + .15, 'abajo'], [tm.caps - .15, SEN], [tm.menos - .15, 'pulgar'], [tm.tab2 - .15, PRES], [tm.capa - .25, PRES], [tm.aire - .15, SEN], [tm.hum - .15, DOS], [tm.esconde - .1, TRES], [tm.sabor + .5, 'abajo'], [tm.lisita - .15, 'pulgar'],
+      [tm.traga - .1, SUAVE], [tm.progela - .15, PRES], [tm.exp - .1, 'abajo'], [tm.cierre, PRES], [tm.estamos - .15, 'cadera'], [tm.consulta - .15, 'abajo']]);
     const saluda = (t > tm.estamos && t < tm.consulta - .2) || t > tm.medico + .6;
+    // gesto de la boca: amable casi siempre; seria con el «no» y mientras la tableta tarda; sonrisa grande en «¡listo!» y al despedirse
+    p.sonrisa = t > tm.no - .1 && t < tm.bon + .2 ? -.35 : t > tm.bon + .2 && t < tm.bon + .9 ? .9 : t > tm.tab - .2 && t < tm.la - .1 ? -.7
+      : t > tm.listo - .15 && t < tm.listo + 1.3 ? 1 : t > tm.lisita - .1 && t < tm.traga + .8 ? .7 : t > tm.estamos - .2 ? .85 : .3;
     p.wigI = saluda ? 13 * Math.sin(t * 15) : 0;
     p.wigD = t > tm.no && t < tm.bon ? 14 * Math.sin(t * 22) : 0;
     p.tilt = t < tm.no - .2 ? 7 : t > tm.no && t < tm.bon ? 7 * Math.sin((t - tm.no) * 17) : t > tm.desh && t < tm.la - .2 ? -6 : t > tm.esconde && t < tm.lisita - .2 ? 5 : 0;

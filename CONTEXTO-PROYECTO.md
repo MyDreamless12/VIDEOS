@@ -58,7 +58,8 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
   6. de pie pensativa
 - **Proporciones del original** (medidas en la pose 6): cabeza grande, hombros angostos, cintura marcada, cadera y muslos anchos que se afinan hasta tobillos finos, tenis redondeados.
 - **Versión articulada (la vigente):** `marca/annia/ania.js`.
-  - Usa la cabeza original del diseñador (4 estados de ojos × 5 aperturas de boca) sobre un cuerpo vectorial animable redibujado con sus colores y proporciones.
+  - Usa la cabeza original del diseñador (4 estados de ojos) sobre un cuerpo vectorial animable redibujado con sus colores y proporciones.
+  - Desde el 3 de diciembre de 2026 la boca, la lengua, los dientes, la barbilla y los bigotes son vectoriales y articulados (sección 7.2). La cabeza que usa está en `marca/annia/sprites/cabeza-limpia/`: el dibujo original sin boca ni bigotes.
   - Guía de uso: `marca/annia/ania.md`. Ficha de posturas: `marca/annia/ania-ficha.png`.
 - **Motoneta de reparto articulada:** `marca/annia/moto.js`, dibujada en el estilo de la pose 4, con las mismas medidas que Ania (ella se sienta en el asiento).
 - **Poses fijas antiguas** (`marca/annia/sprites/`): poses 1, 3 y 6 con parpadeo, guiño y 5 bocas. Las usan los anuncios de Bronkitose, consulta 24 h e INAPAM, hechos antes de la versión articulada.
@@ -91,7 +92,7 @@ Estas son instrucciones explícitas del cliente durante la conversación:
     - Después autorizó instalar lo necesario («lo puedes instalar»).
     - Los 4 videos de referencia **no** están en el repositorio por esa razón.
 12. **No empezar la producción hasta tener la voz lista** (indicación del primer anuncio).
-13. **Bocas de Ania:** se usan las de sus videos originales, con colmillos y la lengua que se mueve (2 de diciembre de 2026). Detalle: `marca/annia/sprites/bocas/LEEME.md`.
+13. **Bocas de Ania:** deben parecerse a las de sus videos originales, con colmillos y la lengua que se mueve (2 de diciembre de 2026). Desde el 3 de diciembre la boca es articulada y calcada de esas 11 bocas, con más sonidos y posiciones intermedias. Comparación en `marca/annia/hoja-bocas.png`; las 11 originales quedan como referencia en `marca/annia/sprites/bocas/`. **Pendiente:** que el cliente apruebe la boca articulada.
 14. **Ania con lentes:** cuando se pida, seguir el modelo de `marca/annia/referencias/lentes/`: lentes rectangulares grandes, en el rojo de la marca.
 15. **Animación de fondo:** para las escenas explicativas detrás de Ania, tomar como referencia los videos de animación que envió el cliente (sección 8). Ania sigue siendo la protagonista que explica todo.
 
@@ -114,12 +115,16 @@ marca/
   annia/
     poses-annia-Abril.ai      ← archivo original del diseñador
     poses-sin-fondo/          ← las 6 poses originales en PNG y SVG
-    sprites/                  ← poses 1, 3 y 6 con ojos y bocas (y la cabeza que usa ania.js)
-    sprites/bocas/            ← 11 bocas sacadas de los videos originales de Ania (colmillos y lengua) y su ritmo
+    sprites/                  ← poses 1, 3 y 6 con ojos y bocas (poses fijas antiguas)
+    sprites/cabeza-limpia/    ← la cabeza que usa ania.js: el dibujo original sin boca ni bigotes, y el trazo de los bigotes
+    sprites/bocas/            ← 11 bocas sacadas de los videos originales de Ania: la referencia de la boca articulada
+    limpiar_cabeza.py         ← genera sprites/cabeza-limpia/ a partir del dibujo original
     referencias/lentes/       ← modelo de Ania con lentes rojos
     ania.js · ania.md         ← Ania articulada y su guía de uso
     ania-ficha.html/.png      ← ficha de posturas
     hoja-de-modelo.html/.png  ← hoja de modelo: poses originales, versión articulada, expresiones, paleta y reglas
+    hoja-bocas.html/.png      ← boca articulada: las 11 originales junto a la nueva, sonidos, gestos y posiciones intermedias
+    hoja-manos.html/.png      ← manos articuladas: formas, mano derecha, bolsa y posiciones intermedias
     ejemplo.html              ← ejemplo autónomo que se abre en el navegador
     KIT-LEEME.md              ← instrucciones del kit de la mascota (ZIP para usar en un chat de Claude)
     moto.js                   ← motoneta de reparto articulada
@@ -159,7 +164,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 2 | `consulta-24h/` | Consulta médica las 24 horas | 34 s | `pruebas/consulta-24h-ania-*-v1.mp4` | poses fijas |
 | 3 | `inapam/` | Consulta a $25 (antes $50) con credencial INAPAM | 38 s | `pruebas/inapam-rodrigo-*-v1.mp4` | poses fijas |
 | 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
-| 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v2.mp4` (boca sincronizada) | **articulada**, voz DULA PRO |
+| 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v3.mp4` (boca y manos articuladas) | **articulada**, voz DULA PRO |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -262,6 +267,7 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 - **Voz:** DULA PRO. Se recortaron las pausas largas y se aceleró 5 % para acercarla al ritmo de las referencias (de 44.5 s a 42 s).
 - **Detalle:** guion, escenas, respaldo de cada afirmación con sus fuentes y pendientes en `progela/guion.md`.
 - **v2:** la boca y la lengua siguen la voz sonido por sonido (`herramientas/visemas.py`). La prueba de cerca de la cara está en `pruebas/progela-prueba-boca-16x9-v1.mp4`.
+- **v3:** boca articulada (17 sonidos, posiciones intermedias, sílaba tónica, barbilla y bigotes que se mueven), gestos (seria con el «no» y mientras la tableta tarda, sonrisa en «¡listo!» y al despedirse), manos articuladas y cuenta con los dedos «aire, humedad, sabor». Prueba de cerca: `pruebas/progela-prueba-boca-16x9-v2.mp4`.
 
 > ¿Por qué algunas medicinas vienen en burbujitas de gel? [pause] No, no es por bonitas. Por dentro no hay polvo: el ingrediente ya viene disuelto y sellado. Una tableta primero tiene que deshacerse en tu estómago. La de gel se abre… [excited] ¡y listo! En un estudio, un analgésico en cápsula líquida llegó a su máximo en sangre en menos de la mitad del tiempo que en tableta. Además, su capa sellada lo cuida del aire y la humedad, esconde el sabor… y es tan lisita que se traga fácil. Eso es lo que hace Progela: un laboratorio mexicano experto en cápsulas de gel. Pregunta por ellas en Farmacias veinticuatro Horas. [excited] ¡Estamos contigo! Consulta a tu médico.
 
@@ -335,8 +341,9 @@ PYTHON=.venv/bin/python herramientas/preparar_locucion.sh <anuncio>
 - `datos.js` deja disponibles los tiempos de cada palabra (`window.TIEMPOS`), que el motor usa para los subtítulos, la boca y la sincronía de cada animación.
 - **Boca sincronizada** (`herramientas/visemas.py`, se corre solo si están torch y transformers):
   - alinea cada letra del guion con la voz y la convierte en sonidos del español;
-  - elige una de las 11 bocas originales para cada cuadro: m, b, p → cerrada; l, t, d, n, r → lengua; o, u → o; e, i → dientes; s, f, ch → dientes chica; a → abierta o muy abierta según la fuerza de la voz;
-  - escribe `fonemas` y `visemas` en el JSON de tiempos, y `bocaAt(t)` los usa.
+  - marca la sílaba tónica de cada palabra (reglas de acentuación del español) y mide la fuerza de la voz en cada sonido;
+  - escribe `fonemas` (sonido, tiempo, palabra, fuerza y tónica) en el JSON de tiempos. `bocaAt(t)` los pasa a `Ania.hablar`, que mezcla los sonidos vecinos (coarticulación): la boca se adelanta al sonido que viene, los labios se cierran de verdad en m, b, p, la lengua sube en l, n, t, d, r, y las vocales tónicas o fuertes abren más;
+  - también escribe `visemas` (las 11 bocas originales), que solo usan los anuncios viejos.
 - **Revisar la sincronía de cerca:** `progela/animacion/boca.html` muestra la cara de Ania con la palabra, el sonido y la boca de cada momento. Copia esa página a la carpeta `animacion/` de otro anuncio para revisarlo igual.
 
 ### 6.5 Animar
@@ -347,7 +354,8 @@ PYTHON=.venv/bin/python herramientas/preparar_locucion.sh <anuncio>
   - `build()` dibuja las escenas una vez.
   - `frame(t)` coloca todo en el segundo `t` y devuelve `{ shake, logo, legal, subs }`.
 - **Sincroniza todo con la voz:** `T('escena', 'palabra')` da el segundo en que se dice una palabra; para la segunda aparición, `T('escena', 'palabra', 2)`.
-- **Ania habla sola** si le pasas `ojos: eyesAt(t), boca: bocaAt(t), t` en cada cuadro: cambia de boca unas 10 veces por segundo, con colmillos y lengua, como en sus videos originales. (`mouthAt(t)` da 0–4 y es para las poses fijas antiguas.)
+- **Ania habla sola** si le pasas `ojos: eyesAt(t), boca: bocaAt(t), t` en cada cuadro: con `fonemas` sigue la voz sonido por sonido con la boca articulada; sin ellos, imita el ritmo de sus videos originales. (`mouthAt(t)` da 0–4 y es para las poses fijas antiguas.)
+- **Gestos:** `sonrisa` (−1 seria … 1 sonriente) cambia la boca sin cortar el habla; úsala para acompañar lo que dice (seria ante un problema, sonriente en la solución y la despedida).
 - **Diseña las dos versiones a la vez:** `F(valor16x9, valor9x16)` elige el valor según el formato.
 - Detalle de todas las funciones: sección 7.
 
@@ -408,7 +416,7 @@ herramientas/generar_videos.sh <anuncio> <anuncio>/pruebas <nombre> <duración_s
   - Colores de la marca: `COL`.
   - Curvas de movimiento: `lerp`, `prog`, `eOut`, `eIn`, `eIO`, `eBack`; `pop(t, t0, d)` para aparecer con rebote y `out(t, t1)` para desaparecer.
   - Dibujo SVG: `G(padre, html)`, `tr(el, x, y, escala, giro)`, `op(el, opacidad)`, `txt(...)`, `pill(...)` para rótulos con fondo; `scene()` crea una escena con capa de fondo y de frente, y `show(escena, opacidad, transformación)` la muestra.
-  - Voz: `T`, `inicio`, `fin`, `eyesAt(t)`, `mouthAt(t)`, `bocaAt(t)`. `bocaAt` da la boca de Ania en cada cuadro: sigue la voz sonido por sonido si `datos.js` trae `visemas`; si no, imita el ritmo de sus videos originales.
+  - Voz: `T`, `inicio`, `fin`, `eyesAt(t)`, `mouthAt(t)`, `bocaAt(t)`. `bocaAt` da la boca de Ania en cada cuadro: si `datos.js` trae `fonemas`, la boca articulada sigue la voz sonido por sonido (`Ania.hablar`); si solo trae `visemas`, usa las 11 bocas; si no, imita el ritmo de sus videos originales.
   - Números aleatorios repetibles: `setSeed`, `rnd`.
   - Poses fijas antiguas: `actor('pose3')` y `NOSE`/`FOOT1` como puntos de anclaje.
 - **Lo que devuelve `frame(t)`:** `logo` (opacidad de la placa del logo), `legal` (opacidad del texto legal), `subs` (false para ocultar subtítulos) y `shake` (temblor de cámara en píxeles).
@@ -433,12 +441,13 @@ a.pose({ t, ojos: eyesAt(t), boca: mouthAt(t), izq: 'saludo', der: 'bolsa' }).pl
 
 - **Escala:** ~0.37–0.41 en 16:9 y ~0.42–0.48 en 9:16. `(x, y)` es el punto entre los pies.
 - **Diseño (3 dic):** patitas en el estilo de los dibujos originales (dedos redondeados, uñitas, almohadilla, nudillos y contorno fino), cuello corto (la cabeza va 50 unidades más abajo que antes) y bata que siempre cubre la cadera, también al caminar.
-- **Brazos** (`izq`, `der`): `abajo`, `saludo`, `explica`, `presenta`, `senalar`, `pulgar`, `cadera`, `celebra`, `bolsa`, `pensar`, o `[hombro°, codo°, mano, ángulo°]`. Las manos son `abierta`, `relajada`, `puno`, `senala`, `pulgar` y `bolsa`. `wigI`/`wigD` suman un balanceo para saludar.
+- **Brazos** (`izq`, `der`): `abajo`, `saludo`, `explica`, `presenta`, `senalar`, `pulgar`, `cadera`, `celebra`, `bolsa`, `pensar`, o `[hombro°, codo°, mano, ángulo°]`. Las manos son `abierta`, `suave` (mano natural al hablar), `relajada`, `puno`, `senala` (o `uno`), `dos`, `tres`, `cuatro`, `pulgar` y `bolsa`. Son articuladas: al cambiar de mano los dedos se doblan y se estiran poco a poco, y la mano se queda un poco atrás cuando el brazo gira rápido. Ficha: `marca/annia/hoja-manos.png`. `wigI`/`wigD` suman un balanceo para saludar.
 - **Piernas** (`pIzq`, `pDer`): `de_pie`, `paso`, `sentado`, `cuclillas`, `cruzada`, o `[cadera°, rodilla°, escala del muslo]`. `piernas: false` las oculta (sentada en la motoneta).
 - **Caminar:** `Ania.caminar(fase)` da piernas, brazos, rebote y vaivén para un paso.
 - **Expresión:**
   - `ojos`: `abiertos`, `medio`, `cerrados`, `guino`.
-  - `boca`: una de las 11 bocas sacadas de los videos originales de Ania, con colmillos y lengua (`Ania.BOCAS`). Con el motor, `bocaAt(t)` la hace hablar con el ritmo de sus videos (detalle en `marca/annia/sprites/bocas/LEEME.md`). Un número 0–4 sigue funcionando.
+  - `boca`: articulada y vectorial, calcada de las 11 bocas de sus videos. Acepta un sonido (`Ania.VISEMAS`: `silencio`, `respiro`, `a`, `e`, `i`, `o`, `u`, `m`, `f`, `s`, `ch`, `y`, `l`, `n`, `d`, `r`, `k`), el nombre de una de las 11 bocas originales (`cerrada`, `dientes`, `lengua-2`, `abierta`, `muy-abierta`…), un número 0–4, o lo que da `bocaAt(t)`. Con el motor, `bocaAt(t)` la hace hablar sola. Mueve también la barbilla, los bigotes y el asentimiento. Hoja: `marca/annia/hoja-bocas.png`.
+  - `sonrisa` (−1 … 1): boca seria o sonriente, también mientras habla.
   - `tilt`: ladeo de la cabeza.
   - `enfasis` (0–1): asiente para remarcar una palabra.
   - `orejas`: grados, o `[izq, der]`.
@@ -607,6 +616,7 @@ Textos legales actuales:
 ### Mejoras de producción sugeridas
 
 - **Pasar a la Ania articulada** los anuncios de Bronkitose, consulta 24 h e INAPAM, que aún usan las poses fijas.
+- **Regenerar con la boca y las manos articuladas** los anuncios que ya usan la Ania articulada (chilena, demostraciones): siguen funcionando, pero sus videos se hicieron con las bocas anteriores. Para la boca sincronizada hay que correr `herramientas/visemas.py` sobre su locución.
 - **Música de fondo:** ningún anuncio la tiene. El de la chilena tiene efectos y multitud.
 - **Revisar la mezcla de la chilena de oído.** Claude no puede escuchar el audio: los niveles se ajustaron por medición.
 - **Tipografía oficial de la marca** en lugar de Inter o sans-serif.
@@ -659,6 +669,11 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - `herramientas/visemas.py`: alinea cada letra con la voz y elige la boca de cada cuadro;
     - integrado en `preparar_locucion.sh` y en `bocaAt` del motor;
     - Progela v2 y una prueba de cerca de la cara (`progela/pruebas/progela-prueba-boca-16x9-v1.mp4`).
+23. **Boca y manos articuladas** (3 dic): preguntó si se podían diseñar más gestos de boca y lengua para que se vea más natural; aprobó la propuesta y pidió también posiciones intermedias para las manos. **Entregado:**
+    - boca vectorial articulada calcada de las 11 originales, con 17 sonidos (se agregan m/b/p con labios apretados, f, u, e, i, l, n/t, d suave, r/rr, k/g/j, ch, y/ll/ñ y la toma de aire), posiciones intermedias, anticipación, sílaba tónica, sonrisa o seriedad, barbilla y bigotes que se mueven;
+    - manos articuladas con dedos que se doblan poco a poco y formas nuevas (`suave`, `dos`, `tres`, `cuatro`);
+    - hojas `marca/annia/hoja-bocas.png` y `hoja-manos.png`, la prueba de cerca v2 y Progela v3.
+    - Las chapitas de las mejillas siguen fijas (son parte del dibujo de los ojos); el movimiento de mejillas lo dan los bigotes.
 
 ---
 

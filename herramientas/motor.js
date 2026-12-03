@@ -110,8 +110,14 @@
     }
     return out;
   }
-  // Si la locución tiene «visemas» (herramientas/visemas.py), la boca sigue la voz sonido por sonido; si no, se usa el ritmo de arriba.
-  function bocaAt(t) { if (!BOCAS_T) BOCAS_T = D.visemas && D.visemas.length ? D.visemas : construirBocas(); return BOCAS_T[Math.min(BOCAS_T.length - 1, Math.max(0, Math.round(t * FPS)))]; }
+  // Boca de Ania en el instante t:
+  //  - si la locución tiene «fonemas» (herramientas/visemas.py) y está la Ania articulada, la boca articulada sigue la voz
+  //    sonido por sonido, mezclando cada sonido con sus vecinos (Ania.hablar): devuelve los valores de la boca;
+  //  - si solo hay «visemas», el nombre de la boca original de cada cuadro; si no hay nada, el ritmo de arriba.
+  function bocaAt(t) {
+    if (D.fonemas && D.fonemas.length && window.Ania && window.Ania.hablar) return window.Ania.hablar(D, t);
+    if (!BOCAS_T) BOCAS_T = D.visemas && D.visemas.length ? D.visemas : construirBocas(); return BOCAS_T[Math.min(BOCAS_T.length - 1, Math.max(0, Math.round(t * FPS)))];
+  }
   function mouthAt(t) { const v = D.boca[Math.min(D.boca.length - 1, Math.max(0, Math.round(t * FPS)))] || 0; return v < .13 ? 0 : Math.min(4, 1 + Math.floor(v * 3.99)); }
 
   // ---------- subtítulos, fuente, leyenda y logo ----------

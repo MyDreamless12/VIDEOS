@@ -7,7 +7,16 @@ Estas bocas (con **colmillos** y **lengua**) se extrajeron cuadro por cuadro de 
 3. «Lentes · campaña visual»
 4. «Tu salud merece atención personalizada»
 
-Desde ese día son las bocas que se usan en todos los videos nuevos de Ania.
+Del 2 al 3 de diciembre fueron las bocas de los videos nuevos de Ania.
+
+> **Desde el 3 de diciembre de 2026 la Ania articulada (`marca/annia/ania.js`) usa una boca vectorial articulada calcada de estas 11 bocas.** Estas imágenes quedan como **referencia** del estilo (forma de la línea, colmillos, lengua y proporciones), y la boca articulada las reproduce por nombre: `boca: 'lengua-2'` sigue funcionando. Comparación lado a lado en `marca/annia/hoja-bocas.png`. Lo que agrega la boca articulada:
+>
+> - 17 sonidos en lugar de 11 formas: labios apretados en m, b, p; dientes sobre el labio en f; trompita en u; e abierta a lo ancho; i estirada; lengua arriba en l, n, t; entre los dientes en la d suave; la punta que aletea en r y rr; lengua al fondo en k, g, j; ch, y, ll, ñ; y la toma de aire en las pausas cortas;
+> - posiciones intermedias (la boca pasa poco a poco de un sonido al siguiente y se adelanta al que viene);
+> - la sílaba tónica y la voz fuerte abren más; dos sonidos iguales seguidos no quedan idénticos;
+> - `sonrisa` (−1 seria … 1 sonriente), barbilla que baja con la mandíbula y bigotes que se mueven con las mejillas.
+>
+> Las poses fijas antiguas (`Bronkitose`, consulta 24 h, INAPAM) no usan estas bocas ni la articulada.
 
 ## Cómo se obtuvieron
 
@@ -65,7 +74,7 @@ Medido en los cuadros donde Ania habla (archivo `movimiento-original.json`):
 ## Cómo se usa
 
 - **Boca sincronizada con la voz (desde el 3 de diciembre de 2026):**
-  - `herramientas/visemas.py` alinea cada letra del guion con la voz (wav2vec2 en español) y elige la boca de cada cuadro según el sonido:
+  - `herramientas/visemas.py` alinea cada letra del guion con la voz (wav2vec2 en español). Escribe `fonemas`, que la boca articulada usa sonido por sonido (ver `marca/annia/ania.md`), y también `visemas`: la boca de esta lista para cada cuadro, que solo usan los anuncios hechos antes de la boca articulada:
 
 | Sonido | Boca |
 |---|---|

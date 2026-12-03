@@ -2,7 +2,8 @@
 
 `ania.js` arma a Ania lista para animar:
 
-- **Cabeza:** la original del diseñador (`sprites/pose3-cabeza-*.png`), con 4 estados de ojos. Las **bocas** son 11 formas con colmillos y lengua, sacadas de los videos originales de Ania (`sprites/bocas/`, ver su `LEEME.md`).
+- **Cabeza:** la original del diseñador, con 4 estados de ojos, sin la boca ni los bigotes (`sprites/cabeza-limpia/`, generada con `limpiar_cabeza.py`).
+- **Boca, lengua, dientes, barbilla y bigotes:** vectoriales y articulados (desde el 3 de diciembre de 2026), calcados de las 11 bocas de sus videos originales (`sprites/bocas/`, ver su `LEEME.md`). Hoja de diseño: `hoja-bocas.png`.
 - **Cuerpo:** vectorial y articulado: cuello, bata con gafete, filipina, brazos con patitas, piernas con zapatos y una cola que se mueve sola.
 
 La ficha de posturas está en `ania-ficha.png` (se genera abriendo `ania-ficha.html`). La demostración está en `ania-demo/`.
@@ -16,7 +17,12 @@ a.pose({ ojos: 'abiertos', boca: 'abierta', izq: 'saludo', der: 'bolsa', t }).pl
 
 - `place(x, y, escala, opacidad, giro)`: `(x, y)` es el punto entre los pies. A escala 1 mide 2430 px de alto: ~0.4 en 16:9 y ~0.48 en 9:16.
 - `ojos`: `abiertos`, `medio`, `cerrados` (sonrisa con ojos cerrados al reír o celebrar), `guino`.
-- `boca`: `cerrada`, `dientes`, `dientes-2`, `dientes-chica`, `o`, `lengua-1`, `lengua-2`, `lengua-3`, `abierta`, `abierta-2`, `muy-abierta` (lista en `Ania.BOCAS`). Con el motor común, **`boca: bocaAt(t)`** hace que hable sincronizada con la voz, sonido por sonido (cierra la boca en m, b y p, sube la lengua en l, t, d, n y r, redondea en o y u). Si la locución no se preparó con `herramientas/visemas.py`, imita el ritmo de sus videos originales. `ojos: eyesAt(t)` la hace parpadear. Un número 0–4 sigue funcionando.
+- `boca`: con el motor común, **`boca: bocaAt(t)`** hace que hable sincronizada con la voz, sonido por sonido (ver «Boca articulada» abajo). Si la locución no se preparó con `herramientas/visemas.py`, imita el ritmo de sus videos originales. `ojos: eyesAt(t)` la hace parpadear. Para fijar una boca:
+  - un sonido de `Ania.VISEMAS`: `silencio`, `respiro`, `a`, `e`, `i`, `o`, `u`, `m` (m, b, p), `f`, `s`, `ch`, `y` (y, ll, ñ), `l`, `n` (n, t), `d` (d suave), `r`, `k` (k, g, j);
+  - el nombre de una de las 11 bocas originales (`Ania.BOCAS`): `cerrada`, `dientes`, `dientes-2`, `dientes-chica`, `o`, `lengua-1`, `lengua-2`, `lengua-3`, `abierta`, `abierta-2`, `muy-abierta`;
+  - un número 0–4;
+  - o un objeto con los números de la boca (abajo).
+- `sonrisa` (−1 seria … 1 sonriente): cambia la forma de la boca sin cortar el habla; pasa de un gesto a otro con suavidad.
 - `tilt`: inclinación de la cabeza en grados.
 - `t`: tiempo en segundos para el vaivén de la cola. `cola`: amplitud (0 = quieta).
 - `estetoscopio: true`, `gafete: false`, `sombra: false`.
@@ -38,7 +44,15 @@ Nombre de postura o `[hombro°, codo°, mano, ángulo de la mano°]`. `wigI` y `
 | `bolsa` | sostiene la bolsa de Farmacias 24 Horas |
 | `pensar` | puño hacia la barbilla |
 
-Manos disponibles para posturas propias: `abierta`, `relajada`, `puno`, `senala`, `pulgar`, `bolsa`.
+Manos disponibles para posturas propias: `abierta` (o `cinco`), `suave` (mano natural al hablar), `relajada`, `puno`, `senala` (o `uno`), `dos`, `tres`, `cuatro`, `pulgar`, `bolsa`. Hoja de diseño: `hoja-manos.png`.
+
+**Manos articuladas (3 dic):** cada mano es un conjunto de números (palma, 4 dedos y pulgar: posición, ángulo, largo, grosor y qué tan estirado está cada dedo). Si pasas `t` en cada cuadro:
+
+- al cambiar de mano, cada número viaja con un resorte, con un pequeño desfase entre dedos: los dedos se doblan o se estiran poco a poco y el pulgar cruza por delante del puño, en vez de cambiar de dibujo de golpe;
+- la mano se queda un poco atrás cuando el brazo gira rápido (arrastre de la muñeca);
+- los dedos se mueven apenas mientras está quieta.
+
+Para contar con los dedos, usa la misma postura del brazo con otra mano, por ejemplo `[150, 12, 'dos', 176]`.
 
 ## Piernas (`pIzq`, `pDer`) y caminar
 
@@ -51,7 +65,27 @@ const w = Ania.caminar(t * 1.2);
 a.pose({ ...w, t, ojos: eyesAt(t), boca: bocaAt(t) }).place(x, yPies + w.bob * escala, escala);
 ```
 
-`Ania.imagenes(rutaSprites)` da las imágenes de la cabeza y de las bocas, para ponerlas en `CONFIG.precargar`.
+`Ania.imagenes(rutaSprites)` da las imágenes de la cabeza, para ponerlas en `CONFIG.precargar`.
+
+## Boca articulada
+
+La boca se dibuja con 11 números (`Ania.PARAMS_BOCA`), cada uno de 0 a 1 salvo que se indique:
+
+| Número | Qué hace |
+|---|---|
+| `ab` | abre la mandíbula (también baja la barbilla y asiente un poco) |
+| `an` | ancho: −1 redonda (o, u) … 1 estirada (i) |
+| `ds`, `di` | dientes de arriba y de abajo |
+| `ly`, `lx` | lengua arriba; lengua a un lado (−1 … 1) |
+| `lf` | punta de la lengua entre los dientes (d suave) |
+| `la` | lengua al fondo (k, g, j) |
+| `lb` | labio de abajo bajo los dientes (f) |
+| `ap` | labios apretados (m, b, p) |
+| `so` | sonrisa (−1 … 1); se suma al parámetro `sonrisa` de la pose |
+
+`Ania.hablar(datos, t)` hace lo que usa `bocaAt(t)`: toma los `fonemas` de la locución y mezcla los sonidos vecinos (coarticulación). Cada sonido pesa según qué tan cerca está y qué tan importante es cada número para ese sonido: los labios se cierran de verdad en m, b, p; la lengua sube en l, n, t, d, r; en las vocales manda la apertura. La boca va 40 ms adelantada a la voz; la sílaba tónica y la voz fuerte abren más; dos sonidos iguales seguidos no quedan idénticos; la rr hace aletear la punta de la lengua, y en las pausas cortas toma aire.
+
+Los bigotes giran desde su raíz con la boca (se estiran al sonreír o decir «i» y se juntan en «o» y «u») y se mecen un poco. **Límite:** las chapitas de las mejillas son parte del dibujo de los ojos y no se mueven.
 
 ## Diseño del cuerpo
 
@@ -75,7 +109,7 @@ Proporciones tomadas del dibujo original (pose 6, de pie), con acabado de serie 
 - **Estirar y aplastar:** al subir o bajar rápido se estira un poco y al aterrizar se aplasta. `estira` lo fuerza (por ejemplo 0.92 al agacharse antes de brincar).
 - **Cabeza con retraso:** al moverse en vertical, la cabeza sigue al cuerpo con un leve rezago y rebota al detenerse.
 - **Bata con vuelo:** se queda un poco atrás al desplazarse y se mece con la cadera.
-- **Gestos al hablar:** la cabeza asiente levemente según la apertura de la boca. `enfasis` (0 a 1) la hace asentir más para remarcar una palabra.
+- **Gestos al hablar:** la cabeza asiente levemente según la apertura de la boca y la barbilla baja con la mandíbula. `enfasis` (0 a 1) la hace asentir más para remarcar una palabra.
 
 ## Con lentes
 
@@ -83,5 +117,5 @@ Cuando se pida un video de Ania con lentes, el modelo de referencia está en `re
 
 ## Límites
 
-- En la vista de frente, las orejas y las cejas no se mueven por separado (son parte de la cabeza original).
+- En la vista de frente, las cejas y las chapitas de las mejillas no se mueven (son parte de la cabeza original).
 - Ania se usa solo de frente, en 2D: no tiene vistas de perfil ni de espaldas.

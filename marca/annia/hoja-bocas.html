@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Doctora Ania: boca articulada</title>
+<!-- Hoja de diseño de la boca articulada (ania.js): cada boca original de sus videos junto a la versión articulada,
+     los sonidos nuevos, los gestos y las posiciones intermedias. Captura: ver hoja-bocas.png. -->
+<style>
+body{margin:0;background:#F3F6FA;font-family:Inter,Arial,sans-serif;color:#17295A;width:1800px}
+h1{font-size:40px;margin:26px 40px 4px}
+p.sub{font-size:20px;margin:0 40px 14px;color:#51607A}
+h2{font-size:26px;margin:22px 40px 8px}
+.fila{display:flex;flex-wrap:wrap;gap:14px;margin:0 40px}
+.par{background:#fff;border-radius:16px;padding:10px 10px 8px;box-shadow:0 1px 4px #0001}
+.par .imgs{display:flex;gap:6px}
+.par svg{display:block;border-radius:10px;background:#928F8B}
+.par .et{font-size:17px;font-weight:700;text-align:center;margin-top:6px}
+.par .et small{display:block;font-weight:500;color:#71809A;font-size:14px}
+.cap{display:flex;gap:6px;font-size:12px;color:#8090AA;justify-content:space-around}
+</style>
+</head>
+<body>
+<h1>Doctora Ania · boca articulada</h1>
+<p class="sub">Izquierda: boca original (sus videos). Derecha: la boca articulada que la reemplaza. Debajo: sonidos nuevos, gestos y posiciones intermedias.</p>
+<h2>Las 11 bocas originales y su versión articulada</h2><div class="fila" id="orig"></div>
+<h2>Sonidos nuevos</h2><div class="fila" id="nuevos"></div>
+<h2>Gestos: la misma boca sonriendo o seria</h2><div class="fila" id="gestos"></div>
+<h2>Posiciones intermedias (lo que antes saltaba de golpe)</h2><div class="fila" id="inter"></div>
+<script src="ania.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg', SPR = 'sprites/';
+const W = 250, H = 150, CX = 790, CY = 545, ESC = 300;   // recorte alrededor de la boca (unidades de la cabeza)
+function celdaOriginal(nombre) {
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', W); s.setAttribute('height', H);
+  s.setAttribute('viewBox', `${CX - ESC / 2} ${CY - ESC * H / W / 2} ${ESC} ${ESC * H / W}`);
+  s.innerHTML = `<image href="${SPR}pose3-cabeza-abiertos-0.png" width="1720" height="682"/>` + (nombre === 'cerrada' ? '' : `<image href="${SPR}bocas/${nombre}.png" x="600" y="440" width="360" height="220"/>`);
+  return s;
+}
+function celdaArticulada(boca, extra = {}) {
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', W); s.setAttribute('height', H);
+  const a = Ania(s, { sprites: SPR }); a.pose({ boca, ...extra }).place(0, 0, 1);
+  // el centro de la boca en el cuerpo: cabeza escalada 1.06 alrededor de (850, 680) y bajada 50 + asentimiento
+  const nod = (typeof boca === 'object' ? boca.ab || 0 : (Ania.VISEMAS[boca] || {}).ab || 0) * 6.4;
+  const x = 850 + (CX - 850) * 1.06 - 850, y = 680 + (CY - 680) * 1.06 + 50 + nod - 2430, e = ESC * 1.06;
+  s.setAttribute('viewBox', `${x - e / 2} ${y - e * H / W / 2} ${e} ${e * H / W}`);
+  return s;
+}
+function par(dest, et, sub, celdas) {
+  const d = document.createElement('div'); d.className = 'par';
+  const i = document.createElement('div'); i.className = 'imgs'; celdas.forEach(c => i.appendChild(c)); d.appendChild(i);
+  d.insertAdjacentHTML('beforeend', `<div class="et">${et}<small>${sub}</small></div>`); document.getElementById(dest).appendChild(d);
+}
+const ORIG = { cerrada: 'pausas', dientes: 'e, i', 'dientes-2': 'e fuerte', 'dientes-chica': 's, z', o: 'o, u', 'lengua-1': 'l, n, t (lengua a un lado)', 'lengua-2': 'l, n, t', 'lengua-3': 'l, n, t (al otro lado)', abierta: 'a', 'abierta-2': 'a fuerte', 'muy-abierta': 'énfasis' };
+for (const [k, s] of Object.entries(ORIG)) par('orig', k, s, [celdaOriginal(k), celdaArticulada(k)]);
+const V = Ania.VISEMAS;
+const NUEVOS = [['m', 'm, b, p: labios apretados'], ['f', 'f: dientes sobre el labio'], ['u', 'u: trompita'], ['o', 'o'], ['a', 'a'], ['e', 'e: abierta a lo ancho'], ['i', 'i: sonrisa estirada'],
+  ['l', 'l: punta arriba'], ['n', 'n, t: lengua atrás de los dientes'], ['d', 'd suave: entre los dientes'], ['r', 'r, rr: la punta aletea'], ['k', 'k, g, j: lengua al fondo'],
+  ['s', 's, z, c suave'], ['ch', 'ch: labios adelante'], ['y', 'y, ll, ñ: lengua alta'], ['respiro', 'pausa corta: toma aire']];
+for (const [k, s] of NUEVOS) par('nuevos', k, s, [celdaArticulada(k)]);
+for (const [k, s] of [['a', 'a'], ['e', 'e'], ['silencio', 'en silencio']]) par('gestos', k, s + ' · seria · normal · sonriente', [-1, 0, 1].map(so => celdaArticulada(k, { sonrisa: so })));
+const mezcla = (a, b, u) => { const o = { voz: 1 }; for (const p of Ania.PARAMS_BOCA) o[p] = (V[a][p] || 0) * (1 - u) + (V[b][p] || 0) * u; return o; };
+for (const [a, b, s] of [['a', 'm', 'de «a» a «m»: los labios se cierran poco a poco'], ['o', 'i', 'de «o» a «i»: se estira'], ['a', 'l', 'de «a» a «l»: la lengua sube']])
+  par('inter', `${a} → ${b}`, s, [0, .25, .5, .75, 1].map(u => celdaArticulada(mezcla(a, b, u))));
+document.fonts.ready.then(() => Promise.all([...document.querySelectorAll('image')].map(i => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = i.getAttribute('href'); })))).then(() => { window.READY = true; });
+</script>
+</body>
+</html>
