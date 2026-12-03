@@ -33,7 +33,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 - **La voz** es la voz clonada **DULA PRO** en Fish Audio (desde el 3 de diciembre de 2026). Los anuncios anteriores usan la primera versión, «DULA».
 - **Lo más importante es el gancho** (los primeros 2 a 6 segundos). Los anuncios deben ser entretenidos y durar menos de 3 minutos; hasta ahora duran entre 34 y 80 s.
 - **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
-- **Hay seis anuncios de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela y el servicio nocturno (los borreguitos de don Rodrigo). Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
+- **Hay siete anuncios de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela, el servicio nocturno (los borreguitos de don Rodrigo) y «¿genérico o de patente?». Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
 - **Ania ya es un personaje articulado en 2D** (`marca/annia/ania.js`) que camina, gesticula, habla, mueve las orejas y brinca con movimientos naturales. Es la versión que se usa de aquí en adelante.
 
 ---
@@ -163,6 +163,7 @@ progela/                      ← anuncio 5: cómo funcionan las cápsulas de ge
 elenco/                       ← presentación del elenco anterior (con Beto hipocondriaco, Marisol y don Chema; ya descartados)
 interaccion/                  ← prueba de interacción con el elenco anterior: Ania con doña Lupita, don Rodrigo y Marisol (diálogo de cuatro voces)
 nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
+genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
 
@@ -191,6 +192,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
 | 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v4.mp4` (boca sincronizada, manos articuladas) | **articulada**, voz DULA PRO |
 | 6 | `nocturno/` | Servicio médico nocturno y farmacia 24 h: consulta $50; de 11:50 p.m. a 8:30 a.m., $100; medicinas al mismo precio. Gancho: los borreguitos de don Rodrigo | 32 s (9:16) y 101 s (16:9) | `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
+| 7 | `genericos/` | ¿Genérico o de patente? Por qué el genérico cuesta menos (patente, pruebas, lo de fuera) y en Farmacias 24 Horas hay medicamento genérico. Basado en un video de referencia de otra farmacia, con guion y dibujos propios | 37.6 s (9:16) y 119.6 s (16:9) | `pruebas/genericos-redes-9x16-v1.mp4` y `pruebas/genericos-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -312,6 +314,22 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 - **Pendiente:** que el cliente confirme que sigue sonando a DULA PRO.
 - **Sonido:** cajita de música de cuna original, grillos, tic-tac y efectos, todo sintetizado salvo el tic-tac (`nocturno/comun/sonido.py`).
 - **Detalle, textos enviados a la voz y pendientes:** `nocturno/guion.md`.
+
+### 5.8 ¿Genérico o de patente? (`genericos/`)
+
+- **Pedido del cliente:** un video «muy similar» a uno de referencia, pero explicado por Ania, en los dos formatos.
+  - El de referencia es de otra farmacia (TikTok @farmaciadelosangeles_).
+  - La vertical, más corta; la de las pantallas, más larga y detallada.
+  - Agregar que en Farmacias 24 Horas hay medicamento genérico.
+- **Qué se tomó:** la idea, el orden y las metáforas visuales (balanza, vitrina con candado, brazos de laboratorio, arco de pruebas, tubos de sangre, pastillas que cambian por fuera).
+- **Qué es propio:** el guion y los dibujos, y el remate «la misma medicina… sin pagar el apellido». El video de referencia no se guardó en el repositorio.
+- **Gancho:** «¿Mismo medicamento… y cuesta mucho menos? ¿Dónde está el truco?» y luego «Spoiler: no hay truco».
+- **Versión larga:**
+  - suma al señor Rodrigo, que actúa sin hablar: se lleva la caja cara «por si acaso» y al final se anima con el genérico;
+  - explica las pruebas en sangre y el registro sanitario;
+  - avisa sobre alergias y que no se cambie un tratamiento sin el médico.
+- **Datos:** genérico intercambiable según el Reglamento de Insumos para la Salud (art. 2, fr. XIV) y la NOM-177-SSA1; patente de 20 años (LFPPI).
+- **Detalle, fuentes, voz, sonido y pendientes:** `genericos/guion.md`.
 
 ---
 
@@ -677,6 +695,7 @@ Textos legales actuales:
 | Elenco | Confirmar cuál «Rick» es la de los «me gusta» del cliente. Derechos de uso comercial de las voces públicas de Fish Audio (sobre todo «Rick», que imita a un personaje y a su actor de doblaje); alternativa: voces originales diseñadas en Fish Audio, que requieren que el cliente confirme los derechos. Autorización por escrito de la persona de las fotos en que se basa Beto, si se le reconoce. Visto bueno regulatorio a cada guion con Abraham o Daniela. |
 | Servicio nocturno | Médico responsable y cédula. Confirmar precios, horarios (¿$50 de 8:30 a.m. a 11:50 p.m.?), que todas las sucursales tienen servicio nocturno y farmacia ahí mismo, y si el descuento INAPAM aplica de noche. Visto bueno a la mención del 9-1-1 (versión larga). Escuchar la voz (`drama-3`) y confirmar que suena a DULA PRO. |
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
+| Genéricos | Confirmar que todas las sucursales tienen medicamento genérico (si no, «en sucursales participantes»). Aviso de publicidad COFEPRIS. Revisión médica y regulatoria de las frases comparativas («la misma sustancia, en la misma cantidad», «la misma medicina… sin pagar el apellido», «se comporta igual en tu cuerpo»). Escuchar la voz acelerada. |
 
 ### Mejoras de producción sugeridas
 
@@ -760,6 +779,10 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Voces:** elegidas por medición. A Camila se le cambió la voz «Mexicana» por «Mujer», porque la descripción de la primera en Fish Audio parece de un anuncio engañoso. A Abraham se le cambió por una que no se parece a Ania ni a Daniela.
     - Las fotos de referencia de Beto no se guardaron en el repositorio.
 
+29. **¿Genérico o de patente?** (3 dic): mandó un video de otra farmacia y pidió uno «muy similar» explicado por Ania, en los dos formatos: la vertical más corta y la de pantallas más larga y detallada. También pidió agregar que en Farmacias 24 Horas hay medicamento genérico.
+    - **Entregado:** `genericos/`, con la vertical de 37.6 s y la horizontal de 119.6 s.
+    - Se tomaron la idea y las metáforas visuales; el guion y los dibujos son propios.
+    - La primera toma de la versión corta duró 52.8 s; se recortó el texto y se volvió a generar.
 ---
 
 ## 12. Cuentas, costos y enlaces
@@ -771,7 +794,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Gasto aproximado: unos 3,500 créditos de voz en todos los anuncios y demostraciones, y 5,000 de un efecto de sonido generado («¡uuuy!» del público).
   - Progela (3 dic): 685 créditos de voz con DULA PRO.
   - Servicio nocturno (3 dic): 3,362 créditos de voz (tres tomas de prueba de la corta y la larga). Saldo después: unos 237,200.
-  - Elenco, prueba de interacción y elenco nuevo (3 dic): unos 5,800 créditos de voz, sobre todo en pruebas para elegir voces. El diseño de voces originales (`design_voice`) fue gratis por promoción. **Saldo al 3 de diciembre de 2026: 231,383 créditos.**
+  - Elenco, prueba de interacción y elenco nuevo (3 dic): unos 5,800 créditos de voz, sobre todo en pruebas para elegir voces. El diseño de voces originales (`design_voice`) fue gratis por promoción. Saldo después: 231,383.
+  - ¿Genérico o de patente? (3 dic): 3,466 créditos de voz. **Saldo al 3 de diciembre de 2026: 227,917 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
