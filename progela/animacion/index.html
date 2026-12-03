@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba: cápsulas de gel Progela con la Doctora Ania</title>
+<!-- Video explicativo corto para redes: cómo funcionan las cápsulas de gel blando y sus ventajas.
+     Estilo de las referencias R5–R8 (referencias/analisis/05-referencias-animacion-2.md): Ania al frente
+     y la explicación animada detrás, con transiciones que transforman una escena en la siguiente.
+     Motor común en herramientas/motor.js; ?fmt=16x9 o ?fmt=9x16. -->
+<style>
+html,body{margin:0;background:#0F1E45;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#0F1E45}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+.actor{position:absolute;left:0;top:0;transform-origin:0 0}
+.actor img{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;background:rgba(255,255,255,.96);color:#17295A;font-weight:600;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(23,41,90,.12)}
+#fuente{position:absolute;display:none}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script src="../../marca/annia/ania.js"></script>
+<script>
+window.CONFIG = {
+  sprites: '../../marca/annia/sprites/',
+  legal: 'Consulte a su médico · Información general sobre cápsulas de gel blando; el efecto depende de cada medicamento · Aviso/permiso de publicidad COFEPRIS: pendiente · Disponibilidad de productos Progela en Farmacias 24 Horas: pendiente de confirmar',
+  precargar: ['../../marca/logos/logo-1-color-recortado.png', ...Ania.imagenes('../../marca/annia/sprites/')]
+};
+</script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { $, V, W, H, F, COL, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, eyesAt, bocaAt } = M;
+  const { NAVY, NAVY2, RED } = COL, YE = '#FFD43B', OK = '#20B26B', ROSA = '#F6A3B6', ROSA2 = '#C24D72', CEL = '#9CD2FF', AGUA = '#4FB0FF';
+  const SPR = '../../marca/annia/sprites/', LOGO = '../../marca/logos/logo-1-color-recortado.png';
+  const DUR = 44.5, tm = {}, S = {}, TODAS = [], hyp = Math.hypot(W, H);
+  // Ania: a la izquierda y de cuerpo entero en 16:9; abajo y de medio cuerpo en 9:16. La explicación va en el «escenario».
+  const AX = F(360, 540), AY = F(1160, 2600), ASC = F(.41, .555);
+  const CX = F(1290, 540), CY = F(450, 670);
+  // Brazo que presenta o señala hacia el escenario: de lado en 16:9 y hacia arriba en 9:16.
+  const PRES = F('presenta', [128, 40, 'abierta', 172]), SEN = F('senalar', [150, 12, 'senala', 176]), NO = [104, 66, 'senala', 180];
+  const cam = (z, cx = CX, cy = CY) => Math.abs(z - 1) < 1e-4 ? '' : `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`;
+  const blur = (s, px) => { s.bd.style.filter = px > .2 ? `blur(${px.toFixed(1)}px)` : ''; };
+  const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
+  const BR = Ania.BRAZOS, spec = p => typeof p === 'string' ? BR[p] : p;
+  function brazo(t, seq, d = .3) {
+    let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
+    const c = spec(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], d); if (k >= 1) return c;
+    const p = spec(seq[i - 1][1]), e = eIO(k); return [lerp(p[0], c[0], e), lerp(p[1], c[1], e), e < .5 ? p[2] : c[2], lerp(p[3], c[3], e)];
+  }
+  const nuevaEscena = () => { const s = scene(); TODAS.push(s); return s; };
+
+  // ---------- dibujos ----------
+  const TINTES = { ambar: ['#FFE08A', '#F6AE22', '#C9740A', '#8E4F00'], rubi: ['#FFA3B0', '#E23B55', '#A3132F', '#6E0A1E'], verde: ['#A8F2CA', '#2DBB76', '#13804C', '#0A5532'],
+    claro: ['#FFFFFF', '#F4EFCF', '#D9CC92', '#8C7E4A'], naranja: ['#FFD3A6', '#FF8A2A', '#C65A0A', '#7A3500'] };
+  function capsula(L, D, k = 'ambar', burbujas = true) {
+    const [c0, , c2, c3] = TINTES[k], r = D / 2, x = -L / 2, f = v => v.toFixed(1);
+    let s = `<rect x="${f(x)}" y="${f(-r)}" width="${f(L)}" height="${f(D)}" rx="${f(r)}" fill="url(#pgC-${k})" stroke="${c3}" stroke-width="${f(D * .04)}"/>`;
+    s += `<rect x="${f(x + D * .1)}" y="${f(-r + D * .14)}" width="${f(L - D * .2)}" height="${f(D * .72)}" rx="${f(r * .72)}" fill="${c2}" opacity=".25"/>`;
+    s += `<path d="M${f(x + D * .32)},${f(D * .06)} H${f(-x - D * .32)}" stroke="${c0}" stroke-width="${f(D * .03)}" stroke-linecap="round" opacity=".5"/>`;
+    if (burbujas) s += [[.24, .2, .07], [.34, 0, .045], [-.26, .22, .05]].map(([u, v, rr]) => `<circle cx="${f(u * L)}" cy="${f(v * D)}" r="${f(rr * D)}" fill="none" stroke="#fff" stroke-width="${f(D * .016)}" opacity=".7"/>`).join('');
+    s += `<rect x="${f(x + D * .26)}" y="${f(-r + D * .1)}" width="${f(Math.max(D * .3, L - D * .9))}" height="${f(D * .17)}" rx="${f(D * .085)}" fill="#fff" opacity=".8"/>`;
+    s += `<circle cx="${f(-x - D * .36)}" cy="${f(-r + D * .22)}" r="${f(D * .055)}" fill="#fff" opacity=".9"/>`;
+    return s;
+  }
+  const tableta = D => { const r = D / 2; return `<circle r="${r}" fill="#E4EAF2" stroke="#8C9AB0" stroke-width="${D * .05}"/><circle r="${r * .78}" fill="#FAFCFE"/><path d="M${-r * .6},0 H${r * .6}" stroke="#B9C4D4" stroke-width="${D * .05}" stroke-linecap="round"/><ellipse cx="${-r * .3}" cy="${-r * .45}" rx="${r * .3}" ry="${r * .11}" fill="#fff"/>`; };
+  const estrella = (r, c = '#fff') => `<path d="M0,${-r} L${r * .22},${-r * .22} L${r},0 L${r * .22},${r * .22} L0,${r} L${-r * .22},${r * .22} L${-r},0 L${-r * .22},${-r * .22}Z" fill="${c}"/>`;
+  const tache = (r, c = RED) => `<circle r="${r}" fill="${c}" stroke="#fff" stroke-width="${r * .18}"/><path d="M${-r * .4},${-r * .4} L${r * .4},${r * .4} M${r * .4},${-r * .4} L${-r * .4},${r * .4}" stroke="#fff" stroke-width="${r * .24}" stroke-linecap="round"/>`;
+  const palomita = (r, c = OK) => `<circle r="${r}" fill="${c}" stroke="#fff" stroke-width="${r * .16}"/><path d="M${-r * .42},${r * .02} L${-r * .1},${r * .34} L${r * .46},${-r * .3}" fill="none" stroke="#fff" stroke-width="${r * .22}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const molecula = () => { const hx = (cx, cy, r) => 'M' + [0, 1, 2, 3, 4, 5].map(i => `${(cx + r * Math.cos(i * Math.PI / 3 + Math.PI / 6)).toFixed(1)},${(cy + r * Math.sin(i * Math.PI / 3 + Math.PI / 6)).toFixed(1)}`).join(' L') + 'Z';
+    return `<path d="${hx(-22, 0, 25)} ${hx(21, 0, 25)}" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M46,0 L70,-14 M-46,0 L-70,14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="-15" r="9" fill="${RED}" stroke="#fff" stroke-width="4"/><circle cx="-72" cy="15" r="9" fill="${NAVY}" stroke="#fff" stroke-width="4"/>`; };
+  // estómago con cara (órgano como personaje, como en las referencias)
+  const ESTOMAGO = 'M-60,-128 C-34,-146 4,-138 12,-104 C24,-62 66,-60 112,-86 C196,-132 252,-22 216,72 C182,166 62,206 -44,188 C-154,168 -224,78 -204,-14 C-190,-82 -118,-104 -60,-128Z';
+  const estomago = () => `<path d="M-52,-120 C-56,-170 -66,-212 -76,-252 L-26,-252 C-18,-212 -8,-170 4,-112Z" fill="${ROSA}" stroke="${ROSA2}" stroke-width="10" stroke-linejoin="round"/>` +
+    `<path d="${ESTOMAGO}" fill="${ROSA}" stroke="${ROSA2}" stroke-width="10" stroke-linejoin="round"/>` +
+    `<path d="M-160,60 C-120,140 -20,172 90,150" fill="none" stroke="#FFD6E0" stroke-width="14" stroke-linecap="round" opacity=".8"/>` +
+    `<path d="M-150,-46 C-124,-30 -100,-48 -76,-30 M96,-46 C124,-66 160,-48 182,-64" fill="none" stroke="#E07C97" stroke-width="7" stroke-linecap="round" opacity=".7"/>`;
+  function chip(parent, label, size, fg, bg, conTache = 0) {
+    const g = pill(G(parent), label, size, fg, bg, 800, size * .8, size * .42);
+    if (conTache) { const x = G(g, (conTache < 0 ? palomita : tache)(size * .62)); tr(x, -g.w / 2 + 4, -size * .55); }
+    return g.parentNode;
+  }
+
+  function build() {
+    Object.assign(tm, {
+      burb: T('gancho', 'burbujitas'), gel: T('gancho', 'gel'), no: T('gancho', 'no'), no2: T('gancho', 'no', 2), es: T('gancho', 'es'), bon: T('gancho', 'bonitas'),
+      dentro: inicio('dentro'), polvo: T('dentro', 'polvo'), ingr: T('dentro', 'ingrediente'), disu: T('dentro', 'disuelto'), sell: T('dentro', 'sellado'),
+      carrera: inicio('carrera'), tab: T('carrera', 'tableta'), desh: T('carrera', 'deshacerse'), la: T('carrera', 'la'), abre: T('carrera', 'abre'), listo: T('carrera', 'listo'),
+      dato: inicio('dato'), estudio: T('dato', 'estudio'), analg: T('dato', 'analgesico'), caps: T('dato', 'capsula'), max: T('dato', 'maximo'), menos: T('dato', 'menos'), tab2: T('dato', 'tableta'),
+      escudo: inicio('escudo'), capa: T('escudo', 'capa'), sellada: T('escudo', 'sellada'), aire: T('escudo', 'aire'), hum: T('escudo', 'humedad'), esconde: T('escudo', 'esconde'), sabor: T('escudo', 'sabor'), lisita: T('escudo', 'lisita'), traga: T('escudo', 'traga'),
+      prog: inicio('progela'), progela: T('progela', 'progela'), lab: T('progela', 'laboratorio'), exp: T('progela', 'experto'), caps2: T('progela', 'capsulas'),
+      cierre: inicio('cierre'), estamos: T('cierre', 'estamos'), contigo: T('cierre', 'contigo'), consulta: T('cierre', 'consulta'), medico: T('cierre', 'medico')
+    });
+    Object.assign(tm, { Z1: tm.dentro - .45, B2: tm.carrera - .38, W3: tm.dato - .12, FL: tm.escudo - .22, P6: tm.prog - .08, L7: tm.cierre - .3, FUENTES: tm.medico + .75 });
+
+    // subtítulos y leyenda acomodados a este formato (Ania a un lado o abajo)
+    Object.assign($('subs').style, V ? { top: '1078px', width: '1000px', left: '40px', fontSize: '60px' } : { top: '866px', width: '1180px', left: '700px', fontSize: '56px' });
+    if (V) Object.assign($('legal').style, { top: '1752px', left: '60px', width: '960px', fontSize: '25px', padding: '10px 16px' });
+
+    // gradientes y recortes compartidos (en un svg que nunca se oculta)
+    const defs = document.createElementNS(NS, 'svg'); defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.style.position = 'absolute'; $('stage').insertBefore(defs, $('stage').firstChild);
+    const L5 = F(480, 500), D5 = F(230, 240);
+    defs.innerHTML = `<defs>
+      <radialGradient id="pgFondo" gradientUnits="userSpaceOnUse" cx="${CX}" cy="${CY}" r="${hyp * .75}"><stop offset="0" stop-color="#28509F"/><stop offset=".45" stop-color="#15306B"/><stop offset="1" stop-color="#091433"/></radialGradient>
+      <radialGradient id="pgLiq" gradientUnits="userSpaceOnUse" cx="${CX}" cy="${CY}" r="${hyp * .7}"><stop offset="0" stop-color="#FFE39A"/><stop offset=".5" stop-color="#F7B32B"/><stop offset="1" stop-color="#C97405"/></radialGradient>
+      <linearGradient id="pgClaro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9E7F8"/></linearGradient>
+      <radialGradient id="pgGlow"><stop offset="0" stop-color="#D8ECFF" stop-opacity="1"/><stop offset=".35" stop-color="#9CD2FF" stop-opacity=".55"/><stop offset="1" stop-color="#9CD2FF" stop-opacity="0"/></radialGradient>
+      <radialGradient id="pgAmbGlow"><stop offset="0" stop-color="#FFC94A" stop-opacity=".75"/><stop offset="1" stop-color="#FFC94A" stop-opacity="0"/></radialGradient>
+      <radialGradient id="pgFoco"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+      ${Object.entries(TINTES).map(([k, c]) => `<linearGradient id="pgC-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join('')}
+      <clipPath id="pgMitI"><rect x="-600" y="-400" width="600" height="800"/></clipPath><clipPath id="pgMitD"><rect x="0" y="-400" width="600" height="800"/></clipPath>
+      <clipPath id="pgCap5"><rect x="${-L5 / 2}" y="${-D5 / 2}" width="${L5}" height="${D5}" rx="${D5 / 2}"/></clipPath>
+    </defs>`;
+
+    // ===== fondo azul marino con partículas brillantes y luz detrás de Ania =====
+    { const s = S.fondo = nuevaEscena();
+      G(s.b, `<rect width="${W}" height="${H}" fill="url(#pgFondo)"/><ellipse cx="${AX}" cy="${F(560, 1620)}" rx="${F(420, 560)}" ry="${F(560, 520)}" fill="url(#pgFoco)"/>`);
+      setSeed(5); s.part = [];
+      for (let i = 0; i < 46; i++) { const r = 4 + rnd() * 12; s.part.push({ e: G(s.b, `<circle r="${r.toFixed(1)}" fill="url(#pgGlow)"/>`), x: rnd() * W, y: rnd() * H, v: 10 + rnd() * 28, ph: rnd() * 6.28, o: .25 + rnd() * .5 }); }
+    }
+
+    // ===== 1. gancho: la cápsula gigante =====
+    { const s = S.g1 = nuevaEscena(), L = F(560, 560), D = F(270, 270);
+      s.glow = G(s.b, `<circle r="${L * .78}" fill="url(#pgAmbGlow)"/>`); tr(s.glow, CX, CY);
+      const minis = F([[-440, -250], [-480, 60], [-330, 285], [-110, -330], [440, -20], [455, 240], [190, 325], [120, -330]], [[-400, -300], [-430, 40], [-330, 300], [-90, -335], [410, -40], [400, 250], [140, 335], [-430, -100]]);
+      const tintes = ['claro', 'rubi', 'ambar', 'verde', 'naranja', 'ambar', 'claro', 'rubi'];
+      s.minis = minis.map(([x, y], i) => ({ g: G(s.b, capsula(120, 58, tintes[i], false)), x: CX + x, y: CY + y, r: -30 + 60 * ((i * 37) % 11) / 11, s: .7 + ((i * 7) % 5) / 10 }));
+      s.cap = G(s.b, capsula(L, D));
+      s.chispas = [[-.42, -.62, 34], [.46, -.58, 26], [.55, .55, 30], [-.5, .6, 22]].map(([u, v, r]) => ({ g: G(s.b, estrella(r, '#FFF6C8')), x: CX + u * L, y: CY + v * D * 1.3 }));
+      s.q = G(s.b, txt('?', 0, 0, F(230, 220), YE, 900, 'middle', `stroke="${NAVY2}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"`)); s.qx = CX + F(300, 300); s.qy = CY - F(250, 260);
+      s.bon = chip(s.b, '¿por bonitas?', F(44, 46), NAVY2, '#fff');
+      const bw = s.bon.firstChild.w; s.raya = G(s.bon, `<rect x="${-bw / 2 - 10}" y="-5" width="${bw + 20}" height="10" rx="5" fill="${RED}"/>`);
+      s.by = CY + F(255, 255);
+    }
+
+    // ===== 2. por dentro: líquido ámbar con el ingrediente disuelto =====
+    { const s = S.g2 = nuevaEscena();
+      G(s.b, `<rect width="${W}" height="${H}" fill="url(#pgLiq)"/>`);
+      setSeed(21); s.burb = [];
+      for (let i = 0; i < 30; i++) { const r = 5 + rnd() * 18; s.burb.push({ e: G(s.b, `<circle r="${r.toFixed(1)}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="${(r * .18 + 1.5).toFixed(1)}" opacity=".75"/><circle cx="${(-r * .35).toFixed(1)}" cy="${(-r * .35).toFixed(1)}" r="${(r * .22).toFixed(1)}" fill="#fff"/>`), x: rnd() * W, y: rnd() * H, v: 40 + rnd() * 70, ph: rnd() * 6.28 }); }
+      const x0 = F(760, 70), x1 = F(1860, 1010), y0 = F(110, 300), y1 = F(800, 1040);
+      setSeed(33); s.mol = [];
+      for (let i = 0; i < 11; i++) { const x = lerp(x0, x1, ((i * .618) % 1)), y = lerp(y0, y1, ((i * .381 + .13) % 1)); s.mol.push({ g: G(s.b, molecula()), x, y, ph: rnd() * 6.28, rv: (rnd() - .5) * 40, s: .75 + rnd() * .45 }); }
+      s.polvo = G(s.b, (() => { const r = F(120, 112); setSeed(3); let d = ''; for (let i = 0; i < 150; i++) { const a = rnd() * 6.28, q = Math.sqrt(rnd()) * r * .86; d += `<circle cx="${(Math.cos(a) * q).toFixed(1)}" cy="${(Math.sin(a) * q).toFixed(1)}" r="${(2 + rnd() * 5).toFixed(1)}" fill="${['#C9CFD8', '#E9EDF2', '#A9B2BF'][i % 3]}"/>`; }
+        return `<circle r="${r + 8}" fill="#fff"/><circle r="${r}" fill="#5D6B82"/>${d}<g class="x" transform="translate(${r * .7} ${-r * .7})">${tache(r * .36)}</g>`; })());
+      s.px = CX + F(340, 300); s.py = CY - F(190, 225);
+      s.chipPolvo = chip(s.b, 'polvo comprimido', F(32, 32), NAVY2, '#fff');
+      s.pared = G(s.b, `<rect x="22" y="22" width="${W - 44}" height="${H - 44}" rx="${F(150, 170)}" fill="none" stroke="#FFF1C6" stroke-width="44" opacity=".55"/><rect x="48" y="48" width="${W - 96}" height="${H - 96}" rx="${F(126, 146)}" fill="none" stroke="#B86A06" stroke-width="6" opacity=".7"/>`);
+      s.chipIng = chip(s.b, 'ingrediente ya disuelto', F(42, 44), '#fff', NAVY2);
+      s.chipSel = chip(s.b, 'cubierta de gel sellada', F(42, 44), NAVY2, '#FFF3CF');
+    }
+
+    // ===== 3. carrera en el estómago: tableta contra cápsula de gel =====
+    { const s = S.g3 = nuevaEscena(), sk = F(.92, .88), dx = F(275, 255), ey = CY + F(35, 45);
+      s.est = [-1, 1].map(lado => { const g = G(s.b, estomago()); tr(g, CX + lado * dx, ey, sk);
+        const ojos = G(g, `<ellipse cx="-118" cy="10" rx="13" ry="16" fill="${NAVY2}"/><ellipse cx="-62" cy="10" rx="13" ry="16" fill="${NAVY2}"/><circle cx="-114" cy="5" r="4" fill="#fff"/><circle cx="-58" cy="5" r="4" fill="#fff"/>`);
+        const boca = G(g, `<path d="M-108,52 Q-90,58 -72,52" fill="none" stroke="${NAVY2}" stroke-width="7" stroke-linecap="round"/>`).firstChild;
+        return { g, ojos, boca, x: CX + lado * dx, y: ey, sk }; });
+      s.chipT = chip(s.b, 'Tableta', F(40, 40), NAVY2, '#fff'); tr(s.chipT, CX - dx, CY - F(290, 300));
+      s.chipC = chip(s.b, 'Cápsula de gel', F(40, 40), NAVY2, '#FFD36A'); tr(s.chipC, CX + dx, CY - F(290, 300));
+      // tableta que se deshace poco a poco
+      const DT = 112; s.tab = G(s.b, '');
+      s.tabCuerpo = G(s.tab, tableta(DT));
+      s.grietas = G(s.tab, `<path d="M-30,-48 L-12,-14 L-26,8 L-8,40 M18,-50 L8,-20 L28,6 L16,48 M-52,10 L-26,8 M28,6 L54,-4" fill="none" stroke="#8C9AB0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`);
+      setSeed(8); s.frag = [];
+      for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28 + rnd() * .3, r = 4 + rnd() * 9; s.frag.push({ e: G(s.b, `<path d="M${-r},${-r * .6} L${r * .8},${-r} L${r},${r * .5} L${-r * .4},${r}Z" fill="${i % 2 ? '#F4F7FA' : '#DCE3EC'}" stroke="#8C9AB0" stroke-width="2"/>`), a, sp: .6 + rnd() * .8, rv: (rnd() - .5) * 300 }); }
+      // cápsula que se abre: dos mitades y gotas
+      const LC = 156, DC = 80; s.mitI = G(s.b, `<g clip-path="url(#pgMitI)">${capsula(LC, DC)}</g>`); s.mitD = G(s.b, `<g clip-path="url(#pgMitD)">${capsula(LC, DC)}</g>`);
+      s.mancha = G(s.b, `<circle r="140" fill="url(#pgAmbGlow)"/>`);
+      setSeed(12); s.gotas = [];
+      for (let i = 0; i < 16; i++) { const r = 7 + rnd() * 9; s.gotas.push({ e: G(s.b, `<circle r="${r.toFixed(1)}" fill="#F6AE22" stroke="#B86A06" stroke-width="2.5"/><circle cx="${(-r * .3).toFixed(1)}" cy="${(-r * .3).toFixed(1)}" r="${(r * .28).toFixed(1)}" fill="#fff"/>`), a: i / 16 * 6.28 + rnd() * .3, v: 120 + rnd() * 120 }); }
+      s.ok = G(s.b, palomita(F(48, 46)));
+      // barras de avance
+      const BW = F(360, 340), by = CY + F(275, 285);
+      s.barras = [-1, 1].map(lado => { const x = CX + lado * dx - BW / 2; const g = G(s.b, `<rect x="${x}" y="${by - 22}" width="${BW}" height="44" rx="22" fill="#0B1A40" stroke="#5679B8" stroke-width="4"/>`);
+        const f = G(g, `<rect x="${x + 6}" y="${by - 16}" width="0" height="32" rx="16" fill="${lado < 0 ? '#C9D3E3' : OK}"/>`).firstChild; return { g, f, x, w: BW - 12 }; });
+      s.lblT = G(s.b, txt('deshaciéndose…', CX - dx, by + 56, F(32, 32), '#C9D8F2', 700));
+      s.lblC = G(s.b, txt('¡listo!', CX + dx, by + 56, F(38, 38), '#7FF0B5', 900));
+      Object.assign(s, { dx, ey, sk, LC, DC });
+    }
+
+    // ===== 4. el dato: tiempo al nivel máximo en sangre =====
+    { const s = S.g4 = nuevaEscena();
+      s.chipE = chip(s.b, 'Un estudio · ibuprofeno 200 mg', F(40, 38), NAVY2, '#fff'); tr(s.chipE, CX, CY - F(320, 330));
+      const x0 = CX - F(470, 440), xb = x0 + F(96, 88), LM = F(820, 780), MIN = LM / 90;   // 90 min a lo ancho
+      const filas = [{ y: CY - F(125, 130), tit: 'Cápsula líquida', col: '#F6AE22', ico: `<g transform="rotate(-20)">${capsula(120, 60, 'ambar', false)}</g>`, fin: 30 },
+        { y: CY + F(75, 80), tit: 'Tableta', col: '#C9D3E3', ico: tableta(78), fin: 75 }];
+      s.filas = filas.map(f => { const g = G(s.b, '');
+        G(g, f.ico, { transform: `translate(${x0} ${f.y})` });
+        G(g, txt(f.tit, xb, f.y - 66, F(38, 36), '#fff', 800, 'start'));
+        G(g, `<rect x="${xb}" y="${f.y - 30}" width="${LM}" height="60" rx="30" fill="#0B1A40" stroke="#3E5F9E" stroke-width="3"/>`);
+        const barra = G(g, `<rect x="${xb + 5}" y="${f.y - 25}" width="0" height="50" rx="25" fill="${f.col}"/>`).firstChild;
+        const num = G(g, txt(`≈${f.fin} min`, 0, 2, F(40, 38), NAVY2, 900, 'end'));
+        const gota = G(g, `<path d="M0,-34 C14,-14 22,0 22,12 C22,26 12,36 0,36 C-12,36 -22,26 -22,12 C-22,0 -14,-14 0,-34Z" fill="${RED}" stroke="#fff" stroke-width="5"/><ellipse cx="-8" cy="12" rx="5" ry="8" fill="#fff" opacity=".7"/>`);
+        return { ...f, g, barra, num, gota }; });
+      // eje de tiempo con cursor
+      const ye = CY + F(160, 168); let eje = `<path d="M${xb},${ye} H${xb + LM}" stroke="#6F8CC4" stroke-width="4"/>`;
+      for (const m of [0, 30, 60, 90]) eje += `<path d="M${xb + m * MIN},${ye - 10} V${ye + 10}" stroke="#6F8CC4" stroke-width="4"/>` + txt(m + (m === 90 ? ' min' : ''), xb + m * MIN, ye + 34, F(26, 26), '#A9BEE6', 700);
+      s.eje = G(s.b, eje);
+      s.cursor = G(s.b, `<path d="M0,${filas[0].y - 50} V${ye}" stroke="#fff" stroke-width="4" stroke-dasharray="10 8" opacity=".8"/><circle cx="0" cy="${ye}" r="10" fill="#fff"/>`);
+      const xm = xb + 37.5 * MIN; s.mitad = G(s.b, `<path d="M${xm},${filas[0].y - 46} V${filas[1].y + 40}" stroke="${YE}" stroke-width="6" stroke-dasharray="14 10"/>` + txt('mitad del tiempo de la tableta', xm + 12, filas[0].y - 66, F(28, 26), YE, 800, 'start'));
+      s.menos = chip(s.b, '¡menos de la mitad del tiempo!', F(42, 40), NAVY2, YE);
+      s.fuente = G(s.b, ['Estudio con ibuprofeno 200 mg: mediana del tiempo al nivel máximo en sangre,', '0.5 h con cápsula líquida y 1.25 h con tableta. Fuente: Drug Des Devel Ther 2017;11:135.', 'El resultado depende de cada medicamento.']
+        .map((l, i) => txt(l, CX, CY + F(318, 322) + i * 26, F(20, 19), '#B9C8E6', 600)).join(''));
+      Object.assign(s, { xb, MIN });
+    }
+
+    // ===== 5. la capa sellada: escudo, sabor y lo lisito =====
+    { const s = S.g5 = nuevaEscena(), L = L5, D = D5, cy = CY - F(20, 30);
+      s.escudo = G(s.b, `<ellipse rx="${L / 2 + 95}" ry="${D / 2 + 95}" fill="rgba(156,210,255,.10)" stroke="${CEL}" stroke-width="8"/><ellipse rx="${L / 2 + 110}" ry="${D / 2 + 110}" fill="none" stroke="${CEL}" stroke-width="22" opacity=".18"/>`); tr(s.escudo, CX, cy);
+      s.tobogan = G(s.b, '<path fill="none" stroke="#9CD2FF" stroke-linecap="round" opacity=".35"/><path fill="none" stroke="#E6F3FF" stroke-width="6" stroke-linecap="round" opacity=".8"/>');
+      const td = `M${CX},${cy} C${CX + F(260, 200)},${cy + 40} ${CX + F(330, 330)},${cy + F(330, 300)} ${CX + F(640, 760)},${cy + F(760, 520)}`;
+      for (const p of s.tobogan.children) p.setAttribute('d', td); s.tobogan.firstChild.setAttribute('stroke-width', D * .95);
+      s.lenT = s.tobogan.firstChild.getTotalLength();
+      s.cap = G(s.b, capsula(L, D) + `<g clip-path="url(#pgCap5)"><g class="sabor" opacity="0">${[-.22, 0, .22].map((u, i) => `<path d="M${u * L},${D * .32} c-14,-16 14,-30 0,-46 c-14,-16 14,-30 0,-46" fill="none" stroke="#7DBA3C" stroke-width="9" stroke-linecap="round" transform="translate(0 ${i % 2 ? 6 : 0})"/>`).join('')}</g><rect class="brillo" x="-60" y="${-D}" width="70" height="${D * 2}" fill="#fff" opacity=".7" transform="skewX(-20)"/></g>`);
+      s.sabor = s.cap.querySelector('.sabor'); s.brillo = s.cap.querySelector('.brillo');
+      s.chispas = [[-.36, -.75, 30], [.42, -.7, 24], [.5, .66, 28]].map(([u, v, r]) => ({ g: G(s.b, estrella(r)), x: CX + u * L, y: cy + v * D }));
+      const RE = [L / 2 + 95, D / 2 + 95];
+      const part = (n, a0, a1, html, seed) => { setSeed(seed); const P = []; for (let i = 0; i < n; i++) { const a = lerp(a0, a1, (i + .5) / n) + (rnd() - .5) * .2; P.push({ e: G(s.b, html), a, b: a + (rnd() - .5) * .9, d: i * .1, onda: G(s.b, `<ellipse rx="40" ry="40" fill="none" stroke="#fff" stroke-width="5"/>`) }); } return P; };
+      s.o2 = part(6, Math.PI * .8, Math.PI * 1.2, `<circle r="34" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="4"/><text x="-4" y="2" font-size="28" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="middle">O<tspan dy="8" font-size="18">2</tspan></text>`, 41);
+      s.agua = part(6, -Math.PI * .2, Math.PI * .2, `<path d="M0,-30 C12,-12 20,0 20,10 C20,22 11,30 0,30 C-11,30 -20,22 -20,10 C-20,0 -12,-12 0,-30Z" fill="${AGUA}" stroke="#fff" stroke-width="4"/><ellipse cx="-6" cy="12" rx="4" ry="7" fill="#fff" opacity=".8"/>`, 43);
+      s.chipCapa = chip(s.b, 'capa sellada', F(42, 42), NAVY2, '#fff'); tr(s.chipCapa, CX, CY - F(305, 320));
+      s.chipAire = chip(s.b, 'aire', F(38, 38), NAVY2, '#fff', 1); s.chipHum = chip(s.b, 'humedad', F(38, 38), NAVY2, '#fff', 1);
+      tr(s.chipAire, CX - F(390, 300), CY + F(250, 262)); tr(s.chipHum, CX + F(390, 300), CY + F(250, 262));
+      s.chipSabor = chip(s.b, 'sabor y olor guardados', F(38, 38), '#fff', '#3F7F1F'); tr(s.chipSabor, CX, CY + F(330, 345));
+      s.chipTraga = chip(s.b, 'lisita: se traga fácil', F(44, 44), NAVY2, YE);
+      Object.assign(s, { L, D, cy, RE, td });
+    }
+
+    // ===== 6. Progela: laboratorio mexicano experto en cápsulas de gel =====
+    { const s = S.g6 = nuevaEscena(), ym = CY - F(130, 120), fs = F(150, 136);
+      const pal = 'PROGELA'.split(''), med = pal.map(c => { const e = G(s.b, txt(c, 0, 0, fs, '#fff', 900)); const w = e.firstChild.getComputedTextLength(); e.remove(); return w; });
+      const esp = fs * .06, tot = med.reduce((a, b) => a + b, 0) + esp * (pal.length - 1); let x = CX - tot / 2;
+      s.letras = pal.map((c, i) => { const g = G(s.b, txt(c, 0, 0, fs, '#fff', 900, 'middle', `stroke="${NAVY2}" stroke-width="10" paint-order="stroke"`)); const o = { g, x: x + med[i] / 2, y: ym }; x += med[i] + esp; return o; });
+      s.raya = G(s.b, `<rect x="${-tot / 2}" y="-7" width="${tot}" height="14" rx="7" fill="#F6AE22"/>`); s.rx = CX; s.ry = ym + fs * .62;
+      s.nota = G(s.b, txt('(nombre en texto; logo oficial pendiente)', CX, ym - fs * .72, F(22, 21), '#8FA6D3', 600));
+      s.chipLab = chip(s.b, 'Laboratorio mexicano', F(42, 42), NAVY2, '#fff'); tr(s.chipLab, CX, CY + F(20, 30));
+      s.chipExp = chip(s.b, 'Expertos en cápsulas de gel blando', F(40, 38), NAVY2, '#FFD36A'); tr(s.chipExp, CX, CY + F(112, 118));
+      const cols = F(7, 6), filas = 2, sx = F(150, 158), gy = CY + F(222, 238), tintes = ['ambar', 'rubi', 'claro', 'verde', 'naranja', 'ambar', 'rubi'];
+      setSeed(61); s.rejilla = [];
+      for (let j = 0; j < filas; j++) for (let i = 0; i < cols; i++) { const n = j * cols + i, xf = CX + (i - (cols - 1) / 2) * sx, yf = gy + j * F(82, 78);
+        s.rejilla.push({ g: G(s.b, capsula(F(118, 112), F(56, 54), tintes[(n * 3) % tintes.length], false)), xf, yf, x0: xf + (rnd() - .5) * 300, y0: -120 - rnd() * 500, r0: (rnd() - .5) * 400, d: n * .045 + rnd() * .1, rf: (rnd() - .5) * 10 }); }
+    }
+
+    // ===== 7. cierre: luz clara, logo y «¡Estamos contigo!» =====
+    { const s = S.g7 = nuevaEscena();
+      s.claro = G(s.b, `<rect width="${W}" height="${H}" fill="url(#pgClaro)"/>`);
+      setSeed(77); s.part = [];
+      for (let i = 0; i < 26; i++) { const r = 5 + rnd() * 12; s.part.push({ e: G(s.b, `<circle r="${r.toFixed(1)}" fill="#BFD9F7" opacity=".7"/>`), x: rnd() * W, y: rnd() * H, v: 8 + rnd() * 20, ph: rnd() * 6.28 }); }
+      const lw = F(560, 600), lh = lw * 407 / 927;
+      s.logo = G(s.b, `<rect x="${-lw / 2 - 40}" y="${-lh / 2 - 30}" width="${lw + 80}" height="${lh + 60}" rx="34" fill="#fff" stroke="#D3E0F2" stroke-width="4"/><image href="${LOGO}" x="${-lw / 2}" y="${-lh / 2}" width="${lw}" height="${lh}"/>`);
+      s.ly = CY - F(185, 190);
+      s.chipPreg = chip(s.b, 'Pregunta por ellas', F(42, 44), '#fff', NAVY); tr(s.chipPreg, CX, CY + F(10, 20));
+      s.contigo = G(s.b, txt('¡Estamos contigo!', 0, 0, F(78, 76), RED, 900, 'middle', `stroke="#fff" stroke-width="14" stroke-linejoin="round" paint-order="stroke"`)); s.cy2 = CY + F(118, 130);
+      s.chipMed = chip(s.b, 'Consulta a tu médico', F(38, 40), RED, '#fff'); tr(s.chipMed, CX, CY + F(222, 236));
+      s.chipMed.firstChild.firstChild.setAttribute('stroke', RED); s.chipMed.firstChild.firstChild.setAttribute('stroke-width', 4);
+      s.fuentes = G(s.b, txt('Fuentes: Drug Des Devel Ther 2017;11:135 (ibuprofeno) · Pharmaceutics 2021;13(2):214', CX, CY + F(300, 312), F(20, 19), '#4B5568', 600) +
+        txt('· J Pharm Sci 2010 (Gullapalli) · Adv Ther 2000;17:213 (Jones y Francis)', CX, CY + F(326, 338), F(20, 19), '#4B5568', 600));
+    }
+
+    // ===== Ania (encima de todas las escenas) y destello =====
+    S.ania = nuevaEscena(); S.A = Ania(G(S.ania.b, ''), { sprites: SPR });
+    S.fx = nuevaEscena(); S.flash = G(S.fx.f, `<circle r="10" fill="#EAF5FF"/>`);
+  }
+
+  // ---------- escenas ----------
+  function fondo(t) {
+    const s = S.fondo; show(s, 1);
+    for (const p of s.part) { const y = ((p.y - p.v * t) % (H + 60) + H + 60) % (H + 60) - 30, x = p.x + 18 * Math.sin(t * .5 + p.ph); p.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); p.e.setAttribute('opacity', (p.o * (.65 + .35 * Math.sin(t * 2.1 + p.ph))).toFixed(2)); }
+  }
+
+  function gancho(t) {
+    const s = S.g1, z = 1 + 13 * eIn(prog(t, tm.Z1, .62)), dz = 1 + .03 * prog(t, 0, 5.2);
+    show(s, 1 - prog(t, tm.Z1 + .5, .12), cam(z * dz, CX, CY + 24));
+    const e = t < .4 ? lerp(.86, 1, eBack(t / .4)) : 1, u = t - tm.gel, sq = u > 0 ? .14 * Math.sin(u * 22) * Math.exp(-u * 4.5) : 0;
+    tr(s.cap, CX, CY + 10 * Math.sin(t * 2.2), e, -10 + 3 * Math.sin(t * 1.4), e * (1 + sq), e * (1 - sq));
+    op(s.glow, .7 + .2 * Math.sin(t * 3));
+    tr(s.q, s.qx, s.qy + 8 * Math.sin(t * 3), pop(t, .1, .45), 10 * Math.sin(t * 2.6)); op(s.q, 1 - prog(t, tm.no - .25, .25));
+    s.minis.forEach((m, i) => { const k = pop(t, tm.burb - .12 + i * .06, .4); tr(m.g, m.x + 8 * Math.sin(t * 2 + i), m.y + 12 * Math.sin(t * 1.7 + i * 1.3), k * m.s, m.r + 8 * Math.sin(t + i)); op(m.g, k > 0 ? 1 : 0); });
+    s.chispas.forEach((c, i) => { const k = pop(t, tm.no2 - .05 + i * .07, .3) * (1 - prog(t, tm.bon + .2, .25)); tr(c.g, c.x, c.y, k * (.8 + .3 * Math.sin(t * 9 + i)), t * 90); op(c.g, k); });
+    tr(s.bon, CX, s.by, pop(t, tm.es - .08, .35), -3); op(s.bon, t > tm.es - .08 ? 1 : 0);
+    tr(s.raya, 0, 0, 1, 0, eOut(prog(t, tm.bon + .1, .2)), 1);
+  }
+
+  function dentro(t) {
+    const s = S.g2, kin = prog(t, tm.dentro - .15, .3), kout = eIn(prog(t, tm.B2, .45));
+    show(s, kin * (1 - kout), cam(1 + .05 * prog(t, tm.dentro, 4.5) + .5 * kout)); blur(s, 18 * kout);
+    for (const b of s.burb) { const y = ((b.y - b.v * t) % (H + 80) + H + 80) % (H + 80) - 40, x = b.x + 14 * Math.sin(t * 2 + b.ph); b.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }
+    s.mol.forEach((m, i) => { const k = 1 + .35 * pulso(t, tm.ingr - .1 + i * .035, .5); tr(m.g, m.x + 30 * Math.sin(t * .8 + m.ph), m.y + 26 * Math.cos(t * .7 + m.ph), m.s * k, m.ph * 57 + t * m.rv); });
+    const kp = pop(t, tm.dentro + .05, .4) * (1 - eIn(prog(t, tm.polvo + .55, .3)));
+    tr(s.polvo, s.px, s.py, kp); op(s.polvo, kp);
+    const x = s.polvo.querySelector('.x'); x.setAttribute('opacity', prog(t, tm.polvo, .1)); x.setAttribute('transform', `translate(${F(84, 78)} ${-F(84, 78)}) scale(${pop(t, tm.polvo, .3).toFixed(3)})`);
+    tr(s.chipPolvo, s.px, s.py + F(158, 150), kp); op(s.chipPolvo, kp);
+    tr(s.chipIng, CX, CY + F(170, 190), pop(t, tm.disu - .15, .35), -2); op(s.chipIng, t > tm.disu - .15 ? 1 : 0);
+    tr(s.chipSel, CX, CY + F(270, 290), pop(t, tm.sell - .1, .35), 2); op(s.chipSel, t > tm.sell - .1 ? 1 : 0);
+    const kw = eOut(prog(t, tm.sell - .3, .45)); op(s.pared, kw); tr(s.pared, W / 2 * (1 - (1.06 - .06 * kw)), H / 2 * (1 - (1.06 - .06 * kw)), 1.06 - .06 * kw);
+  }
+
+  function carrera(t) {
+    const s = S.g3, kin = eOut(prog(t, tm.B2 + .08, .42)), kout = eIn(prog(t, tm.W3, .38));
+    show(s, kin, (kout > 0 ? `translate(0px,${(-H * kout).toFixed(1)}px) ` : '') + cam(lerp(.88, 1, kin) + .03 * prog(t, tm.carrera, 5.6))); blur(s, 12 * (1 - kin) + 14 * kout);
+    for (const [i, c] of [[0, s.chipT], [1, s.chipC]]) { const k = pop(t, tm.carrera - .1 + i * .12, .35); tr(c, CX + (i ? 1 : -1) * s.dx, CY - F(290, 300), k); op(c, k > 0 ? 1 : 0); }
+    // tableta: cae, se agrieta y se deshace poco a poco
+    const L0 = s.est[0], tx = L0.x + 70 * s.sk, ty = L0.y + 60 * s.sk;
+    const fall = (t0, x, y, d = .55) => { const u = prog(t, t0, d); if (u <= 0) return null; if (u < .7) return [x, lerp(y - F(420, 440), y, (u / .7) ** 2)]; return [x, y - 34 * Math.sin(Math.PI * (u - .7) / .3)]; };
+    const pT = fall(tm.tab - .12, tx, ty), kc = prog(t, tm.desh - .15, 4.4);
+    if (pT) { tr(s.tab, pT[0], pT[1], s.sk * (1 - .16 * kc), kc * 25); op(s.tab, 1); } else op(s.tab, 0);
+    op(s.grietas, cl(kc * 5));
+    s.frag.forEach((f, i) => { const k = cl(kc * 1.6 - i / s.frag.length * .7); if (!pT || k <= 0) { op(f.e, 0); return; } const d = (56 + 120 * k * f.sp) * s.sk; tr(f.e, tx + Math.cos(f.a) * d, ty + Math.sin(f.a) * d * .7 + 30 * k, s.sk, f.rv * k); op(f.e, 1 - .3 * k); });
+    // cápsula de gel: cae, se abre y suelta el líquido
+    const R0 = s.est[1], cx = R0.x + 70 * s.sk, cy = R0.y + 60 * s.sk, pC = fall(tm.la - .1, cx, cy), ka = eOut(prog(t, tm.abre - .08, .5)), oa = 1 - prog(t, tm.abre + .3, .4);
+    if (pC) { tr(s.mitI, pC[0] - 60 * ka, pC[1] - 14 * ka, s.sk, -12 - 34 * ka); tr(s.mitD, pC[0] + 60 * ka, pC[1] - 14 * ka, s.sk, -12 + 34 * ka); op(s.mitI, oa); op(s.mitD, oa); } else { op(s.mitI, 0); op(s.mitD, 0); }
+    const ug = t - tm.abre + .08; s.gotas.forEach(g => { if (ug <= 0 || ug > 1.3) { op(g.e, 0); return; } const d = g.v * (1 - Math.exp(-ug * 3.2)); tr(g.e, cx + Math.cos(g.a) * d * s.sk, cy + (Math.sin(g.a) * d * .8 + 60 * ug * ug) * s.sk, s.sk); op(g.e, 1 - prog(ug, .8, .5)); });
+    const km = eOut(prog(t, tm.abre, .9)); tr(s.mancha, cx, cy, km * 1.2 * s.sk); op(s.mancha, km * (1 - .3 * prog(t, tm.listo, 1)));
+    const ko = pop(t, tm.listo - .05, .4); tr(s.ok, R0.x + F(150, 140), R0.y - F(140, 130), ko); op(s.ok, ko > 0 ? 1 : 0);
+    // caras del estómago y barras
+    s.est.forEach((e, i) => { const parp = ((t + i * 1.3) % 3.1) < .12; e.ojos.setAttribute('transform', parp ? 'translate(0 10) scale(1 .15) translate(0 -10)' : '');
+      const feliz = i === 1 && t > tm.listo - .05, impaciente = i === 0 && t > tm.desh;
+      e.boca.setAttribute('d', feliz ? 'M-116,44 Q-90,80 -64,44' : impaciente ? 'M-108,58 Q-98,50 -90,56 Q-82,62 -72,54' : 'M-108,52 Q-90,58 -72,52'); });
+    const kb = pop(t, tm.tab + .3, .3); s.barras.forEach(b => { tr(b.g, 0, 0, 1); op(b.g, kb > 0 ? 1 : 0); });
+    s.barras[0].f.setAttribute('width', (s.barras[0].w * .4 * eIO(prog(t, tm.desh - .1, 4.6))).toFixed(1));
+    s.barras[1].f.setAttribute('width', (s.barras[1].w * eOut(prog(t, tm.abre, .6))).toFixed(1));
+    op(s.lblT, prog(t, tm.desh, .3) * (.7 + .3 * Math.sin(t * 6))); op(s.lblC, pop(t, tm.listo - .05, .3));
+  }
+
+  function dato(t) {
+    const s = S.g4, kin = eOut(prog(t, tm.W3 + .02, .38)), fin = prog(t, tm.FL + .18, .05);
+    show(s, kin > 0 ? 1 - fin : 0, `translate(0px,${(H * (1 - kin)).toFixed(1)}px) ` + cam(1 + .03 * prog(t, tm.dato, 8))); blur(s, 12 * (1 - kin));
+    const kc = pop(t, tm.estudio - .1, .35); tr(s.chipE, CX, CY - F(320, 330), kc); op(s.chipE, kc > 0 ? 1 : 0);
+    const tc = 75 * prog(t, tm.caps - .1, tm.tab2 - tm.caps + .15);   // minutos que han pasado
+    s.filas.forEach((f, i) => { const k = pop(t, tm.analg - .2 + i * .15, .4); tr(f.g, 0, 0, 1); op(f.g, k > 0 ? Math.min(1, k) : 0);
+      const m = Math.min(tc, f.fin), w = Math.max(0, m * s.MIN - 10); f.barra.setAttribute('width', w.toFixed(1));
+      const llego = tc >= f.fin, kn = llego ? pop(t, tm.caps - .1 + f.fin / 75 * (tm.tab2 - tm.caps + .15), .3) : 0;
+      f.num.setAttribute('transform', `translate(${(s.xb + w - 14).toFixed(1)} ${f.y}) scale(${kn.toFixed(3)})`); op(f.num, kn > 0 ? 1 : 0);
+      tr(f.gota, s.xb + w + 34, f.y - 4 + 4 * Math.sin(t * 5), kn * .9); op(f.gota, kn > 0 ? 1 : 0); });
+    const xc = s.xb + tc * s.MIN; tr(s.cursor, xc, 0); op(s.cursor, tc > 0 && tc < 75 ? 1 : tc >= 75 ? 1 - prog(t, tm.tab2 + .3, .3) : 0);
+    op(s.eje, prog(t, tm.analg, .3));
+    op(s.mitad, prog(t, tm.menos - .25, .3));
+    const km = pop(t, tm.menos + .05, .35); tr(s.menos, CX, CY + F(258, 262), km, -2); op(s.menos, km > 0 ? 1 : 0);
+    op(s.fuente, prog(t, tm.caps, .4));
+    // destello de color hacia la siguiente escena
+    const kf = eOut(prog(t, tm.FL, .22)), of = 1 - prog(t, tm.FL + .22, .35);
+    if (t > tm.FL && of > 0) { show(S.fx, 1); S.flash.setAttribute('transform', `translate(${CX} ${CY}) scale(${(hyp * kf / 10).toFixed(2)})`); op(S.flash, of); }
+  }
+
+  function escudo(t) {
+    const s = S.g5, kin = prog(t, tm.FL + .16, .08), kout = prog(t, tm.P6 + .2, .3);
+    show(s, kin * (1 - kout), cam(1 + .03 * prog(t, tm.escudo, 7)));
+    // la cápsula se queda flotando y al final se va por el tobogán («se traga fácil»)
+    const kt = prog(t, tm.traga - .08, .9), ec = eIn(kt);
+    let x = CX, y = s.cy + 8 * Math.sin(t * 2), r = -8 + 2 * Math.sin(t * 1.3);
+    if (kt > 0) { const L = s.tobogan.firstChild, p = L.getPointAtLength(s.lenT * ec), q = L.getPointAtLength(Math.min(s.lenT, s.lenT * ec + 2)); x = p.x; y = p.y; r = lerp(r, Math.atan2(q.y - p.y, q.x - p.x) * 57.3, Math.min(1, ec * 3)); }
+    tr(s.cap, x, y, pop(t, tm.FL + .12, .5), r);
+    const kl = prog(t, tm.lisita - .05, .55); s.brillo.setAttribute('x', (-s.L * .75 + s.L * 1.5 * kl).toFixed(1)); s.brillo.setAttribute('opacity', kl > 0 && kl < 1 ? .75 : 0);
+    s.chispas.forEach((c, i) => { const k = pop(t, tm.lisita + i * .08, .3) * (1 - prog(t, tm.traga - .1, .2)); tr(c.g, c.x, c.y, k * (.8 + .3 * Math.sin(t * 9 + i)), t * 90); op(c.g, k); });
+    const ks = pop(t, tm.capa - .1, .45) * (1 - prog(t, tm.lisita - .35, .3)); tr(s.escudo, CX, s.cy, ks * (1 + .015 * Math.sin(t * 6))); op(s.escudo, ks);
+    // aire y humedad rebotan en la capa
+    for (const [P, t0] of [[s.o2, tm.aire - .25], [s.agua, tm.hum - .25]]) P.forEach(p => {
+      const u = (t - t0 - p.d) / 1.4, R0 = F(620, 540), hit = 1 / Math.hypot(Math.cos(p.a) / s.RE[0], Math.sin(p.a) / s.RE[1]);
+      if (u <= 0 || u >= 1 || ks <= .01) { op(p.e, 0); op(p.onda, 0); return; }
+      let d, a; if (u < .45) { d = lerp(R0, hit, eIn(u / .45) ** .7); a = p.a; } else { d = lerp(hit, R0 * 1.25, eOut((u - .45) / .55)); a = p.b; }
+      tr(p.e, CX + Math.cos(a) * d, s.cy + Math.sin(a) * d, 1, 0); op(p.e, 1 - prog(u, .8, .2));
+      const uo = (u - .45) / .2; if (uo > 0 && uo < 1) { tr(p.onda, CX + Math.cos(p.a) * hit, s.cy + Math.sin(p.a) * hit, .4 + uo); op(p.onda, 1 - uo); } else op(p.onda, 0); });
+    // sabor guardado adentro
+    s.sabor.setAttribute('opacity', (prog(t, tm.esconde - .1, .3) * (1 - prog(t, tm.lisita - .3, .3)) * .9).toFixed(2));
+    s.sabor.setAttribute('transform', `translate(0 ${(-6 + 6 * Math.sin(t * 9)).toFixed(1)})`);
+    const fuera = 1 - prog(t, tm.lisita - .35, .3);
+    for (const [c, t0, x0, y0] of [[s.chipCapa, tm.sellada - .1, CX, CY - F(305, 320)], [s.chipAire, tm.aire + .25, CX - F(390, 300), CY + F(250, 262)], [s.chipHum, tm.hum + .25, CX + F(390, 300), CY + F(250, 262)], [s.chipSabor, tm.sabor - .1, CX, CY + F(330, 345)]]) {
+      const k = pop(t, t0, .35) * fuera; tr(c, x0, y0, k); op(c, k > 0 ? 1 : 0); }
+    // tobogán y letrero
+    const kd = eIO(prog(t, tm.lisita + .25, .5)); for (const p of s.tobogan.children) { p.setAttribute('stroke-dasharray', `${s.lenT} ${s.lenT}`); p.setAttribute('stroke-dashoffset', (s.lenT * (1 - kd)).toFixed(1)); } op(s.tobogan, kd > 0 ? 1 : 0);
+    const kg = pop(t, tm.traga - .1, .35); tr(s.chipTraga, CX - F(120, 0), CY + F(300, 320), kg, -2); op(s.chipTraga, kg > 0 ? 1 : 0);
+  }
+
+  function progela(t) {
+    const s = S.g6, kin = prog(t, tm.P6, .25), kout = prog(t, tm.L7, .3);
+    show(s, kin * (1 - kout), cam(1 + .03 * prog(t, tm.prog, 5)));
+    s.rejilla.forEach((c, i) => { const u = prog(t, tm.P6 + c.d, .75), ola = pulso(t, tm.caps2 - .1 + i * .04, .35);
+      const x = lerp(c.x0, c.xf, eOut(u)), y = u < .75 ? lerp(c.y0, c.yf, (u / .75) ** 2) : c.yf - 22 * Math.sin(Math.PI * (u - .75) / .25);
+      tr(c.g, x, y - 26 * ola, 1 + .15 * ola, lerp(c.r0, c.rf, eOut(u))); op(c.g, u > 0 ? 1 : 0); });
+    s.letras.forEach((l, i) => { const k = pop(t, tm.progela - .12 + i * .045, .4); tr(l.g, l.x, l.y + 6 * Math.sin(t * 2 + i * .6), k); op(l.g, k > 0 ? 1 : 0); });
+    tr(s.raya, s.rx, s.ry, 1, 0, eOut(prog(t, tm.progela + .25, .4)), 1); op(s.raya, t > tm.progela + .25 ? 1 : 0);
+    op(s.nota, prog(t, tm.progela + .3, .3) * .9);
+    const k1 = pop(t, tm.lab - .1, .35), k2 = pop(t, tm.exp - .1, .35);
+    tr(s.chipLab, CX, CY + F(20, 30), k1); op(s.chipLab, k1 > 0 ? 1 : 0); tr(s.chipExp, CX, CY + F(112, 118), k2); op(s.chipExp, k2 > 0 ? 1 : 0);
+  }
+
+  function cierre(t) {
+    const s = S.g7, kin = eIO(prog(t, tm.L7, .35));
+    show(s, 1); op(s.claro, kin);
+    for (const p of s.part) { const y = ((p.y - p.v * t) % (H + 60) + H + 60) % (H + 60) - 30; p.e.setAttribute('transform', `translate(${(p.x + 14 * Math.sin(t * .6 + p.ph)).toFixed(1)} ${y.toFixed(1)})`); op(p.e, kin * .7); }
+    const kl = pop(t, tm.cierre - .05, .5); tr(s.logo, CX, s.ly + 6 * Math.sin(t * 1.8), kl); op(s.logo, kl > 0 ? 1 : 0);
+    const kp = pop(t, tm.cierre + .1, .35) * (1 - prog(t, tm.FUENTES - .3, .3)); tr(s.chipPreg, CX, CY + F(10, 20), kp); op(s.chipPreg, kp > 0 ? 1 : 0);
+    const ke = pop(t, tm.estamos - .08, .45); tr(s.contigo, CX, s.cy2, ke * (1 + .04 * pulso(t, tm.contigo, .4)), -2 + 2 * Math.sin(t * 2)); op(s.contigo, ke > 0 ? 1 : 0);
+    const km = pop(t, tm.consulta - .08, .35); tr(s.chipMed, CX, CY + F(222, 236), km); op(s.chipMed, km > 0 ? 1 : 0);
+    op(s.fuentes, prog(t, tm.FUENTES, .4));
+  }
+
+  // ---------- Ania ----------
+  function ania(t) {
+    const p = { t, ojos: eyesAt(t), boca: bocaAt(t) };
+    p.izq = brazo(t, [[0, 'abajo'], [tm.no - .15, 'cadera'], [tm.dentro + .1, 'explica'], [tm.tab - .25, 'abajo'], [tm.desh - .1, 'pensar'], [tm.la - .15, 'abajo'], [tm.listo - .12, 'celebra'], [tm.dato + .15, 'explica'],
+      [tm.caps - .15, 'abajo'], [tm.menos - .15, 'explica'], [tm.escudo + .1, 'abajo'], [tm.esconde - .1, 'explica'], [tm.lisita - .1, 'abajo'], [tm.prog + .1, 'cadera'], [tm.exp - .1, 'pulgar'],
+      [tm.cierre, 'abajo'], [tm.estamos - .15, 'saludo'], [tm.consulta - .15, 'explica'], [tm.medico + .5, 'saludo']]);
+    p.der = brazo(t, [[0, PRES], [tm.no - .15, NO], [tm.bon + .05, 'explica'], [tm.polvo - .25, SEN], [tm.sell - .15, 'pulgar'], [tm.tab - .25, SEN], [tm.desh - .1, 'abajo'], [tm.la - .15, PRES], [tm.listo - .12, 'celebra'],
+      [tm.dato + .15, 'abajo'], [tm.caps - .15, SEN], [tm.menos - .15, 'pulgar'], [tm.tab2 - .15, PRES], [tm.capa - .25, PRES], [tm.aire - .15, SEN], [tm.esconde - .1, 'abajo'], [tm.lisita - .15, 'pulgar'],
+      [tm.traga - .1, PRES], [tm.progela - .15, PRES], [tm.exp - .1, 'abajo'], [tm.cierre, PRES], [tm.estamos - .15, 'cadera'], [tm.consulta - .15, 'abajo']]);
+    const saluda = (t > tm.estamos && t < tm.consulta - .2) || t > tm.medico + .6;
+    p.wigI = saluda ? 13 * Math.sin(t * 15) : 0;
+    p.wigD = t > tm.no && t < tm.bon ? 14 * Math.sin(t * 22) : 0;
+    p.tilt = t < tm.no - .2 ? 7 : t > tm.no && t < tm.bon ? 7 * Math.sin((t - tm.no) * 17) : t > tm.desh && t < tm.la - .2 ? -6 : t > tm.esconde && t < tm.lisita - .2 ? 5 : 0;
+    p.enfasis = Math.min(1, [tm.burb, tm.no, tm.polvo, tm.disu, tm.desh, tm.listo, tm.menos, tm.aire, tm.hum, tm.sabor, tm.traga, tm.progela, tm.exp, tm.estamos, tm.medico].reduce((a, w) => a + pulso(t, w - .05, .4), 0));
+    if (t > tm.listo - .05 && t < tm.listo + .55) p.ojos = 'cerrados';
+    if (t > tm.estamos - .05 && t < tm.estamos + .3) p.ojos = 'cerrados';
+    if ((t > tm.bon + .3 && t < tm.bon + .7) || (t > tm.contigo + .15 && t < tm.contigo + .55) || (t > DUR - 1.4 && t < DUR - 1)) p.ojos = 'guino';
+    if (t > tm.listo - .05 && t < tm.listo + .8) p.orejas = 7;
+    if (t > tm.no && t < tm.no + .6) p.orejas = -5;
+    S.A.pose(p).place(AX, AY, ASC);
+    show(S.ania, 1);
+  }
+
+  function frame(t) {
+    for (const s of TODAS) s.bd.style.filter = '';
+    fondo(t);
+    if (t < tm.Z1 + .65) gancho(t);
+    if (t > tm.dentro - .16 && t < tm.B2 + .5) dentro(t);
+    if (t > tm.B2 && t < tm.W3 + .45) carrera(t);
+    if (t > tm.W3 && t < tm.FL + .6) dato(t);
+    if (t > tm.FL + .1 && t < tm.P6 + .55) escudo(t);
+    if (t > tm.P6 - .05 && t < tm.L7 + .5) progela(t);
+    if (t > tm.L7) cierre(t);
+    ania(t);
+    return { logo: 1 - prog(t, tm.cierre - .1, .3), legal: prog(t, tm.cierre, .4) };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>

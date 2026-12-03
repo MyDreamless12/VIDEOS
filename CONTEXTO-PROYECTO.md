@@ -132,6 +132,7 @@ bronkitose/                   ← anuncio 1: jarabe Bronkitose
 consulta-24h/                 ← anuncio 2: consulta médica 24 horas
 inapam/                       ← anuncio 3: consulta a $25 con credencial INAPAM
 domicilio/                    ← anuncio 4: la chilena de don Rodrigo (servicio a domicilio)
+progela/                      ← anuncio 5: cómo funcionan las cápsulas de gel (Progela), explicativo para redes
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
 
@@ -158,6 +159,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 2 | `consulta-24h/` | Consulta médica las 24 horas | 34 s | `pruebas/consulta-24h-ania-*-v1.mp4` | poses fijas |
 | 3 | `inapam/` | Consulta a $25 (antes $50) con credencial INAPAM | 38 s | `pruebas/inapam-rodrigo-*-v1.mp4` | poses fijas |
 | 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
+| 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v1.mp4` | **articulada**, voz DULA PRO |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -248,6 +250,19 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 - **`ania-prueba/`:** orejas que se mueven, brinco con estirar y aplastar, y gestos al hablar. La v2 tiene el cuerpo con las proporciones originales. Es la versión de Ania que hay que usar de aquí en adelante.
 
 > [excited] ¡Hola otra vez! [pause] ¿Notas algo diferente? [pause] Ahora camino con más estilo… [pause] muevo mis orejitas… [pause] y cuando algo me emociona… [excited] ¡brinco de alegría! [pause] ¡Nos vemos muy pronto!
+
+### 5.6 Cápsulas de gel Progela (`progela/`)
+
+- **Tema:** cómo funcionan las cápsulas de gel blando y sus ventajas frente a las tabletas comprimidas. Se comparan formas farmacéuticas en general, nunca otras marcas. Progela es un laboratorio mexicano especializado en cápsulas de gel blando.
+- **Estilo:** el primero hecho con la segunda tanda de referencias (R5–R8):
+  - Ania al frente y la explicación detrás: a un lado en 16:9 y arriba en 9:16, con Ania de medio cuerpo;
+  - transiciones que transforman una escena en otra: zoom a través de la cápsula, acercamiento con desenfoque, barrido, destello de color, objeto que viaja y cambio de iluminación;
+  - dato con número grande y fuente en letra chica;
+  - efectos suaves sintetizados, sin música.
+- **Voz:** DULA PRO. Se recortaron las pausas largas y se aceleró 5 % para acercarla al ritmo de las referencias (de 44.5 s a 42 s).
+- **Detalle:** guion, escenas, respaldo de cada afirmación con sus fuentes y pendientes en `progela/guion.md`.
+
+> ¿Por qué algunas medicinas vienen en burbujitas de gel? [pause] No, no es por bonitas. Por dentro no hay polvo: el ingrediente ya viene disuelto y sellado. Una tableta primero tiene que deshacerse en tu estómago. La de gel se abre… [excited] ¡y listo! En un estudio, un analgésico en cápsula líquida llegó a su máximo en sangre en menos de la mitad del tiempo que en tableta. Además, su capa sellada lo cuida del aire y la humedad, esconde el sabor… y es tan lisita que se traga fácil. Eso es lo que hace Progela: un laboratorio mexicano experto en cápsulas de gel. Pregunta por ellas en Farmacias veinticuatro Horas. [excited] ¡Estamos contigo! Consulta a tu médico.
 
 ---
 
@@ -548,6 +563,8 @@ Reglamento de la Ley General de Salud en materia de Publicidad (RLGSMP):
 - **Club América:** usamos sus colores pero no el escudo, el uniforme oficial ni el nombre. Usarlos requiere autorización del club.
 - **INAPAM:** no se usa su logotipo oficial; la credencial del video es un dibujo genérico.
 - **Personas reales:** si el nombre de un personaje es de una persona real, hace falta su autorización por escrito.
+- **Progela:** su nombre se escribe en texto simple, sin imitar su logotipo, hasta tener el logo oficial y su autorización.
+- **Medicamentos sin cara:** en anuncios de medicamentos, las cápsulas y tabletas no llevan cara, para que el anuncio no se vea dirigido a niños. Los órganos sí pueden tenerla, como en las referencias.
 
 ### 9.5 Cómo se marca lo pendiente
 
@@ -558,6 +575,7 @@ Textos legales actuales:
 - **Consulta 24 h:** «Médico responsable: nombre, institución que expidió el título y cédula profesional (pendientes) · Aviso de publicidad COFEPRIS: pendiente».
 - **INAPAM:** «Consulta médica: $50. Con credencial INAPAM vigente: $25. Vigencia y sucursales participantes: pendientes · Médico responsable: … (pendientes) · Aviso de publicidad COFEPRIS: pendiente».
 - **Domicilio:** «Servicio a domicilio sin costo extra, de 10:00 a.m. a 10:00 p.m. Días, zona de cobertura, monto mínimo y sucursales participantes: pendientes · Teléfono para pedidos: pendiente · Los medicamentos de venta con receta requieren receta médica · Aviso de publicidad COFEPRIS: pendiente».
+- **Progela:** «Consulte a su médico · Información general sobre cápsulas de gel blando; el efecto depende de cada medicamento · Aviso/permiso de publicidad COFEPRIS: pendiente · Disponibilidad de productos Progela en Farmacias 24 Horas: pendiente de confirmar».
 
 ---
 
@@ -572,6 +590,7 @@ Textos legales actuales:
 | Consulta 24 h | Médico responsable: nombre, institución del título y cédula. Confirmar que todas las sucursales tienen consulta 24 h y que la farmacia está en el mismo lugar. |
 | INAPAM | Precio regular vigente ($50) y precio con credencial ($25 total). Vigencia y sucursales. Convenio con el INAPAM. Médico responsable. Permiso para usar el nombre «Rodrigo Durán» si es real. |
 | Domicilio | Días, zona de cobertura, monto mínimo y sucursales. Teléfono, WhatsApp o app para pedidos (conviene que Ania también lo diga). Cómo se maneja la receta en el reparto. |
+| Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 
 ### Mejoras de producción sugeridas
 
@@ -623,6 +642,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - También pidió guardar el modelo con lentes como referencia. **Entregado:** `marca/annia/referencias/lentes/`.
 19. **Más referencias de animación** (2 dic): envió 4 videos explicativos (metros, AirTag, virus que cura, placer) como referencia para las animaciones de fondo; Ania sigue siendo la protagonista que explica.
 20. **Últimos ajustes de diseño y voz nueva** (3 dic): pidió mejorar las manos (en algunas tomas no se veían naturales), acortar el cuello, que la bata quede encima de la cadera, y usar la nueva voz **DULA PRO** de ahora en adelante en todos los videos. **Entregado:** patitas redibujadas en el estilo del original, cuello más corto, bata que cubre la cadera, y la prueba `ania-prueba/pruebas/*-v4.mp4` con DULA PRO.
+21. **Cápsulas de gel Progela** (3 dic): pidió un video corto de prueba para redes, con las últimas referencias de animación, en el que Ania explique cómo funcionan las cápsulas de gel de Progela, sus beneficios y sus ventajas frente a las tabletas comprimidas y otras cápsulas, con un gancho fuerte. **Entregado:** `progela/` (v1, 44.5 s, DULA PRO), con las fuentes en `progela/guion.md`.
 
 ---
 
@@ -633,6 +653,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - El equipo necesita acceso a esa cuenta, o a su API, para generar voz con DULA PRO.
   - Saldo al 2 de diciembre de 2026: **241,513 créditos**.
   - Gasto aproximado: unos 3,500 créditos de voz en todos los anuncios y demostraciones, y 5,000 de un efecto de sonido generado («¡uuuy!» del público).
+  - Progela (3 dic): 685 créditos de voz con DULA PRO.
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
