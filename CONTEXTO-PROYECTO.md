@@ -114,6 +114,7 @@ herramientas/                 ← herramientas comunes para todos los anuncios
   alinear_locucion.py         ← alinea el guion con la transcripción y calcula la apertura de boca
   preparar_locucion.sh        ← todo lo anterior en un paso: audio → tiempos → datos.js
   ajustar_voz.py              ← acorta las pausas largas de la voz y la acelera un poco sin cambiar el tono
+  escuchar_voz.py             ← «oído por medición»: compara tomas con la voz de referencia (misma voz, entonación, pausas) y las dibuja
 marca/
   logos/                      ← logotipos de Farmacias 24 Horas
   annia/
@@ -342,7 +343,12 @@ Guarda el texto por escena en `<anuncio>/guion.json`, tal como debe salir en sub
 - **Voz:** **DULA PRO**, id `d98ebd0dc1b24d758655e27fdaaba7bf`. **Modelo:** `s2.1-pro`. (La voz anterior, «DULA», `d5874cae210847d8929e853c57baf23d`, ya no se usa.)
 - **Modelo para que no suene robótica:** `drama-3` (mismo precio). Acepta indicaciones libres entre corchetes, en inglés, que no se pronuncian: `[natural conversational voice, warm and cheerful, relaxed pace]`, `[amused]`, `[chuckling]`, `[playful]`, `[happy]`, `[warm, friendly]`, `[calm, caring]`.
   - Evita indicaciones exageradas («bursting with joy»): suben mucho el tono y la voz se aleja de DULA.
-  - Como Claude no puede escuchar, compara tomas midiendo la entonación (rango en semitonos) y el tono medio, y transcribe para revisar que se dijo todo (`nocturno/guion.md`, sección «Voz»).
+  - **Claude no puede escuchar** (no tiene oído; solo lee texto e imágenes), así que revisa la voz «por medición»:
+    - `herramientas/escuchar_voz.py <referencia> <tomas…> --png salida.png` dice si cada toma sigue siendo la misma voz (verificación de hablante con WavLM; arriba de ~0.86 es la misma persona), mide la entonación y las pausas, y dibuja la curva de entonación;
+    - la referencia de DULA PRO es su muestra en Fish Audio (`get_voice`);
+    - además, transcribe con Whisper para revisar que se dijo todo;
+    - ejemplo y resultados en `nocturno/guion.md`, sección «Voz».
+  - Lo que no detecta: pronunciación sutil, ritmo cómico y balance de la mezcla. Eso lo tiene que oír una persona.
 - **Escribe los números con letra:** «veinticuatro», «diez de la mañana». Así los pronuncia bien.
 - **Etiquetas que funcionan:** `[excited]`, `[pause]`, `[emphasis]`, `[soft]`, `[laughing]`, `[sighing]`, `[whispering]`, `[long pause]`.
 - **Si hay gags o acción sin voz** (como la chilena), genera la voz en partes y únelas con pausas usando ffmpeg (`adelay` + `amix`), como en `domicilio/`.

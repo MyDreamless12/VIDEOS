@@ -71,6 +71,18 @@ Claude no puede escuchar el audio, así que comparó tres tomas de la versión c
 
 - `drama-3` es el modelo «de actuación» de Fish Audio: entiende indicaciones libres entre corchetes (`[warm, friendly]`, `[chuckling]`). Cuesta lo mismo.
 - Después se acortaron las pausas y se aceleró un poco con `herramientas/ajustar_voz.py`: la corta 7 % (31.6 s) y la larga 3 % (100.7 s).
+- **¿Sigue siendo DULA PRO?** Con `herramientas/escuchar_voz.py` se comparó cada toma con la muestra oficial de la voz en Fish Audio, usando un modelo de verificación de hablante (WavLM; arriba de 0.86 se considera la misma persona):
+
+| Audio | Misma voz (0 a 1) |
+|---|---|
+| Progela, DULA PRO con el modelo de siempre | 0.982 |
+| Esta toma con el modelo de siempre (`toma-s21pro.mp3`) | 0.991 |
+| `drama-3` exagerada (`toma-drama3.mp3`) | 0.956 |
+| **`drama-3` natural, versión corta (la elegida)** | **0.969** |
+| **`drama-3` natural, versión larga (la elegida)** | **0.975** |
+| La voz anterior, «DULA» (otro clon), para comparar | 0.874 |
+
+  Las tomas con `drama-3` siguen reconociéndose como la misma voz, mucho más cerca de DULA PRO que la voz «DULA» anterior; solo suenan un poco más agudas por la emoción. La imagen `voz-comparacion.png` muestra la curva de entonación de cada toma: la de `drama-3` sube y baja más.
 - **Pendiente:** que el cliente escuche y confirme que sigue sonando a DULA PRO. Si prefiere la toma del modelo de siempre, está en `redes/audio/toma-s21pro.mp3` y se puede rehacer el video con ella.
 
 ## Sonido
