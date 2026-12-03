@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba de sincronía de la boca de Ania (Progela)</title>
+<!-- Acercamiento a la cara de Ania con la locución de Progela, para revisar la sincronía de la boca y la lengua.
+     A la derecha se ve la palabra, el sonido que se dice y la boca elegida (herramientas/visemas.py). Solo 16:9. -->
+<style>
+html,body{margin:0;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#EAF2FB}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal,#fuente{position:absolute;display:none}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script src="../../marca/annia/ania.js"></script>
+<script>window.CONFIG = { sprites: '../../marca/annia/sprites/', precargar: ['../../marca/logos/logo-1-color-recortado.png', ...Ania.imagenes('../../marca/annia/sprites/')] };</script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { $, D, W, H, G, txt, scene, show, eyesAt, bocaAt } = M;
+  let S, A, palabra, sonido, boca;
+  const NOMBRE = { ks: 'x', y: 'y / ll', rr: 'rr', ch: 'ch' };
+  function build() {
+    Object.assign($('subs').style, { top: '900px', left: '1000px', width: '880px', fontSize: '50px' });
+    S = scene();
+    G(S.b, `<rect width="${W}" height="${H}" fill="#EAF2FB"/><circle cx="600" cy="420" r="430" fill="#DCE8F7"/><rect x="1060" y="150" width="800" height="680" rx="40" fill="#fff" stroke="#D3E0F2" stroke-width="4"/>`);
+    A = Ania(G(S.b, ''), { sprites: '../../marca/annia/sprites/' });
+    G(S.b, txt('palabra', 1460, 215, 34, '#8090AA', 700) + txt('sonido', 1460, 470, 34, '#8090AA', 700) + txt('boca', 1460, 690, 34, '#8090AA', 700));
+    palabra = G(S.b, txt('', 1460, 320, 104, '#17295A', 900)).firstChild;
+    sonido = G(S.b, txt('', 1460, 580, 120, '#FD4E57', 900)).firstChild;
+    boca = G(S.b, txt('', 1460, 770, 54, '#245AA7', 800)).firstChild;
+  }
+  function frame(t) {
+    show(S, 1);
+    const b = bocaAt(t);
+    A.pose({ t, ojos: eyesAt(t), boca: b, izq: 'abajo', der: 'abajo' }).place(600, 2380, .95);
+    const P = D.palabras; let w = null;
+    for (let i = 0; i < P.length; i++) if (t >= P[i].t0 - .05 && t < (i + 1 < P.length ? Math.min(P[i + 1].t0 - .05, P[i].t1 + .3) : P[i].t1 + .3)) w = P[i];
+    const f = (D.fonemas || []).find(f => t + .04 >= f.t0 && t + .04 < f.t1);
+    palabra.textContent = (f ? f.pal : w ? w.w : '').replace(/[¿?¡!.,:;…]/g, '');
+    sonido.textContent = f ? NOMBRE[f.f] || f.f : '·';
+    boca.textContent = b;
+    return { logo: 1, legal: 0 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>

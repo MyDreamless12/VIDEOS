@@ -51,7 +51,7 @@ kit-doctora-ania/
    - respiración y peso que pasa de un pie a otro;
    - orejas y cola siempre vivas;
    - estirar y aplastar al brincar.
-4. **Su cara es la del diseñador:** ojos abiertos, parpadeo, ojos cerrados de felicidad y guiño. Al hablar usa las 11 bocas de sus videos originales, con colmillos y lengua, y cambia de boca unas 10 veces por segundo.
+4. **Su cara es la del diseñador:** ojos abiertos, parpadeo, ojos cerrados de felicidad y guiño. Al hablar usa las 11 bocas de sus videos originales, con colmillos y lengua, sincronizadas con la voz sonido por sonido (en el repositorio, `herramientas/visemas.py`).
 5. **Le habla a adultos.** En anuncios de medicamentos nunca invita a niños a tomarlos.
 6. **Paleta:**
 

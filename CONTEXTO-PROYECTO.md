@@ -159,7 +159,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 2 | `consulta-24h/` | Consulta médica las 24 horas | 34 s | `pruebas/consulta-24h-ania-*-v1.mp4` | poses fijas |
 | 3 | `inapam/` | Consulta a $25 (antes $50) con credencial INAPAM | 38 s | `pruebas/inapam-rodrigo-*-v1.mp4` | poses fijas |
 | 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
-| 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v1.mp4` | **articulada**, voz DULA PRO |
+| 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v2.mp4` (boca sincronizada) | **articulada**, voz DULA PRO |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -261,6 +261,7 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
   - efectos suaves sintetizados, sin música.
 - **Voz:** DULA PRO. Se recortaron las pausas largas y se aceleró 5 % para acercarla al ritmo de las referencias (de 44.5 s a 42 s).
 - **Detalle:** guion, escenas, respaldo de cada afirmación con sus fuentes y pendientes en `progela/guion.md`.
+- **v2:** la boca y la lengua siguen la voz sonido por sonido (`herramientas/visemas.py`). La prueba de cerca de la cara está en `pruebas/progela-prueba-boca-16x9-v1.mp4`.
 
 > ¿Por qué algunas medicinas vienen en burbujitas de gel? [pause] No, no es por bonitas. Por dentro no hay polvo: el ingrediente ya viene disuelto y sellado. Una tableta primero tiene que deshacerse en tu estómago. La de gel se abre… [excited] ¡y listo! En un estudio, un analgésico en cápsula líquida llegó a su máximo en sangre en menos de la mitad del tiempo que en tableta. Además, su capa sellada lo cuida del aire y la humedad, esconde el sabor… y es tan lisita que se traga fácil. Eso es lo que hace Progela: un laboratorio mexicano experto en cápsulas de gel. Pregunta por ellas en Farmacias veinticuatro Horas. [excited] ¡Estamos contigo! Consulta a tu médico.
 
@@ -281,6 +282,12 @@ npm init -y && npm install playwright && npx playwright install chromium
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install numpy faster-whisper pillow
+```
+
+- **Para la boca sincronizada sonido por sonido** (recomendado), en el mismo entorno: PyTorch para CPU y transformers. La primera vez se descarga el modelo de alineación en español `jonatasgrosman/wav2vec2-large-xlsr-53-spanish` (~1.3 GB; es el que usa WhisperX). Sin esto, el video se hace igual, pero la boca sigue un ritmo aproximado en lugar de la voz.
+
+```bash
+.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu && .venv/bin/pip install transformers
 ```
 
 - **Fish Audio:** acceso a la cuenta donde está la voz DULA PRO (sección 12).
@@ -326,6 +333,11 @@ PYTHON=.venv/bin/python herramientas/preparar_locucion.sh <anuncio>
 - La primera vez descarga el modelo de reconocimiento de voz (~1.5 GB).
 - Imprime cada escena con su tiempo: revisa que las palabras coincidan con el guion.
 - `datos.js` deja disponibles los tiempos de cada palabra (`window.TIEMPOS`), que el motor usa para los subtítulos, la boca y la sincronía de cada animación.
+- **Boca sincronizada** (`herramientas/visemas.py`, se corre solo si están torch y transformers):
+  - alinea cada letra del guion con la voz y la convierte en sonidos del español;
+  - elige una de las 11 bocas originales para cada cuadro: m, b, p → cerrada; l, t, d, n, r → lengua; o, u → o; e, i → dientes; s, f, ch → dientes chica; a → abierta o muy abierta según la fuerza de la voz;
+  - escribe `fonemas` y `visemas` en el JSON de tiempos, y `bocaAt(t)` los usa.
+- **Revisar la sincronía de cerca:** `progela/animacion/boca.html` muestra la cara de Ania con la palabra, el sonido y la boca de cada momento. Copia esa página a la carpeta `animacion/` de otro anuncio para revisarlo igual.
 
 ### 6.5 Animar
 
@@ -396,7 +408,7 @@ herramientas/generar_videos.sh <anuncio> <anuncio>/pruebas <nombre> <duración_s
   - Colores de la marca: `COL`.
   - Curvas de movimiento: `lerp`, `prog`, `eOut`, `eIn`, `eIO`, `eBack`; `pop(t, t0, d)` para aparecer con rebote y `out(t, t1)` para desaparecer.
   - Dibujo SVG: `G(padre, html)`, `tr(el, x, y, escala, giro)`, `op(el, opacidad)`, `txt(...)`, `pill(...)` para rótulos con fondo; `scene()` crea una escena con capa de fondo y de frente, y `show(escena, opacidad, transformación)` la muestra.
-  - Voz: `T`, `inicio`, `fin`, `eyesAt(t)`, `mouthAt(t)`.
+  - Voz: `T`, `inicio`, `fin`, `eyesAt(t)`, `mouthAt(t)`, `bocaAt(t)`. `bocaAt` da la boca de Ania en cada cuadro: sigue la voz sonido por sonido si `datos.js` trae `visemas`; si no, imita el ritmo de sus videos originales.
   - Números aleatorios repetibles: `setSeed`, `rnd`.
   - Poses fijas antiguas: `actor('pose3')` y `NOSE`/`FOOT1` como puntos de anclaje.
 - **Lo que devuelve `frame(t)`:** `logo` (opacidad de la placa del logo), `legal` (opacidad del texto legal), `subs` (false para ocultar subtítulos) y `shake` (temblor de cámara en píxeles).
@@ -643,6 +655,10 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 19. **Más referencias de animación** (2 dic): envió 4 videos explicativos (metros, AirTag, virus que cura, placer) como referencia para las animaciones de fondo; Ania sigue siendo la protagonista que explica.
 20. **Últimos ajustes de diseño y voz nueva** (3 dic): pidió mejorar las manos (en algunas tomas no se veían naturales), acortar el cuello, que la bata quede encima de la cadera, y usar la nueva voz **DULA PRO** de ahora en adelante en todos los videos. **Entregado:** patitas redibujadas en el estilo del original, cuello más corto, bata que cubre la cadera, y la prueba `ania-prueba/pruebas/*-v4.mp4` con DULA PRO.
 21. **Cápsulas de gel Progela** (3 dic): pidió un video corto de prueba para redes, con las últimas referencias de animación, en el que Ania explique cómo funcionan las cápsulas de gel de Progela, sus beneficios y sus ventajas frente a las tabletas comprimidas y otras cápsulas, con un gancho fuerte. **Entregado:** `progela/` (v1, 44.5 s, DULA PRO), con las fuentes en `progela/guion.md`.
+22. **Boca sincronizada** (3 dic): pidió que la boca y la lengua se sincronicen más con la voz. **Entregado:**
+    - `herramientas/visemas.py`: alinea cada letra con la voz y elige la boca de cada cuadro;
+    - integrado en `preparar_locucion.sh` y en `bocaAt` del motor;
+    - Progela v2 y una prueba de cerca de la cara (`progela/pruebas/progela-prueba-boca-16x9-v1.mp4`).
 
 ---
 

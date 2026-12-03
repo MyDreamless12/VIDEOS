@@ -77,7 +77,9 @@ Desde el primer cuadro ya hay acción: una cápsula de gel gigante, brillante, e
 
 - `guion.json`: texto por escena (entrada para la alineación).
 - `audio/locucion-dulapro-v1.mp3`: la voz editada.
-- `audio/tiempos-dulapro-v1.json` y `animacion/datos.js`: tiempos por palabra.
+- `audio/tiempos-dulapro-v1.json` y `animacion/datos.js`: tiempos por palabra, y desde la v2 también por sonido (`fonemas`) y la boca de cada cuadro (`visemas`).
 - `audio/mezclar.py`: efectos y mezcla.
 - `animacion/index.html`: escenas, sobre el motor común `herramientas/motor.js` y la Ania articulada `marca/annia/ania.js`.
-- `pruebas/progela-capsulas-gel-{16x9,9x16}-v1.mp4`: videos de prueba.
+- `animacion/boca.html`: acercamiento a la cara de Ania con la palabra, el sonido y la boca de cada momento, para revisar la sincronía.
+- `pruebas/progela-capsulas-gel-{16x9,9x16}-v2.mp4`: videos de prueba vigentes, con la boca sincronizada sonido por sonido (`herramientas/visemas.py`). La v1 tenía la boca con el ritmo aproximado de los originales.
+- `pruebas/progela-prueba-boca-16x9-v1.mp4`: la prueba de sincronía de cerca.

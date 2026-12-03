@@ -16,7 +16,7 @@ a.pose({ ojos: 'abiertos', boca: 'abierta', izq: 'saludo', der: 'bolsa', t }).pl
 
 - `place(x, y, escala, opacidad, giro)`: `(x, y)` es el punto entre los pies. A escala 1 mide 2430 px de alto: ~0.4 en 16:9 y ~0.48 en 9:16.
 - `ojos`: `abiertos`, `medio`, `cerrados` (sonrisa con ojos cerrados al reír o celebrar), `guino`.
-- `boca`: `cerrada`, `dientes`, `dientes-2`, `dientes-chica`, `o`, `lengua-1`, `lengua-2`, `lengua-3`, `abierta`, `abierta-2`, `muy-abierta` (lista en `Ania.BOCAS`). Con el motor común, **`boca: bocaAt(t)`** hace que hable con el ritmo de sus videos originales (cambia de boca ≈10 veces por segundo y mueve la lengua), y `ojos: eyesAt(t)` la hace parpadear. Un número 0–4 sigue funcionando.
+- `boca`: `cerrada`, `dientes`, `dientes-2`, `dientes-chica`, `o`, `lengua-1`, `lengua-2`, `lengua-3`, `abierta`, `abierta-2`, `muy-abierta` (lista en `Ania.BOCAS`). Con el motor común, **`boca: bocaAt(t)`** hace que hable sincronizada con la voz, sonido por sonido (cierra la boca en m, b y p, sube la lengua en l, t, d, n y r, redondea en o y u). Si la locución no se preparó con `herramientas/visemas.py`, imita el ritmo de sus videos originales. `ojos: eyesAt(t)` la hace parpadear. Un número 0–4 sigue funcionando.
 - `tilt`: inclinación de la cabeza en grados.
 - `t`: tiempo en segundos para el vaivén de la cola. `cola`: amplitud (0 = quieta).
 - `estetoscopio: true`, `gafete: false`, `sombra: false`.

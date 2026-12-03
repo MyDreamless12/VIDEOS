@@ -64,7 +64,24 @@ Medido en los cuadros donde Ania habla (archivo `movimiento-original.json`):
 
 ## Cómo se usa
 
-- **El motor (`herramientas/motor.js`)** reproduce ese ritmo con `bocaAt(t)`:
+- **Boca sincronizada con la voz (desde el 3 de diciembre de 2026):**
+  - `herramientas/visemas.py` alinea cada letra del guion con la voz (wav2vec2 en español) y elige la boca de cada cuadro según el sonido:
+
+| Sonido | Boca |
+|---|---|
+| m, b, p, v | `cerrada` (la boca se cierra un poco antes de la p y la b, como en la realidad) |
+| l, t, d, n, ñ, r | `lengua-1`, `-2` o `-3` (la `-2` con voz fuerte); la rr hace vibrar la lengua entre las tres |
+| o, u | `o`; la o fuerte, `muy-abierta` |
+| e | `dientes` o `dientes-2` (voz fuerte) |
+| i | `dientes` |
+| s, z, c suave, f, ch, y, ll, x | `dientes-chica` |
+| k, g, j | la forma de la vocal que sigue (por fuera no se ven) |
+| a | `abierta`, `abierta-2` o `muy-abierta`, según la fuerza de la voz |
+| pausas | `cerrada` |
+
+  - La boca va unos 40 ms adelantada al sonido, como en la animación tradicional.
+  - `preparar_locucion.sh` lo hace solo y `bocaAt(t)` usa esas bocas. Detalle en `CONTEXTO-PROYECTO.md`, sección 6.4.
+- **Si la locución no tiene visemas** (anuncios anteriores, o sin torch y transformers), el motor (`herramientas/motor.js`) reproduce el ritmo de los originales con `bocaAt(t)`:
   - sigue las probabilidades de transición de los originales;
   - da preferencia a la forma de la letra que se dice;
   - usa la energía de la voz de DULA (voz baja, bocas chicas; voz alta, más abiertas);
