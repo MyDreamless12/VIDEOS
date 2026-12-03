@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servicio nocturno: los borreguitos de don Rodrigo (versión corta para redes, 9:16)</title>
+<!-- Anuncio cómico del servicio médico nocturno y la farmacia 24 horas. Versión corta, solo vertical (?fmt=9x16).
+     Dibujos compartidos en ../../comun/noche.js; motor común en herramientas/motor.js. -->
+<style>
+html,body{margin:0;background:#0F1E45;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#0F1E45}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;background:rgba(255,255,255,.96);color:#17295A;font-weight:600;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(23,41,90,.12)}
+#fuente{position:absolute;display:none}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script src="../../../marca/annia/ania.js"></script>
+<script src="../../../marca/personajes/rodrigo.js"></script>
+<script src="../../comun/noche.js"></script>
+<script>
+window.CONFIG = {
+  sprites: '../../../marca/annia/sprites/',
+  legal: 'Consulta médica $50 · Servicio nocturno, de 11:50 p.m. a 8:30 a.m.: $100 · Precios de servicios médicos sujetos a cambio según el horario · Los medicamentos tienen el mismo precio en horario nocturno · Médico responsable, institución y cédula profesional: pendientes · Sucursales participantes: pendiente · Aviso de publicidad COFEPRIS: pendiente',
+  precargar: ['../../../marca/logos/logo-1-color-recortado.png', ...Ania.imagenes('../../../marca/annia/sprites/')]
+};
+</script>
+<script src="../../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { $, W, H, NS, COL, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, eyesAt, bocaAt } = M;
+  const { NAVY, NAVY2, RED } = COL, YE = '#FFD43B', OL = '#3A3A3A', N = Noche;
+  const SPR = '../../../marca/annia/sprites/', LOGO = '../../../marca/logos/logo-1-color-recortado.png';
+  const DUR = 32.2, tm = {}, S = {};
+  const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
+  const en = (t, seq) => { let v = seq[0][1]; for (const [t0, x] of seq) if (t >= t0) v = x; return v; };
+  const cam = (z, cx, cy) => Math.abs(z - 1) < 1e-4 ? '' : `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`;
+  const blur = (s, px) => { s.bd.style.filter = px > .2 ? `blur(${px.toFixed(1)}px)` : ''; };
+  // mezcla de posturas (Ania y don Rodrigo): números interpolados, nombre de mano a la mitad
+  function mezcla(t, seq, C, d = .3) {
+    const sp = p => typeof p === 'string' ? C[p] : p;
+    let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
+    const c = sp(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], seq[i][2] ?? d); if (k >= 1) return c;
+    const p = sp(seq[i - 1][1]), e = eIO(k); return c.map((v, j) => typeof v === 'number' ? lerp(p[j] ?? v, v, e) : (e < .5 ? p[j] : v));
+  }
+  const brazoA = (t, seq, d) => mezcla(t, seq, Ania.BRAZOS, d), brazoR = (t, seq, d) => mezcla(t, seq, Rodrigo.BRAZOS, d);
+  const RB = []; { let b = 1.7, k = 0; while (b < 60) { RB.push(b); b += 2.7 + (k++ * .9) % 1.5; } }
+  function parpadeoR(t, base) { if (base !== 'abiertos' && base !== 'medio') return base; for (const b of RB) { const k = Math.round((t - b) * 30); if (k >= 0 && k <= 3) return k === 0 || k === 3 ? 'medio' : 'cerrados'; } return base; }
+  const rotulo = (texto, size, fill = YE, sw = 16) => txt(texto, 0, 0, size, '#fff', 900, 'middle', `stroke="#fff" stroke-width="${sw + 14}" stroke-linejoin="round" paint-order="stroke"`) + txt(texto, 0, 0, size, fill, 900, 'middle', `stroke="${NAVY2}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"`);
+  const explosion = (r, n, fill) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, k = i % 2 ? r * .72 : r; d += `${i ? 'L' : 'M'}${(Math.cos(a) * k * 1.3).toFixed(1)},${(Math.sin(a) * k).toFixed(1)}`; } return `<path d="${d}Z" fill="${fill}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>`; };
+  const BOLSA = `<path d="M-36,0 L36,0 L42,84 L-42,84Z" fill="#fff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-18,0 C-18,-26 18,-26 18,0" fill="none" stroke="${OL}" stroke-width="5"/><rect x="-7" y="26" width="14" height="38" rx="3" fill="${RED}"/><rect x="-19" y="38" width="38" height="14" rx="3" fill="${RED}"/>`;
+
+  // Ania narra desde una ventanita mientras pasa lo de la recámara
+  const PX = 718, PY = 150, PW = 322, PH = 236;
+  const pip = document.createElement('div');
+  pip.style.cssText = `position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:26px;overflow:hidden;border:7px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.45);background:linear-gradient(#DDEBFA,#A9C6EC);display:none;transform-origin:50% 0`;
+  $('actors').appendChild(pip);
+  const pipSvg = document.createElementNS(NS, 'svg'); pipSvg.setAttribute('width', PW); pipSvg.setAttribute('height', PH); pipSvg.style.cssText = 'position:absolute;left:0;top:0'; pip.appendChild(pipSvg);
+  const AP = Ania(pipSvg, { sprites: SPR });
+  { const l = document.createElement('div'); l.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;background:#17295A;color:#fff;font:800 22px Inter,sans-serif;padding:8px 0;text-align:center'; l.textContent = 'Narra: Dra. Ania'; pip.appendChild(l); }
+
+  function build() {
+    Object.assign(tm, {
+      n347: T('gancho', '347'), y1: T('gancho', 'y'), sigue: T('gancho', 'sigue'), dormir: T('gancho', 'dormir'),
+      hasta: inicio('borrego'), dijo: T('borrego', 'dijo'), ya: T('borrego', 'ya'), vaya: T('borrego', 'vaya'), doctor: T('borrego', 'doctor'),
+      hora: inicio('hora'), claro: T('hora', 'claro'), serv: inicio('servicio'), medico: T('servicio', 'medico'), farmacia: T('servicio', 'farmacia', 2), noche1: T('servicio', 'noche'),
+      precios: inicio('precios'), consulta: T('precios', 'consulta'), c50: T('precios', '50'), de: T('precios', 'de'), h1150: T('precios', '11:50'), h830: T('precios', '8:30'), c100: T('precios', '100'),
+      med: inicio('medicinas'), cuestan: T('medicinas', 'cuestan'), mismo: T('medicinas', 'mismo'), dia: T('medicinas', 'dia'), noche2: T('medicinas', 'noche'),
+      cierre: inicio('cierre'), estamos: T('cierre', 'estamos'), contigo: T('cierre', 'contigo')
+    });
+    Object.assign(tm, { ZOOM: tm.hora + .25, CALLE: tm.claro + .5, CAR: tm.med - .1, FIN: tm.cierre - .1 });
+
+    // ===== 1. Recámara: don Rodrigo no puede dormir y cuenta borreguitos =====
+    { const s = S.cuarto = scene(); setSeed(4);
+      let b = `<defs><linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224A"/><stop offset="1" stop-color="#2A3C74"/></linearGradient>
+        <linearGradient id="cieloV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1433"/><stop offset="1" stop-color="#22356C"/></linearGradient>
+        <radialGradient id="lampara"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></radialGradient></defs>
+        <rect width="${W}" height="${H}" fill="url(#pared)"/>${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 70}" y="0" width="32" height="1700" fill="#2E427E" opacity=".22"/>`).join('')}
+        <circle cx="990" cy="1350" r="320" fill="url(#lampara)"/>
+        <rect y="1690" width="${W}" height="${H - 1690}" fill="#3B2A22"/>${Array.from({ length: 5 }, (_, i) => `<rect y="${1720 + i * 44}" width="${W}" height="5" fill="#2C1F19"/>`).join('')}<rect y="1690" width="${W}" height="14" fill="#5A4032"/>`;
+      // ventana con luna y estrellas
+      b += `<g transform="translate(360 150)"><rect x="-14" y="-10" width="328" height="262" rx="12" fill="#E9EEF6" stroke="${OL}" stroke-width="6"/><rect x="0" y="4" width="300" height="234" fill="url(#cieloV)"/>
+        <g transform="translate(200 82)">${N.luna(42)}</g>${[[48, 50, 9], [110, 140, 7], [250, 190, 8], [70, 200, 6], [150, 40, 6]].map(([x, y, r]) => `<g class="tw" transform="translate(${x} ${y})">${N.estrella(r)}</g>`).join('')}
+        <rect x="146" y="4" width="8" height="234" fill="#E9EEF6"/><rect x="0" y="117" width="300" height="8" fill="#E9EEF6"/>
+        <path d="M-30,-20 L60,-20 C40,80 36,180 50,262 L-30,262Z" fill="#7B5EA7" stroke="${OL}" stroke-width="5"/><path d="M330,-20 L240,-20 C260,80 264,180 250,262 L330,262Z" fill="#7B5EA7" stroke="${OL}" stroke-width="5"/></g>`;
+      // cama (cabecera, colchón y almohada atrás; la cobija va delante de don Rodrigo)
+      b += `<rect x="40" y="1130" width="120" height="510" rx="40" fill="#8A5634" stroke="${OL}" stroke-width="6"/><rect x="62" y="1160" width="76" height="440" rx="26" fill="#A86E44"/>
+        <rect x="100" y="1420" width="700" height="110" rx="26" fill="#F3F6FB" stroke="${OL}" stroke-width="6"/>
+        <ellipse cx="215" cy="1345" rx="96" ry="58" fill="#FFFFFF" stroke="${OL}" stroke-width="6" transform="rotate(-12 215 1345)"/>`;
+      G(s.b, b);
+      s.rg = G(s.b, ''); s.rod = Rodrigo(s.rg, { ropa: 'pijama' });
+      G(s.b, `<path d="M220,1405 C300,1380 400,1386 470,1400 C560,1418 620,1396 690,1372 C740,1356 780,1380 790,1420 L800,1540 L210,1540Z" fill="#E86A5C" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>
+        ${[[300, 1430], [430, 1450], [560, 1428], [680, 1420], [370, 1500], [500, 1500], [630, 1490]].map(([x, y]) => `<rect x="${x - 34}" y="${y - 22}" width="68" height="44" rx="10" fill="#F2C14E" opacity=".85"/>`).join('')}
+        <path d="M220,1405 C300,1380 400,1386 470,1400 C560,1418 620,1396 690,1372" fill="none" stroke="#F7D9D3" stroke-width="10" stroke-linecap="round"/>
+        <rect x="760" y="1330" width="70" height="310" rx="24" fill="#8A5634" stroke="${OL}" stroke-width="6"/><rect x="60" y="1530" width="770" height="70" rx="14" fill="#8A5634" stroke="${OL}" stroke-width="6"/>
+        <rect x="80" y="1600" width="28" height="80" fill="#6B4226"/><rect x="780" y="1600" width="28" height="80" fill="#6B4226"/>
+        <rect x="848" y="1470" width="196" height="210" rx="14" fill="#8A5634" stroke="${OL}" stroke-width="6"/><rect x="868" y="1540" width="156" height="56" rx="10" fill="#A86E44" stroke="${OL}" stroke-width="4"/><circle cx="946" cy="1568" r="7" fill="#F2C14E"/>
+        <path d="M992,1470 L992,1380" stroke="${OL}" stroke-width="8"/><path d="M948,1386 L1036,1386 L1016,1310 L968,1310Z" fill="#F6C760" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="992" cy="1470" rx="34" ry="10" fill="#6B4226" stroke="${OL}" stroke-width="4"/>`);
+      s.reloj = G(s.b, N.reloj('2:47', 'a.m.', .5)); tr(s.reloj, 908, 1430);
+      s.relojX = 908; s.relojY = 1430;
+      // nube de pensamiento con los borreguitos
+      const NX = 560, NY = 620, NW = 960, NH = 500; Object.assign(s, { NX, NY, NW, NH, GY: NY + 150 });
+      s.nube = G(s.f, `<defs><clipPath id="nclip">${N.nubeForma(NW * .95, NH * .93)}</clipPath><linearGradient id="sueno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF"/><stop offset="1" stop-color="#F1F0FF"/></linearGradient></defs>
+        <g transform="translate(${NX} ${NY})">${N.nube(NW, NH, [300 - NX, 1010 - NY])}
+          <g clip-path="url(#nclip)"><rect x="${-NW / 2}" y="${-NH / 2}" width="${NW}" height="${NH}" fill="url(#sueno)"/>
+            ${[[-300, -120, 10], [-180, -60, 7], [250, -110, 9], [330, -30, 7], [120, -150, 6]].map(([x, y, r]) => `<g transform="translate(${x} ${y})">${N.estrella(r, '#FFFFFF')}</g>`).join('')}
+            <path d="M${-NW / 2},150 C-200,110 200,120 ${NW / 2},150 L${NW / 2},${NH / 2} L${-NW / 2},${NH / 2}Z" fill="#9ED17F"/><path d="M${-NW / 2},170 C-180,140 180,146 ${NW / 2},172" fill="none" stroke="#7DB862" stroke-width="10"/>
+            <g transform="translate(0 150) scale(.9)">${N.cerca()}</g><g class="ovejas"></g></g></g>`);
+      s.ovejas = s.nube.querySelector('.ovejas');
+      s.ov = [0, 1, 2].map(() => G(s.ovejas, ''));
+      s.cont = G(s.f, ''); tr(s.cont, NX, NY - 175);
+      s.cartel = G(s.f, N.ovejaCartel(['¡YA VAYA', 'AL DOCTOR!']));
+      s.polvo = G(s.f, [0, 1, 2].map(i => `<circle cx="${i * 26 - 26}" cy="0" r="${16 - i * 3}" fill="#E7E2D3" stroke="${OL}" stroke-width="4"/>`).join(''));
+      s.cof = G(s.f, `<g transform="rotate(-8)">${explosion(70, 9, '#FFFFFF')}${txt('¡COF!', 0, 4, 46, RED, 900)}</g>`);
+      s.signos = G(s.f, rotulo('!?', 110, YE, 14));
+    }
+
+    // ===== 2. Calle de noche: la sucursal abierta, Ania y don Rodrigo =====
+    { const s = S.calle = scene(); setSeed(9);
+      let b = `<defs><linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1330"/><stop offset=".7" stop-color="#22356C"/><stop offset="1" stop-color="#3A4E8A"/></linearGradient></defs>
+        <rect width="${W}" height="${H}" fill="url(#noche)"/>`;
+      s.est = G(s.b, Array.from({ length: 34 }, () => `<g transform="translate(${(rnd() * W).toFixed(0)} ${(80 + rnd() * 760).toFixed(0)})">${N.estrella(4 + rnd() * 7)}</g>`).join(''));
+      G(s.b, `<g transform="translate(880 470)">${N.luna(64)}</g>`);
+      let ed = ''; { let x = -20; while (x < W) { const w = 120 + rnd() * 110, h = 260 + rnd() * 260; ed += `<rect x="${x.toFixed(0)}" y="${(1180 - h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#1C2A57"/>`;
+        for (let yy = 1180 - h + 30; yy < 1140; yy += 54) for (let xx = x + 18; xx < x + w - 30; xx += 44) if (rnd() < .3) ed += `<rect x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="22" height="30" fill="#FFE39A" opacity=".75"/>`; x += w + 6; } }
+      G(s.b, ed);
+      G(s.b, `<rect y="1180" width="${W}" height="${H - 1180}" fill="#46506A"/><rect y="1180" width="${W}" height="30" fill="#8F98AE"/><rect y="1440" width="${W}" height="${H - 1440}" fill="#2F3648"/>${Array.from({ length: 6 }, (_, i) => `<rect x="${i * 220 + 40}" y="1640" width="120" height="16" rx="8" fill="#C9CED9" opacity=".7"/>`).join('')}`);
+      const su = N.sucursal(760, LOGO); s.SX = 400; s.SY = 1184; s.su = su;
+      s.luz = G(s.b, su.luz); tr(s.luz, s.SX, s.SY);
+      s.tienda = G(s.b, su.fondo); tr(s.tienda, s.SX, s.SY);
+      s.neon = s.tienda.querySelector('.neon');
+      s.rg = G(s.b, ''); s.rod = Rodrigo(s.rg, { ropa: 'pijama' }); s.bolsa = G(s.b, BOLSA);
+      s.ov = [0, 1].map(() => G(s.b, ''));
+      s.dim = G(s.b, `<rect width="${W}" height="${H}" fill="#0A1330" opacity=".62"/>`);
+      s.bMed = G(s.f, ''); { const p = pill(s.bMed, 'Médico 24 h', 40, '#fff', '#245AA7', 900, 26, 14); } s.bFar = G(s.f, ''); pill(s.bFar, 'Farmacia 24 h', 40, '#fff', '#1E9E6A', 900, 26, 14);
+      // tarjetas de precio
+      s.t1 = G(s.f, N.tarjetaPila(620, 250, N.sol(44), 'Consulta', '8:30 a.m. a 11:50 p.m.', '$50'));
+      s.t2 = G(s.f, N.tarjetaPila(620, 250, N.lunaIcono(50), 'Servicio nocturno', '11:50 p.m. a 8:30 a.m.', '$100', 'noche'));
+      s.sello = G(s.f, `<g transform="rotate(-12)"><rect x="-150" y="-52" width="300" height="104" rx="22" fill="none" stroke="${RED}" stroke-width="10"/>${txt('NOCHE', 0, 4, 58, RED, 900)}</g>`);
+      // medicinas: mismo precio de día y de noche
+      s.disco = G(s.f, `<defs><clipPath id="dclip"><circle r="300"/></clipPath></defs><g clip-path="url(#dclip)"><g class="gira"><rect x="-320" y="-320" width="640" height="320" fill="#8FD0FF"/><rect x="-320" y="0" width="640" height="320" fill="#1C2A60"/>
+        <g transform="translate(0 -170)">${N.sol(58)}</g><g transform="translate(0 170) rotate(180)">${N.lunaIcono(62)}</g>${[[-150, 120], [130, 230], [190, 90], [-90, 250]].map(([x, y]) => `<g transform="translate(${x} ${y})">${N.estrella(9)}</g>`).join('')}</g></g><circle r="300" fill="none" stroke="#fff" stroke-width="12"/>`);
+      s.caja = G(s.f, N.caja(1.15));
+      s.etq = G(s.f, N.etiqueta('Mismo precio', 'de día y de noche', 1.05));
+      s.igual = G(s.f, rotulo('=', 120, '#fff', 14));
+      // cierre
+      s.logoG = G(s.f, `<rect x="-300" y="-140" width="600" height="280" rx="40" fill="#fff" stroke="${NAVY2}" stroke-width="6"/><image href="${LOGO}" x="-250" y="-110" width="500" height="219"/>`);
+      s.contigo = G(s.f, rotulo('¡Estamos contigo!', 92, YE, 16));
+      s.pill24 = G(s.f, ''); pill(s.pill24, 'Médico y farmacia 24 horas', 42, '#fff', NAVY, 900, 30, 16);
+      s.ania = Ania(G(s.f, ''), { sprites: SPR });
+    }
+  }
+
+  // ---------- borreguitos ----------
+  // borreguito que trota y salta la cerca dentro de la nube; u = 0..1 a lo largo del recorrido
+  function ovejaSalta(g, u, t, k = 1) {
+    const s = S.cuarto, x0 = -s.NW * .5, x1 = s.NW * .5, x = lerp(x0, x1, u), gy = 150 - 74 * .62;
+    const j = cl(1 - Math.abs(x) / 150), salto = Math.sin(Math.PI * j) ** .9 * 150 * (j > 0 ? 1 : 0);
+    const inc = j > 0 ? (x < 0 ? -14 : 14) * Math.sin(Math.PI * j) : 0;
+    g.innerHTML = N.oveja({ patas: j > 0 ? 'salto' : x * .06 + t * 4 });
+    g.setAttribute('transform', `translate(${x.toFixed(1)} ${(gy - salto - (j > 0 ? 0 : Math.abs(Math.sin(x * .03 + t * 2)) * 8)).toFixed(1)}) rotate(${inc.toFixed(1)}) scale(${(.62 * k).toFixed(3)})`);
+  }
+  // un borreguito que camina por la banqueta detrás de don Rodrigo
+  function ovejaCamina(g, x, y, t, k, ojos = 'normal', dir = 1) {
+    g.innerHTML = N.oveja({ patas: t * 9, ojos });
+    g.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - 74 * k - Math.abs(Math.sin(t * 9)) * 6).toFixed(1)}) scale(${(k * dir).toFixed(3)} ${k.toFixed(3)})`);
+  }
+
+  function frame(t) {
+    let shake = 0, logo = 1;
+    // ----- 1. recámara (gancho, borreguito y reloj) -----
+    if (t < tm.CALLE + .3) {
+      const s = S.cuarto, z = t < tm.ZOOM ? 1 : lerp(1, 2.5, eIO(prog(t, tm.ZOOM, .9)));
+      show(s, 1 - prog(t, tm.CALLE, .3), cam(z, s.relojX, s.relojY));
+      for (const e of s.b.querySelectorAll('.tw')) e.setAttribute('opacity', (.55 + .45 * Math.sin(t * 3 + +e.getAttribute('transform').length)).toFixed(2));
+      // borreguitos: 345, 346 y 347 saltan rápido; el 348 llega, se frena y saca su letrero
+      const cruces = [.1, .48, .86], cuenta = 344 + cruces.filter(c => t >= c).length + (t >= tm.hasta + .9 ? 1 : 0);
+      s.ov.forEach((g, i) => { const u = (t - (cruces[i] - .8)) / 1.6; if (u > 0 && u < 1) { op(g, 1); ovejaSalta(g, u, t); } else op(g, 0); });
+      // el 348
+      { const t0 = tm.hasta - .2, g = s.ov[2], parado = tm.hasta + .9;
+        if (t > t0 && t < tm.dijo + .1) { const u = t < parado ? lerp(0, .33, eOut(prog(t, t0, parado - t0))) : .33;
+          op(g, 1); if (t < parado) ovejaSalta(g, u, t); else { const x = lerp(-s.NW * .5, s.NW * .5, .33); g.innerHTML = N.oveja({ ojos: 'seria', giroCabeza: 10 }); g.setAttribute('transform', `translate(${x.toFixed(1)} ${(150 - 74 * .62).toFixed(1)}) scale(.62)`); } } }
+      const kc = 1 + .25 * Math.max(...cruces.map(c => pulso(t, c, .25)), pulso(t, tm.hasta + .9, .3));
+      s.cont.innerHTML = rotulo(String(cuenta), 96, t >= tm.hasta + .9 ? RED : YE, 14); tr(s.cont, s.NX, s.NY - 178, kc); op(s.cont, t < tm.ZOOM ? 1 : 0);
+      // polvito al frenar
+      { const k = prog(t, tm.hasta + .85, .5); op(s.polvo, k > 0 && k < 1 ? 1 - k : 0); tr(s.polvo, s.NX - s.NW * .17, s.GY + 8 - 20 * k, .6 + .8 * k); }
+      // el borreguito sale de la nube con su letrero
+      { const k = pop(t, tm.dijo + .05, .45); op(s.cartel, k > .01 && t < tm.ZOOM + .3 ? 1 : 0);
+        tr(s.cartel, lerp(s.NX - s.NW * .17, s.NX + 10, eOut(prog(t, tm.dijo, .4))), s.NY + 150 + 20 * Math.sin(t * 5) * (t > tm.ya ? 1 : 0), .5 + .55 * k, t > tm.ya ? 3 * Math.sin(t * 9) : 0);
+        const L = s.cartel.querySelector('.letrero'); L.setAttribute('transform', `translate(0 ${(120 * (1 - eBack(prog(t, tm.ya - .25, .35)))).toFixed(1)})`); L.setAttribute('opacity', t > tm.ya - .25 ? 1 : 0); }
+      if (t > tm.ya && t < tm.ya + .2) shake = 10;
+      // don Rodrigo sentado en la cama: desvelado, tose, se asusta con el letrero y voltea a ver el reloj
+      { const R = s.rod, toses = [tm.y1 - .1, tm.sigue + .45], tos = Math.max(...toses.map(c => pulso(t, c, .45)));
+        const susto = t > tm.ya - .05, mira = t > tm.hora + .1;
+        R.pose({
+          izq: brazoR(t, [[0, [16, -10, 'abierta', 10]], [toses[0] - .2, [44, -150, 'puno', 0], .15], [toses[0] + .55, [16, -10, 'abierta', 10]], [toses[1] - .2, [44, -150, 'puno', 0], .15], [toses[1] + .55, [16, -10, 'abierta', 10]], [tm.ya - .05, [120, 30, 'abierta', 150], .15], [tm.hora, [16, -10, 'abierta', 10]]]),
+          der: brazoR(t, [[0, [16, -10, 'abierta', 10]], [tm.ya - .05, [120, 30, 'abierta', 150], .15], [tm.hora, [16, -10, 'abierta', 10]]]),
+          wigI: susto && !mira ? 10 * Math.sin(t * 30) : 0, wigD: susto && !mira ? 10 * Math.sin(t * 30 + 1) : 0,
+          ojos: tos > .2 ? 'cerrados' : susto ? 'sorpresa' : parpadeoR(t, 'medio'), cejas: susto ? 'arriba' : 'dolor', boca: tos > .2 ? 'o' : susto ? 'o' : 'cerrada',
+          pIzq: 'sentado', pDer: 'sentado', gorro: true, ojeras: true, sombra: false,
+          tilt: mira ? -10 : t < tm.hasta ? 4 * Math.sin(t * 2.2) : (t < tm.ya ? -6 : 0)
+        }).placeC(300, 1452 - tos * 16 - (susto && !mira ? 10 * Math.abs(Math.sin(t * 14)) : 0), .55, 1, tos * 3);
+        const kc = Math.max(...toses.map(c => pulso(t, c + .05, .5))); op(s.cof, kc > .02 ? 1 : 0); tr(s.cof, 470, 1010, .4 + .6 * kc, -6);
+        const ks = pop(t, tm.ya + .05, .35) * (1 - prog(t, tm.hora - .2, .2)); op(s.signos, ks > .02 ? 1 : 0); tr(s.signos, 420, 905, ks); }
+      // el reloj: «¿A estas horas?» … «¡Claro que sí!» → 24 H
+      { const dig = s.reloj.querySelector('.digitos'), v = t >= tm.claro - .05;
+        dig.textContent = v ? '24 H' : '2:47'; dig.setAttribute('fill', v ? '#47FF9C' : '#FF3B3B'); dig.style.filter = `drop-shadow(0 0 8px ${v ? '#47FF9C' : '#ff3b3b'})`;
+        const kz = t > tm.hora && t < tm.claro ? 1 + .06 * Math.sin(t * 40) : 1 + .25 * pulso(t, tm.claro - .05, .3); tr(s.reloj, s.relojX, s.relojY, kz); }
+      op(s.nube, 1 - prog(t, tm.ZOOM - .2, .35));
+      // ventanita de Ania
+      { const po = prog(t, .15, .25) * (1 - prog(t, tm.CALLE - .5, .3)), pk = .6 + .4 * eBack(prog(t, .15, .4));
+        pip.style.display = po > .001 ? 'block' : 'none'; pip.style.opacity = po; pip.style.transform = `scale(${pk.toFixed(3)})`;
+        if (po > .001) { const p = { t, ojos: eyesAt(t), boca: bocaAt(t), izq: 'explica', der: t > tm.ya ? 'senalar' : 'abajo', tilt: t > tm.ya ? 6 : 0, enfasis: pulso(t, tm.n347 - .05) + pulso(t, tm.ya) };
+          if (t > tm.doctor + .2 && t < tm.doctor + .7) p.ojos = 'guino'; AP.pose(p).place(PW / 2, 14 + 2390 * .235, .235); } }
+    } else pip.style.display = 'none';
+    // destello entre la recámara y la calle
+    { const k = pulso(t, tm.CALLE - .1, .45); if (k > 0) { const s = S.calle; } }
+
+    // ----- 2. calle: sucursal, precios, medicinas y cierre -----
+    if (t >= tm.CALLE) {
+      const s = S.calle, k = prog(t, tm.CALLE, .35); show(s, k, cam(1.15 - .15 * eOut(k), W / 2, H / 2));
+      for (const e of s.est.children) e.setAttribute('opacity', (.5 + .5 * Math.sin(t * 2.4 + e.getAttribute('transform').length * 1.7)).toFixed(2));
+      const nb = .75 + .25 * Math.sin(t * 7) + .6 * pulso(t, tm.noche1 - .1, .5); s.neon.setAttribute('opacity', Math.min(1, nb).toFixed(2));
+      s.luz.setAttribute('opacity', (.8 + .2 * Math.sin(t * 3)).toFixed(2));
+      // don Rodrigo llega en pantuflas, con dos borreguitos, y entra; al final sale con su bolsa
+      { const R = s.rod, k1 = .17, gy = s.SY + 4, entra = tm.farmacia + .4, sale = tm.FIN + .3;
+        let x, o = 1, dir = 1, feliz = false, bols = false;
+        if (t < entra) { x = lerp(-90, s.SX - 10, eIO(prog(t, tm.CALLE + .2, entra - tm.CALLE - .2))); o = 1; }
+        else if (t < sale) { x = s.SX - 10; o = 1 - prog(t, entra, .35); }
+        else { x = lerp(s.SX - 10, -160, eIn(prog(t, sale + .3, 3.2))); o = prog(t, sale, .3); dir = -1; feliz = true; bols = true; }
+        const anda = (t < entra && x < s.SX - 20) || t > sale + .3, ph = t * 8.5;
+        R.pose({ izq: anda ? [12 + 16 * Math.sin(ph), -10, 'abierta', 10] : 'abajo', der: bols ? [20, -40, 'abierta', 0] : anda ? [12 - 16 * Math.sin(ph), -10, 'abierta', 10] : 'abajo',
+          pIzq: anda ? [10 * Math.sin(ph), -14 * Math.max(0, Math.sin(ph)), 1] : 'de_pie', pDer: anda ? [-10 * Math.sin(ph), -14 * Math.max(0, -Math.sin(ph)), 1] : 'de_pie',
+          ojos: feliz ? 'feliz' : parpadeoR(t, 'medio'), cejas: feliz ? 'alegre' : 'dolor', boca: feliz ? 'sonrisa' : 'cerrada', gorro: true, ojeras: !feliz, sombra: true })
+          .place(x, gy - (anda ? Math.abs(Math.sin(ph)) * 5 : 0), k1, o);
+        if (bols) { const m = R.mano(1, 0, 60); s.bolsa.setAttribute('transform', `translate(${m.x.toFixed(1)} ${(m.y - 4).toFixed(1)}) scale(.36)`); op(s.bolsa, o); } else op(s.bolsa, 0);
+        s.ov.forEach((g, i) => { const xo = x - dir * (95 + i * 80), oo = o * (t < entra + .25 * i ? 1 : 1 - prog(t, entra + .25 * i, .3)) + (t > sale ? 0 : 0);
+          op(g, t > sale ? prog(t, sale + .2 + .2 * i, .3) : oo); ovejaCamina(g, t > sale ? x + 95 + i * 80 : xo, gy, t + i, .34, i ? 'normal' : 'seria', dir); });
+      }
+      // insignias «Médico 24 h» y «Farmacia 24 h» sobre la fachada
+      { const fin = 1 - prog(t, tm.precios - .3, .3), km = pop(t, tm.medico - .05, .4) * fin, kf = pop(t, tm.farmacia - .05, .4) * fin;
+        op(s.bMed, km > .01 ? 1 : 0); tr(s.bMed, s.SX + 247, s.SY - 225 - 8 * Math.sin(t * 4), km); op(s.bFar, kf > .01 ? 1 : 0); tr(s.bFar, s.SX - 247, s.SY - 225 - 8 * Math.sin(t * 4 + 1), kf); }
+      // precios
+      const dimK = prog(t, tm.precios - .3, .35) * (1 - prog(t, tm.FIN, .4)); op(s.dim, dimK); blur(s, 8 * dimK);
+      { const out = 1 - prog(t, tm.CAR - .05, .3), k1 = pop(t, tm.consulta - .15, .45) * out, k2 = pop(t, tm.de - .05, .45) * out;
+        op(s.t1, k1 > .01 ? 1 : 0); tr(s.t1, 380, 590 - 300 * eIn(prog(t, tm.CAR - .05, .3)), k1 * (1 + .06 * pulso(t, tm.c50, .35)));
+        op(s.t2, k2 > .01 ? 1 : 0); tr(s.t2, 380, 880 - 300 * eIn(prog(t, tm.CAR - .05, .3)), k2 * (1 + .06 * pulso(t, tm.c100, .35)));
+        const ks = t < tm.c100 ? 0 : lerp(2.2, 1, eOut(prog(t, tm.c100, .18))) * out; op(s.sello, ks > 0 ? 1 : 0); tr(s.sello, 628, 940, ks * .55);
+        if (t > tm.c100 + .1 && t < tm.c100 + .28) shake = 8; }
+      // medicinas: el día y la noche giran detrás; la etiqueta no cambia
+      { const out = 1 - prog(t, tm.FIN, .35), kd = eOut(prog(t, tm.CAR, .45)) * out, kc = pop(t, tm.CAR + .1, .5) * out, ke = pop(t, tm.cuestan - .1, .5) * out;
+        op(s.disco, kd > .01 ? 1 : 0); tr(s.disco, 370, 760, kd);
+        const giro = 180 * eIO(prog(t, tm.noche2 - .35, .5)) - 180 * eIO(prog(t, tm.noche2 + .55, .5)) + 180 * eIO(prog(t, tm.noche2 + 1.4, .5));
+        s.disco.querySelector('.gira').setAttribute('transform', `rotate(${giro.toFixed(1)})`);
+        op(s.caja, kc > .01 ? 1 : 0); tr(s.caja, 370, 760 - 400 * (1 - Math.min(1, kc)), Math.min(1.05, kc) * .95, -4 + 4 * Math.sin(t * 2));
+        op(s.etq, ke > .01 ? 1 : 0); tr(s.etq, 395, 1050, ke, 4 * Math.sin(t * 3)); }
+      // cierre: logo, «¡Estamos contigo!» y la pastilla de 24 horas
+      { const kl = pop(t, tm.FIN + .1, .5), kc = pop(t, tm.estamos - .1, .45), kp = pop(t, tm.FIN + .6, .45);
+        op(s.logoG, kl > .01 ? 1 : 0); tr(s.logoG, 400, 330, kl * .9); op(s.contigo, kc > .01 ? 1 : 0); tr(s.contigo, 395, 545, kc * .8 * (1 + .05 * pulso(t, tm.contigo, .4)), -3);
+        op(s.pill24, kp > .01 ? 1 : 0); tr(s.pill24, 400, 640, kp * .85); if (t > tm.FIN) logo = 1 - prog(t, tm.FIN, .3); }
+      // Ania al frente, a la derecha
+      { const p = { t, ojos: eyesAt(t), boca: bocaAt(t) };
+        p.izq = brazoA(t, [[0, 'saludo'], [tm.serv + .6, [150, 12, 'senala', 176]], [tm.consulta - .2, [128, 40, 'senala', 172]], [tm.CAR - .1, 'presenta'], [tm.FIN, 'saludo']]);
+        p.der = brazoA(t, [[0, 'abajo'], [tm.serv + .6, 'explica'], [tm.precios, [40, -120, 'suave', 150]], [tm.mismo - .2, 'pulgar'], [tm.FIN, 'cadera']]);
+        const saluda = t < tm.serv + .5 || t > tm.FIN + .2; p.wigI = saluda ? 12 * Math.sin(t * 14) : 0;
+        p.tilt = t > tm.cuestan && t < tm.FIN ? 5 : 0; p.enfasis = Math.min(1, pulso(t, tm.c50 - .05) + pulso(t, tm.c100 - .05) + pulso(t, tm.mismo - .05) + pulso(t, tm.estamos - .05));
+        if (t > tm.contigo + .3 && t < tm.contigo + .75) p.ojos = 'guino';
+        if (t > tm.claro && t < tm.claro + .5) p.ojos = 'cerrados';
+        const ka = eOut(prog(t, tm.CALLE + .05, .45)); s.ania.pose(p).place(lerp(1200, 880, ka), 1442, .36); }
+    }
+    return { shake, logo, legal: t > tm.CAR - .2 ? prog(t, tm.CAR - .2, .3) : 0, subs: t < DUR - .3 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>

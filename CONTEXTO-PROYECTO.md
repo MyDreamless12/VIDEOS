@@ -29,10 +29,11 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 
 - Hacemos **anuncios animados cortos** para **Farmacias 24 Horas** (farmacia con servicio médico). La protagonista y narradora es la mascota, la **Doctora Ania**, una gata gris con bata.
 - **Cada anuncio se entrega en dos versiones:** horizontal **16:9** (1920×1080, pantallas de las salas de espera de las sucursales) y vertical **9:16** (1080×1920, redes sociales).
+  - Desde el anuncio del servicio nocturno (3 dic), el cliente pide que la vertical sea **más corta** (para redes) y la horizontal puede ser **más larga**, más explicativa y entretenida (salas de espera). Cada una lleva su propio guion y su propia voz.
 - **La voz** es la voz clonada **DULA PRO** en Fish Audio (desde el 3 de diciembre de 2026). Los anuncios anteriores usan la primera versión, «DULA».
 - **Lo más importante es el gancho** (los primeros 2 a 6 segundos). Los anuncios deben ser entretenidos y durar menos de 3 minutos; hasta ahora duran entre 34 y 80 s.
 - **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
-- **Hay cuatro anuncios de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio y la chilena de don Rodrigo (servicio a domicilio). Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
+- **Hay seis anuncios de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela y el servicio nocturno (los borreguitos de don Rodrigo). Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
 - **Ania ya es un personaje articulado en 2D** (`marca/annia/ania.js`) que camina, gesticula, habla, mueve las orejas y brinca con movimientos naturales. Es la versión que se usa de aquí en adelante.
 
 ---
@@ -95,6 +96,8 @@ Estas son instrucciones explícitas del cliente durante la conversación:
     - El 3 de diciembre se probó una boca vectorial articulada (más sonidos, posiciones intermedias, sonrisa, barbilla y bigotes que se mueven). **El cliente la descartó:** se queda con las 11 bocas originales sincronizadas con la voz. No volver a proponerla salvo que la pida. El código quedó en el historial de git (commit `444aa18`).
 14. **Ania con lentes:** cuando se pida, seguir el modelo de `marca/annia/referencias/lentes/`: lentes rectangulares grandes, en el rojo de la marca.
 15. **Animación de fondo:** para las escenas explicativas detrás de Ania, tomar como referencia los videos de animación que envió el cliente (sección 8). Ania sigue siendo la protagonista que explica todo.
+16. **Duración por versión** (3 de diciembre de 2026): la vertical 9:16 es la corta, para redes sociales; la horizontal 16:9, para las salas de espera, puede durar lo que haga falta para ser más explicativa y entretenida.
+17. **Tono de la voz:** feliz, con emoción y que no suene automatizada. Con DULA PRO se usa el modelo `drama-3` de Fish Audio, con indicaciones naturales (sección 6.3).
 
 ---
 
@@ -110,6 +113,7 @@ herramientas/                 ← herramientas comunes para todos los anuncios
   transcribir.py              ← transcribe la locución con tiempos por palabra (faster-whisper)
   alinear_locucion.py         ← alinea el guion con la transcripción y calcula la apertura de boca
   preparar_locucion.sh        ← todo lo anterior en un paso: audio → tiempos → datos.js
+  ajustar_voz.py              ← acorta las pausas largas de la voz y la acelera un poco sin cambiar el tono
 marca/
   logos/                      ← logotipos de Farmacias 24 Horas
   annia/
@@ -126,7 +130,7 @@ marca/
     KIT-LEEME.md              ← instrucciones del kit de la mascota (ZIP para usar en un chat de Claude)
     moto.js                   ← motoneta de reparto articulada
   personajes/
-    rodrigo.js                ← don Rodrigo Durán
+    rodrigo.js                ← don Rodrigo Durán (también en pijama, con gorro de dormir)
     rodrigo-ficha.html/.png
 referencias/analisis/         ← análisis de los videos de referencia (00–04: primera tanda; 05: segunda tanda de animación)
 guia-visual/index.html        ← guía visual de las técnicas de las referencias (abrir en el navegador)
@@ -135,6 +139,7 @@ consulta-24h/                 ← anuncio 2: consulta médica 24 horas
 inapam/                       ← anuncio 3: consulta a $25 con credencial INAPAM
 domicilio/                    ← anuncio 4: la chilena de don Rodrigo (servicio a domicilio)
 progela/                      ← anuncio 5: cómo funcionan las cápsulas de gel (Progela), explicativo para redes
+nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
 
@@ -162,6 +167,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 3 | `inapam/` | Consulta a $25 (antes $50) con credencial INAPAM | 38 s | `pruebas/inapam-rodrigo-*-v1.mp4` | poses fijas |
 | 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
 | 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v4.mp4` (boca sincronizada, manos articuladas) | **articulada**, voz DULA PRO |
+| 6 | `nocturno/` | Servicio médico nocturno y farmacia 24 h: consulta $50; de 11:50 p.m. a 8:30 a.m., $100; medicinas al mismo precio. Gancho: los borreguitos de don Rodrigo | 32 s (9:16) y 101 s (16:9) | `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -269,6 +275,21 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 
 > ¿Por qué algunas medicinas vienen en burbujitas de gel? [pause] No, no es por bonitas. Por dentro no hay polvo: el ingrediente ya viene disuelto y sellado. Una tableta primero tiene que deshacerse en tu estómago. La de gel se abre… [excited] ¡y listo! En un estudio, un analgésico en cápsula líquida llegó a su máximo en sangre en menos de la mitad del tiempo que en tableta. Además, su capa sellada lo cuida del aire y la humedad, esconde el sabor… y es tan lisita que se traga fácil. Eso es lo que hace Progela: un laboratorio mexicano experto en cápsulas de gel. Pregunta por ellas en Farmacias veinticuatro Horas. [excited] ¡Estamos contigo! Consulta a tu médico.
 
+### 5.7 Servicio nocturno: los borreguitos de don Rodrigo (`nocturno/`)
+
+- **Datos del cliente:**
+  - consulta $50; de 11:50 p.m. a 8:30 a.m., $100 (servicio nocturno);
+  - el medicamento no cambia de precio de noche;
+  - servicios médicos sujetos a cambio de precio según el horario.
+- **Gancho:** don Rodrigo, en pijama y con tos, cuenta borreguitos sin poder dormir; el 347 salta, y el 348 se frena, lo mira y le saca un letrero: «¡YA VAYA AL DOCTOR!». «¿A estas horas?» → el despertador de las 2:47 cambia a «24 H».
+- **Dos versiones con guion propio:**
+  - `redes/`: vertical, 32 s;
+  - `sala/`: horizontal, 101 s, con más gags (pantuflas, borreguitos que lo acompañan, lupa), reloj de 24 horas con los dos precios, aviso de que el precio puede cambiar según el horario, «emergencia grave: 9-1-1», y don Rodrigo que por fin se duerme con sus borreguitos.
+- **Voz:** DULA PRO con el modelo `drama-3` (más expresivo), elegida midiendo tres tomas. Detalle en `nocturno/guion.md`.
+- **Pendiente:** que el cliente confirme que sigue sonando a DULA PRO.
+- **Sonido:** cajita de música de cuna original, grillos, tic-tac y efectos, todo sintetizado salvo el tic-tac (`nocturno/comun/sonido.py`).
+- **Detalle, textos enviados a la voz y pendientes:** `nocturno/guion.md`.
+
 ---
 
 ## 6. Cómo hacer un video nuevo, paso a paso
@@ -319,11 +340,15 @@ Guarda el texto por escena en `<anuncio>/guion.json`, tal como debe salir en sub
 ### 6.3 Generar la voz de DULA PRO (Fish Audio)
 
 - **Voz:** **DULA PRO**, id `d98ebd0dc1b24d758655e27fdaaba7bf`. **Modelo:** `s2.1-pro`. (La voz anterior, «DULA», `d5874cae210847d8929e853c57baf23d`, ya no se usa.)
+- **Modelo para que no suene robótica:** `drama-3` (mismo precio). Acepta indicaciones libres entre corchetes, en inglés, que no se pronuncian: `[natural conversational voice, warm and cheerful, relaxed pace]`, `[amused]`, `[chuckling]`, `[playful]`, `[happy]`, `[warm, friendly]`, `[calm, caring]`.
+  - Evita indicaciones exageradas («bursting with joy»): suben mucho el tono y la voz se aleja de DULA.
+  - Como Claude no puede escuchar, compara tomas midiendo la entonación (rango en semitonos) y el tono medio, y transcribe para revisar que se dijo todo (`nocturno/guion.md`, sección «Voz»).
 - **Escribe los números con letra:** «veinticuatro», «diez de la mañana». Así los pronuncia bien.
 - **Etiquetas que funcionan:** `[excited]`, `[pause]`, `[emphasis]`, `[soft]`, `[laughing]`, `[sighing]`, `[whispering]`, `[long pause]`.
 - **Si hay gags o acción sin voz** (como la chilena), genera la voz en partes y únelas con pausas usando ffmpeg (`adelay` + `amix`), como en `domicilio/`.
 - **Costo:** 1 crédito por byte de texto (un anuncio de 30 a 40 s cuesta unos 600 créditos). Un efecto de sonido generado cuesta 5,000; la biblioteca de efectos es gratuita.
 - **Archivo:** descarga el MP3 a `<anuncio>/audio/locucion-dulapro-v1.mp3`.
+- **Ritmo:** `python3 herramientas/ajustar_voz.py toma.mp3 audio/locucion-dulapro-v1.mp3 --pausa .32 --tempo 1.07` acorta las pausas largas y acelera sin cambiar el tono. Para redes conviene 5–7 % más rápido; para salas de espera, 0–3 %.
 - **Escúchala siempre:** nombres de marca y onomatopeyas pueden salir mal («Bronkitose Mielimón-Saz» y «¡Achú!» están por confirmar).
 
 ### 6.4 Preparar la locución para la animación
@@ -384,6 +409,7 @@ herramientas/generar_videos.sh <anuncio> <anuncio>/pruebas <nombre> <duración_s
 ```
 
 - Renderiza 16:9 y 9:16 en paralelo, normaliza el volumen (−16 LUFS) y escribe `<nombre>-16x9-v1.mp4` y `<nombre>-9x16-v1.mp4`.
+- **Un solo formato:** `FORMATOS=9x16 herramientas/generar_videos.sh …` (cuando la vertical y la horizontal son guiones distintos, como en `nocturno/`).
 - Si no indicas `[audio]`, usa `audio/locucion-dulapro-v1.mp3` (o `locucion-dula-v1.mp3` en los anuncios anteriores). Para anuncios con efectos, pasa la mezcla.
 - Tarda unos 3 a 4 minutos por cada 40 s de video.
 
@@ -474,7 +500,8 @@ r.pose({ izq: 'gol', der: 'tarjeta', ojos: 'feliz', cejas: 'alegre', boca: 'grit
   - `ojos`: `abiertos`, `medio`, `cerrados`, `feliz`, `guino`, `mareado` (con `giro`), `dolor`, `sorpresa`.
   - `cejas`: `normal`, `dolor`, `arriba`, `alegre`, `duda`, `serio`.
   - `boca`: `cerrada`, `sonrisa`, `o`, `grito`, `dolor`, `ondulada`.
-- **Accesorios:** `hielo`, `curita`, `sudor`, `sombra`.
+- **Accesorios:** `hielo`, `curita`, `sudor`, `sombra`, `gorro` (de dormir), `ojeras`, `termometro`.
+- **Ropa:** `Rodrigo(svg, { ropa: 'pijama' })` lo viste con pijama azul cielo y pantuflas moradas; sin opción, con su playera amarilla.
 - **Colocar:** `place` usa los pies como referencia; `placeC` usa la cadera, para giros en el aire.
 - **Puntos útiles:** `mano(i, x, y)`, `cabeza()`, `pie(i)`.
 - **Credencial genérica:** `Rodrigo.credencial(ancho)`. Es un dibujo propio; no usa el logo oficial del INAPAM.
@@ -591,6 +618,7 @@ Textos legales actuales:
 - **Consulta 24 h:** «Médico responsable: nombre, institución que expidió el título y cédula profesional (pendientes) · Aviso de publicidad COFEPRIS: pendiente».
 - **INAPAM:** «Consulta médica: $50. Con credencial INAPAM vigente: $25. Vigencia y sucursales participantes: pendientes · Médico responsable: … (pendientes) · Aviso de publicidad COFEPRIS: pendiente».
 - **Domicilio:** «Servicio a domicilio sin costo extra, de 10:00 a.m. a 10:00 p.m. Días, zona de cobertura, monto mínimo y sucursales participantes: pendientes · Teléfono para pedidos: pendiente · Los medicamentos de venta con receta requieren receta médica · Aviso de publicidad COFEPRIS: pendiente».
+- **Servicio nocturno:** «Consulta médica $50 (8:30 a.m. a 11:50 p.m.) · Servicio nocturno, de 11:50 p.m. a 8:30 a.m.: $100 · Precios de servicios médicos sujetos a cambio según el horario · Los medicamentos tienen el mismo precio en horario nocturno · Médico responsable, institución y cédula profesional: pendientes · Sucursales participantes: pendiente · Aviso de publicidad COFEPRIS: pendiente».
 - **Progela:** «Consulte a su médico · Información general sobre cápsulas de gel blando; el efecto depende de cada medicamento · Aviso/permiso de publicidad COFEPRIS: pendiente · Disponibilidad de productos Progela en Farmacias 24 Horas: pendiente de confirmar».
 
 ---
@@ -606,6 +634,7 @@ Textos legales actuales:
 | Consulta 24 h | Médico responsable: nombre, institución del título y cédula. Confirmar que todas las sucursales tienen consulta 24 h y que la farmacia está en el mismo lugar. |
 | INAPAM | Precio regular vigente ($50) y precio con credencial ($25 total). Vigencia y sucursales. Convenio con el INAPAM. Médico responsable. Permiso para usar el nombre «Rodrigo Durán» si es real. |
 | Domicilio | Días, zona de cobertura, monto mínimo y sucursales. Teléfono, WhatsApp o app para pedidos (conviene que Ania también lo diga). Cómo se maneja la receta en el reparto. |
+| Servicio nocturno | Médico responsable y cédula. Confirmar precios, horarios (¿$50 de 8:30 a.m. a 11:50 p.m.?), que todas las sucursales tienen servicio nocturno y farmacia ahí mismo, y si el descuento INAPAM aplica de noche. Visto bueno a la mención del 9-1-1 (versión larga). Escuchar la voz (`drama-3`) y confirmar que suena a DULA PRO. |
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 
 ### Mejoras de producción sugeridas
@@ -669,6 +698,11 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - Se hizo una boca vectorial articulada (Progela v3). **El cliente la descartó y se queda con la boca anterior** (las 11 bocas originales sincronizadas).
     - **Aprobó las manos articuladas:** los dedos se doblan poco a poco y hay manos nuevas (`suave`, `dos`, `tres`, `cuatro`). Hoja: `marca/annia/hoja-manos.png`.
     - **Entregado:** Progela v4 con la boca anterior y las manos nuevas.
+24. **Servicio médico nocturno y farmacia 24 horas** (3 dic):
+    - **Pedido:** un anuncio con gancho cómico; consulta $50, de 11:50 p.m. a 8:30 a.m. $100, el medicamento al mismo precio de noche y servicios médicos sujetos a cambio de precio según el horario.
+    - **Voz:** DULA PRO feliz y emocionada, que no suene robótica.
+    - **Versiones:** la vertical más corta para redes y la horizontal más larga y explicativa para las salas de espera. Don Rodrigo, como apoyo, a criterio de Claude.
+    - **Entregado:** `nocturno/` con los borreguitos de don Rodrigo; vertical de 32 s y horizontal de 101 s, voz con el modelo `drama-3`.
 
 ---
 
@@ -680,6 +714,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Saldo al 2 de diciembre de 2026: **241,513 créditos**.
   - Gasto aproximado: unos 3,500 créditos de voz en todos los anuncios y demostraciones, y 5,000 de un efecto de sonido generado («¡uuuy!» del público).
   - Progela (3 dic): 685 créditos de voz con DULA PRO.
+  - Servicio nocturno (3 dic): 3,362 créditos de voz (tres tomas de prueba de la corta y la larga). Saldo después: unos 237,200.
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).

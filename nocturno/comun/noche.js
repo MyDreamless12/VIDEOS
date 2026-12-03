@@ -1,0 +1,172 @@
+// Dibujos del anuncio «servicio nocturno» (las dos versiones): borreguitos, nube de pensamiento, recámara de noche,
+// reloj despertador, fachada de la sucursal, tarjetas de precio, sol, luna y caja de medicamento.
+// Todo en el estilo plano de Ania y don Rodrigo: contorno #3A3A3A y sombras planas. Cada función devuelve texto SVG
+// en coordenadas locales (el origen se indica en cada una).
+(() => {
+  const OL = '#3A3A3A', LANA = '#FFFFFF', LANA2 = '#E4E8F0', CARA = '#4B4646', ROSA = '#E9A3B0';
+  const MADERA = '#C98B4E', MADERA2 = '#A86E38', NAVY = '#17295A', AZUL = '#245AA7', ROJO = '#FD4E57', AMARILLO = '#FFD43B';
+  const st = (w = 5) => `stroke="${OL}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  // silueta con contorno solo por fuera: primero todas las formas con borde grueso, luego el relleno encima
+  const silueta = (formas, fill, w = 9) => `<g fill="${OL}" stroke="${OL}" stroke-width="${w}" stroke-linejoin="round">${formas}</g><g fill="${fill}">${formas}</g>`;
+  const circ = ([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+
+  // ---------- borreguito de lado (mira a la derecha) ----------
+  // Origen: centro del cuerpo. Mide unos 150 × 110. ojos: 'normal' | 'seria' (párpados a media asta) | 'dormida'.
+  // patas: 'pie' | 'salto' (encogidas) | número = fase de trote (radianes).
+  const LANA_C = [[-46, -6, 24], [-30, -26, 24], [-6, -34, 25], [18, -30, 24], [38, -14, 23], [42, 10, 22], [22, 26, 24], [-4, 30, 24], [-30, 26, 24], [-48, 14, 22], [-62, -2, 11]];
+  function pata(x, a, largo = 46) { return `<g transform="translate(${x} 28) rotate(${a.toFixed(1)})"><rect x="-6.5" y="0" width="13" height="${largo}" rx="6.5" fill="${CARA}" ${st(4)}/><rect x="-6.5" y="${largo - 10}" width="13" height="10" rx="5" fill="#2E2A2A"/></g>`; }
+  function ojosOveja(ojos, frente = false) {
+    const P = frente ? [[-11, -2], [11, -2]] : [[-6, -4], [9, -5]], r = frente ? 8.5 : 6.5;
+    return P.map(([x, y]) => {
+      if (ojos === 'dormida') return `<path d="M${x - r},${y} Q${x},${y + r * .8} ${x + r},${y}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
+      let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + (frente ? 0 : 2)}" cy="${y + 1}" r="${r * .5}" fill="#1E1E1E"/><circle cx="${x + (frente ? 2 : 3.5)}" cy="${y - 1.5}" r="${r * .18}" fill="#fff"/>`;
+      if (ojos === 'seria') s += `<path d="M${x - r - 1},${y - r - 2} L${x + r + 1},${y - r - 2} L${x + r + 1},${y - 1} L${x - r - 1},${y - 1}Z" fill="${CARA}"/><path d="M${x - r},${y - 1} L${x + r},${y - 1}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+      return s;
+    }).join('');
+  }
+  function oveja(o = {}) {
+    const patas = o.patas ?? 'pie';
+    let pa;
+    if (patas === 'salto') pa = [[-34, 58, 36], [-16, 46, 36], [18, -48, 36], [36, -60, 36]];
+    else if (typeof patas === 'number') { const s = Math.sin(patas) * 28; pa = [[-34, s, 46], [-16, -s, 46], [18, -s, 46], [36, s, 46]]; }
+    else pa = [[-34, 4, 46], [-16, -3, 46], [18, 3, 46], [36, -4, 46]];
+    const patasSvg = pa.map(([x, a, l]) => pata(x, a, l)).join('');
+    const cuerpo = silueta(LANA_C.map(circ).join('') + `<ellipse cx="-2" cy="0" rx="50" ry="34"/>`, LANA);
+    const rizos = `<path d="M-30,-8 q6,-7 12,0 M-4,-14 q6,-7 12,0 M18,4 q6,-7 12,0 M-18,12 q6,-7 12,0" fill="none" stroke="${LANA2}" stroke-width="4" stroke-linecap="round"/>`;
+    const cabeza = `<g transform="translate(58 -20) rotate(${o.giroCabeza ?? -10})">
+      <ellipse cx="-16" cy="-20" rx="15" ry="7" fill="${CARA}" ${st(4)} transform="rotate(-35 -16 -20)"/>
+      <ellipse cx="0" cy="0" rx="22" ry="28" fill="${CARA}" ${st(4.5)}/>
+      ${silueta(circ([-8, -24, 10]) + circ([5, -27, 10]) + circ([-1, -34, 9]), LANA, 7)}
+      ${ojosOveja(o.ojos || 'normal')}<ellipse cx="6" cy="16" rx="6" ry="3.5" fill="${ROSA}"/>
+      <ellipse cx="14" cy="-18" rx="13" ry="6" fill="${CARA}" ${st(4)} transform="rotate(25 14 -18)"/></g>`;
+    return `<g class="oveja">${patasSvg}${cuerpo}${rizos}${cabeza}</g>`;
+  }
+
+  // ---------- borreguito de frente, parado en dos patas, con un letrero ----------
+  // Origen: centro del cuerpo. El letrero queda arriba de la cabeza (de -330 a -170 en y).
+  function ovejaCartel(lineas, o = {}) {
+    const ancho = o.ancho || 460, alto = 70 + 64 * lineas.length, y0 = -190 - alto;
+    const letrero = `<rect x="-9" y="${y0 + alto - 10}" width="18" height="${238 - alto + 30}" rx="6" fill="${MADERA2}" ${st(4.5)}/>
+      <rect x="${-ancho / 2}" y="${y0}" width="${ancho}" height="${alto}" rx="18" fill="#FFF8E6" ${st(7)}/><rect x="${-ancho / 2 + 12}" y="${y0 + 12}" width="${ancho - 24}" height="${alto - 24}" rx="12" fill="none" stroke="${MADERA}" stroke-width="5"/>
+      ${lineas.map((l, i) => `<text x="0" y="${y0 + 48 + i * 64 + 22}" font-size="58" font-weight="900" fill="${i ? NAVY : ROJO}" text-anchor="middle" dominant-baseline="middle">${l}</text>`).join('')}`;
+    const patas = [-20, 20].map(x => `<rect x="${x - 8}" y="48" width="16" height="46" rx="8" fill="${CARA}" ${st(4)}/><rect x="${x - 8}" y="82" width="16" height="12" rx="6" fill="#2E2A2A"/>`).join('');
+    const lana = [[-44, -30, 24], [-50, 4, 24], [-40, 36, 24], [-14, 54, 22], [14, 54, 22], [40, 36, 24], [50, 4, 24], [44, -30, 24], [20, -54, 24], [-20, -54, 24]];
+    const cuerpo = silueta(lana.map(circ).join('') + `<ellipse cx="0" cy="0" rx="50" ry="60"/>`, LANA);
+    const cab = `<g transform="translate(0 -86)">
+      <ellipse cx="-38" cy="-8" rx="17" ry="8" fill="${CARA}" ${st(4)} transform="rotate(20 -38 -8)"/><ellipse cx="38" cy="-8" rx="17" ry="8" fill="${CARA}" ${st(4)} transform="rotate(-20 38 -8)"/>
+      <ellipse cx="0" cy="4" rx="29" ry="35" fill="${CARA}" ${st(4.5)}/>${silueta(circ([-13, -28, 12]) + circ([13, -28, 12]) + circ([0, -36, 12]), LANA, 7)}
+      ${ojosOveja(o.ojos || 'seria', true)}<ellipse cx="0" cy="24" rx="8" ry="4.5" fill="${ROSA}"/><path d="M-8,32 Q0,${o.boca === 'sonrisa' ? 40 : 34} 8,32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
+    const pezunas = `<rect x="-30" y="-40" width="20" height="50" rx="10" fill="${CARA}" ${st(4)} transform="rotate(-14 -20 -15)"/><rect x="10" y="-60" width="20" height="50" rx="10" fill="${CARA}" ${st(4)} transform="rotate(12 20 -35)"/>`;
+    return `<g class="cartel">${patas}${cuerpo}<g class="letrero">${letrero}</g>${cab}${pezunas}</g>`;
+  }
+
+  // ---------- borreguito dormido (echadito) ----------
+  function ovejaDormida() {
+    const cuerpo = silueta([[-40, -4, 22], [-22, -20, 22], [0, -24, 22], [22, -18, 22], [34, 0, 20], [-44, 10, 18]].map(circ).join('') + `<ellipse cx="-4" cy="6" rx="48" ry="24"/>`, LANA);
+    return `<g class="dormida">${cuerpo}<g transform="translate(40 8) rotate(10)"><ellipse cx="0" cy="0" rx="20" ry="16" fill="${CARA}" ${st(4.5)}/><ellipse cx="-14" cy="-10" rx="12" ry="6" fill="${CARA}" ${st(4)} transform="rotate(-30 -14 -10)"/>
+      ${ojosOveja('dormida').replace(/translate/g, 'translate')}<ellipse cx="9" cy="8" rx="5" ry="3" fill="${ROSA}"/></g></g>`;
+  }
+
+  // ---------- cerca de madera ----------  Origen: centro del suelo bajo la cerca.
+  function cerca(ancho = 220, alto = 110) {
+    const p = x => `<rect x="${x - 11}" y="${-alto - 14}" width="22" height="${alto + 14}" rx="5" fill="${MADERA}" ${st(4.5)}/><path d="M${x - 11},${-alto - 8} L${x},${-alto - 24} L${x + 11},${-alto - 8}" fill="${MADERA}" ${st(4.5)}/>`;
+    const t = y => `<rect x="${-ancho / 2}" y="${y}" width="${ancho}" height="18" rx="5" fill="${MADERA}" ${st(4.5)}/>`;
+    return `${t(-alto + 14)}${t(-alto * .45)}${p(-ancho / 2 + 20)}${p(ancho / 2 - 20)}`;
+  }
+
+  // ---------- nube de pensamiento ----------  Origen: centro. cola: [dx, dy] hacia la cabeza de quien piensa.
+  function nubeForma(w, h) {
+    const n = 14, c = [];
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; c.push([Math.cos(a) * w * .43, Math.sin(a) * h * .4, Math.min(w, h) * (.17 + .04 * ((i * 7) % 3))]); }
+    return c.map(circ).join('') + `<ellipse cx="0" cy="0" rx="${w * .44}" ry="${h * .41}"/>`;
+  }
+  function nube(w, h, cola = [0, 0]) {
+    const [dx, dy] = cola, L = Math.hypot(dx, dy) || 1, bolas = [[.62, .07], [.78, .05], [.9, .035]].map(([k, r]) => [dx * k, dy * k, Math.min(w, h) * r]);
+    return silueta(nubeForma(w, h) + bolas.map(circ).join(''), '#FFFFFF', 12);
+  }
+
+  // ---------- reloj despertador digital ----------  Origen: centro. hora: '2:47'.
+  function reloj(hora, ap = 'a.m.', k = 1) {
+    return `<g transform="scale(${k})"><rect x="-150" y="-70" width="300" height="140" rx="30" fill="#2B2F3A" ${st(6)}/><rect x="-126" y="-48" width="252" height="96" rx="14" fill="#140B0B"/>
+      <text class="digitos" x="-12" y="4" font-size="78" font-weight="900" fill="#FF3B3B" text-anchor="middle" dominant-baseline="middle" font-family="'DejaVu Sans Mono',monospace" style="filter:drop-shadow(0 0 8px #ff3b3b)">${hora}</text>
+      <text x="96" y="22" font-size="26" font-weight="800" fill="#FF3B3B" text-anchor="middle" dominant-baseline="middle">${ap}</text>
+      <rect x="-120" y="70" width="40" height="16" rx="6" fill="#2B2F3A" ${st(5)}/><rect x="80" y="70" width="40" height="16" rx="6" fill="#2B2F3A" ${st(5)}/></g>`;
+  }
+
+  // ---------- luna, estrellas y sol ----------
+  function creciente(r, dx = .5, dy = -.18, k2 = .82) {
+    const cx = r * dx, cy = r * dy, r2 = r * k2, pts = [];
+    const fuera = (x, y) => Math.hypot(x - cx, y - cy) > r2;
+    let a0 = 0; for (let i = 0; i < 360; i++) { const a = i * Math.PI / 180; if (fuera(Math.cos(a) * r, Math.sin(a) * r) && !fuera(Math.cos(a - .0175) * r, Math.sin(a - .0175) * r)) a0 = a; }
+    for (let i = 0; i <= 720; i++) { const a = a0 + i * Math.PI / 360, x = Math.cos(a) * r, y = Math.sin(a) * r; if (fuera(x, y)) pts.push([x, y]); else break; }
+    const [ex, ey] = pts[pts.length - 1], [sx, sy] = pts[0];
+    let b0 = Math.atan2(ey - cy, ex - cx), b1 = Math.atan2(sy - cy, sx - cx); while (b1 < b0) b1 += Math.PI * 2;
+    // vuelve por el arco del círculo chico que queda dentro del grande
+    const db = b1 - b0, sentido = (() => { const m = b0 + db / 2; return Math.hypot(cx + Math.cos(m) * r2, cy + Math.sin(m) * r2) < r ? 1 : -1; })();
+    const n = 60, paso = sentido > 0 ? db / n : -(Math.PI * 2 - db) / n;
+    for (let i = 1; i < n; i++) { const b = b0 + paso * i; pts.push([cx + Math.cos(b) * r2, cy + Math.sin(b) * r2]); }
+    return 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L') + 'Z';
+  }
+  const luna = (r = 70) => `<circle r="${r * 1.9}" fill="#FFF4C2" opacity=".12"/><path d="${creciente(r)}" fill="#FFE9A3" ${st(5)}/>`;
+  function estrella(r, fill = '#FFF6C9') { let d = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, k = i % 2 ? r * .32 : r; d += `${i ? 'L' : 'M'}${(Math.cos(a) * k).toFixed(1)},${(Math.sin(a) * k).toFixed(1)}`; } return `<path d="${d}Z" fill="${fill}"/>`; }
+  const sol = (r = 50) => `${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${(Math.cos(a) * r * 1.3).toFixed(1)}" y1="${(Math.sin(a) * r * 1.3).toFixed(1)}" x2="${(Math.cos(a) * r * 1.65).toFixed(1)}" y2="${(Math.sin(a) * r * 1.65).toFixed(1)}" stroke="#F6A623" stroke-width="${r * .16}" stroke-linecap="round"/>`; }).join('')}<circle r="${r}" fill="${AMARILLO}" ${st(5)}/>`;
+  const lunaIcono = (r = 50) => `<path d="${creciente(r)}" fill="#FFE9A3" ${st(5)}/>${estrella(r * .3, '#FFE9A3').replace('<path', `<path transform="translate(${r * .75} ${-r * .55})"`)}`;
+
+  // ---------- tarjeta de precio ----------  Origen: centro. icono: texto SVG; tono: 'dia' | 'noche'.
+  function tarjeta(w, h, icono, titulo, precio, sub, tono = 'dia') {
+    const fondo = tono === 'noche' ? '#22346B' : '#FFFFFF', tc = tono === 'noche' ? '#FFFFFF' : NAVY, pc = tono === 'noche' ? AMARILLO : AZUL, sc = tono === 'noche' ? '#C9D6FF' : '#4B5568';
+    return `<rect x="${-w / 2}" y="${-h / 2 + 10}" width="${w}" height="${h}" rx="34" fill="#000" opacity=".18"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="34" fill="${fondo}" ${st(6)}/>
+      <g transform="translate(${-w / 2 + h * .42} 0)">${icono}</g>
+      <text x="${-w / 2 + h * .86}" y="${-h * .2}" font-size="${h * .2}" font-weight="800" fill="${tc}" dominant-baseline="middle">${titulo}</text>
+      <text x="${-w / 2 + h * .86}" y="${h * .14}" font-size="${h * .15}" font-weight="700" fill="${sc}" dominant-baseline="middle">${sub}</text>
+      <text x="${w / 2 - h * .22}" y="${h * .03}" font-size="${h * .4}" font-weight="900" fill="${pc}" text-anchor="end" dominant-baseline="middle">${precio}</text>`;
+  }
+
+  // tarjeta en pila: icono a la izquierda; título, renglón chico y precio grande uno debajo del otro
+  function tarjetaPila(w, h, icono, titulo, sub, precio, tono = 'dia') {
+    const noche = tono === 'noche', fondo = noche ? '#22346B' : '#FFFFFF', tc = noche ? '#FFFFFF' : NAVY, pc = noche ? AMARILLO : AZUL, sc = noche ? '#C9D6FF' : '#4B5568', x = -w / 2 + 190;
+    return `<rect x="${-w / 2}" y="${-h / 2 + 10}" width="${w}" height="${h}" rx="34" fill="#000" opacity=".18"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="34" fill="${fondo}" ${st(6)}/>
+      <g transform="translate(${-w / 2 + 100} 0)">${icono}</g>
+      <text x="${x}" y="${-h * .3}" font-size="46" font-weight="900" fill="${tc}" dominant-baseline="middle">${titulo}</text>
+      <text x="${x}" y="${-h * .3 + 52}" font-size="32" font-weight="700" fill="${sc}" dominant-baseline="middle">${sub}</text>
+      <text class="precio" x="${x}" y="${h * .25}" font-size="96" font-weight="900" fill="${pc}" dominant-baseline="middle">${precio}</text>`;
+  }
+
+  // ---------- caja de medicamento genérica (sin marca ni cara) ----------  Origen: centro.
+  function caja(k = 1) {
+    return `<g transform="scale(${k})"><path d="M-110,-120 L-70,-150 L130,-150 L90,-120Z" fill="#E3ECF8" ${st(6)}/><path d="M90,-120 L130,-150 L130,90 L90,120Z" fill="#C9D6EA" ${st(6)}/>
+      <rect x="-110" y="-120" width="200" height="240" rx="6" fill="#FFFFFF" ${st(6)}/><rect x="-110" y="-60" width="200" height="56" fill="${AZUL}"/><rect x="-110" y="-60" width="200" height="56" fill="none" ${st(5)}/>
+      <g transform="translate(-10 -32)"><rect x="-9" y="-22" width="18" height="44" rx="4" fill="#fff"/><rect x="-22" y="-9" width="44" height="18" rx="4" fill="#fff"/></g>
+      <rect x="-90" y="16" width="120" height="12" rx="6" fill="#C9D3E3"/><rect x="-90" y="40" width="150" height="12" rx="6" fill="#C9D3E3"/><rect x="-90" y="64" width="96" height="12" rx="6" fill="#C9D3E3"/></g>`;
+  }
+  // etiqueta de precio colgando (texto en dos renglones)
+  function etiqueta(l1, l2, k = 1) {
+    return `<g transform="scale(${k})"><path d="M118,-10 C130,-60 100,-100 60,-110" fill="none" stroke="${OL}" stroke-width="4"/><path d="M-190,-62 L110,-62 L156,0 L110,62 L-190,62 Q-204,62 -204,48 L-204,-48 Q-204,-62 -190,-62Z" fill="${AMARILLO}" ${st(6)}/><circle cx="118" cy="0" r="11" fill="#fff" ${st(4)}/>
+      <text x="-46" y="-20" font-size="38" font-weight="900" fill="${NAVY}" text-anchor="middle" dominant-baseline="middle">${l1}</text><text x="-46" y="26" font-size="28" font-weight="800" fill="${NAVY}" text-anchor="middle" dominant-baseline="middle">${l2}</text></g>`;
+  }
+
+  // ---------- fachada de la sucursal de noche ----------  Origen: centro de la banqueta frente a la puerta.
+  // w: ancho de la fachada. Devuelve { fondo, luz } (luz: brillo que se puede animar).
+  function sucursal(w, logo) {
+    const h = w * .66, x0 = -w / 2, y0 = -h, banda = h * .27, toldo = h * .08;
+    const puerta = `<rect x="${-w * .13}" y="${-h * .47}" width="${w * .26}" height="${h * .47}" rx="10" fill="#FFF3C9" ${st(7)}/><rect x="${-w * .11}" y="${-h * .44}" width="${w * .1}" height="${h * .42}" rx="6" fill="#FFE59A" opacity=".7"/><rect x="${w * .01}" y="${-h * .44}" width="${w * .1}" height="${h * .42}" rx="6" fill="#FFE59A" opacity=".7"/><line x1="0" y1="${-h * .47}" x2="0" y2="0" stroke="${OL}" stroke-width="6"/>`;
+    const vw = w * .27, vh = h * .3, vy = -h * .47;
+    const vit = (x, titulo) => `<rect x="${x}" y="${vy}" width="${vw}" height="${vh}" rx="10" fill="#FFF7DB" ${st(7)}/>${[0, 1].map(i => `<rect x="${x + 16}" y="${vy + vh * .42 + i * vh * .38}" width="${vw - 32}" height="8" rx="4" fill="#E7C987"/>`).join('')}
+      ${[0, 1].map(i => [0, 1, 2, 3, 4].map(j => `<rect x="${x + 22 + j * (vw - 44) / 5}" y="${vy + vh * .42 + i * vh * .38 - vh * .26}" width="${(vw - 44) / 5 - 8}" height="${vh * .26}" rx="4" fill="${['#7FB4E3', '#F28B82', '#A7D98B', '#F6C760', '#C8B6F0'][(i + j) % 5]}"/>`).join('')).join('')}
+      <rect x="${x + vw * .1}" y="${vy + vh + 12}" width="${vw * .8}" height="${h * .085}" rx="${h * .0425}" fill="${AZUL}" ${st(5)}/><text x="${x + vw / 2}" y="${vy + vh + 12 + h * .0425}" font-size="${h * .05}" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">${titulo}</text>`;
+    const lh = banda * .78, lw = lh * 180 / 79;
+    const fondo = `<rect x="${x0 - 20}" y="${y0 - 20}" width="${w + 40}" height="${h + 20}" rx="16" fill="#E9EEF6" ${st(7)}/><rect x="${x0 - 20}" y="${y0 - 20}" width="${w + 40}" height="${banda + 20}" rx="16" fill="#FFFFFF" ${st(7)}/>
+      <image href="${logo}" x="${-lw / 2}" y="${y0 + (banda - lh) / 2 - 6}" width="${lw}" height="${lh}"/>
+      <path d="M${x0 - 40},${y0 + banda} L${x0 + w + 40},${y0 + banda} L${x0 + w + 20},${y0 + banda + toldo} L${x0 - 20},${y0 + banda + toldo}Z" fill="${ROJO}" ${st(6)}/>${Array.from({ length: 9 }, (_, i) => `<path d="M${x0 - 30 + i * (w + 60) / 9},${y0 + banda + 3} L${x0 - 30 + (i + .5) * (w + 60) / 9},${y0 + banda + 3} L${x0 - 26 + (i + .5) * (w + 60) / 9},${y0 + banda + toldo - 3} L${x0 - 26 + i * (w + 60) / 9},${y0 + banda + toldo - 3}Z" fill="#fff" opacity=".85"/>`).join('')}
+      ${vit(x0 + w * .04, 'Farmacia')}${vit(x0 + w * .69, 'Consultorio')}${puerta}
+      <rect x="${x0 - 60}" y="0" width="${w + 120}" height="26" fill="#9AA3B5" ${st(5)}/>`;
+    const ny = y0 + banda + toldo + h * .03, nh = -h * .47 - ny - h * .03;
+    const neon = `<g class="neon"><rect x="${-w * .15}" y="${ny}" width="${w * .3}" height="${nh}" rx="${nh / 2}" fill="#0F1E45" ${st(5)}/><text x="0" y="${ny + nh / 2 + 2}" font-size="${nh * .56}" font-weight="900" fill="#7CFFB2" text-anchor="middle" dominant-baseline="middle" style="filter:drop-shadow(0 0 6px #3CFF8E) drop-shadow(0 0 14px #3CFF8E)">ABIERTO 24 H</text></g>`;
+    return { fondo: fondo + neon, luz: `<ellipse cx="0" cy="40" rx="${w * .75}" ry="${w * .12}" fill="#FFE9A3" opacity=".35"/>`, h };
+  }
+
+  // ---------- teléfono de emergencia ----------
+  const telefono = (r = 46) => `<circle r="${r}" fill="${ROJO}" ${st(5)}/><path d="M${-r * .42},${-r * .36} C${-r * .5},${-r * .1} ${-r * .2},${r * .35} ${r * .32},${r * .44} L${r * .44},${r * .2} L${r * .2},${r * .04} L${r * .08},${r * .18} C${-r * .06},${r * .1} ${-r * .14},${0} ${-r * .2},${-r * .14} L${-r * .06},${-r * .26} L${-r * .2},${-r * .5}Z" fill="#fff"/>`;
+
+  window.Noche = { OL, oveja, ovejaCartel, ovejaDormida, cerca, nube, nubeForma, reloj, luna, estrella, sol, lunaIcono, tarjeta, tarjetaPila, caja, etiqueta, sucursal, telefono, silueta };
+})();
