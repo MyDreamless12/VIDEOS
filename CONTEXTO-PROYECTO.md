@@ -126,6 +126,7 @@ herramientas/                 ← herramientas comunes para todos los anuncios
   alinear_locucion.py         ← alinea el guion con la transcripción y calcula la apertura de boca
   preparar_locucion.sh        ← todo lo anterior en un paso: audio → tiempos → datos.js
   ajustar_voz.py              ← acorta las pausas largas de la voz y la acelera un poco sin cambiar el tono
+  armar_dialogo.py            ← une parlamentos de varias voces (volumen parejo, pausas) y anota los turnos para mover la boca de quien habla
   escuchar_voz.py             ← «oído por medición»: compara tomas con la voz de referencia (misma voz, entonación, pausas) y las dibuja
 marca/
   logos/                      ← logotipos de Farmacias 24 Horas
@@ -155,6 +156,7 @@ inapam/                       ← anuncio 3: consulta a $25 con credencial INAPA
 domicilio/                    ← anuncio 4: la chilena de don Rodrigo (servicio a domicilio)
 progela/                      ← anuncio 5: cómo funcionan las cápsulas de gel (Progela), explicativo para redes
 elenco/                       ← presentación del elenco: cada personaje habla con su voz
+interaccion/                  ← prueba de interacción: Ania con doña Lupita, don Rodrigo y Marisol (diálogo de cuatro voces)
 nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
@@ -743,6 +745,9 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 26. **Elenco con voces** (3 dic):
     - **Pedido:** crear personajes para los próximos videos, cada uno con una voz de Fish Audio; al «tío Ligo» (se entendió tío Rigo, don Rodrigo) la voz «Rick» de sus «me gusta». Los demás, a criterio de Claude.
     - **Entregado:** doña Lupita, Beto, Marisol y don Chema (`persona.js`), y don Rodrigo con bocas para hablar; guía `marca/personajes/ELENCO.md`, ficha y video de presentación `elenco/`.
+27. **Prueba de interacción** (3 dic): pidió ver cómo interactúan los personajes con Ania.
+    - **Entregado:** `interaccion/` (16:9, 48 s). Doña Lupita lleva a don Rodrigo empujándolo; Ania lo ausculta con el estetoscopio; Marisol le pasa la bolsa; risas, miradas y reacciones.
+    - Se agregó `herramientas/armar_dialogo.py` para anuncios con diálogo.
 
 ---
 

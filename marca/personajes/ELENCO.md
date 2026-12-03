@@ -66,8 +66,8 @@ rodrigo.pose({ izq: 'saludo', habla: mouthAt(t) }).place(x, yPies, .45);
 - **Modelo:** `drama-3`, con indicaciones entre corchetes en inglés: `[warm, sassy grandmother]`, `[nervous, fast, comedic]`, `[grumpy, deadpan old man]`, `[friendly, warm, smiling]`, `[excited, raspy, funny]`.
 - **Si en un anuncio hablan varios:**
   - genera cada parlamento por separado;
-  - iguala el volumen (`ffmpeg -af loudnorm=I=-18`);
-  - únelos con pausas, como en `elenco/audio/`.
+  - únelos con `herramientas/armar_dialogo.py`, que iguala el volumen, pone las pausas y escribe `turnos.js` con el turno de cada uno;
+  - ejemplo completo en `interaccion/` (Ania con doña Lupita, don Rodrigo y Marisol).
 - **Revisa cada toma** con `herramientas/escuchar_voz.py <muestra de la voz> <toma>`. La muestra se obtiene con `get_voice` de Fish Audio.
 
 ## Pendientes

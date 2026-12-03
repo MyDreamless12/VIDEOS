@@ -103,7 +103,7 @@ arrancar(M => {
     });
     // letrero con el nombre y la voz
     if (quien) { const [a, b] = TURNOS[quien]; if (s.cartel.dataset.k !== quien) { cartel(quien); s.cartel.dataset.k = quien; }
-      const kc = pop(t, a - .2, .45) * (1 - prog(t, b - .1, .3)); op(s.cartel, kc > .01 ? 1 : 0); tr(s.cartel, F(1160, 540), F(110, 250), kc); } else op(s.cartel, 0);
+      const kc = pop(t, a - .2, .45) * (1 - prog(t, b - .1, .3)); op(s.cartel, kc > .01 ? 1 : 0); tr(s.cartel, F(1160, 540), F(110, 330), kc); } else op(s.cartel, 0);
     // final: logo
     const kl = pop(t, TURNOS.ania2[0] + .2, .5); op(s.final, kl > .01 ? 1 : 0); tr(s.final, F(1160, 540), F(250, 330), kl * F(.75, .6));
     return { logo: 1 - prog(t, TURNOS.ania2[0], .3), legal: 0, subs: t < DUR - .3 };

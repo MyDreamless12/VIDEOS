@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba: Ania con doña Lupita, don Rodrigo y Marisol</title>
+<!-- Prueba de interacción del elenco con la Doctora Ania (16:9): diálogo de cuatro voces, miradas hacia quien habla,
+     auscultación con estetoscopio, entrega de la bolsa y reacciones. Turnos en turnos.js (herramientas/armar_dialogo.py). -->
+<style>
+html,body{margin:0;background:#F6EFE2;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#F6EFE2}
+#world{position:absolute;left:0;top:0}
+.layer{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;display:none}
+#fuente{position:absolute;display:none}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(23,41,90,.15)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script src="turnos.js"></script>
+<script src="../../marca/annia/ania.js"></script>
+<script src="../../marca/personajes/rodrigo.js"></script>
+<script src="../../marca/personajes/persona.js"></script>
+<script>
+window.CONFIG = { sprites: '../../marca/annia/sprites/', precargar: ['../../marca/logos/logo-1-color-recortado.png', ...Ania.imagenes('../../marca/annia/sprites/')] };
+</script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { W, H, COL, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, G, tr, op, txt, scene, show, eyesAt, bocaAt, mouthAt } = M;
+  const { NAVY, NAVY2, RED } = COL, YE = '#FFD43B', OL = '#3A3A3A', SPR = '../../marca/annia/sprites/', LOGO = '../../marca/logos/logo-1-color-recortado.png';
+  const DUR = 48.2, S = {}, tm = {};
+  const habla = (q, t) => window.TURNOS.some(([k, a, b]) => k === q && t >= a && t <= b);
+  const quienHabla = t => { const x = window.TURNOS.find(([, a, b]) => t >= a - .2 && t <= b + .3); return x ? x[0] : null; };
+  const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
+  const entre = (t, a, b) => t > a && t < b;
+  const RB = []; { let b = 1.6, k = 0; while (b < 60) { RB.push(b); b += 2.5 + (k++ * .9) % 1.7; } }
+  const parpadeo = (t, base, d = 0) => { if (base !== 'abiertos') return base; for (const b of RB) { const k = Math.round((t - b - d) * 30); if (k >= 0 && k <= 3) return k === 0 || k === 3 ? 'medio' : 'cerrados'; } return base; };
+  function mezcla(t, seq, C, d = .25) {
+    const sp = p => typeof p === 'string' ? C[p] : p;
+    let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
+    const c = sp(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], seq[i][2] ?? d); if (k >= 1) return c;
+    const p = sp(seq[i - 1][1]), e = eIO(k); return c.map((v, j) => typeof v === 'number' ? lerp(p[j] ?? v, v, e) : (e < .5 ? p[j] : v));
+  }
+  const brazoA = (t, s) => mezcla(t, s, Ania.BRAZOS), brazoR = (t, s) => mezcla(t, s, Rodrigo.BRAZOS), brazoP = (t, s) => mezcla(t, s, Persona.BRAZOS);
+  const BOLSA = `<path d="M-36,0 L36,0 L42,84 L-42,84Z" fill="#fff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-18,0 C-18,-26 18,-26 18,0" fill="none" stroke="${OL}" stroke-width="5"/><rect x="-7" y="26" width="14" height="38" rx="3" fill="${RED}"/><rect x="-19" y="38" width="38" height="14" rx="3" fill="${RED}"/>`;
+  const burbuja = (texto, size, fill) => `<g transform="rotate(-6)">${(() => { let d = ''; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, k = i % 2 ? 52 : 66; d += `${i ? 'L' : 'M'}${(Math.cos(a) * k * 1.6).toFixed(1)},${(Math.sin(a) * k).toFixed(1)}`; } return `<path d="${d}Z" fill="${fill}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`; })()}${txt(texto, 0, 4, size, NAVY2, 900)}</g>`;
+  // posiciones (16:9): suelo en y = 1010
+  const PISO = 1010, XA = 1010, XR = 590, XL = 330, XM = 1580;
+
+  function build() {
+    Object.assign(tm, {
+      doctora: T('l1', 'doctora'), terco: T('l1', 'terco'), dias: T('l1', 'dias'), vieja: T('l2', 'vieja'), esque: T('l2', 'es'), alergico: T('l2', 'alergico'),
+      tranquilo: T('l3', 'tranquilo'), muerdo: T('l3', 'muerdo'), gata: T('l3', 'gata'), pero: T('l3', 'pero'), aver: T('l3', 'a'), respire: T('l3', 'respire'),
+      muy: T('l4', 'muy'), resfriado: T('l4', 'resfriado'), reposo: T('l4', 'reposo'), marisol: T('l4', 'marisol'),
+      claro: T('l5', 'claro'), aqui: T('l5', 'aqui'), bolsita: T('l5', 'bolsita'), ves: T('l6', 'ves'), ni: T('l6', 'ni'),
+      gracias: T('l7', 'gracias'), ahora: T('l7', 'ahora'), partido: T('l7', 'partido'), primero: T('l8', 'primero'), estamos: T('l8', 'estamos')
+    });
+    const [, a4] = window.TURNOS[3]; Object.assign(tm, { ESCUCHA: tm.respire + .2, INHALA: tm.respire + .7, EXHALA: a4 - .9, REGRESA: a4 - .2 });
+    const s = S.esc = scene();
+    // farmacia por dentro: pared, repisas con cajas, letrero con el logo, piso y mostrador
+    let b = `<rect width="${W}" height="${H}" fill="#F6EFE2"/>${Array.from({ length: 25 }, (_, i) => `<rect x="${i * 80}" y="0" width="40" height="${H}" fill="#fff" opacity=".22"/>`).join('')}
+      <rect x="560" y="60" width="800" height="150" rx="24" fill="#fff" stroke="${OL}" stroke-width="5"/><image href="${LOGO}" x="${960 - 165}" y="78" width="330" height="114"/>`;
+    const caja = (x, y, w, h, c) => `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="5" fill="${c}" stroke="${OL}" stroke-width="3"/><rect x="${x + 6}" y="${y - h + 10}" width="${w - 12}" height="8" rx="3" fill="#fff" opacity=".8"/>`;
+    const COLS = ['#7FB4E3', '#F28B82', '#A7D98B', '#F6C760', '#C8B6F0', '#FFFFFF', '#9AD6D0'];
+    for (const [x0, x1] of [[60, 520], [1400, 1880]]) for (let f = 0; f < 3; f++) {
+      const y = 320 + f * 150; b += `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="16" rx="5" fill="#C98B4E" stroke="${OL}" stroke-width="4"/>`;
+      let x = x0 + 14, k = f * 3 + (x0 > 1000 ? 5 : 0); while (x < x1 - 50) { const w = 38 + (k * 13) % 24, h = 60 + (k * 17) % 40; b += caja(x, y, w, h, COLS[k % COLS.length]); x += w + 10; k++; }
+    }
+    b += `<rect y="880" width="${W}" height="${H - 880}" fill="#D8CDB8"/>${Array.from({ length: 13 }, (_, i) => `<rect x="${i * 160}" y="880" width="4" height="${H - 880}" fill="#C4B79E"/>`).join('')}<rect y="880" width="${W}" height="10" fill="#B9AC92"/>`;
+    G(s.b, b);
+    s.mari = Persona(G(s.b, ''), 'marisol');
+    G(s.b, `<rect x="1250" y="610" width="700" height="40" rx="12" fill="#E9EEF6" stroke="${OL}" stroke-width="6"/><rect x="1270" y="646" width="660" height="364" fill="#245AA7" stroke="${OL}" stroke-width="6"/>
+      <rect x="1270" y="700" width="660" height="18" fill="#FD4E57"/>${txt('Farmacia', 1600, 800, 60, '#fff', 900)}<g transform="translate(1340 800)"><circle r="34" fill="#fff"/><rect x="-8" y="-22" width="16" height="44" rx="3" fill="#FD4E57"/><rect x="-22" y="-8" width="44" height="16" rx="3" fill="#FD4E57"/></g>`);
+    s.lupG = G(s.b, ''); s.lupita = Persona(s.lupG, 'lupita');
+    s.rodG = G(s.b, ''); s.rod = Rodrigo(s.rodG);
+    s.aniaG = G(s.b, ''); s.ania = Ania(s.aniaG, { sprites: SPR });
+    s.tubo = G(s.b, `<path d="" fill="none" stroke="#5B6272" stroke-width="7" stroke-linecap="round"/><circle r="15" fill="#C9D3E3" stroke="${OL}" stroke-width="5"/>`);
+    s.bolsa = G(s.f, BOLSA);
+    s.fiu = G(s.f, burbuja('¡Fiuuu!', 46, '#DFF3FF'));
+    s.gol = G(s.f, burbuja('¡Gol!', 50, YE));
+    s.ja = G(s.f, [0, 1, 2].map(i => `<g>${txt('ja', 0, 0, 40, RED, 900, 'middle', `stroke="#fff" stroke-width="10" paint-order="stroke"`)}</g>`).join(''));
+    s.final = G(s.f, `<rect x="-300" y="-130" width="600" height="260" rx="36" fill="#fff" stroke="${NAVY2}" stroke-width="6"/><image href="${LOGO}" x="-250" y="-108" width="500" height="216"/>`);
+  }
+
+  function frame(t) {
+    const s = S.esc; show(s, 1);
+    const q = quienHabla(t), X = { ania: XA, rodrigo: XR, lupita: XL, marisol: XM };
+    const mira = (yo, x) => q && q !== yo ? Math.sign(X[q] - x) * 7 : 0;   // inclina la cabeza hacia quien habla
+    const fin = t > tm.estamos - .1;
+    // ----- doña Lupita empuja a don Rodrigo hasta el consultorio -----
+    const llega = eOut(prog(t, .1, 2.6)), empuja = t < 2.8;
+    { const x = lerp(-360, XL, llega), P = s.lupita, ph = t * 9;
+      const regaña = entre(t, tm.terco - .2, tm.dias + .9) || entre(t, tm.ves - .1, tm.ni + .8), molesta = entre(t, tm.alergico - .1, tm.alergico + 1.6) || entre(t, tm.partido - .1, tm.primero + 1.5);
+      P.pose({
+        izq: empuja ? [92, 8, 'abierta', 96] : brazoP(t, [[0, [92, 8, 'abierta', 96]], [2.9, 'abajo'], [tm.terco - .2, [96, 10, 'abierta', 100]], [tm.dias + .9, 'abajo'], [tm.ves - .1, [96, 10, 'abierta', 100]], [tm.ni + .8, 'abajo'], [tm.partido, 'cadera']]),
+        der: empuja ? [86, 4, 'abierta', 90] : 'cadera',
+        pIzq: empuja ? [12 * Math.sin(ph), -16 * Math.max(0, Math.sin(ph)), 1] : 'de_pie', pDer: empuja ? [-12 * Math.sin(ph), -16 * Math.max(0, -Math.sin(ph)), 1] : 'de_pie',
+        ojos: fin ? 'feliz' : entre(t, tm.ni - .1, tm.ni + .6) ? 'guino' : molesta ? 'molesto' : regaña ? 'abiertos' : parpadeo(t, 'abiertos', .5), cejas: fin ? 'alegre' : molesta || regaña ? 'serio' : 'normal',
+        boca: fin ? 'sonrisa' : molesta ? 'molesta' : 'cerrada', habla: habla('lupita', t) ? mouthAt(t) : 0, tilt: empuja ? 8 : (habla('lupita', t) ? 4 * Math.sin(t * 3) : mira('lupita', XL))
+      }).place(x, PISO - (empuja ? Math.abs(Math.sin(ph)) * 6 : 0), .47, 1, empuja ? 6 : 0); }
+    // ----- don Rodrigo -----
+    { const R = s.rod, x = lerp(-100, XR, llega) + (entre(t, tm.ESCUCHA, tm.REGRESA) ? -10 : 0);
+      const resiste = empuja, inhala = cl(prog(t, tm.INHALA, .8)) * (1 - prog(t, tm.EXHALA, .35)), sopla = pulso(t, tm.EXHALA, .7);
+      const gol = entre(t, tm.ahora - .1, tm.primero + .2), triste = entre(t, tm.primero + .2, tm.estamos - .2), conBolsa = t > tm.bolsita + .5;
+      R.pose({
+        izq: resiste ? [140, 30, 'abierta', 160] : gol ? 'gol' : brazoR(t, [[0, 'abajo'], [tm.vieja - .3, [100, 40, 'abierta', 140]], [tm.alergico + .6, 'abajo'], [tm.gracias, [30, -110, 'abierta', 40]], [tm.ahora - .2, 'abajo']]),
+        der: resiste ? [130, 20, 'abierta', 150] : conBolsa ? (gol ? [40, -30, 'abierta', 20] : [24, -24, 'abierta', 10]) : brazoR(t, [[0, 'abajo'], [tm.vieja - .3, [100, 40, 'abierta', 140]], [tm.alergico + .6, 'abajo'], [tm.aqui + .1, [60, -40, 'abierta', 40]]]),
+        wigI: resiste ? 22 * Math.sin(t * 26) : gol ? 10 * Math.sin(t * 16) : entre(t, tm.vieja - .3, tm.alergico + .6) ? 12 * Math.sin(t * 11) : 0, wigD: resiste ? 22 * Math.sin(t * 26 + 1) : entre(t, tm.vieja - .3, tm.alergico + .6) ? 12 * Math.sin(t * 11 + 1) : 0,
+        ojos: inhala > .2 ? 'cerrados' : resiste ? 'sorpresa' : gol ? 'feliz' : fin ? 'feliz' : triste ? 'medio' : entre(t, tm.ves - .1, tm.ni + 1) ? 'medio' : parpadeo(t, 'abiertos'),
+        cejas: resiste ? 'dolor' : gol || fin ? 'alegre' : triste ? 'dolor' : entre(t, tm.vieja, tm.alergico + 1) ? 'duda' : 'normal',
+        boca: inhala > .2 ? 'o' : sopla > .1 ? 'o' : gol || fin ? 'grito' : triste ? 'ondulada' : entre(t, tm.ves - .1, tm.ni + 1) ? 'ondulada' : 'sonrisa',
+        habla: habla('rodrigo', t) ? mouthAt(t) : 0, sudor: entre(t, tm.vieja - .2, tm.alergico + 1.2) || resiste,
+        tilt: resiste ? -6 : habla('rodrigo', t) ? 4 * Math.sin(t * 3) : mira('rodrigo', XR)
+      }).place(x - (resiste ? 20 * Math.sin(t * 20) : 0), PISO - (gol ? Math.abs(Math.sin(t * 9)) * 26 : 0), .47 * (1 + .05 * inhala), 1, resiste ? -12 : 0);
+      if (conBolsa) { const m = R.mano(1, 0, 70); tr(s.bolsa, m.x, m.y - 6, .62); }
+      const kf = pulso(t, tm.EXHALA + .05, .8); op(s.fiu, kf > .02 ? 1 : 0); const c = R.cabeza(); tr(s.fiu, c.x - 190, c.y - 150, .5 + .5 * kf);
+      const kg = pop(t, tm.partido - .1, .35) * (1 - prog(t, tm.primero, .3)); op(s.gol, kg > .01 ? 1 : 0); tr(s.gol, c.x + 40, c.y - 190, kg, -8); }
+    // ----- Marisol detrás del mostrador; le pasa la bolsa a don Rodrigo -----
+    { const P = s.mari, da = entre(t, tm.aqui - .2, tm.bolsita + .9), ríe = entre(t, tm.alergico + .5, tm.tranquilo) || entre(t, tm.gata, tm.pero + .8);
+      P.pose({ izq: da ? [70, -20, 'abierta', 70] : brazoP(t, [[0, 'abajo'], [tm.claro - .2, 'saludo'], [tm.aqui - .3, 'abajo'], [tm.bolsita + .9, 'abajo'], [tm.estamos - .2, 'saludo']]), wigI: entre(t, tm.claro - .2, tm.aqui - .3) || fin ? 12 * Math.sin(t * 13) : 0,
+        der: 'abajo', ojos: ríe || fin ? 'feliz' : parpadeo(t, 'abiertos', 1.1), cejas: 'alegre', boca: ríe ? 'grito' : 'sonrisa', habla: habla('marisol', t) ? mouthAt(t) : 0,
+        tilt: habla('marisol', t) ? 4 * Math.sin(t * 3) : mira('marisol', XM) }).place(XM, 940, .47);
+      // la bolsa vuela en arco de su mano a la de don Rodrigo
+      if (t < tm.bolsita + .5) { const k = prog(t, tm.bolsita - .25, .75), m0 = P.mano(0, 0, 70), m1 = s.rod.mano(1, 0, 70);
+        op(s.bolsa, t > tm.aqui - .1 ? 1 : 0); tr(s.bolsa, lerp(m0.x, m1.x, eIO(k)), lerp(m0.y, m1.y, eIO(k)) - 160 * Math.sin(Math.PI * k), .62, 360 * eIO(k)); } else op(s.bolsa, 1); }
+    // risas
+    { const kr = (entre(t, tm.alergico + .5, tm.tranquilo) ? 1 : 0); [...s.ja.children].forEach((g, i) => { const ph = (t * 1.3 + i * .33) % 1; tr(g, XA + 120 + i * 40, 430 - 90 * ph - i * 10, 1 - .3 * ph); op(g, kr * (1 - ph)); }); }
+    // ----- la Doctora Ania -----
+    { const p = { t, ojos: eyesAt(t), boca: habla('ania', t) ? bocaAt(t) : 'cerrada', estetoscopio: true }, ría = entre(t, tm.alergico + .4, tm.tranquilo + .2);
+      const va = eIO(prog(t, tm.aver - .2, .8)) * (1 - eIO(prog(t, tm.REGRESA, .7))), ausculta = entre(t, tm.ESCUCHA, tm.REGRESA);
+      let x = lerp(XA, XR + 300, va);
+      if (va > .02 && va < .98) { const w = Ania.caminar(t * 1.6); Object.assign(p, { pIzq: w.pIzq, pDer: w.pDer }); }
+      p.izq = ausculta ? [84, 6, 'abierta', 90] : brazoA(t, [[0, 'abajo'], [tm.tranquilo - .2, 'explica'], [tm.gata - .2, [150, 60, 'senala', 210]], [tm.pero - .1, 'explica'], [tm.aver - .2, 'abajo'], [tm.muy - .2, [28, -124, 'pulgar', -96]], [tm.resfriado, 'explica'],
+        [tm.marisol - .3, 'abajo'], [tm.ahora + .8, [150, 12, 'senala', 176]], [tm.estamos - .2, 'saludo']]);
+      p.der = brazoA(t, [[0, 'abajo'], [tm.marisol - .3, 'presenta'], [tm.claro, 'abajo'], [tm.estamos - .2, 'explica']]);
+      p.wigI = entre(t, tm.ahora + .8, tm.estamos - .2) ? 12 * Math.sin(t * 15) : fin ? 12 * Math.sin(t * 13) : 0;
+      p.tilt = habla('ania', t) ? (t > tm.marisol - .2 && t < tm.claro ? 8 : -5) : mira('ania', x) * .8;
+      p.enfasis = Math.min(1, [tm.tranquilo, tm.muy, tm.reposo, tm.primero, tm.estamos].reduce((a, w) => a + pulso(t, w - .05, .4), 0));
+      if (ría) { p.ojos = 'cerrados'; p.boca = 'muy-abierta'; }
+      if (entre(t, tm.pero + .3, tm.pero + .8) || entre(t, tm.estamos + .8, tm.estamos + 1.3)) p.ojos = 'guino';
+      if (entre(t, tm.gata - .1, tm.gata + .9)) p.orejas = 10 * Math.sin((t - tm.gata) * 18);
+      s.ania.pose(p).place(x, PISO, .33);
+      // al auscultar, la mano llega al pecho de don Rodrigo
+      const tubo = s.tubo.firstChild, pieza = s.tubo.lastChild;
+      if (ausculta) { const c = s.rod.cabeza(), pecho = { x: c.x + 18, y: c.y + 170 }, m = s.ania.mano(0, 0, 30); s.ania.place(x + (pecho.x - m.x), PISO, .33);
+        const m2 = s.ania.mano(0, 0, 30), cu = s.ania.cabeza(), cuello = { x: cu.x - 30, y: cu.y + 200 };
+        tubo.setAttribute('d', `M${cuello.x.toFixed(1)},${cuello.y.toFixed(1)} C${(cuello.x - 40).toFixed(1)},${(cuello.y + 120).toFixed(1)} ${(pecho.x + 60).toFixed(1)},${(pecho.y + 80).toFixed(1)} ${pecho.x.toFixed(1)},${pecho.y.toFixed(1)}`);
+        pieza.setAttribute('cx', pecho.x.toFixed(1)); pieza.setAttribute('cy', pecho.y.toFixed(1)); op(s.tubo, 1); } else op(s.tubo, 0); }
+    op(s.final, 0);
+    return { logo: 1 - prog(t, tm.estamos, .3), legal: 0, subs: t < DUR - .3 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>
