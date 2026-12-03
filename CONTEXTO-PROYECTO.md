@@ -64,24 +64,28 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 - **Motoneta de reparto articulada:** `marca/annia/moto.js`, dibujada en el estilo de la pose 4, con las mismas medidas que Ania (ella se sienta en el asiento).
 - **Poses fijas antiguas** (`marca/annia/sprites/`): poses 1, 3 y 6 con parpadeo, guiño y 5 bocas. Las usan los anuncios de Bronkitose, consulta 24 h e INAPAM, hechos antes de la versión articulada.
 
-### Don Rodrigo Durán
+### Señor Rodrigo (antes «don Rodrigo Durán»)
 
+- **Nombre:** desde el 3 de diciembre de 2026 se llama solo **«señor Rodrigo»**, sin «don» ni apellido (pedido del cliente). Conserva su voz y su diseño. Los anuncios anteriores lo nombran «don Rodrigo» o «don Rodrigo Durán».
 - Personaje creado para estos anuncios: señor de unos 60 años, canoso, con bigote, playera amarilla con detalles azul marino (los colores del Club América **sin escudo ni patrocinadores**), pantalón caqui y zapatos cafés.
 - **Habla desde el 3 de diciembre de 2026** con la voz «Rick» de Fish Audio (pedido del cliente: «al tío Rigo ponle la de Rick»). En los anuncios anteriores no hablaba. Tiene bocas para hablar (`habla: 0..4`) y pijama con gorro de dormir.
 - **Archivo:** `marca/personajes/rodrigo.js`. Ficha: `marca/personajes/rodrigo-ficha.png`. Puede celebrar, alzar la credencial INAPAM, hacer pulgar arriba, saludar, dar una chilena, caer, sentarse y poner cara de dolor o de mareo. También puede llevar bolsa de hielo, curita en el bigote y gota de sudor.
-- Si «Rodrigo Durán» es una persona real, hace falta su permiso por escrito para usar su nombre.
+- Si «Rodrigo Durán» es una persona real, hace falta su permiso por escrito para usar su nombre (aplica al anuncio INAPAM, que lo dice).
 
-### El elenco de apoyo (3 dic)
+### El elenco de apoyo (renovado el 3 dic)
 
-Personajes para los próximos anuncios, cada uno con su voz de Fish Audio. Guía completa en `marca/personajes/ELENCO.md`, ficha en `marca/personajes/elenco-ficha.png` y presentación en `elenco/pruebas/`.
+Personajes para los próximos anuncios, cada uno con su voz de Fish Audio (modelo `drama-3`). Guía completa en `marca/personajes/ELENCO.md`, ficha en `marca/personajes/elenco-ficha.png` y muestras de voz en `marca/personajes/voces/`. El cliente pidió solo el diseño, sin videos de prueba.
 
-- **Don Rodrigo («tío Rigo»):** voz «Rick».
+- **Señor Rodrigo:** voz «Rick».
 - **Doña Lupita:** su esposa, abuelita mandona y cariñosa; voz «Señora then».
-- **Beto:** el sobrino hipocondriaco que todo lo busca en internet; voz «Mexicano».
-- **Marisol:** la de la farmacia, con uniforme azul; voz «Mexicana».
-- **Don Chema:** el compadre gruñón que «nunca se enferma»; voz «ABUELO».
+- **Beto (27):** joven deportista, diseñado con las fotos de referencia del cliente (pelo hacia atrás, bigote y piocha, tatuajes, henley blanca, pants y tenis negros); voz «Chico entrenador».
+- **Camila (unos 30):** mamá joven con su bebé en brazos; voz «Mujer», siempre con indicación de tono grave y cálido para distinguirla de Ania.
+- **Abraham (6):** niño curioso que quiere ser doctor; voz «Niño» (Sandy Navarrete Aravena).
+- **Daniela (6):** niña platicadora con coletas; voz «niña».
+- **Descartados** por el cliente: el Beto anterior (hipocondriaco), Marisol y don Chema. Siguen en `Persona.DESCARTADOS` solo para las pruebas `elenco/` e `interaccion/`.
+- **Niños:** salen en anuncios de servicios, siempre con un adulto, y nunca piden ni toman medicamentos (ver `ELENCO.md`).
 
-Todos se dibujan con `marca/personajes/persona.js` (salvo don Rodrigo, `rodrigo.js`), en el mismo estilo y con la misma estructura. La Doctora Ania sigue siendo la protagonista y la narradora.
+Todos se dibujan con `marca/personajes/persona.js` (salvo el señor Rodrigo, `rodrigo.js`), en el mismo estilo y con la misma estructura. La Doctora Ania sigue siendo la protagonista y la narradora.
 
 ---
 
@@ -144,10 +148,11 @@ marca/
     KIT-LEEME.md              ← instrucciones del kit de la mascota (ZIP para usar en un chat de Claude)
     moto.js                   ← motoneta de reparto articulada
   personajes/
-    rodrigo.js                ← don Rodrigo Durán (también en pijama, con gorro de dormir)
+    rodrigo.js                ← el señor Rodrigo (también en pijama, con gorro de dormir)
     rodrigo-ficha.html/.png
-    persona.js                ← doña Lupita, Beto, Marisol y don Chema (el elenco de apoyo)
+    persona.js                ← doña Lupita, Beto, Camila con su bebé, Abraham y Daniela (el elenco de apoyo)
     ELENCO.md · elenco-ficha.html/.png ← guía y ficha del elenco con la voz de cada uno
+    voces/                    ← una muestra de voz por personaje (descartadas/: las que se cambiaron)
 referencias/analisis/         ← análisis de los videos de referencia (00–04: primera tanda; 05: segunda tanda de animación)
 guia-visual/index.html        ← guía visual de las técnicas de las referencias (abrir en el navegador)
 bronkitose/                   ← anuncio 1: jarabe Bronkitose
@@ -155,8 +160,8 @@ consulta-24h/                 ← anuncio 2: consulta médica 24 horas
 inapam/                       ← anuncio 3: consulta a $25 con credencial INAPAM
 domicilio/                    ← anuncio 4: la chilena de don Rodrigo (servicio a domicilio)
 progela/                      ← anuncio 5: cómo funcionan las cápsulas de gel (Progela), explicativo para redes
-elenco/                       ← presentación del elenco: cada personaje habla con su voz
-interaccion/                  ← prueba de interacción: Ania con doña Lupita, don Rodrigo y Marisol (diálogo de cuatro voces)
+elenco/                       ← presentación del elenco anterior (con Beto hipocondriaco, Marisol y don Chema; ya descartados)
+interaccion/                  ← prueba de interacción con el elenco anterior: Ania con doña Lupita, don Rodrigo y Marisol (diálogo de cuatro voces)
 nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
@@ -510,7 +515,7 @@ ania.pose({ piernas: false, der: [41, 64, 'puno', 100], ... }).place(x, piso + 2
 
 Con el mismo `(x, y, escala)`, Ania queda sentada con una pata en el manubrio. Las ruedas giran según la distancia; hay humo, líneas de velocidad y una bandera que ondea.
 
-### 7.4 Don Rodrigo (`marca/personajes/rodrigo.js`)
+### 7.4 Señor Rodrigo (`marca/personajes/rodrigo.js`)
 
 ```js
 const r = Rodrigo(svgPadre);
@@ -533,12 +538,13 @@ r.pose({ izq: 'gol', der: 'tarjeta', ojos: 'feliz', cejas: 'alegre', boca: 'grit
 ### 7.4 b Elenco de apoyo (`marca/personajes/persona.js`)
 
 ```js
-const p = Persona(svgPadre, 'lupita');   // 'lupita' | 'beto' | 'marisol' | 'chema'
-p.pose({ der: 'cadera', ojos: 'molesto', cejas: 'serio', habla: mouthAt(t) }).place(x, yPies, escala);
+const p = Persona(svgPadre, 'camila');   // 'lupita' | 'beto' | 'camila' | 'abraham' | 'daniela'
+p.pose({ bebe: 'risa', ojos: 'feliz', habla: mouthAt(t) }).place(x, yPies, escala);
 ```
 
-- **Misma API que don Rodrigo:** `pose`, `place`, `placeC`, `mano` y `cabeza`. La estatura de cada personaje ya va en la escala.
-- **Hablar:** `habla` (0–4) mueve la boca y tiene prioridad sobre `boca`. Con el motor: `habla: mouthAt(t)` solo durante el turno de ese personaje. También funciona en don Rodrigo.
+- **Misma API que el señor Rodrigo:** `pose`, `place`, `placeC`, `mano` y `cabeza`. La estatura de cada personaje ya va en la escala.
+- **Hablar:** `habla` (0–4) mueve la boca y tiene prioridad sobre `boca`. Con el motor: `habla: mouthAt(t)` solo durante el turno de ese personaje. También funciona en el señor Rodrigo.
+- **Opciones nuevas:** Camila carga a su bebé (`bebe: 'dormido' | 'despierto' | 'risa' | 'llora'`); Beto saca músculo (`musculo`), pone los puños al frente (`punos`) y puede llevar playera sin mangas (`Persona(svg, 'beto', { manga: 'sin' })`).
 - **Detalle de expresiones, brazos y voces:** `marca/personajes/ELENCO.md`.
 
 ### 7.5 Captura y render
@@ -668,7 +674,7 @@ Textos legales actuales:
 | Consulta 24 h | Médico responsable: nombre, institución del título y cédula. Confirmar que todas las sucursales tienen consulta 24 h y que la farmacia está en el mismo lugar. |
 | INAPAM | Precio regular vigente ($50) y precio con credencial ($25 total). Vigencia y sucursales. Convenio con el INAPAM. Médico responsable. Permiso para usar el nombre «Rodrigo Durán» si es real. |
 | Domicilio | Días, zona de cobertura, monto mínimo y sucursales. Teléfono, WhatsApp o app para pedidos (conviene que Ania también lo diga). Cómo se maneja la receta en el reparto. |
-| Elenco | Confirmar cuál «Rick» es la de los «me gusta» del cliente y que «tío Ligo» es don Rodrigo. Derechos de uso comercial de las voces públicas de Fish Audio (sobre todo «Rick», que imita a un personaje y a su actor de doblaje). |
+| Elenco | Confirmar cuál «Rick» es la de los «me gusta» del cliente. Derechos de uso comercial de las voces públicas de Fish Audio (sobre todo «Rick», que imita a un personaje y a su actor de doblaje); alternativa: voces originales diseñadas en Fish Audio, que requieren que el cliente confirme los derechos. Autorización por escrito de la persona de las fotos en que se basa Beto, si se le reconoce. Visto bueno regulatorio a cada guion con Abraham o Daniela. |
 | Servicio nocturno | Médico responsable y cédula. Confirmar precios, horarios (¿$50 de 8:30 a.m. a 11:50 p.m.?), que todas las sucursales tienen servicio nocturno y farmacia ahí mismo, y si el descuento INAPAM aplica de noche. Visto bueno a la mención del 9-1-1 (versión larga). Escuchar la voz (`drama-3`) y confirmar que suena a DULA PRO. |
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 
@@ -748,6 +754,11 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 27. **Prueba de interacción** (3 dic): pidió ver cómo interactúan los personajes con Ania.
     - **Entregado:** `interaccion/` (16:9, 48 s). Doña Lupita lleva a don Rodrigo empujándolo; Ania lo ausculta con el estetoscopio; Marisol le pasa la bolsa; risas, miradas y reacciones.
     - Se agregó `herramientas/armar_dialogo.py` para anuncios con diálogo.
+28. **Elenco nuevo** (3 dic): «don Rodrigo» pasa a llamarse solo «señor Rodrigo» y conserva su voz; doña Lupita se queda igual; se descartan Beto (hipocondriaco), Marisol y don Chema.
+    - **Pedido:** diseñar a Abraham (6), Daniela (6), Camila (unos 30, con bebé en brazos) y Beto (27, deportista, con dos fotos de referencia). Sin videos de prueba, solo el diseño para los próximos anuncios. Las voces, a criterio de Claude.
+    - **Entregado:** los cuatro en `persona.js` (bebé con cuatro estados, poses `musculo`, `punos`, `cargar` y `abrazar`, playera sin mangas para Beto), ficha nueva `elenco-ficha.png`, muestras en `marca/personajes/voces/` y guía `ELENCO.md`.
+    - **Voces:** elegidas por medición. A Camila se le cambió la voz «Mexicana» por «Mujer», porque la descripción de la primera en Fish Audio parece de un anuncio engañoso. A Abraham se le cambió por una que no se parece a Ania ni a Daniela.
+    - Las fotos de referencia de Beto no se guardaron en el repositorio.
 
 ---
 
@@ -760,6 +771,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Gasto aproximado: unos 3,500 créditos de voz en todos los anuncios y demostraciones, y 5,000 de un efecto de sonido generado («¡uuuy!» del público).
   - Progela (3 dic): 685 créditos de voz con DULA PRO.
   - Servicio nocturno (3 dic): 3,362 créditos de voz (tres tomas de prueba de la corta y la larga). Saldo después: unos 237,200.
+  - Elenco, prueba de interacción y elenco nuevo (3 dic): unos 5,800 créditos de voz, sobre todo en pruebas para elegir voces. El diseño de voces originales (`design_voice`) fue gratis por promoción. **Saldo al 3 de diciembre de 2026: 231,383 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).

@@ -57,7 +57,7 @@ arrancar(M => {
     s.titulo = G(s.b, ''); pill(s.titulo, 'El elenco de Farmacias 24 Horas', F(46, 44), '#fff', NAVY, 900, 34, 18);
     s.ania = Ania(G(s.b, ''), { sprites: SPR });
     s.pg = ORDEN.map(() => G(s.b, ''));
-    s.per = ORDEN.map((k, i) => k === 'rodrigo' ? Rodrigo(s.pg[i]) : Persona(s.pg[i], k));
+    s.per = ORDEN.map((k, i) => k === 'rodrigo' ? Rodrigo(s.pg[i]) : Persona(s.pg[i], k === 'beto' ? 'beto_hipocondriaco' : k));
     s.cartel = G(s.f, '');
     s.final = G(s.f, `<rect x="-330" y="-150" width="660" height="300" rx="40" fill="#fff" stroke="${NAVY2}" stroke-width="6"/><image href="${LOGO}" x="-280" y="-122" width="560" height="245"/>`);
   }

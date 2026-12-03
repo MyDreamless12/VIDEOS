@@ -22,7 +22,7 @@ kit-doctora-ania/
     sprites/bocas/              11 bocas de los videos originales (colmillos y lengua) y su ritmo
     ejemplo.html                ejemplo que se abre en el navegador
   logos/logo-1-color-recortado.png
-  otros-personajes/           ← don Rodrigo Durán (rodrigo.js y su ficha) y el elenco de apoyo con sus voces (persona.js, ELENCO.md, elenco-ficha.png)
+  otros-personajes/           ← el señor Rodrigo (rodrigo.js y su ficha) y el elenco de apoyo: doña Lupita, Beto, Camila con su bebé, Abraham y Daniela (persona.js, ELENCO.md, elenco-ficha.png, voces/)
   referencias/lentes/         ← modelo de Ania con lentes rojos
 ```
 

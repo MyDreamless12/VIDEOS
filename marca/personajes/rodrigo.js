@@ -1,4 +1,4 @@
-// Don Rodrigo Durán: señor de unos 60 años, bigote canoso, playera amarilla con detalles azul marino.
+// El señor Rodrigo: señor de unos 60 años, bigote canoso, playera amarilla con detalles azul marino (antes «don Rodrigo Durán»; desde el 3 de diciembre de 2026 se llama solo «señor Rodrigo»). Voz: «Rick» de Fish Audio.
 // Personaje vectorial animable en el estilo plano de la Doctora Ania (contorno oscuro y sombras planas).
 // Uso: const r = Rodrigo(svgPadre[, { ropa: 'pijama' }]); r.pose({...}); r.place(x, y, escala, opacidad, giro)
 // (x, y) es el punto entre los pies. Medidas de diseño: 700 × 1400 unidades.

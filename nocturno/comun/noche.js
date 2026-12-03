@@ -1,6 +1,6 @@
 // Dibujos del anuncio «servicio nocturno» (las dos versiones): borreguitos, nube de pensamiento, recámara de noche,
 // reloj despertador, fachada de la sucursal, tarjetas de precio, sol, luna y caja de medicamento.
-// Todo en el estilo plano de Ania y don Rodrigo: contorno #3A3A3A y sombras planas. Cada función devuelve texto SVG
+// Todo en el estilo plano de Ania y el señor Rodrigo: contorno #3A3A3A y sombras planas. Cada función devuelve texto SVG
 // en coordenadas locales (el origen se indica en cada una).
 (() => {
   const OL = '#3A3A3A', LANA = '#FFFFFF', LANA2 = '#E4E8F0', CARA = '#4B4646', ROSA = '#E9A3B0';
