@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Servicio a domicilio sin costo extra: la chilena de don Rodrigo</title>
+<title>Servicio a domicilio sin costo extra: la chilena del señor Rodrigo</title>
 <!-- Anuncio cómico: chilena, caída y servicio a domicilio de 10 a 22 h. Motor común en herramientas/motor.js; ?fmt=16x9 o ?fmt=9x16. -->
 <style>
 html,body{margin:0;background:#F3F6FB;overflow:hidden}
@@ -41,7 +41,7 @@ arrancar(M => {
   const { $, V, W, H, F, COL, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, actor, NOSE, eyesAt, mouthAt, bocaAt } = M;
   const { NAVY, NAVY2, RED, BLUE } = COL, YE = '#FFD43B', NV = '#1B2A4E', GREEN = '#1E9E6A', OL = '#3A3A3A';
   const LOGO = '../../marca/logos/logo-1-color-recortado.png', SPR = '../../marca/annia/sprites/';
-  const DUR = 43, SC = {}, tm = {};
+  const DUR = 45.6, SC = {}, tm = {};
 
   // Ania narra el partido desde una ventana «EN VIVO»
   const PX = F(1530, 700), PY = F(40, 140), PW = F(350, 340), PH = F(250, 250);
@@ -96,7 +96,9 @@ arrancar(M => {
       hor: inicio('horario'), diez1: T('horario', '10'), diez2: T('horario', '10', 2), noche: T('horario', 'noche'), llevamos: T('horario', 'llevamos'), puerta: T('horario', 'puerta'), casa2: T('horario', 'casa'),
       cierre: inicio('cierre'), consulta: T('cierre', 'consulta'), farm2: T('cierre', 'farmacias'), estamos: T('cierre', 'estamos')
     });
-    Object.assign(tm, { TC: 5.32, TG: 5.9, TF: 8.3, TI: 8.64, IR: 11.25, IN: 12.0, S2: tm.tranq + 1.35, S3: tm.noche + .1, FIN: tm.farm2 - .45 });
+    // tiempos de la acción, atados a las palabras de la locución (antes eran fijos para la voz DULA anterior)
+    Object.assign(tm, { TC: tm.chilena + .22, TI: tm.ay, TF: tm.ay - .34, IN: tm.casa - .4, PA0: tm.recibe - 1.04, PA1: tm.pase + .21, AG: tm.y1 + .18, SA: tm.chilena - .36, BL: tm.chilena - .48, CR: tm.levantarse + .01, S2: tm.tranq + 1.35, S3: tm.noche + .1, FIN: tm.farm2 - .45 });
+    Object.assign(tm, { TG: Math.min(tm.gol + .06, tm.TC + .6), IR: tm.IN - .75 });
 
     // ===== 1. Estadio: la chilena =====
     { const s = SC.est = scene(); setSeed(11);
@@ -243,7 +245,7 @@ arrancar(M => {
       const s = SC.est, zk = 1 + .35 * (1 - eOut(prog(t, 0, .9))), zx = s.x0, zy = s.cy0 - 300 * s.sc; show(s, 1, zk > 1.0005 ? `translate(${zx}px,${zy}px) scale(${zk.toFixed(4)}) translate(${-zx}px,${-zy}px)` : '');
       const party = t > tm.TG && t < tm.TI ? 1.6 : .5;
       tr(s.crA, 0, -7 * Math.abs(Math.sin(t * 7)) * party); tr(s.crB, 0, -7 * Math.abs(Math.sin(t * 7 + 1.4)) * party);
-      [...s.flash.children].forEach((c, i) => { const [ph, f] = s.flashPh[i]; c.setAttribute('opacity', Math.sin(t * f + ph) > (t > tm.TG && t < 8 ? .8 : .95) ? 1 : 0); });
+      [...s.flash.children].forEach((c, i) => { const [ph, f] = s.flashPh[i]; c.setAttribute('opacity', Math.sin(t * f + ph) > (t > tm.TG && t < tm.y2 + .1 ? .8 : .95) ? 1 : 0); });
       const R = s.rod, sc = s.sc, { TC, TF, TI } = tm;
       // punto de contacto: el pie derecho en el momento de la chilena
       if (!s.P) { R.pose(poseR(TC)).placeC(...centroR(TC), sc, 1, rotR(TC)); s.P = R.pie(1, -20, 0); }
@@ -257,8 +259,8 @@ arrancar(M => {
       // balón
       const P = s.P, [Gx, Gy] = s.G;
       let bx = -100, by = -100, bs = 1, bo = 0, trail = '';
-      if (t >= 1.1 && t < 2.95) { const u = (t - 1.1) / 1.85, ax = -60, ay = F(560, 900), cx = F(560, 420), cyy = F(-260, 120), ex = F(1000, 760), ey = -120; bx = (1 - u) * (1 - u) * ax + 2 * u * (1 - u) * cx + u * u * ex; by = (1 - u) * (1 - u) * ay + 2 * u * (1 - u) * cyy + u * u * ey; bo = 1; }
-      else if (t >= 4.62 && t < TC) { const u = eIn((t - 4.62) / (TC - 4.62)); bx = lerp(P.x + F(160, 90), P.x, u); by = lerp(-100, P.y, u); bo = 1; }
+      if (t >= tm.PA0 && t < tm.PA1) { const u = (t - tm.PA0) / (tm.PA1 - tm.PA0), ax = -60, ay = F(560, 900), cx = F(560, 420), cyy = F(-260, 120), ex = F(1000, 760), ey = -120; bx = (1 - u) * (1 - u) * ax + 2 * u * (1 - u) * cx + u * u * ex; by = (1 - u) * (1 - u) * ay + 2 * u * (1 - u) * cyy + u * u * ey; bo = 1; }
+      else if (t >= tm.BL && t < TC) { const u = eIn((t - tm.BL) / (TC - tm.BL)); bx = lerp(P.x + F(160, 90), P.x, u); by = lerp(-100, P.y, u); bo = 1; }
       else if (t >= TC && t < tm.TG) { const u = eIn(prog(t, TC, tm.TG - TC)); bx = lerp(P.x, Gx, u); by = lerp(P.y, Gy, u) - Math.sin(Math.PI * u) * F(60, 40); bs = lerp(1, F(.8, .6), u); bo = 1; trail = `M${P.x.toFixed(0)},${P.y.toFixed(0)} L${bx.toFixed(0)},${by.toFixed(0)}`; }
       else if (t >= tm.TG) { const k = Math.exp(-(t - tm.TG) * 5); bx = Gx + 30 * k; by = Gy + 10; bs = F(.8, .6); bo = 1; }
       op(s.ball, bo); tr(s.ball, bx, by, bs * F(1, 1.1), t * 900);
@@ -279,36 +281,36 @@ arrancar(M => {
       const pk = eBack(prog(t, .25, .45)), po = 1 - prog(t, tm.IR - .2, .2);
       pip.style.display = po > .001 ? 'block' : 'none'; pip.style.opacity = po; pip.style.transform = `scale(${pk.toFixed(3)})`;
       { const { TC, TI } = tm, p = { t, ojos: eyesAt(t), boca: bocaAt(t), piernas: false, sombra: false };
-        p.izq = brazoA(t, [[0, 'abajo'], [.15, 'explica'], [tm.recibe, 'senalar'], [3.4, 'explica'], [TC - .15, 'celebra'], [tm.y2, 'explica'], [TI - .05, 'pensar'], [tm.eso, 'explica']]);
-        p.der = brazoA(t, [[0, 'abajo'], [.15, 'presenta'], [3.4, 'explica'], [TC - .15, 'celebra'], [tm.y2, 'abajo'], [TI - .05, 'pensar'], [tm.eso, 'cadera']]);
+        p.izq = brazoA(t, [[0, 'abajo'], [.15, 'explica'], [tm.recibe, 'senalar'], [tm.acomoda + .1, 'explica'], [TC - .15, 'celebra'], [tm.y2, 'explica'], [TI - .05, 'pensar'], [tm.eso, 'explica']]);
+        p.der = brazoA(t, [[0, 'abajo'], [.15, 'presenta'], [tm.acomoda + .1, 'explica'], [TC - .15, 'celebra'], [tm.y2, 'abajo'], [TI - .05, 'pensar'], [tm.eso, 'cadera']]);
         p.wigI = t > TC && t < tm.y2 ? 9 * Math.sin(t * 15) : 0; p.wigD = t > TC && t < tm.y2 ? 9 * Math.sin(t * 15 + 1.5) : 0;
         if (t > tm.TG && t < tm.TG + 1.1) p.ojos = 'cerrados';
         if (t > TI - .05 && t < tm.eso) { p.ojos = 'cerrados'; p.orejas = -9; p.tilt = -6; }
         if (t > tm.eso) p.tilt = 7;
         p.enfasis = pulso(t, .05) + pulso(t, tm.pase - .1) + pulso(t, tm.chilena - .05) + pulso(t, tm.eso + .5);
         AP.pose(p).place(PW / 2, 14 + 2390 * .235, .235); }
-      // iris de salida hacia la cabeza de don Rodrigo
+      // iris de salida hacia la cabeza de señor Rodrigo
       if (t > tm.IR) { const c = R.cabeza(350, 280), k = eIn(prog(t, tm.IR, .5)); iris(t, c, lerp(Math.hypot(W, H), 0, k)); }
     } else pip.style.display = 'none';
     // ----- 2. Casa -----
     if (t >= tm.IN && t < tm.S2 + .45) {
       const s = SC.casa, e = eIO(prog(t, tm.S2, .45)); show(s, 1, e > 0 ? `translateX(${(-W * e).toFixed(1)}px)` : '');
       const R = s.rod, sc = F(.55, .6);
-      const up = t < tm.pero + .2 ? 0 : t < 19.05 ? eOut(prog(t, tm.pero + .2, .65)) : t < 19.4 ? 1 : 1 - eBack(prog(t, 19.4, .35), 2.4);
-      const trem = t > 19.05 && t < 19.4 ? 3 * Math.sin(t * 90) : 0;
+      const up = t < tm.pero + .2 ? 0 : t < tm.CR ? eOut(prog(t, tm.pero + .2, .65)) : t < tm.CR + .35 ? 1 : 1 - eBack(prog(t, tm.CR + .35, .35), 2.4);
+      const trem = t > tm.CR && t < tm.CR + .35 ? 3 * Math.sin(t * 90) : 0;
       R.pose({
         izq: up > 0 ? [lerp(10, 40, up), lerp(-8, -80, up), 'puno', -40] : 'abajo', der: t > tm.tranq + .2 ? brazo(t, [[0, 'cadera'], [tm.tranq + .2, 'pulgar']]) : 'cadera',
         pIzq: [lerp(22, 12, up), lerp(-26, -36, up), lerp(.3, .78, up)], pDer: [lerp(22, 12, up), lerp(-26, -36, up), lerp(.3, .78, up)],
-        ojos: ojosR(t, en(t, [[0, 'cerrados'], [tm.casa + 1.2, 'abiertos'], [19.05, 'dolor'], [19.75, 'abiertos'], [tm.tranq, 'sorpresa'], [tm.tranq + .7, 'abiertos']])),
-        cejas: en(t, [[0, 'dolor'], [tm.tranq, 'arriba']]), boca: en(t, [[0, 'cerrada'], [19.05, 'dolor'], [19.75, 'ondulada'], [tm.tranq, 'o'], [tm.tranq + .8, 'sonrisa']]),
-        tilt: (t > tm.bigote && t < tm.bigote + .6 ? 6 * Math.sin((t - tm.bigote) * 30) : 0) + (t > tm.tranq ? -6 : 0), hielo: true, curita: t > tm.bigote, sudor: t > 19.05 && t < 20.4, sombra: false
+        ojos: ojosR(t, en(t, [[0, 'cerrados'], [tm.casa + 1.2, 'abiertos'], [tm.CR, 'dolor'], [tm.CR + .7, 'abiertos'], [tm.tranq, 'sorpresa'], [tm.tranq + .7, 'abiertos']])),
+        cejas: en(t, [[0, 'dolor'], [tm.tranq, 'arriba']]), boca: en(t, [[0, 'cerrada'], [tm.CR, 'dolor'], [tm.CR + .7, 'ondulada'], [tm.tranq, 'o'], [tm.tranq + .8, 'sonrisa']]),
+        tilt: (t > tm.bigote && t < tm.bigote + .6 ? 6 * Math.sin((t - tm.bigote) * 30) : 0) + (t > tm.tranq ? -6 : 0), hielo: true, curita: t > tm.bigote, sudor: t > tm.CR && t < tm.CR + 1.35, sombra: false
       }).placeC(s.sx + trem, s.seatY + 4 * sc - up * 140 * sc, sc, 1, 0);
       const ik = eOut(prog(t, tm.IN, .55)); if (ik < 1) iris(t, R.cabeza(350, 280), lerp(0, Math.hypot(W, H), ik));
       const hc = R.cabeza(350, 340), pk = pop(t, tm.bigote, .3, 2.5); op(s.pop, pk > .01 && t < tm.bigote + .45 ? 1 - prog(t, tm.bigote + .2, .25) : 0); tr(s.pop, hc.x + 30 * sc, hc.y, pk);
       const qk = pop(t, tm.quiere - .1, .45) * (1 - eIn(prog(t, tm.pero, .3))); op(s.idea, qk > .01 ? 1 : 0); tr(s.idea, hc.x + F(330, 250), hc.y - F(330, 360), qk * F(1, .9));
-      const ck = pop(t, 19.05, .25, 2.5), cf = prog(t, 19.55, .2); op(s.crac, ck > .01 && cf < 1 ? 1 - cf : 0); tr(s.crac, hc.x - F(230, 200), hc.y + F(120, 100), ck, 10);
-      if (t > 19.05 && t < 19.2) shake = 7;
-      const ak = pop(t, 19.8, .4) * (1 - eIn(prog(t, tm.tranq - .35, .25))); op(s.ay, ak > .01 ? 1 : 0); tr(s.ay, hc.x + F(310, 210), hc.y - F(260, 300), ak, -3);
+      const ck = pop(t, tm.CR, .25, 2.5), cf = prog(t, tm.CR + .5, .2); op(s.crac, ck > .01 && cf < 1 ? 1 - cf : 0); tr(s.crac, hc.x - F(230, 200), hc.y + F(120, 100), ck, 10);
+      if (t > tm.CR && t < tm.CR + .15) shake = 7;
+      const ak = pop(t, tm.CR + .75, .4) * (1 - eIn(prog(t, tm.tranq - .35, .25))); op(s.ay, ak > .01 ? 1 : 0); tr(s.ay, hc.x + F(310, 210), hc.y - F(260, 300), ak, -3);
       { const xs = F(1620, 850), ys = F(1018, 1630), sa = F(.37, .42), w0 = tm.tranq - .15, w1 = tm.tranq + .45, X0 = W + 220;
         const xA = t < w1 ? lerp(X0, xs, eOut(prog(t, w0, w1 - w0))) : xs, pA = { t, ojos: eyesAt(t), boca: bocaAt(t) };
         let yA = ys;
@@ -372,16 +374,16 @@ arrancar(M => {
         pA.enfasis = pulso(t, tm.estamos, .4);
         s.ania.pose(pA).place(xA, gy, sa * (.8 + .2 * eBack(prog(t, tm.FIN + .25, .4))), prog(t, tm.FIN + .2, .25)); }
     }
-    return { shake, logo, legal: t > tm.serv - .4 ? prog(t, tm.serv - .4, .3) : 0, subs: t < DUR - .5 };
+    return { shake, logo, legal: 0, subs: t < DUR - .5 };
   }
 
   // ---------- la chilena, cuadro por cuadro ----------
   function centroR(t) {
     const s = SC.est, { TC, TF, TI } = tm, x0 = s.x0, cy0 = s.cy0, sc = s.sc;
     let x = x0, y = cy0 - Math.abs(Math.sin(t * 6)) * 6;
-    if (t > 3.3 && t < 4.3) x += 30 * Math.sin((t - 3.3) * 13) * Math.sin(Math.PI * prog(t, 3.3, 1));
-    if (t >= 4.3 && t < 4.74) y = cy0 + 80 * sc * eOut(prog(t, 4.3, .3));
-    if (t >= 4.74 && t < TC) { const e = prog(t, 4.74, TC - 4.74); y = cy0 + 80 * sc - (80 * sc + s.JH) * eOut(e); x = x0 - 30 * e; }
+    if (t > tm.acomoda && t < tm.AG) x += 30 * Math.sin((t - tm.acomoda) * 13) * Math.sin(Math.PI * prog(t, tm.acomoda, tm.AG - tm.acomoda));
+    if (t >= tm.AG && t < tm.SA) y = cy0 + 80 * sc * eOut(prog(t, tm.AG, .3));
+    if (t >= tm.SA && t < TC) { const e = prog(t, tm.SA, TC - tm.SA); y = cy0 + 80 * sc - (80 * sc + s.JH) * eOut(e); x = x0 - 30 * e; }
     if (t >= TC && t < TF) { y = cy0 - s.JH + 6 * Math.sin((t - TC) * 3); x = x0 - 30; }
     if (t >= TF && t < TI) { const e = prog(t, TF, TI - TF); y = lerp(cy0 - s.JH, s.groundC, e * e); x = x0 - 30 + 20 * e; }
     if (t >= TI) { const b = prog(t, TI, .32); y = s.groundC - Math.sin(Math.PI * b) * 46 * (1 - b * .3); x = x0 - 10; }
@@ -389,27 +391,27 @@ arrancar(M => {
   }
   function rotR(t) {
     const { TC, TF, TI } = tm;
-    if (t < 4.74) return 0;
-    if (t < TC) return -180 * eIO(prog(t, 4.74, TC - 4.74));
+    if (t < tm.SA) return 0;
+    if (t < TC) return -180 * eIO(prog(t, tm.SA, TC - tm.SA));
     if (t < TF) return -180 + 4 * Math.sin((t - TC) * 2.5);
     if (t < TI) return -180 - 90 * eIO(prog(t, TF, TI - TF));
     return -270 + 6 * Math.exp(-(t - TI) * 4) * Math.sin((t - TI) * 16);
   }
   function poseR(t) {
     const { TC, TF, TI } = tm, cel = t > tm.TG && t < tm.y2;
-    const p = { sombra: t < 4.74 || t > TI, hielo: false };
-    p.izq = brazo(t, [[0, 'abajo'], [tm.recibe, [40, 10, 'abierta', 40]], [4.3, [30, -20, 'abierta', 20]], [4.74, [105, 15, 'abierta', 110]], [tm.TG + .1, 'gol'], [tm.y2, [120, 40, 'abierta', 150]], [TI, [160, 8, 'abierta', 170]]]);
-    p.der = brazo(t, [[0, 'abajo'], [tm.recibe, [40, 10, 'abierta', 40]], [4.3, [30, -20, 'abierta', 20]], [4.74, [105, 15, 'abierta', 110]], [tm.TG + .1, 'pulgar'], [tm.y2, [120, 40, 'abierta', 150]], [TI, [18, -4, 'abierta', 18]]]);
+    const p = { sombra: t < tm.SA || t > TI, hielo: false };
+    p.izq = brazo(t, [[0, 'abajo'], [tm.recibe, [40, 10, 'abierta', 40]], [tm.AG, [30, -20, 'abierta', 20]], [tm.SA, [105, 15, 'abierta', 110]], [tm.TG + .1, 'gol'], [tm.y2, [120, 40, 'abierta', 150]], [TI, [160, 8, 'abierta', 170]]]);
+    p.der = brazo(t, [[0, 'abajo'], [tm.recibe, [40, 10, 'abierta', 40]], [tm.AG, [30, -20, 'abierta', 20]], [tm.SA, [105, 15, 'abierta', 110]], [tm.TG + .1, 'pulgar'], [tm.y2, [120, 40, 'abierta', 150]], [TI, [18, -4, 'abierta', 18]]]);
     p.wigI = t > tm.y2 + .1 && t < TF ? 26 * Math.sin(t * 34) : cel ? 8 * Math.sin(t * 14) : 0; p.wigD = t > tm.y2 + .1 && t < TF ? 26 * Math.sin(t * 34 + 1) : 0;
-    p.pIzq = pierna(t, [[0, 'de_pie'], [4.3, 'cuclillas', .25], [4.74, 'recogida', .2], [TC - .08, [-14, -10, 1], .08], [TC + .5, [12, -24, .95], .4], [TI, [34, -46, .9], .15]]);
-    p.pDer = pierna(t, [[0, 'de_pie'], [4.3, 'cuclillas', .25], [4.74, [-38, -70, .85], .25], [TC - .08, [26, 0, 1], .08], [TC + .5, [8, -18, .95], .4], [TI, [6, -12, 1], .15]]);
+    p.pIzq = pierna(t, [[0, 'de_pie'], [tm.AG, 'cuclillas', .25], [tm.SA, 'recogida', .2], [TC - .08, [-14, -10, 1], .08], [TC + .5, [12, -24, .95], .4], [TI, [34, -46, .9], .15]]);
+    p.pDer = pierna(t, [[0, 'de_pie'], [tm.AG, 'cuclillas', .25], [tm.SA, [-38, -70, .85], .25], [TC - .08, [26, 0, 1], .08], [TC + .5, [8, -18, .95], .4], [TI, [6, -12, 1], .15]]);
     if (t > TI + .3) { const k = Math.exp(-(t - TI - .3) * .6); p.pIzq = [34 + 12 * Math.sin(t * 24) * k, -46 + 18 * Math.sin(t * 24 + 1) * k, .9]; }
-    p.ojos = ojosR(t, en(t, [[0, 'abiertos'], [tm.recibe, 'sorpresa'], [3.3, 'abiertos'], [4.74, 'cerrados'], [TC, 'feliz'], [tm.y2, 'sorpresa'], [TI, 'dolor'], [TI + .35, 'mareado']]));
+    p.ojos = ojosR(t, en(t, [[0, 'abiertos'], [tm.recibe, 'sorpresa'], [tm.acomoda, 'abiertos'], [tm.SA, 'cerrados'], [TC, 'feliz'], [tm.y2, 'sorpresa'], [TI, 'dolor'], [TI + .35, 'mareado']]));
     p.giro = t * 420;
-    p.cejas = en(t, [[0, 'normal'], [3.3, 'serio'], [TC, 'alegre'], [tm.y2, 'arriba'], [TI, 'dolor']]);
-    p.boca = en(t, [[0, 'cerrada'], [tm.recibe, 'o'], [3.3, 'cerrada'], [TC, 'grito'], [tm.TG + 1.2, 'sonrisa'], [tm.y2, 'o'], [TI, 'dolor'], [TI + .35, 'ondulada']]);
+    p.cejas = en(t, [[0, 'normal'], [tm.acomoda, 'serio'], [TC, 'alegre'], [tm.y2, 'arriba'], [TI, 'dolor']]);
+    p.boca = en(t, [[0, 'cerrada'], [tm.recibe, 'o'], [tm.acomoda, 'cerrada'], [TC, 'grito'], [tm.TG + 1.2, 'sonrisa'], [tm.y2, 'o'], [TI, 'dolor'], [TI + .35, 'ondulada']]);
     p.sudor = t > tm.y2 && t < TI;
-    p.tilt = t > 3.3 && t < 4.3 ? 4 * Math.sin(t * 13) : 0;
+    p.tilt = t > tm.acomoda && t < tm.AG ? 4 * Math.sin(t * 13) : 0;
     return p;
   }
   return { build, frame };

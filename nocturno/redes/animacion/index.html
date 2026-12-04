@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Servicio nocturno: los borreguitos de don Rodrigo (versión corta para redes, 9:16)</title>
+<title>Servicio nocturno: los borreguitos del señor Rodrigo (versión corta para redes, 9:16)</title>
 <!-- Anuncio cómico del servicio médico nocturno y la farmacia 24 horas. Versión corta, solo vertical (?fmt=9x16).
      Dibujos compartidos en ../../comun/noche.js; motor común en herramientas/motor.js. -->
 <style>
@@ -45,7 +45,7 @@ arrancar(M => {
   const en = (t, seq) => { let v = seq[0][1]; for (const [t0, x] of seq) if (t >= t0) v = x; return v; };
   const cam = (z, cx, cy) => Math.abs(z - 1) < 1e-4 ? '' : `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`;
   const blur = (s, px) => { s.bd.style.filter = px > .2 ? `blur(${px.toFixed(1)}px)` : ''; };
-  // mezcla de posturas (Ania y don Rodrigo): números interpolados, nombre de mano a la mitad
+  // mezcla de posturas (Ania y el señor Rodrigo): números interpolados, nombre de mano a la mitad
   function mezcla(t, seq, C, d = .3) {
     const sp = p => typeof p === 'string' ? C[p] : p;
     let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
@@ -79,7 +79,7 @@ arrancar(M => {
     });
     Object.assign(tm, { ZOOM: tm.hora + .25, CALLE: tm.claro + .5, CAR: tm.med - .1, FIN: tm.cierre - .1 });
 
-    // ===== 1. Recámara: don Rodrigo no puede dormir y cuenta borreguitos =====
+    // ===== 1. Recámara: el señor Rodrigo no puede dormir y cuenta borreguitos =====
     { const s = S.cuarto = scene(); setSeed(4);
       let b = `<defs><linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224A"/><stop offset="1" stop-color="#2A3C74"/></linearGradient>
         <linearGradient id="cieloV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1433"/><stop offset="1" stop-color="#22356C"/></linearGradient>
@@ -92,7 +92,7 @@ arrancar(M => {
         <g transform="translate(200 82)">${N.luna(42)}</g>${[[48, 50, 9], [110, 140, 7], [250, 190, 8], [70, 200, 6], [150, 40, 6]].map(([x, y, r]) => `<g class="tw" transform="translate(${x} ${y})">${N.estrella(r)}</g>`).join('')}
         <rect x="146" y="4" width="8" height="234" fill="#E9EEF6"/><rect x="0" y="117" width="300" height="8" fill="#E9EEF6"/>
         <path d="M-30,-20 L60,-20 C40,80 36,180 50,262 L-30,262Z" fill="#7B5EA7" stroke="${OL}" stroke-width="5"/><path d="M330,-20 L240,-20 C260,80 264,180 250,262 L330,262Z" fill="#7B5EA7" stroke="${OL}" stroke-width="5"/></g>`;
-      // cama (cabecera, colchón y almohada atrás; la cobija va delante de don Rodrigo)
+      // cama (cabecera, colchón y almohada atrás; la cobija va delante del señor Rodrigo)
       b += `<rect x="40" y="1130" width="120" height="510" rx="40" fill="#8A5634" stroke="${OL}" stroke-width="6"/><rect x="62" y="1160" width="76" height="440" rx="26" fill="#A86E44"/>
         <rect x="100" y="1420" width="700" height="110" rx="26" fill="#F3F6FB" stroke="${OL}" stroke-width="6"/>
         <ellipse cx="215" cy="1345" rx="96" ry="58" fill="#FFFFFF" stroke="${OL}" stroke-width="6" transform="rotate(-12 215 1345)"/>`;
@@ -124,7 +124,7 @@ arrancar(M => {
       s.signos = G(s.f, rotulo('!?', 110, YE, 14));
     }
 
-    // ===== 2. Calle de noche: la sucursal abierta, Ania y don Rodrigo =====
+    // ===== 2. Calle de noche: la sucursal abierta, Ania y el señor Rodrigo =====
     { const s = S.calle = scene(); setSeed(9);
       let b = `<defs><linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1330"/><stop offset=".7" stop-color="#22356C"/><stop offset="1" stop-color="#3A4E8A"/></linearGradient></defs>
         <rect width="${W}" height="${H}" fill="url(#noche)"/>`;
@@ -169,7 +169,7 @@ arrancar(M => {
     g.innerHTML = N.oveja({ patas: j > 0 ? 'salto' : x * .06 + t * 4 });
     g.setAttribute('transform', `translate(${x.toFixed(1)} ${(gy - salto - (j > 0 ? 0 : Math.abs(Math.sin(x * .03 + t * 2)) * 8)).toFixed(1)}) rotate(${inc.toFixed(1)}) scale(${(.62 * k).toFixed(3)})`);
   }
-  // un borreguito que camina por la banqueta detrás de don Rodrigo
+  // un borreguito que camina por la banqueta detrás del señor Rodrigo
   function ovejaCamina(g, x, y, t, k, ojos = 'normal', dir = 1) {
     g.innerHTML = N.oveja({ patas: t * 9, ojos });
     g.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - 74 * k - Math.abs(Math.sin(t * 9)) * 6).toFixed(1)}) scale(${(k * dir).toFixed(3)} ${k.toFixed(3)})`);
@@ -198,7 +198,7 @@ arrancar(M => {
         tr(s.cartel, lerp(s.NX - s.NW * .17, s.NX + 10, eOut(prog(t, tm.dijo, .4))), s.NY + 150 + 20 * Math.sin(t * 5) * (t > tm.ya ? 1 : 0), .5 + .55 * k, t > tm.ya ? 3 * Math.sin(t * 9) : 0);
         const L = s.cartel.querySelector('.letrero'); L.setAttribute('transform', `translate(0 ${(120 * (1 - eBack(prog(t, tm.ya - .25, .35)))).toFixed(1)})`); L.setAttribute('opacity', t > tm.ya - .25 ? 1 : 0); }
       if (t > tm.ya && t < tm.ya + .2) shake = 10;
-      // don Rodrigo sentado en la cama: desvelado, tose, se asusta con el letrero y voltea a ver el reloj
+      // el señor Rodrigo sentado en la cama: desvelado, tose, se asusta con el letrero y voltea a ver el reloj
       { const R = s.rod, toses = [tm.y1 - .1, tm.sigue + .45], tos = Math.max(...toses.map(c => pulso(t, c, .45)));
         const susto = t > tm.ya - .05, mira = t > tm.hora + .1;
         R.pose({
@@ -231,7 +231,7 @@ arrancar(M => {
       for (const e of s.est.children) e.setAttribute('opacity', (.5 + .5 * Math.sin(t * 2.4 + e.getAttribute('transform').length * 1.7)).toFixed(2));
       const nb = .75 + .25 * Math.sin(t * 7) + .6 * pulso(t, tm.noche1 - .1, .5); s.neon.setAttribute('opacity', Math.min(1, nb).toFixed(2));
       s.luz.setAttribute('opacity', (.8 + .2 * Math.sin(t * 3)).toFixed(2));
-      // don Rodrigo llega en pantuflas, con dos borreguitos, y entra; al final sale con su bolsa
+      // el señor Rodrigo llega en pantuflas, con dos borreguitos, y entra; al final sale con su bolsa
       { const R = s.rod, k1 = .17, gy = s.SY + 4, entra = tm.farmacia + .4, sale = tm.FIN + .3;
         let x, o = 1, dir = 1, feliz = false, bols = false;
         if (t < entra) { x = lerp(-90, s.SX - 10, eIO(prog(t, tm.CALLE + .2, entra - tm.CALLE - .2))); o = 1; }
@@ -277,7 +277,7 @@ arrancar(M => {
         if (t > tm.claro && t < tm.claro + .5) p.ojos = 'cerrados';
         const ka = eOut(prog(t, tm.CALLE + .05, .45)); s.ania.pose(p).place(lerp(1200, 880, ka), 1442, .36); }
     }
-    return { shake, logo, legal: t > tm.CAR - .2 ? prog(t, tm.CAR - .2, .3) : 0, subs: t < DUR - .3 };
+    return { shake, logo, legal: 0, subs: t < DUR - .3 };
   }
   return { build, frame };
 });

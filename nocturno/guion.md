@@ -15,6 +15,17 @@ Anuncio del **servicio médico nocturno** y la **farmacia 24 horas**, con la Doc
 
 El horario de $50 que se muestra (8:30 a.m. a 11:50 p.m.) es el resto del día, deducido de los datos de arriba.
 
+## Versión corta v2 (4 de diciembre de 2026): «señor Rodrigo» y sin recuadro legal
+
+- **Pedido:** solo la versión vertical, con las correcciones: dice «y el señor Rodrigo sigue sin poder dormir» (antes «don Rodrigo») y ya no lleva el recuadro legal de abajo.
+- **Voz:** toma nueva de DULA PRO (`drama-3`), con las mismas indicaciones que la v1 (`redes/audio/toma-dulapro-v2.mp3`, 36.3 s).
+  - Se ajustó con `herramientas/ajustar_voz.py --pausa 0.35 --tempo 1.07`: 31.4 s (`locucion-dulapro-v2.mp3`).
+  - Whisper la transcribió completa.
+- **Sonido:** `python3 nocturno/comun/sonido.py redes v2` → `mezcla-v2.wav`.
+- **Video:** `pruebas/nocturno-redes-9x16-v2.mp4`, de 32.2 s, igual que la v1.
+- **Datos:** precios y horarios: los mismos del cliente, pendientes de confirmar por escrito (ver «Pendientes»).
+- **La versión larga** (`sala/`, 16:9) no cambió: sigue diciendo «don Rodrigo» y lleva recuadro legal. Si se necesita, hay que regrabar su voz.
+
 ## Gancho
 
 Don Rodrigo, en pijama, con gorro de dormir y ojeras, no puede dormir por la tos y cuenta borreguitos.
@@ -116,15 +127,18 @@ Todo se sintetiza, salvo el tic-tac; no se generó ningún efecto de pago.
 - `redes/` y `sala/`: cada una con `guion.json`, `audio/` (tomas, locución ajustada, tiempos, efectos y mezcla) y `animacion/` (`index.html` y `datos.js`).
 - `comun/noche.js`: dibujos compartidos (borreguitos, nube, cerca, recámara, reloj, luna, sol, tarjetas, caja, etiqueta y fachada de la sucursal).
 - `comun/sonido.py` y `comun/efectos/reloj-tictac.mp3`.
-- `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4`.
+- `pruebas/nocturno-redes-9x16-v2.mp4` (vigente), `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4`.
 - Don Rodrigo en pijama: `Rodrigo(svg, { ropa: 'pijama' })` con `gorro`, `ojeras` y `termometro` (en `marca/personajes/rodrigo.js`).
 
 ## Cómo regenerar
 
+Versión corta vigente (v2):
+
 ```bash
-PYTHON=.venv/bin/python herramientas/preparar_locucion.sh nocturno/redes
-python3 nocturno/comun/sonido.py redes
-FORMATOS=9x16 herramientas/generar_videos.sh nocturno/redes nocturno/pruebas nocturno-redes 32.2 v1 nocturno/redes/audio/mezcla-v1.wav
+python3 herramientas/ajustar_voz.py nocturno/redes/audio/toma-dulapro-v2.mp3 nocturno/redes/audio/locucion-dulapro-v2.mp3 --pausa 0.35 --tempo 1.07
+PYTHON=.venv/bin/python herramientas/preparar_locucion.sh nocturno/redes nocturno/redes/audio/locucion-dulapro-v2.mp3
+python3 nocturno/comun/sonido.py redes v2
+FORMATOS=9x16 herramientas/generar_videos.sh nocturno/redes nocturno/pruebas nocturno-redes 32.2 v2 nocturno/redes/audio/mezcla-v2.wav
 ```
 
 Para la versión larga, lo mismo con `sala`, `FORMATOS=16x9` y 101.4 s.

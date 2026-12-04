@@ -1,8 +1,9 @@
 """Sonido del anuncio «servicio nocturno»: voz de DULA PRO + música de cajita + grillos + efectos cómicos.
 
-Uso: python3 nocturno/comun/sonido.py redes|sala
-Lee nocturno/<versión>/audio/locucion-dulapro-v1.mp3 y tiempos-dulapro-v1.json (los mismos tiempos que usa la animación)
-y escribe nocturno/<versión>/audio/efectos-v1.wav y mezcla-v1.wav.
+Uso: python3 nocturno/comun/sonido.py redes|sala [v1|v2]   (por omisión v1)
+Lee nocturno/<versión>/audio/locucion-dulapro-<v>.mp3 y tiempos-dulapro-<v>.json (los mismos tiempos que usa la animación)
+y escribe nocturno/<versión>/audio/efectos-<v>.wav y mezcla-<v>.wav.
+v2 (solo redes): la toma nueva que dice «el señor Rodrigo».
 Todo se sintetiza aquí, salvo el tic-tac del reloj (biblioteca gratuita de Fish Audio, comun/efectos/reloj-tictac.mp3).
 La música es una canción de cuna original (no es una melodía conocida): cajita de música en la recámara y la misma
 melodía, más rápida y alegre, en la calle. Baja sola cuando habla Ania.
@@ -95,8 +96,8 @@ def musica(dur, pulso=.62, alegre=False):
 
 
 # ---------- tiempos (mismo criterio que T() del motor) ----------
-def tiempos(v):
-    D = json.load(open(os.path.join(RAIZ, v, 'audio', 'tiempos-dulapro-v1.json')))
+def tiempos(v, ver='v1'):
+    D = json.load(open(os.path.join(RAIZ, v, 'audio', f'tiempos-dulapro-{ver}.json')))
     norm = lambda w: re.sub(r'[^a-z0-9]', '', ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if unicodedata.category(c) != 'Mn'))
     def T(esc, w, n=1):
         k, c = norm(w), 0
@@ -168,9 +169,9 @@ def sala(fx, mus, T, inicio, DUR):
 
 
 def main():
-    v = sys.argv[1]; A = os.path.join(RAIZ, v, 'audio')
-    D, T, inicio = tiempos(v)
-    voz = carga(os.path.join(A, 'locucion-dulapro-v1.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .89
+    v = sys.argv[1]; ver = sys.argv[2] if len(sys.argv) > 2 else 'v1'; A = os.path.join(RAIZ, v, 'audio')
+    D, T, inicio = tiempos(v, ver)
+    voz = carga(os.path.join(A, f'locucion-dulapro-{ver}.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .89
     DUR = {'redes': 32.2, 'sala': 101.4}[v]
     fx = np.zeros(int(DUR * SR), np.float32); mus = np.zeros_like(fx)
     {'redes': redes, 'sala': sala}[v](fx, mus, T, inicio, DUR)
@@ -180,10 +181,10 @@ def main():
     duck = 10 ** (-9 * np.clip(env * 4, 0, 1) / 20); k = int(.15 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same')
     mez = vz + fx + mus * duck * .44
     mez = mez / max(1.0, np.abs(mez).max() / .95)
-    for nombre, x in (("efectos-v1.wav", fx + mus * .44), ('mezcla-v1.wav', mez)):
+    for nombre, x in ((f'efectos-{ver}.wav', fx + mus * .44), (f'mezcla-{ver}.wav', mez)):
         with wave.open(os.path.join(A, nombre), 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
-    print('listo', v, round(len(mez) / SR, 2), 's')
+    print('listo', v, ver, round(len(mez) / SR, 2), 's')
 
 
 if __name__ == '__main__':

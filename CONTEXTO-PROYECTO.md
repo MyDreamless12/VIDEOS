@@ -194,9 +194,9 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 1 | `bronkitose/` | Jarabe herbolario Bronkitose Mielimón-Saz | 80 s | `pruebas/bronkitose-ania-*-v1.mp4` | poses fijas |
 | 2 | `consulta-24h/` | Consulta médica las 24 horas | 34 s | `pruebas/consulta-24h-ania-*-v1.mp4` | poses fijas |
 | 3 | `inapam/` | Consulta a $25 (antes $50) con credencial INAPAM | 38 s | `pruebas/inapam-rodrigo-*-v1.mp4` | poses fijas |
-| 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
+| 4 | `domicilio/` | La chilena del señor Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 45.6 s (9:16) y 43 s (16:9) | `pruebas/domicilio-chilena-9x16-v3.mp4` (voz DULA PRO, «señor Rodrigo», sin recuadro legal); en 16:9 sigue la v2 | **articulada**, voz DULA PRO (`drama-3`) en la v3 |
 | 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v4.mp4` (boca sincronizada, manos articuladas) | **articulada**, voz DULA PRO |
-| 6 | `nocturno/` | Servicio médico nocturno y farmacia 24 h: consulta $50; de 11:50 p.m. a 8:30 a.m., $100; medicinas al mismo precio. Gancho: los borreguitos de don Rodrigo | 32 s (9:16) y 101 s (16:9) | `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
+| 6 | `nocturno/` | Servicio médico nocturno y farmacia 24 h: consulta $50; de 11:50 p.m. a 8:30 a.m., $100; medicinas al mismo precio. Gancho: los borreguitos del señor Rodrigo | 32 s (9:16) y 101 s (16:9) | `pruebas/nocturno-redes-9x16-v2.mp4` («señor Rodrigo», sin recuadro legal) y `pruebas/nocturno-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
 | 7 | `genericos/` | ¿Genérico o de patente? Por qué el genérico cuesta menos (patente, pruebas, lo de fuera) y en Farmacias 24 Horas hay medicamento genérico. Basado en un video de referencia de otra farmacia, con guion y dibujos propios | 37.6 s (9:16) y 119.6 s (16:9) | `pruebas/genericos-redes-9x16-v2.mp4` y `pruebas/genericos-sala-16x9-v2.mp4` (sin recuadro legal) | **articulada**, voz DULA PRO (`drama-3`) |
 | 8 | `truenos/` | ¿Tronarte los dedos da artritis? Video para hacerse viral: el doctor que se tronó una sola mano 60 años, qué es el «crack» (burbuja de gas), cuándo ir al médico y médico 24 h. Gancho: sketch de doña Lupita y el señor Rodrigo. Sin texto legal | 37.3 s (9:16) y 119.8 s (16:9) | `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Todas las sucursales están en Ecatepec de Morelos. Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 25.0 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v2.mp4` (con Ecatepec de Morelos) | **articulada**, voz DULA PRO (`drama-3`) |
@@ -261,7 +261,7 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 
 > [excited] ¡Goooool! ¡Golazo de don Rodrigo Durán! [pause] ¿Ganó su equipo? [pause] No… [excited] ¡pagó su consulta a mitad de precio! [pause] Don Rodrigo ya cumplió sus sesenta… y en su cartera nunca falta su credencial del INAPAM. [pause] En Farmacias veinticuatro Horas, la consulta médica cuesta cincuenta pesos. Pero si presentas tu credencial INAPAM… [excited] ¡pagas solo veinticinco! [pause] Solo muéstrala al pedir tu consulta. Así de fácil: misma consulta, [emphasis] mitad de precio. [pause] Cuida tu salud… y tu bolsillo. Farmacias veinticuatro Horas: [excited] ¡estamos contigo!
 
-### 5.4 La chilena de don Rodrigo: servicio a domicilio (`domicilio/`)
+### 5.4 La chilena del señor Rodrigo: servicio a domicilio (`domicilio/`)
 
 - **Idea del cliente** (cómica): don Rodrigo está en un estadio, le dan un pase, mete un gol de chilena pero se lesiona; la caída debe verse muy graciosa, con sonido de multitud de estadio. En su casa quiere ir por medicamento para el dolor y no puede. Ahí entra el comercial: servicio a domicilio sin costo extra, de 10 de la mañana a 10 de la noche.
 - **Lo que se agregó a la idea:**
@@ -271,7 +271,15 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
   - En casa: bolsa de hielo, una curita en el bigote, el periódico que dice «¡GOLAZO!» y «¡Ay, mi espalda!».
   - Ania llega en motoneta y suena el timbre («¡DING DONG!»).
   - Se agregó «si el dolor no se quita, consulta a tu médico».
-- **Versión 2 (vigente):** usa la Ania articulada en todas sus apariciones: narración, sala, motoneta, puerta y cierre.
+- **Versión 2:** usa la Ania articulada en todas sus apariciones: narración, sala, motoneta, puerta y cierre.
+- **Versión 3 (vigente, solo 9:16, 4 dic):**
+  - voz nueva de DULA PRO (`drama-3`) en cuatro partes, que dice «el señor Rodrigo»;
+  - sin recuadro legal;
+  - 45.6 s.
+  - Los tiempos de la animación y de los efectos ahora salen de las palabras (`TC`, `TG`, `TI`, `CR`), así que se acomodan solos si se regraba la voz.
+  - La voz se arma con `domicilio/audio/armar_v3.py`.
+  - Hay que corregir a mano tres tiempos que la alineación ubica tarde (ver `domicilio/guion.md`).
+  - Lo de abajo (sonido v1, partes y texto enviado) es de la v1.
 - **Sonido:** voz más multitud del estadio y efectos, mezclados con `domicilio/audio/mezclar.py` en `domicilio/audio/mezcla-v1.wav`.
 - **Detalle y pendientes:** `domicilio/guion.md`.
 - **Locución:** se grabó **en 4 partes** para dejar tiempo a la chilena y a la caída. Se unen con pausas en `locucion-dula-v1.wav`; la parte 1 empieza en 0.30 s, la 2 en 7.55 s, la 3 en 12.35 s y la 4 en 21.05 s.
@@ -307,7 +315,7 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 
 > ¿Por qué algunas medicinas vienen en burbujitas de gel? [pause] No, no es por bonitas. Por dentro no hay polvo: el ingrediente ya viene disuelto y sellado. Una tableta primero tiene que deshacerse en tu estómago. La de gel se abre… [excited] ¡y listo! En un estudio, un analgésico en cápsula líquida llegó a su máximo en sangre en menos de la mitad del tiempo que en tableta. Además, su capa sellada lo cuida del aire y la humedad, esconde el sabor… y es tan lisita que se traga fácil. Eso es lo que hace Progela: un laboratorio mexicano experto en cápsulas de gel. Pregunta por ellas en Farmacias veinticuatro Horas. [excited] ¡Estamos contigo! Consulta a tu médico.
 
-### 5.7 Servicio nocturno: los borreguitos de don Rodrigo (`nocturno/`)
+### 5.7 Servicio nocturno: los borreguitos del señor Rodrigo (`nocturno/`)
 
 - **Datos del cliente:**
   - consulta $50; de 11:50 p.m. a 8:30 a.m., $100 (servicio nocturno);
@@ -320,6 +328,12 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 - **Voz:** DULA PRO con el modelo `drama-3` (más expresivo), elegida midiendo tres tomas. Detalle en `nocturno/guion.md`.
 - **Pendiente:** que el cliente confirme que sigue sonando a DULA PRO.
 - **Sonido:** cajita de música de cuna original, grillos, tic-tac y efectos, todo sintetizado salvo el tic-tac (`nocturno/comun/sonido.py`).
+- **Corta v2 (vigente, 4 dic):**
+  - toma nueva de DULA PRO que dice «y el señor Rodrigo sigue sin poder dormir»;
+  - sin recuadro legal;
+  - 32.2 s;
+  - sonido con `sonido.py redes v2`.
+  - La larga (`sala/`) no cambió: sigue con «don Rodrigo» y con recuadro legal.
 - **Detalle, textos enviados a la voz y pendientes:** `nocturno/guion.md`.
 
 ### 5.8 ¿Genérico o de patente? (`genericos/`)
@@ -820,6 +834,14 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 33. **Foto de perfil** (4 dic): pidió una imagen para el perfil de la red social con el logo y Ania. **Entregado:** `marca/redes/perfil-ania-1080.png` (1080 × 1080), Ania de medio cuerpo saludando con estetoscopio y el logo en una placa blanca; todo cabe en el círculo central.
 34. **Ecatepec de Morelos** (4 dic): pidió agregar al principio de la presentación que todas las sucursales están en Ecatepec de Morelos. Hecho en la v2 (25 s): etiqueta con un pin desde el primer cuadro y Ania lo dice justo después del gancho.
 35. **Campaña de TikTok** (4 dic): pidió una campaña de marketing para TikTok. **Entregado:** `campana-tiktok/plan.md`, con la idea («La doctora gata de Ecatepec», #AniaTeLoExplica), los 4 pilares de contenido, un calendario de 4 semanas desde el 7 de diciembre (con los videos ya hechos y los nuevos), el banco de ideas, la comunidad, la pauta, las métricas, los cuidados legales y los datos que faltan del cliente.
+36. **Chilena y borreguitos corregidos, solo verticales** (4 dic): pidió las dos con las correcciones que se le habían propuesto, pero solo en 9:16.
+    - **Correcciones:**
+      - dicen «señor Rodrigo» en lugar de «don Rodrigo»;
+      - ya no llevan el recuadro legal.
+    - **Entregado:**
+      - `domicilio/pruebas/domicilio-chilena-9x16-v3.mp4`, de 45.6 s, con voz nueva de DULA PRO en lugar de la DULA anterior;
+      - `nocturno/pruebas/nocturno-redes-9x16-v2.mp4`, de 32.2 s.
+    - Los datos del servicio siguen como los dio el cliente, pendientes de confirmar.
 ---
 
 ## 12. Cuentas, costos y enlaces
@@ -835,7 +857,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - ¿Genérico o de patente? (3 dic): 3,466 créditos de voz. Saldo después: 227,917.
   - ¿Tronarte los dedos da artritis? (4 dic): 2,621 créditos de voz. Saldo después: 225,296.
   - Presentación (4 dic): 448 créditos de voz. Saldo después: 224,848.
-  - Presentación v2, con Ecatepec (4 dic): 505 créditos de voz. **Saldo al 4 de diciembre de 2026: 224,343 créditos.**
+  - Presentación v2, con Ecatepec (4 dic): 505 créditos de voz. Saldo después: 224,343.
+  - Chilena v3 y borreguitos v2 (4 dic): 1,389 créditos de voz. **Saldo al 4 de diciembre de 2026: unos 222,954 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
