@@ -166,6 +166,7 @@ elenco/                       ← presentación del elenco anterior (con Beto hi
 interaccion/                  ← prueba de interacción con el elenco anterior: Ania con doña Lupita, don Rodrigo y Marisol (diálogo de cuatro voces)
 nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
+campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
 truenos/                      ← video 8: ¿tronarte los dedos da artritis? (viral, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
@@ -818,6 +819,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Gancho:** «¿Una gata… doctora? ¡Así es!».
 33. **Foto de perfil** (4 dic): pidió una imagen para el perfil de la red social con el logo y Ania. **Entregado:** `marca/redes/perfil-ania-1080.png` (1080 × 1080), Ania de medio cuerpo saludando con estetoscopio y el logo en una placa blanca; todo cabe en el círculo central.
 34. **Ecatepec de Morelos** (4 dic): pidió agregar al principio de la presentación que todas las sucursales están en Ecatepec de Morelos. Hecho en la v2 (25 s): etiqueta con un pin desde el primer cuadro y Ania lo dice justo después del gancho.
+35. **Campaña de TikTok** (4 dic): pidió una campaña de marketing para TikTok. **Entregado:** `campana-tiktok/plan.md`, con la idea («La doctora gata de Ecatepec», #AniaTeLoExplica), los 4 pilares de contenido, un calendario de 4 semanas desde el 7 de diciembre (con los videos ya hechos y los nuevos), el banco de ideas, la comunidad, la pauta, las métricas, los cuidados legales y los datos que faltan del cliente.
 ---
 
 ## 12. Cuentas, costos y enlaces
