@@ -1,6 +1,8 @@
 {"escenas": [
  ["gancho", "¿Una gata… doctora? ¡Así es!"],
- ["nombre", "Soy la Doctora Ania, de Farmacias 24 Horas, y te cuento rapidito lo que tenemos para ti:"],
+ ["nombre", "Soy la Doctora Ania, de Farmacias 24 Horas,"],
+ ["ubicacion", "y todas nuestras sucursales están en Ecatepec de Morelos."],
+ ["intro", "Te cuento rapidito lo que tenemos para ti:"],
  ["consulta", "consulta médica las 24 horas,"],
  ["laboratorio", "laboratorio de análisis clínicos…"],
  ["domicilio", "¡y servicio a domicilio!"],

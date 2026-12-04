@@ -166,7 +166,7 @@ elenco/                       ← presentación del elenco anterior (con Beto hi
 interaccion/                  ← prueba de interacción con el elenco anterior: Ania con doña Lupita, don Rodrigo y Marisol (diálogo de cuatro voces)
 nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
-presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 20.8 s)
+presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
 truenos/                      ← video 8: ¿tronarte los dedos da artritis? (viral, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
@@ -198,7 +198,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 6 | `nocturno/` | Servicio médico nocturno y farmacia 24 h: consulta $50; de 11:50 p.m. a 8:30 a.m., $100; medicinas al mismo precio. Gancho: los borreguitos de don Rodrigo | 32 s (9:16) y 101 s (16:9) | `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
 | 7 | `genericos/` | ¿Genérico o de patente? Por qué el genérico cuesta menos (patente, pruebas, lo de fuera) y en Farmacias 24 Horas hay medicamento genérico. Basado en un video de referencia de otra farmacia, con guion y dibujos propios | 37.6 s (9:16) y 119.6 s (16:9) | `pruebas/genericos-redes-9x16-v2.mp4` y `pruebas/genericos-sala-16x9-v2.mp4` (sin recuadro legal) | **articulada**, voz DULA PRO (`drama-3`) |
 | 8 | `truenos/` | ¿Tronarte los dedos da artritis? Video para hacerse viral: el doctor que se tronó una sola mano 60 años, qué es el «crack» (burbuja de gas), cuándo ir al médico y médico 24 h. Gancho: sketch de doña Lupita y el señor Rodrigo. Sin texto legal | 37.3 s (9:16) y 119.8 s (16:9) | `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
-| 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 20.8 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
+| 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Todas las sucursales están en Ecatepec de Morelos. Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 25.0 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v2.mp4` (con Ecatepec de Morelos) | **articulada**, voz DULA PRO (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -703,6 +703,10 @@ Textos legales actuales:
 
 ## 10. Pendientes y mejoras abiertas
 
+### Datos que ya dio el cliente
+
+- **Ubicación:** todas las sucursales están en Ecatepec de Morelos (4 de diciembre de 2026).
+
 ### Datos que debe dar el cliente (bloquean la publicación)
 
 | Anuncio | Falta |
@@ -813,6 +817,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Entregado:** `presentacion/`, de 20.8 s, sin texto legal. La condición de la consulta va en su tarjeta.
     - **Gancho:** «¿Una gata… doctora? ¡Así es!».
 33. **Foto de perfil** (4 dic): pidió una imagen para el perfil de la red social con el logo y Ania. **Entregado:** `marca/redes/perfil-ania-1080.png` (1080 × 1080), Ania de medio cuerpo saludando con estetoscopio y el logo en una placa blanca; todo cabe en el círculo central.
+34. **Ecatepec de Morelos** (4 dic): pidió agregar al principio de la presentación que todas las sucursales están en Ecatepec de Morelos. Hecho en la v2 (25 s): etiqueta con un pin desde el primer cuadro y Ania lo dice justo después del gancho.
 ---
 
 ## 12. Cuentas, costos y enlaces
@@ -827,7 +832,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Elenco, prueba de interacción y elenco nuevo (3 dic): unos 5,800 créditos de voz, sobre todo en pruebas para elegir voces. El diseño de voces originales (`design_voice`) fue gratis por promoción. Saldo después: 231,383.
   - ¿Genérico o de patente? (3 dic): 3,466 créditos de voz. Saldo después: 227,917.
   - ¿Tronarte los dedos da artritis? (4 dic): 2,621 créditos de voz. Saldo después: 225,296.
-  - Presentación (4 dic): 448 créditos de voz. **Saldo al 4 de diciembre de 2026: 224,848 créditos.**
+  - Presentación (4 dic): 448 créditos de voz. Saldo después: 224,848.
+  - Presentación v2, con Ecatepec (4 dic): 505 créditos de voz. **Saldo al 4 de diciembre de 2026: 224,343 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
