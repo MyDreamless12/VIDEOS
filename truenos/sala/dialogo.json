@@ -1,0 +1,3 @@
+{"salida": "audio/locucion-dialogo-v1.wav", "turnos_js": "animacion/turnos.js", "inicio": 0.15, "pausa": 0.35, "pausa_interna": 0.4,
+ "turnos": [["lupita", "../comun/tomas/lupita-regano.mp3"], ["rodrigo", "../comun/tomas/rodrigo-cuento.mp3", 0.25], ["ania", "audio/ania-a-ajustada.wav", 0.45],
+            ["lupita", "../comun/tomas/lupita-mesa.mp3", 0.4], ["ania", "audio/ania-b-ajustada.wav", 0.5]]}
