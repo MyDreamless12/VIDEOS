@@ -473,8 +473,8 @@
         const r = P.f(t) || {}; shake = Math.max(shake, r.shake || 0);
       }
       show(SA, 1); (LARGA ? aniaSala : aniaRedes)(t);
-      const legalDesde = t_.apellidoI - .2;
-      return { shake, logo: 1 - prog(t, t_.cierreI - .15, .3), legal: prog(t, legalDesde, .3), subs: t < DUR - .2 };
+      // sin recuadro de texto legal (pedido del cliente, 4 dic): «Consulta a tu médico» va en la voz y en el cierre
+      return { shake, logo: 1 - prog(t, t_.cierreI - .15, .3), legal: 0, subs: t < DUR - .2 };
     }
     return { build, frame };
   };

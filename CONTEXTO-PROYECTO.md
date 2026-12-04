@@ -192,7 +192,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 4 | `domicilio/` | La chilena de don Rodrigo: servicio a domicilio sin costo extra, 10 a.m. a 10 p.m. | 43 s | `pruebas/domicilio-chilena-*-v2.mp4` | **articulada** |
 | 5 | `progela/` | Cómo funcionan las cápsulas de gel blando y sus ventajas (laboratorio Progela); explicativo para redes al estilo de las referencias R5–R8 | 44.5 s | `pruebas/progela-capsulas-gel-*-v4.mp4` (boca sincronizada, manos articuladas) | **articulada**, voz DULA PRO |
 | 6 | `nocturno/` | Servicio médico nocturno y farmacia 24 h: consulta $50; de 11:50 p.m. a 8:30 a.m., $100; medicinas al mismo precio. Gancho: los borreguitos de don Rodrigo | 32 s (9:16) y 101 s (16:9) | `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
-| 7 | `genericos/` | ¿Genérico o de patente? Por qué el genérico cuesta menos (patente, pruebas, lo de fuera) y en Farmacias 24 Horas hay medicamento genérico. Basado en un video de referencia de otra farmacia, con guion y dibujos propios | 37.6 s (9:16) y 119.6 s (16:9) | `pruebas/genericos-redes-9x16-v1.mp4` y `pruebas/genericos-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
+| 7 | `genericos/` | ¿Genérico o de patente? Por qué el genérico cuesta menos (patente, pruebas, lo de fuera) y en Farmacias 24 Horas hay medicamento genérico. Basado en un video de referencia de otra farmacia, con guion y dibujos propios | 37.6 s (9:16) y 119.6 s (16:9) | `pruebas/genericos-redes-9x16-v2.mp4` y `pruebas/genericos-sala-16x9-v2.mp4` (sin recuadro legal) | **articulada**, voz DULA PRO (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -695,7 +695,7 @@ Textos legales actuales:
 | Elenco | Confirmar cuál «Rick» es la de los «me gusta» del cliente. Derechos de uso comercial de las voces públicas de Fish Audio (sobre todo «Rick», que imita a un personaje y a su actor de doblaje); alternativa: voces originales diseñadas en Fish Audio, que requieren que el cliente confirme los derechos. Autorización por escrito de la persona de las fotos en que se basa Beto, si se le reconoce. Visto bueno regulatorio a cada guion con Abraham o Daniela. |
 | Servicio nocturno | Médico responsable y cédula. Confirmar precios, horarios (¿$50 de 8:30 a.m. a 11:50 p.m.?), que todas las sucursales tienen servicio nocturno y farmacia ahí mismo, y si el descuento INAPAM aplica de noche. Visto bueno a la mención del 9-1-1 (versión larga). Escuchar la voz (`drama-3`) y confirmar que suena a DULA PRO. |
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
-| Genéricos | Confirmar que todas las sucursales tienen medicamento genérico (si no, «en sucursales participantes»). Aviso de publicidad COFEPRIS. Revisión médica y regulatoria de las frases comparativas («la misma sustancia, en la misma cantidad», «la misma medicina… sin pagar el apellido», «se comporta igual en tu cuerpo»). Escuchar la voz acelerada. |
+| Genéricos | Confirmar con el área regulatoria si basta con «Consulta a tu médico» en voz y en el cierre, porque el cliente pidió quitar el recuadro legal. Confirmar que todas las sucursales tienen medicamento genérico (si no, «en sucursales participantes»). Aviso de publicidad COFEPRIS. Revisión médica y regulatoria de las frases comparativas («la misma sustancia, en la misma cantidad», «la misma medicina… sin pagar el apellido», «se comporta igual en tu cuerpo»). Escuchar la voz acelerada. |
 
 ### Mejoras de producción sugeridas
 
@@ -783,6 +783,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Entregado:** `genericos/`, con la vertical de 37.6 s y la horizontal de 119.6 s.
     - Se tomaron la idea y las metáforas visuales; el guion y los dibujos son propios.
     - La primera toma de la versión corta duró 52.8 s; se recortó el texto y se volvió a generar.
+30. **Genéricos sin recuadro legal** (4 dic): pidió quitar de las dos versiones el recuadro blanco del texto legal («Consulte a su médico…»). Hecho en los videos `v2`; «Consulta a tu médico» se conserva en la voz y en el cierre.
 ---
 
 ## 12. Cuentas, costos y enlaces

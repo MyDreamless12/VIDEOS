@@ -7,7 +7,7 @@ Anuncio explicativo del 3 de diciembre de 2026, en dos versiones:
 | `redes/` | 9:16 | 37.6 s | redes sociales |
 | `sala/` | 16:9 | 119.6 s | pantallas de las salas de espera, más detallada |
 
-Videos de prueba: `pruebas/genericos-redes-9x16-v1.mp4` y `pruebas/genericos-sala-16x9-v1.mp4`.
+Videos de prueba: `pruebas/genericos-redes-9x16-v2.mp4` y `pruebas/genericos-sala-16x9-v2.mp4` (los vigentes, sin recuadro de texto legal). Los `v1` tenían el recuadro.
 
 ## Pedido del cliente
 
@@ -115,21 +115,22 @@ Es un video vertical de 54 s de **otra farmacia** (TikTok @farmaciadelosangeles_
   - silbido del «apellido» que sale volando;
   - burbujas en los tubos.
 
-## Texto legal (en pantalla)
+## Texto legal
 
-> Consulte a su médico · Los medicamentos genéricos intercambiables requieren registro sanitario de COFEPRIS · Disponibilidad por sucursal: pendiente · Aviso de publicidad COFEPRIS: pendiente
+- **v2 (4 de diciembre):** el cliente pidió quitar el recuadro blanco del texto legal en las dos versiones.
+- **«Consulta a tu médico» sigue en el anuncio:** Ania lo dice al final y aparece en pantalla en el cierre, en la pastilla roja bajo el logo.
+- **El texto que estaba en el recuadro (v1)**, por si el área regulatoria lo pide de nuevo:
 
-Aparece desde la escena del «apellido» hasta el final:
+  > Consulte a su médico · Los medicamentos genéricos intercambiables requieren registro sanitario de COFEPRIS · Disponibilidad por sucursal: pendiente · Aviso de publicidad COFEPRIS: pendiente
 
-| Versión | Tiempo en pantalla | Parte del anuncio |
-|---|---|---|
-| Corta | 11.4 s | 30 % |
-| Larga | 32 s | 27 % |
-
-Las dos versiones dicen también en voz «Consulta a tu médico».
+- **Para volver a ponerlo:** en `comun/anuncio.js`, función `frame`, cambiar `legal: 0` por `legal: prog(t, t_.apellidoI - .2, .3)`.
+  - Así aparece desde la escena del «apellido»: 30 % de la corta y 27 % de la larga.
+- **Pendiente:** que el área regulatoria confirme si basta con la leyenda hablada y la del cierre.
+  - El Reglamento en materia de Publicidad pide la leyenda en voz y en pantalla, al menos la cuarta parte de la duración (`CONTEXTO-PROYECTO.md`, sección 9.1).
 
 ## Pendientes
 
+- **Leyenda en pantalla:** ver «Texto legal» arriba.
 - **Disponibilidad:** confirmar que todas las sucursales tienen medicamento genérico. Si no, cambiar el texto a «en sucursales participantes».
 - **Aviso o permiso de publicidad de COFEPRIS:** su número.
 - **Visto bueno regulatorio y médico** de las frases comparativas:
@@ -155,7 +156,7 @@ Las dos versiones dicen también en voz «Consulta a tu médico».
 ```bash
 PYTHON=<python con faster-whisper, torch y transformers> herramientas/preparar_locucion.sh genericos/redes
 python3 genericos/comun/sonido.py redes
-FORMATOS=9x16 herramientas/generar_videos.sh genericos/redes genericos/pruebas genericos-redes 37.6 v1 genericos/redes/audio/mezcla-v1.wav
+FORMATOS=9x16 herramientas/generar_videos.sh genericos/redes genericos/pruebas genericos-redes 37.6 v2 genericos/redes/audio/mezcla-v1.wav
 ```
 
 Para la versión larga: lo mismo con `sala`, `FORMATOS=16x9` y 119.6 s.
