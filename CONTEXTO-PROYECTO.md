@@ -33,7 +33,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 - **La voz** es la voz clonada **DULA PRO** en Fish Audio (desde el 3 de diciembre de 2026). Los anuncios anteriores usan la primera versión, «DULA».
 - **Lo más importante es el gancho** (los primeros 2 a 6 segundos). Los anuncios deben ser entretenidos y durar menos de 3 minutos; hasta ahora duran entre 34 y 80 s.
 - **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
-- **Hay ocho videos de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela, el servicio nocturno (los borreguitos de don Rodrigo), «¿genérico o de patente?» y el video para redes «¿tronarte los dedos da artritis?». Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
+- **Hay nueve videos de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela, el servicio nocturno (los borreguitos de don Rodrigo), «¿genérico o de patente?» el video para redes «¿tronarte los dedos da artritis?» y la presentación de Ania para la cuenta nueva de redes. Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
 - **Ania ya es un personaje articulado en 2D** (`marca/annia/ania.js`) que camina, gesticula, habla, mueve las orejas y brinca con movimientos naturales. Es la versión que se usa de aquí en adelante.
 
 ---
@@ -164,6 +164,7 @@ elenco/                       ← presentación del elenco anterior (con Beto hi
 interaccion/                  ← prueba de interacción con el elenco anterior: Ania con doña Lupita, don Rodrigo y Marisol (diálogo de cuatro voces)
 nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 corta) y sala/ (16:9 larga) con dibujos y sonido comunes en comun/
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
+presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 20.8 s)
 truenos/                      ← video 8: ¿tronarte los dedos da artritis? (viral, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
 ```
@@ -195,6 +196,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 6 | `nocturno/` | Servicio médico nocturno y farmacia 24 h: consulta $50; de 11:50 p.m. a 8:30 a.m., $100; medicinas al mismo precio. Gancho: los borreguitos de don Rodrigo | 32 s (9:16) y 101 s (16:9) | `pruebas/nocturno-redes-9x16-v1.mp4` y `pruebas/nocturno-sala-16x9-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
 | 7 | `genericos/` | ¿Genérico o de patente? Por qué el genérico cuesta menos (patente, pruebas, lo de fuera) y en Farmacias 24 Horas hay medicamento genérico. Basado en un video de referencia de otra farmacia, con guion y dibujos propios | 37.6 s (9:16) y 119.6 s (16:9) | `pruebas/genericos-redes-9x16-v2.mp4` y `pruebas/genericos-sala-16x9-v2.mp4` (sin recuadro legal) | **articulada**, voz DULA PRO (`drama-3`) |
 | 8 | `truenos/` | ¿Tronarte los dedos da artritis? Video para hacerse viral: el doctor que se tronó una sola mano 60 años, qué es el «crack» (burbuja de gas), cuándo ir al médico y médico 24 h. Gancho: sketch de doña Lupita y el señor Rodrigo. Sin texto legal | 37.3 s (9:16) y 119.8 s (16:9) | `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 20.8 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v1.mp4` | **articulada**, voz DULA PRO (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -713,6 +715,7 @@ Textos legales actuales:
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 | Genéricos | Confirmar con el área regulatoria si basta con «Consulta a tu médico» en voz y en el cierre, porque el cliente pidió quitar el recuadro legal. Confirmar que todas las sucursales tienen medicamento genérico (si no, «en sucursales participantes»). Aviso de publicidad COFEPRIS. Revisión médica y regulatoria de las frases comparativas («la misma sustancia, en la misma cantidad», «la misma medicina… sin pagar el apellido», «se comporta igual en tu cuerpo»). Escuchar la voz acelerada. |
 | Tronarse los dedos | Visto bueno médico de los datos y de los avisos de salud (no lleva texto legal en pantalla, por decisión del cliente). Escuchar las voces de Ania, doña Lupita y el señor Rodrigo. |
+| Presentación | Confirmar en qué sucursales hay laboratorio de análisis clínicos y servicio a domicilio (si no es en todas, agregar «en sucursales participantes»). Escuchar la voz. |
 
 ### Mejoras de producción sugeridas
 
@@ -804,6 +807,9 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 31. **Video viral: «¿Tronarte los dedos da artritis?»** (4 dic): pidió un video viral de un tema médico interesante, explicado por Ania, con buen gancho, en las dos versiones y sin aviso legal. El tema lo eligió Claude.
     - **Entregado:** `truenos/`, con la vertical de 37.3 s y la horizontal de 119.8 s, y diálogo de tres voces.
     - Datos verificados: Unger, el Ig Nobel 2009, el estudio de más de 200 personas, la resonancia magnética de 2015 y los unos 20 minutos para volver a tronar.
+32. **Presentación para la cuenta nueva** (4 dic): pidió un video solo vertical, el primero de una cuenta nueva de redes (sin nombrar la red social). Ania se presenta y dice rápido los servicios: consulta 24 horas (consultar disponibilidad en sucursal), laboratorio de análisis clínicos y servicio a domicilio.
+    - **Entregado:** `presentacion/`, de 20.8 s, sin texto legal. La condición de la consulta va en su tarjeta.
+    - **Gancho:** «¿Una gata… doctora? ¡Así es!».
 ---
 
 ## 12. Cuentas, costos y enlaces
@@ -817,7 +823,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Servicio nocturno (3 dic): 3,362 créditos de voz (tres tomas de prueba de la corta y la larga). Saldo después: unos 237,200.
   - Elenco, prueba de interacción y elenco nuevo (3 dic): unos 5,800 créditos de voz, sobre todo en pruebas para elegir voces. El diseño de voces originales (`design_voice`) fue gratis por promoción. Saldo después: 231,383.
   - ¿Genérico o de patente? (3 dic): 3,466 créditos de voz. Saldo después: 227,917.
-  - ¿Tronarte los dedos da artritis? (4 dic): 2,621 créditos de voz. **Saldo al 4 de diciembre de 2026: 225,296 créditos.**
+  - ¿Tronarte los dedos da artritis? (4 dic): 2,621 créditos de voz. Saldo después: 225,296.
+  - Presentación (4 dic): 448 créditos de voz. **Saldo al 4 de diciembre de 2026: 224,848 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).

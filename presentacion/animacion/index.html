@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presentación de la Doctora Ania (primer video de la cuenta, 9:16)</title>
+<!-- Video de presentación para la cuenta nueva de redes: Ania se presenta y dice rápido los servicios
+     (consulta 24 h, laboratorio de análisis clínicos, servicio a domicilio). Solo vertical (?fmt=9x16). Sin texto legal;
+     la nota de disponibilidad de la consulta va en su tarjeta. Motor común en herramientas/motor.js. -->
+<style>
+html,body{margin:0;background:#0C2350;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Inter,sans-serif;background:#0C2350}
+#world{position:absolute;left:0;top:0;z-index:0}
+#ui{z-index:5}
+.layer{position:absolute;left:0;top:0}
+#subs{position:absolute;left:0;text-align:center;font-weight:800;color:#fff;line-height:1.16;
+  text-shadow:0 0 3px #17295A,4px 0 0 #17295A,-4px 0 0 #17295A,0 4px 0 #17295A,0 -4px 0 #17295A,3px 3px 0 #17295A,-3px 3px 0 #17295A,3px -3px 0 #17295A,-3px -3px 0 #17295A,0 7px 12px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .13em;transform-origin:50% 70%}
+#legal{position:absolute;display:none}
+#fuente{position:absolute;display:none}
+#logo{position:absolute;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#logo img{display:block}
+#reloj{position:absolute;right:8px;top:8px;background:#000;color:#ff0;font:600 22px monospace;padding:2px 8px;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div id="scenes" class="layer"></div><div id="actors" class="layer"></div><div id="fx" class="layer"></div></div>
+<div id="ui" class="layer"><div id="logo"><img src="../../marca/logos/logo-1-color-recortado.png"></div><div id="fuente"></div><div id="subs"></div><div id="legal"></div><div id="reloj"></div></div></div>
+<script src="datos.js"></script>
+<script src="../../marca/annia/ania.js"></script>
+<script src="../../marca/annia/moto.js"></script>
+<script src="../../genericos/comun/dibujos.js"></script>
+<script>
+window.CONFIG = {
+  duracion: 20.8,
+  sprites: '../../marca/annia/sprites/',
+  legal: '',
+  precargar: ['../../marca/logos/logo-1-color-recortado.png', ...Ania.imagenes('../../marca/annia/sprites/')]
+};
+</script>
+<script src="../../herramientas/motor.js"></script>
+<script>
+arrancar(M => {
+  const { $, V, W, H, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, eyesAt, bocaAt } = M;
+  const GD = GenDib, { NAVY, NAVY2, RED, YE, OK } = GD, OL = '#3A3A3A';
+  const SPR = '../../marca/annia/sprites/', LOGO = '../../marca/logos/logo-1-color-recortado.png', DUR = window.CONFIG.duracion;
+  const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
+  const ap = (e, k, x, y, base = 1, r = 0) => { op(e, k > .005 ? 1 : 0); if (k > .005) tr(e, x, y, k * base, r); };
+  const rotulo = (texto, size, fill = YE, sw = 14) => txt(texto, 0, 0, size, '#fff', 900, 'middle', `stroke="#fff" stroke-width="${sw + 14}" stroke-linejoin="round" paint-order="stroke"`) + txt(texto, 0, 0, size, fill, 900, 'middle', `stroke="${NAVY2}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"`);
+  const chip = (parent, label, size, fg = '#fff', bg = NAVY) => { const g = G(parent); pill(g, label, size, fg, bg, 900, size * .75, size * .38); return g; };
+  const BR = Ania.BRAZOS, spec = p => typeof p === 'string' ? BR[p] : p, PRES = [128, 40, 'abierta', 172];
+  function brazo(t, seq, d = .3) {
+    let i = 0; while (i + 1 < seq.length && t >= seq[i + 1][0]) i++;
+    const c = spec(seq[i][1]); if (i === 0) return c; const k = prog(t, seq[i][0], d); if (k >= 1) return c;
+    const p = spec(seq[i - 1][1]), e = eIO(k); return [lerp(p[0], c[0], e), lerp(p[1], c[1], e), e < .5 ? p[2] : c[2], lerp(p[3], c[3], e)];
+  }
+  const tm = {};
+
+  // ---------- íconos de las tarjetas ----------
+  const cruz = (r, c = '#fff') => `<rect x="${-r * .3}" y="${-r}" width="${r * .6}" height="${r * 2}" rx="${r * .14}" fill="${c}"/><rect x="${-r}" y="${-r * .3}" width="${r * 2}" height="${r * .6}" rx="${r * .14}" fill="${c}"/>`;
+  const icoConsulta = () => `<g transform="translate(-6 6) scale(.85)">${GD.estetoscopio()}</g><g transform="translate(58 -58)"><circle r="40" fill="${NAVY}" stroke="#fff" stroke-width="6"/>${txt('24 h', 0, 3, 28, '#fff', 900)}</g>`;
+  const tubo = (x, tapa, liq) => `<g transform="translate(${x} 0)"><rect x="-17" y="-70" width="34" height="120" rx="17" fill="#EAF7FF" stroke="${OL}" stroke-width="5"/><rect x="-12" y="-4" width="24" height="50" rx="12" fill="${liq}"/><rect x="-21" y="-86" width="42" height="22" rx="6" fill="${tapa}" stroke="${OL}" stroke-width="5"/></g>`;
+  const icoLab = () => `<rect x="-82" y="10" width="164" height="22" rx="8" fill="#C9D3E3" stroke="${OL}" stroke-width="5"/>${tubo(-50, RED, '#E2504A')}${tubo(0, YE, '#F6C760')}${tubo(50, '#7B5FC4', '#9FD8F0')}<rect x="-82" y="32" width="14" height="28" fill="#9AA6B8"/><rect x="68" y="32" width="14" height="28" fill="#9AA6B8"/>`;
+  const icoDomicilio = () => `<path d="M-96,-30 L-60,-30 M-110,0 L-62,0 M-96,30 L-60,30" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+    <path d="M-40,-36 L40,-36 L48,60 L-48,60Z" fill="#fff" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M-20,-36 C-20,-66 20,-66 20,-36" fill="none" stroke="${OL}" stroke-width="6"/><g transform="translate(0 14)">${cruz(20, RED)}</g>`;
+  function tarjeta(titulo, sub, ico, color) {
+    const w = 940, h = sub ? 230 : 200;
+    return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="40" fill="#fff" stroke="${NAVY2}" stroke-width="7"/><rect x="${-w / 2}" y="${-h / 2}" width="230" height="${h}" rx="40" fill="${color}"/><rect x="${-w / 2 + 190}" y="${-h / 2}" width="40" height="${h}" fill="${color}"/>
+      <g transform="translate(${-w / 2 + 115} ${sub ? -6 : 0})">${ico}</g>${titulo.map((l, i) => txt(l, -w / 2 + 270, (sub ? -54 : -30) + i * 60, 52, NAVY2, 900, 'start')).join('')}
+      ${sub ? txt(sub, -w / 2 + 270, 86, 31, '#4B5568', 800, 'start') : ''}`;
+  }
+
+  // ---------- escena única: fondo de marca con crucecitas que flotan ----------
+  let S = {}, A, SA, MO, AM, SM;
+  function build() {
+    Object.assign(tm, {
+      una: T('gancho', 'una'), gata: T('gancho', 'gata'), doctora: T('gancho', 'doctora'), asi: T('gancho', 'asi'),
+      nombre: inicio('nombre'), ania: T('nombre', 'ania'), farmacias: T('nombre', 'farmacias'), rapidito: T('nombre', 'rapidito'), ti: T('nombre', 'ti'),
+      consulta: inicio('consulta'), c24: T('consulta', '24'), lab: inicio('laboratorio'), clinicos: T('laboratorio', 'clinicos'), dom: inicio('domicilio'), domicilio: T('domicilio', 'domicilio'),
+      cierre: inicio('cierre'), sigueme: T('cierre', 'sigueme'), salud: T('cierre', 'salud'), estamos: T('cierre', 'estamos'), contigo: T('cierre', 'contigo')
+    });
+    Object.assign($('subs').style, { top: '1078px', width: '1000px', left: '40px', fontSize: '60px' });
+    const defs = document.createElementNS(NS, 'svg'); defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.style.position = 'absolute';
+    defs.innerHTML = GD.defs(W, H, 540, 700); $('stage').insertBefore(defs, $('stage').firstChild);
+    const s = S.s = scene(); setSeed(4);
+    G(s.b, GD.fondo.calma(W, H));
+    s.cruces = Array.from({ length: 22 }, () => ({ e: G(s.b, `<g opacity="${(.08 + rnd() * .14).toFixed(2)}">${cruz(10 + rnd() * 22)}</g>`), x: rnd() * W, y: rnd() * H, v: 18 + rnd() * 40, r: rnd() * 90 }));
+    s.foco = G(s.b, `<ellipse cx="540" cy="900" rx="560" ry="760" fill="url(#gnFoco)"/>`);
+    // gancho
+    s.t1 = G(s.b, rotulo('¿Una gata', 108, '#fff', 16)); s.t2 = G(s.b, rotulo('doctora?', 124, YE, 16));
+    s.preg = [0, 1, 2].map(() => G(s.b, rotulo('?', 110, YE, 14)));
+    s.conf = Array.from({ length: 46 }, () => ({ e: G(s.b, `<rect x="-8" y="-14" width="16" height="28" rx="4" fill="${['#FFD43B', '#FD4E57', '#7FF3FF', '#20B26B', '#fff', '#F49AC1'][Math.floor(rnd() * 6)]}"/>`), a: rnd() * Math.PI * 2, v: 500 + rnd() * 700, g: 900 + rnd() * 600, r: rnd() * 720 }));
+    s.asi = G(s.b, rotulo('¡Así es!', 110, YE, 16));
+    // nombre
+    s.nom = G(s.b, `<rect x="-430" y="-150" width="860" height="300" rx="46" fill="#fff" stroke="${NAVY2}" stroke-width="8"/>${txt('Doctora Ania', 0, -70, 92, NAVY2, 900)}<image href="${LOGO}" x="-170" y="-10" width="340" height="149"/>`);
+    s.rap = G(s.b, rotulo('¡Rapidito!', 70, YE, 12));
+    // servicios
+    s.c1 = G(s.b, tarjeta(['Consulta médica', '24 horas*'], '*Consulta disponibilidad en tu sucursal', icoConsulta(), '#2E6DB8'));
+    s.c2 = G(s.b, tarjeta(['Laboratorio de', 'análisis clínicos'], '', icoLab(), '#7B5FC4'));
+    s.c3 = G(s.b, tarjeta(['Servicio', 'a domicilio'], '', icoDomicilio(), RED));
+    s.calle = G(s.b, `<rect x="0" y="1800" width="${W}" height="140" fill="#2F3648" opacity=".0"/>`);
+    s.velo = G(s.b, Array.from({ length: 6 }, (_, i) => `<rect x="${i * 70}" y="${1500 + i * 38}" width="${160 + (i % 3) * 60}" height="10" rx="5" fill="#fff" opacity=".5"/>`).join(''));
+    // cierre
+    s.logo = G(s.b, `<rect x="-300" y="-140" width="600" height="280" rx="40" fill="#fff" stroke="${NAVY2}" stroke-width="6"/><image href="${LOGO}" x="-250" y="-110" width="500" height="219"/>`);
+    s.sigue = G(s.b, ''); chip(s.sigue, 'Sígueme para más consejos de salud', 44, NAVY2, YE);
+    s.contigo = G(s.b, rotulo('¡Estamos contigo!', 96, YE, 16));
+    // Ania (presentadora) y Ania en moto (servicio a domicilio)
+    SA = scene(); SA.fd.style.zIndex = 9999; A = Ania(G(SA.f, ''), { sprites: SPR });
+    SM = scene(); SM.fd.style.zIndex = 9998; { const a = G(SM.f, ''), an = G(SM.f, ''), b = G(SM.f, ''); MO = Ania.moto(a, b); AM = Ania(an, { sprites: SPR }); }
+  }
+
+  function frame(t) {
+    const s = S.s; show(s, 1); let shake = 0;
+    s.cruces.forEach(c => { const y = ((c.y - c.v * t) % (H + 80) + H + 80) % (H + 80) - 40; tr(c.e, c.x + 14 * Math.sin(t * .8 + c.r), y, 1, c.r + t * 10); });
+    const SERV = tm.consulta - .3, FIN = tm.cierre - .2;
+    // ---- gancho: «¿Una gata… doctora?» «¡Así es!» ----
+    { const sal = 1 - prog(t, tm.nombre - .1, .3);
+      ap(s.t1, (t < .02 ? 1 : pop(t, 0, .3)) * sal, 540, 250 - 30 * eOut(prog(t, tm.doctora - .1, .3)), 1, -3);
+      ap(s.t2, pop(t, tm.doctora - .12, .4) * sal, 540, 360, 1 + .06 * pulso(t, tm.doctora + .3, .4), 3);
+      s.preg.forEach((e, i) => ap(e, pop(t, tm.gata + i * .18, .35) * (1 - prog(t, tm.asi - .1, .2)), [230, 850, 790][i], [640, 610, 830][i] + 14 * Math.sin(t * 6 + i), 1, [-14, 12, 18][i]));
+      const ka = t < tm.asi - .05 ? 0 : lerp(2, 1, eOut(prog(t, tm.asi - .05, .2))) * sal; ap(s.asi, ka, 540, 470, 1, -6);
+      s.conf.forEach(c => { const u = t - tm.asi + .05; if (u < 0 || u > 2.2) { op(c.e, 0); return; } op(c.e, 1 - cl((u - 1.6) / .6));
+        tr(c.e, 540 + Math.cos(c.a) * c.v * u, 520 + Math.sin(c.a) * c.v * u * .7 + c.g * u * u * .5, 1, c.r * u); });
+      if (t > tm.asi && t < tm.asi + .12) shake = 6; }
+    // ---- nombre ----
+    { const k = pop(t, tm.nombre - .05, .45) * (1 - prog(t, SERV, .3)); ap(s.nom, k, 540, 420 + 6 * Math.sin(t * 2), .95, -1);
+      ap(s.rap, pop(t, tm.rapidito - .1, .35) * (1 - prog(t, SERV, .25)), 540, 680, 1, -4 + 4 * Math.sin(t * 9)); }
+    // ---- servicios: tres tarjetas, una por una ----
+    { const fuera = 1 - prog(t, FIN, .3);
+      [[s.c1, tm.consulta - .15, 405], [s.c2, tm.lab - .15, 665], [s.c3, tm.dom - .1, 920]].forEach(([e, t0, y], i) => {
+        const k = eOut(prog(t, t0, .35)), x = lerp(1400, 540, k); op(e, k > .005 && fuera > .005 ? fuera : 0);
+        tr(e, x - 600 * (1 - fuera) * (i % 2 ? -1 : 1), y, 1 + .05 * pulso(t, t0 + .3, .4), 0); }); }
+    // ---- cierre ----
+    { const kl = pop(t, FIN + .1, .45); ap(s.logo, kl, 540, 380 + 6 * Math.sin(t * 1.8), .95);
+      ap(s.sigue, pop(t, tm.sigueme - .1, .4), 540, 640, 1, -1); ap(s.contigo, pop(t, tm.estamos - .1, .45), 540, 820, .95 * (1 + .05 * pulso(t, tm.contigo, .4)), -3); }
+    // ---- Ania: grande al centro en el gancho; luego abajo, de medio cuerpo; se sube a la moto en «a domicilio» ----
+    const moto0 = tm.dom - .1, moto1 = tm.cierre - .25, enMoto = t > moto0 && t < moto1;
+    const p = { t, ojos: eyesAt(t), boca: bocaAt(t) };
+    p.izq = brazo(t, [[0, 'pensar'], [tm.asi - .15, 'celebra'], [tm.nombre + .2, 'abajo'], [tm.ania - .2, 'cadera'], [tm.rapidito - .2, 'explica'], [tm.consulta - .1, 'abajo'], [FIN, 'saludo']]);
+    p.der = brazo(t, [[0, 'abajo'], [tm.asi - .15, 'celebra'], [tm.nombre + .2, 'saludo'], [tm.ania + .2, 'abajo'], [tm.farmacias - .2, 'pulgar'], [tm.ti - .3, PRES], [tm.c24 - .2, 'pulgar'], [tm.lab - .2, PRES], [FIN, 'cadera']]);
+    p.wigD = t > tm.nombre + .3 && t < tm.ania + .1 ? 13 * Math.sin(t * 15) : 0; p.wigI = t > FIN + .2 ? 13 * Math.sin(t * 15) : 0;
+    p.tilt = t < tm.doctora ? -8 : t < tm.asi ? 6 : 0; p.estetoscopio = true;
+    p.enfasis = Math.min(1, [tm.doctora, tm.asi, tm.ania, tm.rapidito, tm.c24, tm.clinicos, tm.domicilio, tm.estamos].reduce((a, w) => a + pulso(t, w - .05, .4), 0));
+    if (t > tm.asi - .05 && t < tm.asi + .5) p.ojos = 'cerrados';
+    if ((t > tm.ania + .2 && t < tm.ania + .6) || (t > tm.contigo + .2 && t < tm.contigo + .6)) p.ojos = 'guino';
+    if (t < tm.doctora) p.orejas = 6;
+    // del centro (gancho) a abajo (resto)
+    const kb = eIO(prog(t, tm.nombre + .1, .6)), ax = 540, ay = lerp(1880, 2600, kb), as = lerp(.6, .555, kb);
+    const fuera = enMoto ? 1 : 0, vuelve = eOut(prog(t, moto1, .45));
+    if (!enMoto) { show(SA, 1); A.pose(p).place(ax, ay + (t > moto1 ? 900 * (1 - vuelve) : 0) + (t > moto0 - .4 && t <= moto0 ? 900 * eIn(prog(t, moto0 - .4, .3)) : 0), as); }
+    // Ania en su motoneta cruza la pantalla abajo
+    if (enMoto) { show(SM, 1); const u = prog(t, moto0, moto1 - moto0), sa = .3, xM = lerp(-450, W + 480, u), yM = 1760 + 280 * sa + 4 * Math.sin(t * 22);
+      const pA = { t, ojos: eyesAt(t), boca: bocaAt(t), piernas: false, sombra: false, cola: 1.6, der: [41, 64, 'puno', 100], izq: 'saludo', wigI: 12 * Math.sin(t * 15) };
+      if (t > tm.domicilio && t < tm.domicilio + .5) pA.ojos = 'guino';
+      AM.pose(pA).place(xM, yM, sa); MO.place(xM, yM, sa, t * 900, t); op(s.velo, 1); tr(s.velo, xM - 820, 0); }
+    else op(s.velo, 0);
+    return { shake, logo: (1 - prog(t, FIN, .3)) * prog(t, tm.nombre, .3), legal: 0, subs: t < DUR - .2 };
+  }
+  return { build, frame };
+});
+</script>
+</body>
+</html>
