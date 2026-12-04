@@ -152,6 +152,8 @@ marca/
     rodrigo-ficha.html/.png
     persona.js                ← doña Lupita, Beto, Camila con su bebé, Abraham y Daniela (el elenco de apoyo)
     ELENCO.md · elenco-ficha.html/.png ← guía y ficha del elenco con la voz de cada uno
+  redes/
+    perfil.html · perfil-ania-1080.png ← foto de perfil de la cuenta de redes (Ania saludando y el logo; cabe en el recorte circular)
     voces/                    ← una muestra de voz por personaje (descartadas/: las que se cambiaron)
 referencias/analisis/         ← análisis de los videos de referencia (00–04: primera tanda; 05: segunda tanda de animación)
 guia-visual/index.html        ← guía visual de las técnicas de las referencias (abrir en el navegador)
@@ -810,6 +812,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 32. **Presentación para la cuenta nueva** (4 dic): pidió un video solo vertical, el primero de una cuenta nueva de redes (sin nombrar la red social). Ania se presenta y dice rápido los servicios: consulta 24 horas (consultar disponibilidad en sucursal), laboratorio de análisis clínicos y servicio a domicilio.
     - **Entregado:** `presentacion/`, de 20.8 s, sin texto legal. La condición de la consulta va en su tarjeta.
     - **Gancho:** «¿Una gata… doctora? ¡Así es!».
+33. **Foto de perfil** (4 dic): pidió una imagen para el perfil de la red social con el logo y Ania. **Entregado:** `marca/redes/perfil-ania-1080.png` (1080 × 1080), Ania de medio cuerpo saludando con estetoscopio y el logo en una placa blanca; todo cabe en el círculo central.
 ---
 
 ## 12. Cuentas, costos y enlaces

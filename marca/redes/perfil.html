@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Foto de perfil: Doctora Ania con el logo de Farmacias 24 Horas</title>
+<!-- Imagen cuadrada de 1080 × 1080 para el perfil de la cuenta de redes. Todo lo importante cabe en el círculo central,
+     porque las redes muestran la foto de perfil recortada en círculo. Captura: perfil-ania-1080.png. -->
+<style>html,body{margin:0;background:#fff}#s{display:block}</style></head>
+<body><svg id="s" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+<script src="../annia/ania.js"></script>
+<script>
+const s = document.getElementById('s'), NS = 'http://www.w3.org/2000/svg';
+const G = (h = '') => { const e = document.createElementNS(NS, 'g'); e.innerHTML = h; s.appendChild(e); return e; };
+let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const cruz = (x, y, r, o) => `<g transform="translate(${x} ${y}) rotate(${(rnd() * 90).toFixed(0)})" opacity="${o}"><rect x="${-r * .3}" y="${-r}" width="${r * .6}" height="${r * 2}" rx="${r * .14}" fill="#fff"/><rect x="${-r}" y="${-r * .3}" width="${r * 2}" height="${r * .6}" rx="${r * .14}" fill="#fff"/></g>`;
+G(`<defs><radialGradient id="fondo" cx="540" cy="470" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A7FD0"/><stop offset=".55" stop-color="#245AA7"/><stop offset="1" stop-color="#17295A"/></radialGradient>
+  <radialGradient id="halo" cx="540" cy="430" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1080" fill="url(#fondo)"/><circle cx="540" cy="430" r="420" fill="url(#halo)"/>
+  ${Array.from({ length: 26 }, () => cruz((rnd() * 1080).toFixed(0), (rnd() * 1080).toFixed(0), 10 + rnd() * 18, (.08 + rnd() * .14).toFixed(2))).join('')}`);
+const a = Ania(G(), { sprites: '../annia/sprites/' });
+a.pose({ ojos: 'abiertos', boca: 'dientes', izq: 'saludo', der: 'abajo', estetoscopio: true, tilt: 4, sombra: false }).place(540, 1390, .52);
+// placa blanca con el logo, al frente
+G(`<g transform="translate(540 842)"><rect x="-270" y="-118" width="540" height="236" rx="56" fill="#fff" stroke="#17295A" stroke-width="7"/>
+  <image href="../logos/logo-1-color-recortado.png" x="-230" y="-101" width="460" height="202"/></g>`);
+const imgs = [...document.querySelectorAll('img'), ...Ania.imagenes('../annia/sprites/').map(src => { const i = new Image(); i.src = src; return i; })];
+Promise.all(imgs.map(i => i.decode().catch(() => {}))).then(() => setTimeout(() => { window.READY = true; }, 300));
+</script></body></html>
