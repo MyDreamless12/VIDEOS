@@ -1,0 +1,20 @@
+{"escenas": [
+ ["lupita", "¡Rodrigo! ¡Al compadre Chuy le dio diabetes… del susto que le dio el perro del vecino!"],
+ ["rodrigo", "¡¿Del susto?! ¡Ay, no! ¡Desde hoy nadie me asusta, eh!"],
+ ["gancho", "¿Un susto te puede dar diabetes? Mucha gente lo cree… pero no: un susto, por sí solo, no causa diabetes."],
+ ["llave", "Mira: cuando comes, el azúcar pasa a tu sangre. La insulina, que hace el páncreas, es como una llave: abre las células para que el azúcar entre y te dé energía."],
+ ["tipo2", "En la diabetes tipo 2, la llave ya no abre bien… y el azúcar se queda en la sangre. Y eso no pasa de un día para otro: se va formando durante años, casi siempre sin dar molestias."],
+ ["susto", "¿Y el susto? Cuando te asustas, tu cuerpo suelta adrenalina y cortisol, y saca azúcar a la sangre, para que tengas energía para correr. Es normal, y luego baja."],
+ ["descubre", "Pero si ya tenías diabetes sin saberlo, ese azúcar extra hace que se note. Y muchas veces, después de un susto o un coraje, la persona por fin va al médico… y ahí descubren una diabetes que ya venía de años. Por eso parece que el susto la causó."],
+ ["estres", "Eso sí: el estrés de mucho tiempo, junto con otros factores, puede subir el riesgo."],
+ ["mexico", "Y esto es importante: en México, casi uno de cada cinco adultos tiene diabetes… y casi uno de cada tres de ellos no lo sabe."],
+ ["senales", "Pon atención si tienes mucha sed, orinas muy seguido, te da hambre a cada rato, bajas de peso sin querer, ves borroso o tus heridas tardan en sanar."],
+ ["revisate", "Pero aunque te sientas bien, revísate: desde los 20 años, al menos cada 3 años… y más seguido si tienes familiares con diabetes, sobrepeso o haces poco ejercicio."],
+ ["semaforo", "Con un análisis de glucosa en ayunas, de 8 horas, sabes cómo estás: menos de 100, está bien; de 100 a 125, es prediabetes; y 126 o más, puede ser diabetes, y el médico lo confirma."],
+ ["buena", "La buena noticia: si la detectas a tiempo, con mejor alimentación y más actividad física, muchas veces se puede evitar o retrasar la diabetes."],
+ ["lupita2", "Oye, Rodrigo… ¿y tú cuándo te hiciste tu último análisis?"],
+ ["rodrigo2", "Este… ¿mañana? ¿En ayunas? ¿Sin mi pan dulce?"],
+ ["pan", "¡El pan dulce puede esperar, señor Rodrigo!"],
+ ["farmacia", "En Farmacias 24 Horas tenemos laboratorio de análisis clínicos y médico para revisarte. No esperes a llevarte un susto."],
+ ["cierre", "Farmacias 24 Horas: ¡estamos contigo!"]
+]}
