@@ -6,6 +6,8 @@
  ["susto", "El susto solo te sube el azúcar un ratito: es la adrenalina, para que puedas correr."],
  ["descubre", "Y después del susto, muchos por fin van al médico… y ahí descubren la diabetes que ya traían."],
  ["mexico", "En México, casi uno de cada tres adultos con diabetes no lo sabe."],
- ["farmacia", "No esperes un susto: en Farmacias 24 Horas tenemos laboratorio de análisis clínicos y médico."],
+ ["chequeo", "No esperes un susto: lo mejor es hacerte tus estudios de chequeo, para asegurarte de que todo esté bien."],
+ ["farmacia", "En Farmacias 24 Horas tenemos laboratorio de análisis clínicos y médico…"],
+ ["presion", "¡y también toma de presión, en 20 pesos! En el turno nocturno, 30."],
  ["cierre", "¡Estamos contigo!"]
 ]}

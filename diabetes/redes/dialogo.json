@@ -1,2 +1,2 @@
-{"salida": "audio/locucion-dialogo-v1.wav", "turnos_js": "animacion/turnos.js", "inicio": 0.15, "pausa": 0.3, "pausa_interna": 0.35,
- "turnos": [["lupita", "../comun/tomas/lupita-chisme.mp3"], ["rodrigo", "../comun/tomas/rodrigo-susto-recortada.wav", 0.2], ["ania", "audio/ania-ajustada.wav", 0.35]]}
+{"salida": "audio/locucion-dialogo-v1.wav", "turnos_js": "animacion/turnos.js", "inicio": 0.15, "pausa": 0.3, "pausa_interna": 0.35, 
+ "turnos": [["lupita", "../comun/tomas/lupita-chisme.mp3"], ["rodrigo", "../comun/tomas/rodrigo-susto-recortada.wav", 0.2], ["ania", "audio/ania-ajustada.wav", 0.35], ["ania", "audio/ania-final-ajustada.wav", 0.4]]}

@@ -132,6 +132,21 @@
   const fila = (valor, sig, c) => `<rect x="-300" y="-72" width="600" height="144" rx="32" fill="#fff" ${st(7)}/><circle cx="-210" cy="0" r="50" fill="${c}" ${st(6)}/><circle cx="-226" cy="-16" r="14" fill="#fff" opacity=".45"/>
     ${tx(valor, -132, -20, 52, NAVY2, 900, 'start')}${tx(sig, -132, 34, 34, c === YE ? '#A9741C' : c, 900, 'start')}`;
 
+  // ---------- toma de presión: brazalete, manómetro (.aguja) y perilla ----------
+  const presion = () => `<path d="M-40,60 C-40,120 -10,170 30,190" fill="none" stroke="#4A5568" stroke-width="12" stroke-linecap="round"/>
+    <path d="M60,40 C120,60 150,120 140,180" fill="none" stroke="#4A5568" stroke-width="12" stroke-linecap="round"/>
+    <g transform="translate(150 210)"><ellipse rx="40" ry="54" fill="#2E3A4E" ${st(6)}/><ellipse cx="-12" cy="-16" rx="10" ry="16" fill="#5C6B80"/></g>
+    <g transform="translate(-60 220) rotate(-8)"><rect x="-150" y="-50" width="300" height="100" rx="30" fill="#245AA7" ${st(6)}/><rect x="-150" y="-50" width="300" height="100" rx="30" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" opacity=".5"/><rect x="-40" y="-50" width="80" height="100" fill="#1B4683"/></g>
+    <circle r="120" fill="#fff" ${st(8)}/><circle r="104" fill="none" stroke="#E3EAF3" stroke-width="14"/>
+    ${Array.from({ length: 13 }, (_, i) => { const a = (-210 + i * 20) * Math.PI / 180; return `<path d="M${f1(Math.cos(a) * 84)},${f1(Math.sin(a) * 84)} L${f1(Math.cos(a) * 98)},${f1(Math.sin(a) * 98)}" stroke="${OL}" stroke-width="${i % 3 ? 3 : 6}" stroke-linecap="round"/>`; }).join('')}
+    ${tx('mmHg', 0, 46, 24, '#71809A', 800)}<g class="aguja"><path d="M0,10 L0,-80" stroke="${RED}" stroke-width="8" stroke-linecap="round"/></g><circle r="12" fill="${OL}"/>`;
+  // tarjeta de precio con ícono (sol o luna), título y precio
+  function precio(titulo, cantidad, icono, noche = false) {
+    const bg = noche ? NAVY2 : '#fff', fg = noche ? '#fff' : NAVY2, pc = noche ? YE : NAVY;
+    return `<rect x="-200" y="-110" width="400" height="220" rx="34" fill="${bg}" ${st(7)}/><g transform="translate(-120 0)">${icono}</g>
+      ${tx(titulo, 66, -40, 30, fg, 900)}${tx(cantidad, 66, 34, 92, pc, 900)}`;
+  }
+
   window.DiDib = { OL, NAVY, NAVY2, RED, YE, OK, st, tx, perro, compadre, nubeHistoria, caja, susto, flecha, cubo, vaso, pancreas, llave, celula, rayitos, plato, medidor, tubo, resultado, persona,
-    icono, familia, sillon, manzana, tenis, tormenta, concha, sinAviso, mexico, etiqueta, fila };
+    icono, familia, sillon, manzana, tenis, tormenta, concha, sinAviso, mexico, etiqueta, fila, presion, precio };
 })();

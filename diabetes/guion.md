@@ -4,10 +4,30 @@ Video de mito o verdad del 7 de diciembre de 2026, en dos versiones y **sin text
 
 | Versión | Formato | Duración | Para qué |
 |---|---|---|---|
-| `redes/` | 9:16 | 46.5 s | redes sociales |
-| `sala/` | 16:9 | 174 s | pantallas de las salas de espera, más detallada |
+| `redes/` | 9:16 | 56.7 s | redes sociales |
+| `sala/` | 16:9 | 187 s | pantallas de las salas de espera, más detallada |
 
-Videos de prueba: `pruebas/diabetes-redes-9x16-v1.mp4` y `pruebas/diabetes-sala-16x9-v1.mp4`.
+Videos vigentes: `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v2.mp4`.
+
+## Versión 2 (7 de diciembre de 2026): estudios de chequeo y toma de presión
+
+- **Pedido del cliente:** «Están perfectos, solo agrega al final que también contamos con toma de presión en $20 (turno nocturno en $30). Obvio resaltando que lo mejor es hacerse estudios de chequeo para que todo esté bien (en ambas versiones)».
+- **Final nuevo**, en las dos versiones:
+  - «Lo mejor es hacerte tus estudios de chequeo, para asegurarte de que todo esté bien.»;
+  - laboratorio y médico;
+  - «¡y también toma de presión, en 20 pesos! En el turno nocturno, 30.».
+- **Escenas nuevas:**
+  - estudios de chequeo: portapapeles con palomitas, tubo de ensayo, estetoscopio y «Para que todo esté bien»;
+  - toma de presión: baumanómetro y dos tarjetas, «Toma de presión $20» de día y «Turno nocturno $30».
+- **Cierre:** «Laboratorio · Médico · Toma de presión». En la larga se agrega «No esperes a llevarte un susto».
+- **Voz:** solo se volvió a grabar el final de Ania.
+  - En la corta, la toma original se cortó antes de «No esperes un susto» (`comun/tomas/ania-redes-hasta-mexico.wav`) y se le pegó el final nuevo (`ania-redes-final-v2.mp3`).
+  - En la larga se cambió la toma B completa (`ania-sala-b-v2.mp3`).
+- **Créditos de Fish Audio:** 788.
+- **Archivos de audio:** `audio/locucion-dialogo-v1.wav`, los tiempos y `mezcla-v1.wav` de cada versión ya son los de esta versión 2. Los videos v1 quedan en `pruebas/` como referencia.
+- **Datos:** los precios de la toma de presión los dio el cliente. **Pendiente:** el horario del turno nocturno de la toma de presión. El video no lo dice; en el servicio médico nocturno es de 11:50 p.m. a 8:30 a.m.
+
+Los textos y tablas de abajo son de la versión 1; el final cambió como se describe arriba.
 
 ## Pedido del cliente
 
@@ -71,7 +91,9 @@ El compadre Chuy solo aparece dentro de la nube; no es un personaje nuevo del el
 | susto | Ania | El susto solo te sube el azúcar un ratito: es la adrenalina, para que puedas correr. |
 | descubre | Ania | Y después del susto, muchos por fin van al médico… y ahí descubren la diabetes que ya traían. |
 | México | Ania | En México, casi uno de cada tres adultos con diabetes no lo sabe. |
-| farmacia | Ania | No esperes un susto: en Farmacias 24 Horas tenemos laboratorio de análisis clínicos y médico. |
+| chequeo (v2) | Ania | No esperes un susto: lo mejor es hacerte tus estudios de chequeo, para asegurarte de que todo esté bien. |
+| farmacia (v2) | Ania | En Farmacias 24 Horas tenemos laboratorio de análisis clínicos y médico… |
+| presión (v2) | Ania | ¡y también toma de presión, en 20 pesos! En el turno nocturno, 30. |
 | cierre | Ania | ¡Estamos contigo! |
 
 **Imágenes:**
@@ -129,6 +151,7 @@ El texto completo está en `sala/guion.json`.
 
 - **Visto bueno médico o regulatorio** de los datos y de los avisos de salud, aunque no lleva texto legal en pantalla, por decisión del cliente.
 - **Laboratorio:** confirmar que el laboratorio de las sucursales hace el análisis de glucosa. El video dice «laboratorio de análisis clínicos», pero la larga explica el análisis de glucosa en ayunas.
+- **Toma de presión:** confirmar el horario del turno nocturno ($30) y que todas las sucursales la ofrecen.
 - **Consulta:** el video dice «médico», sin horario. Si se agrega «24 horas», hay que poner la condición del cliente: «consulta disponibilidad en tu sucursal».
 - **Escuchar las voces:**
   - que Ania acelerada siga sonando a DULA PRO;
@@ -155,13 +178,14 @@ El texto completo está en `sala/guion.json`.
 ## Cómo regenerar
 
 ```bash
-python3 herramientas/ajustar_voz.py diabetes/comun/tomas/ania-redes.mp3 diabetes/redes/audio/ania-ajustada.wav --pausa 0.3 --tempo 1.12
+python3 herramientas/ajustar_voz.py diabetes/comun/tomas/ania-redes-hasta-mexico.wav diabetes/redes/audio/ania-ajustada.wav --pausa 0.3 --tempo 1.12
+python3 herramientas/ajustar_voz.py diabetes/comun/tomas/ania-redes-final-v2.mp3 diabetes/redes/audio/ania-final-ajustada.wav --pausa 0.3 --tempo 1.12
 python3 herramientas/armar_dialogo.py diabetes/redes/dialogo.json
 PYTHON=<python con faster-whisper, torch y transformers> herramientas/preparar_locucion.sh diabetes/redes diabetes/redes/audio/locucion-dialogo-v1.wav
 python3 diabetes/comun/sonido.py redes
-FORMATOS=9x16 herramientas/generar_videos.sh diabetes/redes diabetes/pruebas diabetes-redes 46.5 v1 diabetes/redes/audio/mezcla-v1.wav
+FORMATOS=9x16 herramientas/generar_videos.sh diabetes/redes diabetes/pruebas diabetes-redes 56.7 v2 diabetes/redes/audio/mezcla-v1.wav
 ```
 
 Para la versión larga:
-- ajusta `ania-sala-a.mp3` y `ania-sala-b.mp3` con `--pausa 0.35 --tempo 1.08`, a `sala/audio/ania-a-ajustada.wav` y `ania-b-ajustada.wav`;
-- luego, lo mismo con `sala`, `FORMATOS=16x9` y 174 s.
+- ajusta `ania-sala-a.mp3` y `ania-sala-b-v2.mp3` con `--pausa 0.35 --tempo 1.08`, a `sala/audio/ania-a-ajustada.wav` y `ania-b-ajustada.wav`;
+- luego, lo mismo con `sala`, `FORMATOS=16x9` y 187 s.

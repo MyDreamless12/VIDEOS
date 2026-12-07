@@ -48,8 +48,17 @@ def comunes(fx, T, inicio, larga):
     for i in range(5 if larga else 3): pon(fx, S.pop(900 + 120 * i, .08), m + .3 + i * .1, -18)
     pon(fx, S.bip(520, .2), T('mexico', 'tres') - .1, -14); pon(fx, S.ding((84, 88)), T('mexico', 'sabe') - .4, -12)
     # la sucursal y el cierre
+    # estudios de chequeo: palomitas y «para que todo esté bien»
+    ch = inicio('chequeo'); pon(fx, S.whoosh(.5), ch - .3, -13); pon(fx, S.bip(440, .18), T('chequeo' if not larga else 'cierre', 'esperes') - .1, -15)
+    cw = T('chequeo', 'chequeo')
+    for i in range(3): pon(fx, S.pop(1000 + 150 * i), cw - .3 + i * .25, -13)
+    pon(fx, S.ding((84, 88, 91)), T('chequeo', 'bien') - .4, -11)
     f = inicio('farmacia'); pon(fx, S.whoosh(.5), f - .3, -13)
-    pon(fx, S.ding((84, 88, 91)), T('farmacia', 'laboratorio') - .2, -12); pon(fx, S.pop(1000), T('farmacia', 'medico') - .2, -12); pon(fx, S.bip(440, .18), T('farmacia', 'esperes') - .1, -15)
+    pon(fx, S.ding((84, 88)), T('farmacia', 'laboratorio') - .2, -12); pon(fx, S.pop(1000), T('farmacia', 'medico') - .2, -12)
+    # toma de presión: el bombeo de la perilla y las dos tarjetas de precio
+    p = inicio('presion'); pon(fx, S.whoosh(.5), p - .3, -13)
+    for i in range(5): pon(fx, S.golpe(140, .12), p + .3 + i * .35, -20)
+    pon(fx, S.servo(.6, 300), T('presion', 'presion') - .3, -19); pon(fx, S.ding((86, 91)), T('presion', '20') - .35, -11); pon(fx, S.ding((79, 84)), T('presion', 'nocturno') - .35, -11)
     c = inicio('cierre'); pon(fx, S.brillo(), c - .2, -11); pon(fx, S.ding((79, 84, 88, 91), .1), T('cierre', 'estamos') - .1, -10)
 
 
@@ -106,12 +115,12 @@ def main():
     v = sys.argv[1]; A = os.path.join(RAIZ, v, 'audio')
     T, inicio = tiempos(v)
     voz = S.carga(os.path.join(A, 'locucion-dialogo-v1.wav')); voz = voz / (np.abs(voz).max() + 1e-9) * .89
-    DUR = {'redes': 46.5, 'sala': 174.0}[v]
+    DUR = {'redes': 56.7, 'sala': 187.0}[v]
     fx = np.zeros(int(DUR * SR), np.float32)
     {'redes': redes, 'sala': sala}[v](fx, T, inicio)
     mus = S.musica(DUR); k = int(1.2 * SR); mus[-k:] *= np.linspace(1, 0, k)
     k0 = int(inicio('gancho') * SR); mus[:k0] *= .55                                   # en el sketch, la música más bajita
-    if v == 'sala': a, b = int((inicio('lupita2') - .3) * SR), int((inicio('farmacia') - .3) * SR); mus[a:b] *= .55
+    if v == 'sala': a, b = int((inicio('lupita2') - .3) * SR), int((inicio('chequeo') - .3) * SR); mus[a:b] *= .55
     vz = np.pad(voz, (0, max(0, len(fx) - len(voz))))[:len(fx)]
     env = np.sqrt(np.convolve(vz ** 2, np.ones(int(.12 * SR)) / int(.12 * SR), 'same')); env = env / (env.max() + 1e-9)
     duck = 10 ** (-10 * np.clip(env * 4, 0, 1) / 20); k = int(.15 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same')

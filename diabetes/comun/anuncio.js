@@ -38,7 +38,8 @@
       Object.assign(t_, { lupitaI: inicio('lupita'), rodrigoW: S('lupita', 'rodrigo'), compadre: S('lupita', 'compadre'), diabetesL: S('lupita', 'diabetes'), sustoL: S('lupita', 'susto'), perro: S('lupita', 'perro'),
         rodrigoI: inicio('rodrigo'), sustoR: S('rodrigo', 'susto'), ganchoI: inicio('gancho'), diabetesG: S('gancho', 'diabetes'), noG: S('gancho', 'no'),
         sustoI: inicio('susto'), adrenalina: S('susto', 'adrenalina'), correr: S('susto', 'correr'), descubreI: inicio('descubre'), medico: S('descubre', 'medico'), descubren: S('descubre', 'descubren'),
-        mexicoI: inicio('mexico'), tres: S('mexico', 'tres'), sabe: S('mexico', 'sabe'), farmaciaI: inicio('farmacia'), esperes: S('farmacia', 'esperes'), farmacias: S('farmacia', 'farmacias'),
+        mexicoI: inicio('mexico'), tres: S('mexico', 'tres'), sabe: S('mexico', 'sabe'), farmaciaI: inicio('farmacia'), esperes: S(LARGA ? 'cierre' : 'chequeo', 'esperes'), farmacias: S('farmacia', 'farmacias'),
+        chequeoI: inicio('chequeo'), chequeoW: S('chequeo', 'chequeo'), bien: S('chequeo', 'bien'), presionI: inicio('presion'), presion: S('presion', 'presion'), p20: S('presion', '20'), nocturno: S('presion', 'nocturno'), p30: S('presion', '30'),
         laboratorio: S('farmacia', 'laboratorio'), medicoF: S('farmacia', 'medico'), cierreI: inicio('cierre'), estamos: S('cierre', 'estamos'), contigo: S('cierre', 'contigo') });
       if (!LARGA) Object.assign(t_, { destapar: S('gancho', 'destapar'), tenias: S('gancho', 'tenias'), anosI: inicio('anos'), durante: S('anos', 'durante'), anos: S('anos', 'anos'), avisar: S('anos', 'avisar'),
         azucar: S('susto', 'azucar'), ratito: S('susto', 'ratito'), traian: S('descubre', 'traian'), diabetesM: S('mexico', 'diabetes') });
@@ -357,30 +358,61 @@
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon');
       const tubo = G(s.st, D.tubo()), est = G(s.st, GD.estetoscopio());
       const lLab = chip(s.st, 'Laboratorio de análisis clínicos', F(38, 36), NAVY2, YE), lMed = chip(s.st, 'Médico', 40, '#fff', NAVY);
-      const noEsp = G(s.st, `<g transform="translate(-150 0) scale(.55)">${D.susto()}</g><g transform="translate(-112 -40)">${tache(26)}</g>`), lEsp = chip(s.st, 'No esperes un susto', 40, '#fff', RED);
-      const tE = t_.esperes;
       return t => {
         const t0 = v[0][0]; ap(sol, 1, F(420, 360), F(-300, -330), 1, t * 10);
         const kt = eOut(prog(t, t0 + .05, .45)); tr(tienda, 0, 300 + 200 * (1 - kt), .78);
         if (neon) neon.setAttribute('opacity', (.75 + .25 * Math.sin(t * 7)).toFixed(2));
-        const kE = LARGA ? 1 : 1 - prog(t, t_.laboratorio - .5, .3);
-        ap(noEsp, pop(t, tE - .2, .4) * kE, F(-60, -40), F(-250, -280), 1); ap(lEsp, pop(t, tE - .1, .4) * kE, F(110, 120), F(-250, -280), 1);
         ap(tubo, pop(t, t_.laboratorio - .3, .45), F(-430, -370), F(80, 60), .8, 6 * Math.sin(t * 2)); ap(lLab, pop(t, t_.laboratorio - .2, .4), 0, F(-370, -280), 1);
         ap(est, pop(t, t_.medicoF - .3, .45), F(430, 370), F(60, 40), .9); ap(lMed, pop(t, t_.medicoF - .2, .4), F(430, 370), F(220, 200), 1);
       };
     };
 
-    // 14) Cierre
+    // 14) Lo mejor: hacerte tus estudios de chequeo, para asegurarte de que todo esté bien
+    B.chequeo = v => {
+      setSeed(19); const s = nueva(GD.fondo.calma(W, H), v);
+      const noEsp = LARGA ? null : G(s.st, `<g transform="translate(-150 0) scale(.55)">${D.susto()}</g><g transform="translate(-112 -40)">${tache(26)}</g>`), lEsp = LARGA ? null : chip(s.st, 'No esperes un susto', 40, '#fff', RED);
+      const pap = G(s.st, GD.portapapeles()), oks = [0, 1, 2].map(() => G(s.st, palomita(26))), tubo = G(s.st, D.tubo()), est = G(s.st, GD.estetoscopio());
+      const lCh = chip(s.st, 'Estudios de chequeo', 46, '#fff', NAVY), bien = G(s.st, D.etiqueta(['Para que todo', 'esté bien'], 48, '#fff', OK)), ok = G(s.st, palomita(56));
+      return t => {
+        const t0 = v[0][0];
+        if (!LARGA) { ap(noEsp, pop(t, t_.esperes - .2, .4), -5, -275, 1); ap(lEsp, pop(t, t_.esperes - .1, .4), 155, -275, 1); }
+        ap(pap, pop(t, t_.chequeoW - .9, .45), F(-230, -190), F(-40, 10), F(1.25, 1.2), -3 + 2 * Math.sin(t * 2));
+        oks.forEach((e, i) => ap(e, pop(t, t_.chequeoW - .3 + i * .25, .3), F(-230, -190) + 95, F(-40, 10) + (26 + i * 46) * 1.2, 1));
+        ap(tubo, pop(t, t_.chequeoW - .6, .45), F(150, 140), F(-60, -60), .75, 5 * Math.sin(t * 2)); ap(est, pop(t, t_.chequeoW - .4, .45), F(330, 300), F(-40, -40), .9);
+        ap(lCh, pop(t, t_.chequeoW - .2, .4) * (1 - prog(t, t_.bien - .5, .3)), 0, F(270, 280), 1);
+        ap(bien, pop(t, t_.bien - .4, .4), F(60, 60), F(270, 290), 1); ap(ok, pop(t, t_.bien - .5, .4), F(-210, -200), F(270, 290), 1);
+      };
+    };
+
+    // 15) También toma de presión: $20; en el turno nocturno, $30
+    B.presion = v => {
+      setSeed(20); const s = nueva(GD.fondo.calma(W, H), v);
+      const pr = G(s.st, D.presion()), aguja = pr.querySelector('.aguja'), tit = chip(s.st, 'Toma de presión', 50, NAVY2, YE);
+      const dia = G(s.st, D.precio('Toma de presión', '$20', N.sol(40))), noche = G(s.st, D.precio('Turno nocturno', '$30', N.luna(36), true));
+      return t => {
+        const t0 = v[0][0];
+        ap(pr, pop(t, t0 + .1, .45), F(-250, -220), F(-20, -30), F(1.1, 1.05));
+        const bombeo = .5 + .5 * Math.sin(t * 9), sube = eIO(prog(t, t0 + .3, 1.2)) * (1 - .5 * eIO(prog(t, t_.p20, 1.5)));
+        aguja.setAttribute('transform', `rotate(${(-120 + 210 * sube + 6 * bombeo * (1 - prog(t, t_.p20, .5))).toFixed(1)})`);
+        ap(tit, pop(t, t_.presion - .3, .4), F(0, 110), F(-370, -330), F(1, .9));
+        ap(dia, pop(t, t_.p20 - .35, .45), F(260, 250), F(-150, -150), F(1, .95), -2);
+        ap(noche, pop(t, t_.nocturno - .35, .45), F(260, 250), F(160, 150), F(1, .95), 2);
+      };
+    };
+
+    // 16) Cierre
     B.cierre = v => {
       setSeed(18); const s = nueva(GD.fondo.calma(W, H), v);
       const part = Array.from({ length: 26 }, () => ({ e: G(s.b, `<circle r="${(3 + rnd() * 6).toFixed(1)}" fill="#fff" opacity="${(.2 + rnd() * .4).toFixed(2)}"/>`), x: rnd() * W, y: rnd() * H, v: 20 + rnd() * 40, ph: rnd() * 6 }));
       const logo = G(s.st, `<rect x="-300" y="-140" width="600" height="280" rx="40" fill="#fff" stroke="${NAVY2}" stroke-width="6"/><image href="${LOGO}" x="-250" y="-110" width="500" height="219"/>`);
-      const contigo = G(s.st, rotulo('¡Estamos contigo!', 92, YE, 16)), lab = chip(s.st, 'Laboratorio de análisis clínicos · Médico', F(36, 32), '#fff', NAVY);
+      const contigo = G(s.st, rotulo('¡Estamos contigo!', 92, YE, 16)), lab = chip(s.st, 'Laboratorio · Médico · Toma de presión', F(36, 34), '#fff', NAVY);
+      const lEsp = LARGA ? chip(s.st, 'No esperes a llevarte un susto', 38, '#fff', RED) : null;
       return t => {
         part.forEach(p => { const y = ((p.y - p.v * t) % (H + 40) + H + 40) % (H + 40) - 20; tr(p.e, p.x + 12 * Math.sin(t * .7 + p.ph), y); });
         const t0 = v[0][0]; ap(logo, pop(t, t0 + .05, .45), 0, -170 + 6 * Math.sin(t * 1.8), .95);
         ap(contigo, pop(t, t_.estamos - .1, .4), 0, 40, .9 * (1 + .05 * pulso(t, t_.contigo, .4)), -3 + 2 * Math.sin(t * 2));
         ap(lab, pop(t, t0 + .35, .4), 0, 180, 1);
+        if (LARGA) ap(lEsp, pop(t, t_.esperes - .2, .4), 0, 290, 1);
       };
     };
 
@@ -390,14 +422,16 @@
     function aniaRedes(t) {
       const hab = habla('ania', t), p = { t, ojos: eyesAt(t), boca: hab ? bocaAt(t) : 'cerrada' };
       p.izq = brazo(t, [[0, 'abajo'], [t_.ganchoI - .1, 'pensar'], [t_.noG - .2, 'abajo'], [t_.destapar - .2, 'explica'], [t_.anosI, 'abajo'], [t_.durante - .2, 'explica'], [t_.sustoI, 'abajo'], [t_.adrenalina - .2, 'celebra'],
-        [t_.correr + .3, 'abajo'], [t_.descubreI, 'pensar'], [t_.medico - .2, 'abajo'], [t_.descubren - .2, 'explica'], [t_.mexicoI, 'cadera'], [t_.farmaciaI - .1, 'bolsa'], [t_.cierreI - .1, 'saludo']]);
+        [t_.correr + .3, 'abajo'], [t_.descubreI, 'pensar'], [t_.medico - .2, 'abajo'], [t_.descubren - .2, 'explica'], [t_.mexicoI, 'cadera'], [t_.chequeoI - .1, 'abajo'], [t_.chequeoW - .2, 'explica'], [t_.bien - .2, 'celebra'],
+        [t_.farmaciaI - .1, 'bolsa'], [t_.presionI, 'cadera'], [t_.cierreI - .1, 'saludo']]);
       p.der = brazo(t, [[0, 'abajo'], [t_.ganchoI - .1, PRES], [t_.noG - .2, NO], [t_.destapar - .2, PRES], [t_.anosI, SEN], [t_.durante - .2, 'abajo'], [t_.avisar - .2, NO], [t_.sustoI, PRES], [t_.azucar - .2, SEN],
-        [t_.correr + .3, 'abajo'], [t_.descubreI, PRES], [t_.descubren - .2, SEN], [t_.mexicoI, PRES], [t_.tres - .2, UNO], [t_.sabe + .3, 'abajo'], [t_.farmaciaI - .1, NO], [t_.farmacias - .2, PRES], [t_.cierreI - .1, 'cadera']]);
-      const no = (t > t_.noG - .1 && t < t_.noG + .6) || (t > t_.avisar - .1 && t < t_.avisar + .5) || (t > t_.farmaciaI && t < t_.farmacias - .3);
+        [t_.correr + .3, 'abajo'], [t_.descubreI, PRES], [t_.descubren - .2, SEN], [t_.mexicoI, PRES], [t_.tres - .2, UNO], [t_.sabe + .3, 'abajo'], [t_.chequeoI - .1, NO], [t_.chequeoW - .2, PRES], [t_.bien - .2, 'pulgar'],
+        [t_.farmaciaI - .1, PRES], [t_.presion - .2, SEN], [t_.p20 - .2, PRES], [t_.nocturno - .2, SEN], [t_.cierreI - .1, 'cadera']]);
+      const no = (t > t_.noG - .1 && t < t_.noG + .6) || (t > t_.avisar - .1 && t < t_.avisar + .5) || (t > t_.chequeoI && t < t_.chequeoW - .6);
       p.wigD = no ? 12 * Math.sin(t * 22) : 0; p.wigI = t > t_.cierreI ? 13 * Math.sin(t * 15) : 0;
       p.tilt = (t > t_.ganchoI && t < t_.noG - .2) || (t > t_.descubreI && t < t_.medico - .2) ? -7 : 0;
-      p.enfasis = Math.min(1, [t_.diabetesG, t_.noG, t_.destapar, t_.anos, t_.avisar, t_.azucar, t_.adrenalina, t_.correr, t_.medico, t_.descubren, t_.tres, t_.sabe, t_.laboratorio, t_.estamos].reduce((a, w) => a + pulso(t, w - .05, .4), 0));
-      if (t > t_.noG + .5 && t < t_.noG + .9) p.ojos = 'guino';
+      p.enfasis = Math.min(1, [t_.diabetesG, t_.noG, t_.destapar, t_.anos, t_.avisar, t_.azucar, t_.adrenalina, t_.correr, t_.medico, t_.descubren, t_.tres, t_.sabe, t_.chequeoW, t_.bien, t_.laboratorio, t_.presion, t_.p20, t_.p30, t_.estamos].reduce((a, w) => a + pulso(t, w - .05, .4), 0));
+      if ((t > t_.noG + .5 && t < t_.noG + .9) || (t > t_.p30 + .2 && t < t_.p30 + .6)) p.ojos = 'guino';
       if (t > t_.estamos - .05 && t < t_.estamos + .35) p.ojos = 'cerrados';
       if (t > t_.adrenalina - .1 && t < t_.adrenalina + .5) p.orejas = 8;
       const k = aniaEntra(t); if (k <= .001) return; A.pose(p).place(AX, AY + F(0, 900) * (1 - k), ASC);
@@ -407,18 +441,18 @@
       p.izq = brazo(t, [[0, 'abajo'], [t_.ganchoI - .1, 'pensar'], [t_.cree - .2, 'explica'], [t_.causa - .3, 'abajo'], [t_.llaveI, 'explica'], [t_.insulina - .2, 'abajo'], [t_.celulas - .2, 'explica'], [t_.energia - .2, 'celebra'],
         [t_.tipo2I, 'abajo'], [t_.eso, 'cadera'], [t_.sustoI, 'pensar'], [t_.asustas - .2, 'explica'], [t_.correr, 'abajo'], [t_.descubreI, 'cadera'], [t_.medico - .2, 'explica'], [t_.causo - .3, 'pensar'],
         [t_.estresI, 'abajo'], [t_.mexicoI, 'cadera'], [t_.senalesI, 'abajo'], [t_.revisateI, 'cadera'], [t_.semaforoI, 'explica'], [t_.menos - .2, 'abajo'], [t_.buenaI, 'celebra'], [t_.detectas, 'explica'], [t_.evitar + .5, 'abajo'],
-        [t_.lupita2I, 'cadera'], [t_.panI - .1, 'explica'], [t_.farmaciaI - .1, 'bolsa'], [t_.cierreI - .1, 'saludo']]);
+        [t_.lupita2I, 'cadera'], [t_.panI - .1, 'explica'], [t_.chequeoI, 'abajo'], [t_.chequeoW - .2, 'explica'], [t_.bien - .2, 'celebra'], [t_.farmaciaI - .1, 'bolsa'], [t_.presionI, 'cadera'], [t_.estamos - .6, 'saludo']]);
       p.der = brazo(t, [[0, 'abajo'], [t_.ganchoI - .1, PRES], [t_.causa - .3, NO], [t_.llaveI, PRES], [t_.sangreL - .2, SEN], [t_.pancreas - .2, PRES], [t_.llaveW - .2, SEN], [t_.energia - .2, 'abajo'],
         [t_.tipo2I, PRES], [t_.llaveT, NO], [t_.eso, PRES], [t_.anos - .2, SEN], [t_.sustoI, PRES], [t_.adrenalina - .2, SEN], [t_.normal - .2, 'pulgar'], [t_.descubreI, PRES], [t_.descubren - .2, SEN], [t_.causo - .3, NO],
         [t_.estresI, PRES], [t_.riesgo - .2, SEN], [t_.mexicoI, PRES], [t_.cinco - .2, UNO], [t_.tres - .2, UNO], [t_.sabe + .3, 'abajo'],
         [t_.senalesI, PRES], [t_.sed - .2, UNO], [t_.orinas - .2, DOS], [t_.hambre - .2, TRES], [t_.peso - .2, CUATRO], [t_.borroso - .2, SEN], [t_.heridas - .2, PRES],
         [t_.revisateI, PRES], [t_.revisate - .2, SEN], [t_.a20 - .2, PRES], [t_.mas - .2, SEN], [t_.semaforoI, PRES], [t_.menos - .2, SEN], [t_.confirma - .2, PRES], [t_.buenaI, PRES], [t_.evitar - .2, 'pulgar'],
-        [t_.lupita2I, 'abajo'], [t_.panI - .1, NO], [t_.farmaciaI - .1, PRES], [t_.cierreI - .1, 'cadera']]);
-      const no = (t > t_.causa - .2 && t < t_.causa + .6) || (t > t_.llaveT && t < t_.queda) || (t > t_.causo - .1 && t < t_.causo + .6) || (t > t_.panI && t < t_.farmaciaI - .3);
-      p.wigD = no ? 12 * Math.sin(t * 22) : 0; p.wigI = t > t_.cierreI ? 13 * Math.sin(t * 15) : 0;
+        [t_.lupita2I, 'abajo'], [t_.panI - .1, NO], [t_.chequeoI, PRES], [t_.bien - .2, 'pulgar'], [t_.farmaciaI - .1, PRES], [t_.presion - .2, SEN], [t_.p20 - .2, PRES], [t_.nocturno - .2, SEN], [t_.cierreI - .1, NO], [t_.estamos - .6, 'cadera']]);
+      const no = (t > t_.causa - .2 && t < t_.causa + .6) || (t > t_.llaveT && t < t_.queda) || (t > t_.causo - .1 && t < t_.causo + .6) || (t > t_.panI && t < t_.chequeoI - .3) || (t > t_.esperes - .1 && t < t_.esperes + .9);
+      p.wigD = no ? 12 * Math.sin(t * 22) : 0; p.wigI = t > t_.estamos - .5 ? 13 * Math.sin(t * 15) : 0;
       p.tilt = (t > t_.ganchoI && t < t_.cree - .2) || (t > t_.sustoI && t < t_.asustas - .2) || (t > t_.lupita2I && t < t_.panI) ? -7 : 0;
       p.enfasis = Math.min(1, [t_.diabetesG, t_.causa, t_.llaveW, t_.abre, t_.energia, t_.llaveT, t_.anos, t_.adrenalina, t_.correr, t_.note, t_.descubren, t_.causo, t_.riesgo, t_.cinco, t_.tres,
-        t_.sed, t_.borroso, t_.revisate, t_.a20, t_.a126, t_.evitar, t_.panI, t_.laboratorio, t_.estamos].reduce((a, w) => a + pulso(t, w - .05, .4), 0));
+        t_.sed, t_.borroso, t_.revisate, t_.a20, t_.a126, t_.evitar, t_.panI, t_.chequeoW, t_.bien, t_.laboratorio, t_.presion, t_.p20, t_.p30, t_.estamos].reduce((a, w) => a + pulso(t, w - .05, .4), 0));
       if ((t > t_.energia && t < t_.energia + .5) || (t > t_.estamos - .05 && t < t_.estamos + .35)) p.ojos = 'cerrados';
       if ((t > t_.normal + .3 && t < t_.normal + .7) || (t > t_.panI + 1.2 && t < t_.panI + 1.6)) p.ojos = 'guino';
       if (t > t_.adrenalina - .1 && t < t_.adrenalina + .5) p.orejas = 8;
@@ -433,13 +467,14 @@
       const defs = document.createElementNS(NS, 'svg'); defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.style.position = 'absolute';
       defs.innerHTML = GD.defs(W, H, CX, CY); $('stage').insertBefore(defs, $('stage').firstChild);
       const E = LARGA ? [
-        ['sala', [[0, t_.ganchoI - .25], [t_.lupita2I - .3, t_.farmaciaI - .2]]], ['gancho', [[t_.ganchoI - .25, t_.llaveI - .2]]], ['llave', [[t_.llaveI - .2, t_.eso - .2]]], ['anos', [[t_.eso - .2, t_.sustoI - .2]]],
+        ['sala', [[0, t_.ganchoI - .25], [t_.lupita2I - .3, t_.chequeoI - .2]]], ['gancho', [[t_.ganchoI - .25, t_.llaveI - .2]]], ['llave', [[t_.llaveI - .2, t_.eso - .2]]], ['anos', [[t_.eso - .2, t_.sustoI - .2]]],
         ['susto', [[t_.sustoI - .2, t_.descubreI - .2]]], ['descubre', [[t_.descubreI - .2, t_.estresI - .2]]], ['estres', [[t_.estresI - .2, t_.mexicoI - .2]]], ['mexico', [[t_.mexicoI - .2, t_.senalesI - .2]]],
         ['senales', [[t_.senalesI - .2, t_.revisateI - .2]]], ['revisate', [[t_.revisateI - .2, t_.semaforoI - .2]]], ['semaforo', [[t_.semaforoI - .2, t_.buenaI - .2]]], ['buena', [[t_.buenaI - .2, t_.lupita2I - .3]]],
-        ['farmacia', [[t_.farmaciaI - .2, t_.cierreI - .15]]], ['cierre', [[t_.cierreI - .15, DUR + 5]]]
+        ['chequeo', [[t_.chequeoI - .2, t_.farmaciaI - .2]]], ['farmacia', [[t_.farmaciaI - .2, t_.presionI - .2]]], ['presion', [[t_.presionI - .2, t_.cierreI - .15]]], ['cierre', [[t_.cierreI - .15, DUR + 5]]]
       ] : [
         ['sala', [[0, t_.ganchoI - .25]]], ['gancho', [[t_.ganchoI - .25, t_.anosI - .2]]], ['anos', [[t_.anosI - .2, t_.sustoI - .2]]], ['susto', [[t_.sustoI - .2, t_.descubreI - .2]]],
-        ['descubre', [[t_.descubreI - .2, t_.mexicoI - .2]]], ['mexico', [[t_.mexicoI - .2, t_.farmaciaI - .2]]], ['farmacia', [[t_.farmaciaI - .2, t_.cierreI - .15]]], ['cierre', [[t_.cierreI - .15, DUR + 5]]]
+        ['descubre', [[t_.descubreI - .2, t_.mexicoI - .2]]], ['mexico', [[t_.mexicoI - .2, t_.chequeoI - .2]]], ['chequeo', [[t_.chequeoI - .2, t_.farmaciaI - .2]]], ['farmacia', [[t_.farmaciaI - .2, t_.presionI - .2]]],
+        ['presion', [[t_.presionI - .2, t_.cierreI - .15]]], ['cierre', [[t_.cierreI - .15, DUR + 5]]]
       ];
       PASOS = E.map(([n, v]) => { const f = B[n](v); return { n, v, f, s: ESC[ESC.length - 1] }; });
       SA = scene(); SA.fd.style.zIndex = 9999; A = Ania(G(SA.f, ''), { sprites: SPR });

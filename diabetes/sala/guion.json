@@ -15,6 +15,8 @@
  ["lupita2", "Oye, Rodrigo… ¿y tú cuándo te hiciste tu último análisis?"],
  ["rodrigo2", "Este… ¿mañana? ¿En ayunas? ¿Sin mi pan dulce?"],
  ["pan", "¡El pan dulce puede esperar, señor Rodrigo!"],
- ["farmacia", "En Farmacias 24 Horas tenemos laboratorio de análisis clínicos y médico para revisarte. No esperes a llevarte un susto."],
- ["cierre", "Farmacias 24 Horas: ¡estamos contigo!"]
+ ["chequeo", "Lo mejor es hacerte tus estudios de chequeo, para asegurarte de que todo esté bien."],
+ ["farmacia", "En Farmacias 24 Horas tenemos laboratorio de análisis clínicos y médico para revisarte…"],
+ ["presion", "¡y también toma de presión, en 20 pesos! En el turno nocturno, 30."],
+ ["cierre", "No esperes a llevarte un susto. Farmacias 24 Horas: ¡estamos contigo!"]
 ]}
