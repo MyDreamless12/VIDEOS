@@ -876,6 +876,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Entregado:** la v2, de 56.7 s y 187 s.
     - Solo se volvió a grabar el final de Ania.
     - **Dato nuevo del cliente:** toma de presión a $20, y a $30 en turno nocturno.
+41. **Descripción para publicar el video de la diabetes** (8 dic): pidió descripción y hashtags. Se le dio el texto con el gancho, el dato de ENSANUT 2022, la invitación a los estudios de chequeo, la toma de presión ($20; turno nocturno, $30), «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #MitoOVerdad #Diabetes #Ecatepec #Edomex).
 ---
 
 ## 12. Cuentas, costos y enlaces
