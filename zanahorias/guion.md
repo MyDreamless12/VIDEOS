@@ -4,10 +4,25 @@ Video de mito o verdad del 8 de diciembre de 2026, en dos versiones y **sin text
 
 | Versión | Formato | Duración | Para qué |
 |---|---|---|---|
-| `redes/` | 9:16 | 85.8 s (55.4 s de video + 30 s de calendario) | redes sociales |
+| `redes/` | 9:16 | 88.4 s (58 s de video + 30 s de calendario) | redes sociales |
 | `sala/` | 16:9 | 155.1 s (124.7 s de video + 30 s de calendario) | pantallas de las salas de espera, más detallada |
 
-Videos vigentes: `pruebas/zanahorias-redes-9x16-v2.mp4` y `pruebas/zanahorias-sala-16x9-v2.mp4`.
+Videos vigentes: `pruebas/zanahorias-redes-9x16-v3.mp4` y `pruebas/zanahorias-sala-16x9-v2.mp4`.
+
+**Corta v3 (8 de diciembre de 2026), gancho nuevo:**
+- **Pedido del cliente:** cambiar el gancho de la versión para redes por «algo que llame más la atención».
+- **Primer cuadro:** un expediente «EXPEDIENTE 1940» con la foto de la zanahoria piloto («SUJETO: Z.») y el sello rojo «ULTRASECRETO», que cae con sacudida y golpe desde el cuadro 0, con la sirena.
+- **Voz:**
+  - Ania: «¡Tu abuelita cayó en un engaño de guerra!», y en «engaño» cae el sello «¡ENGAÑO!»;
+  - doña Lupita: «¡Cómete tus zanahorias, Rodrigo, para que veas bien!»;
+  - de vuelta al expediente, Ania: «Esa idea se hizo famosa hace más de 80 años… para esconder un secreto militar», con el letrero «Hace más de 80 años» y el sello «SECRETO MILITAR».
+  - De ahí en adelante, igual que la v2.
+- **Por qué «se hizo famosa» y no «se inventó»:** la propaganda de guerra popularizó la idea; no está documentado que la inventara.
+- **Audio:**
+  - solo se grabaron las dos frases nuevas de Ania (`comun/tomas/ania-redes-gancho-v3.mp3`, 198 créditos);
+  - el resto sale de la toma original, cortada después de «…te la repitió»;
+  - se arma en `redes/dialogo.json` → `locucion-dialogo-v3.wav`, `tiempos-dialogo-v3.json` y `mezcla-v3.wav`.
+- **La versión larga** no cambió.
 
 **v2 (8 de diciembre de 2026):**
 - **El problema:** el cliente notó que el señor Rodrigo se veía sentado en el respaldo del sillón.
@@ -153,9 +168,9 @@ El texto completo está en `sala/guion.json`.
 
 ```bash
 python3 herramientas/armar_dialogo.py zanahorias/redes/dialogo.json
-PYTHON=<python con faster-whisper, torch y transformers> herramientas/preparar_locucion.sh zanahorias/redes zanahorias/redes/audio/locucion-dialogo-v1.wav
+PYTHON=<python con faster-whisper, torch y transformers> herramientas/preparar_locucion.sh zanahorias/redes zanahorias/redes/audio/locucion-dialogo-v3.wav
 python3 zanahorias/comun/sonido.py redes
-FORMATOS=9x16 herramientas/generar_videos.sh zanahorias/redes zanahorias/pruebas zanahorias-redes 85.8 v1 zanahorias/redes/audio/mezcla-v1.wav
+FORMATOS=9x16 herramientas/generar_videos.sh zanahorias/redes zanahorias/pruebas zanahorias-redes 88.4 v3 zanahorias/redes/audio/mezcla-v3.wav
 ```
 
 - **Versión larga:** lo mismo con `sala`, `FORMATOS=16x9` y 155.1 s.

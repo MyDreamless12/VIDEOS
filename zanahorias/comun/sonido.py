@@ -1,8 +1,8 @@
 """Sonido del video «Las zanahorias y la vista»: diálogo (Ania, doña Lupita, el señor Rodrigo) + música + efectos.
 
 Uso: python3 zanahorias/comun/sonido.py redes|sala
-Lee zanahorias/<versión>/audio/locucion-dialogo-v1.wav y tiempos-dialogo-v1.json (los mismos tiempos que usa la
-animación, comun/anuncio.js) y escribe zanahorias/<versión>/audio/efectos-v1.wav y mezcla-v1.wav.
+Lee zanahorias/<versión>/audio/locucion-dialogo-<v>.wav y tiempos-dialogo-<v>.json (v3 en la corta, v1 en la larga) (los mismos tiempos que usa la
+animación, comun/anuncio.js) y escribe zanahorias/<versión>/audio/efectos-<v>.wav y mezcla-<v>.wav.
 Reutiliza los efectos y la música original de marimba de genericos/comun/sonido.py. La sirena antiaérea, el motor de
 los aviones y el crujido de las zanahorias se sintetizan aquí. En los últimos 30 s (el calendario) solo queda la música.
 """
@@ -14,7 +14,8 @@ _spec = importlib.util.spec_from_file_location('sonido_genericos', os.path.join(
 S = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(S)
 SR, pon, T_ = S.SR, S.pon, S.T_
 rng = np.random.default_rng(41)
-DUR = {'redes': 85.8, 'sala': 155.1}
+DUR = {'redes': 88.4, 'sala': 155.1}
+VER = {'redes': 'v3', 'sala': 'v1'}          # la corta v3 tiene el gancho nuevo («¡Tu abuelita cayó en un engaño de guerra!»)
 
 
 def sirena(d=3.0, f0=420, f1=720, per=2.2):
@@ -47,7 +48,7 @@ def explosion(d=1.0):
 
 
 def tiempos(v):
-    D = json.load(open(os.path.join(RAIZ, v, 'audio', 'tiempos-dialogo-v1.json')))
+    D = json.load(open(os.path.join(RAIZ, v, 'audio', f'tiempos-dialogo-{VER[v]}.json')))
     norm = lambda w: re.sub(r'[^a-z0-9]', '', ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if unicodedata.category(c) != 'Mn'))
     def T(esc, w, n=1):
         k, c = norm(w), 0
@@ -63,7 +64,8 @@ def tiempos(v):
 def comunes(fx, T, inicio, larga, dur):
     # gancho: sirena y avión desde el primer cuadro; sello de «¿MENTIRA?»
     pon(fx, sirena(4.5), 0.0, -12); pon(fx, motor(4.0), .4, -16)
-    pon(fx, S.sello(), T('gancho', 'mentira'), -8); pon(fx, S.ding((84, 88)), T('gancho', '80') - .2, -14)
+    pon(fx, S.sello(), T('gancho', 'mentira' if larga else 'engano'), -8); pon(fx, S.ding((84, 88)), T('gancho' if larga else 'abuelita', '80') - .2, -14)
+    if not larga: pon(fx, S.sello(), 0.0, -7); pon(fx, S.sello(), T('abuelita', 'secreto') - .1, -8); pon(fx, S.whoosh(.5), inicio('abuelita') - .3, -14)
     # la sala: el plato de zanahorias; después, las mordidas y el «×10»
     pon(fx, S.whoosh(.5), inicio('lupita') - .3, -14); pon(fx, S.pop(800), T('lupita', 'zanahorias') - .1, -14)
     r = inicio('rodrigo'); pon(fx, S.whoosh(.5), r - .3, -14); pon(fx, crujido(4), r - .9, -10); pon(fx, S.boing(.45, 380), T('rodrigo', '10') - .2, -13)
@@ -120,11 +122,11 @@ def sala(fx, T, inicio, dur):
 def main():
     v = sys.argv[1]; A = os.path.join(RAIZ, v, 'audio'); dur = DUR[v]
     T, inicio = tiempos(v)
-    voz = S.carga(os.path.join(A, 'locucion-dialogo-v1.wav')); voz = voz / (np.abs(voz).max() + 1e-9) * .89
+    voz = S.carga(os.path.join(A, f'locucion-dialogo-{VER[v]}.wav')); voz = voz / (np.abs(voz).max() + 1e-9) * .89
     fx = np.zeros(int(dur * SR), np.float32)
     {'redes': redes, 'sala': sala}[v](fx, T, inicio, dur)
     mus = S.musica(dur); k = int(2.5 * SR); mus[-k:] *= np.linspace(1, 0, k)
-    for a, b in ((inicio('lupita') - .3, inicio('guerra') - .3), (inicio('rodrigo') - .3, inicio('arregla') - .3)):
+    for a, b in ((inicio('lupita') - .3, inicio('guerra' if v == 'sala' else 'abuelita') - .3), (inicio('rodrigo') - .3, inicio('arregla') - .3)):
         mus[int(a * SR):int(b * SR)] *= .55                                                     # en la sala, la música más bajita
     k0 = int(4.5 * SR); mus[:k0] *= np.linspace(.35, 1, k0)                                    # entra debajo de la sirena
     vz = np.pad(voz, (0, max(0, len(fx) - len(voz))))[:len(fx)]
@@ -132,7 +134,7 @@ def main():
     duck = 10 ** (-10 * np.clip(env * 4, 0, 1) / 20); k = int(.15 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same')
     mez = vz + fx + mus * duck * .4
     mez = mez / max(1.0, np.abs(mez).max() / .95)
-    for nombre, x in (('efectos-v1.wav', fx + mus * .4), ('mezcla-v1.wav', mez)):
+    for nombre, x in ((f'efectos-{VER[v]}.wav', fx + mus * .4), (f'mezcla-{VER[v]}.wav', mez)):
         with wave.open(os.path.join(A, nombre), 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
     print('listo', v, round(len(mez) / SR, 2), 's')

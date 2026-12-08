@@ -203,7 +203,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 8 | `truenos/` | ¿Tronarte los dedos da artritis? Video para hacerse viral: el doctor que se tronó una sola mano 60 años, qué es el «crack» (burbuja de gas), cuándo ir al médico y médico 24 h. Gancho: sketch de doña Lupita y el señor Rodrigo. Sin texto legal | 37.3 s (9:16) y 119.8 s (16:9) | `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Todas las sucursales están en Ecatepec de Morelos. Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 25.0 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v2.mp4` (con Ecatepec de Morelos) | **articulada**, voz DULA PRO (`drama-3`) |
 | 10 | `diabetes/` | ¿Un susto te puede dar diabetes? Mito o verdad: el susto no la causa, pero muchas veces la descubre; casi 1 de cada 3 adultos con diabetes en México no lo sabe (ENSANUT 2022). Gancho: doña Lupita cuenta que al compadre Chuy le dio diabetes del susto que le dio el perro del vecino. Cierra con los estudios de chequeo, el laboratorio de análisis clínicos, el médico y la toma de presión ($20; turno nocturno, $30). Sin texto legal | 56.7 s (9:16) y 187 s (16:9) | `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v2.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
-| 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 85.8 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v2.mp4` y `pruebas/zanahorias-sala-16x9-v2.mp4` (v2: el señor Rodrigo sentado en el cojín) | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 88.4 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v3.mp4` (gancho nuevo: «¡Tu abuelita cayó en un engaño de guerra!») y `pruebas/zanahorias-sala-16x9-v2.mp4` (el señor Rodrigo sentado en el cojín) | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -900,7 +900,13 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
       - la cadera va sobre el cojín;
       - el sillón quedó en proporción;
       - en vertical, los subtítulos van arriba durante la sala.
-    - **Pendiente:** los videos de los dedos y de la diabetes tienen el mismo error.
+    - **Pendiente:** los videos de los dedos y de la diabetes tienen el mismo error. El cliente pidió no corregirlos todavía.
+44. **Gancho nuevo para la corta de las zanahorias** (8 dic): pidió «algo que llame más la atención».
+    - **Entregado:** la v3 vertical:
+      - expediente «ULTRASECRETO» desde el primer cuadro;
+      - «¡Tu abuelita cayó en un engaño de guerra!», con el sello «¡ENGAÑO!»;
+      - «Esa idea se hizo famosa hace más de 80 años… para esconder un secreto militar».
+    - Solo se grabaron las dos frases nuevas (198 créditos).
 ---
 
 ## 12. Cuentas, costos y enlaces
@@ -920,7 +926,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Chilena v3 y borreguitos v2 (4 dic): 1,389 créditos de voz. Saldo después: unos 222,954.
   - ¿Un susto te puede dar diabetes? (7 dic): 4,186 créditos de voz, contando una toma descartada. Saldo después: 218,768.
   - Diabetes v2, con chequeo y toma de presión (7 dic): 788 créditos de voz. Saldo después: 217,980.
-  - Las zanahorias y la vista (8 dic): 2,867 créditos de voz. **Saldo al 8 de diciembre de 2026: 215,113 créditos.**
+  - Las zanahorias y la vista (8 dic): 2,867 créditos de voz. Saldo después: 215,113.
+  - Gancho nuevo de la corta de las zanahorias (8 dic): 198 créditos. **Saldo al 8 de diciembre de 2026: 214,915 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).

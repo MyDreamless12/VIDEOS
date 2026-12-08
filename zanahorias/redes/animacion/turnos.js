@@ -1,2 +1,2 @@
 // Turnos del diálogo (segundos), generados por herramientas/armar_dialogo.py
-window.TURNOS = [["ania", 0.15, 5.58], ["lupita", 5.88, 9.11], ["ania", 9.41, 35.95], ["rodrigo", 36.35, 41.58], ["ania", 41.93, 55.1]];
+window.TURNOS = [["ania", 0.1, 2.95], ["lupita", 3.2, 6.43], ["ania", 6.73, 13.65], ["ania", 14.0, 38.48], ["rodrigo", 38.88, 44.11], ["ania", 44.46, 57.63]];

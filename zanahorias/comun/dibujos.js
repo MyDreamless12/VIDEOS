@@ -104,5 +104,13 @@
   };
   const icono = (k, c = '#fff') => `<circle r="78" fill="${c}" ${st(6)}/><g transform="scale(.9)">${iconos[k]()}</g>`;
 
-  window.ZaDib = { OL, NAVY, NAVY2, RED, YE, OK, NAR, VERDE, st, tx, zanahoria, zanahoriaMini, avion, haz, ciudad, humo, radar, sello, piloto, ojosGato, periodico, doctorZanahoria, recetario, cartel, ojo, bastones, cartilla, icono };
+  // ---------- expediente secreto de 1940, con la foto de la zanahoria piloto ----------
+  const expediente = () => `<path d="M-280,-170 L-280,-210 C-280,-222 -272,-230 -260,-230 L-80,-230 C-66,-230 -60,-222 -54,-210 L-44,-190 L260,-190 C272,-190 280,-182 280,-170 L280,200 C280,212 272,220 260,220 L-260,220 C-272,220 -280,212 -280,200Z" fill="#D9B26F" ${st(8)}/>
+    ${tx('EXPEDIENTE 1940', -168, -206, 26, '#6B4A1E', 900)}
+    <rect x="-250" y="-160" width="500" height="350" rx="10" fill="#F4EBD8" ${st(5)}/>
+    <g transform="translate(-120 10) rotate(-4)"><rect x="-100" y="-130" width="200" height="250" fill="#fff" ${st(5)}/><rect x="-86" y="-116" width="172" height="190" fill="#1A2B5C"/><g transform="translate(0 -20) scale(.62)">${zanahoria(true)}</g>${tx('SUJETO: Z.', 0, 100, 22, OL, 900)}</g>
+    <path d="M-140,-150 C-140,-172 -110,-172 -110,-150 L-110,-100" fill="none" stroke="#9AA6B8" stroke-width="8" stroke-linecap="round"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="20" y="${-110 + i * 44}" width="${[200, 180, 210, 160, 200, 140][i]}" height="16" rx="8" fill="#B5AE9C"/>`).join('')}`;
+
+  window.ZaDib = { OL, NAVY, NAVY2, RED, YE, OK, NAR, VERDE, st, tx, zanahoria, zanahoriaMini, avion, haz, ciudad, humo, radar, sello, expediente, piloto, ojosGato, periodico, doctorZanahoria, recetario, cartel, ojo, bastones, cartilla, icono };
 })();

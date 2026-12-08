@@ -33,8 +33,8 @@
     const t_ = {};
     function tiempos() {
       const S = (esc, w, n) => Tw(esc, w, n);
-      Object.assign(t_, { mentiraW: S('gancho', 'mentira'), guerraG: S('gancho', 'guerra'), a80: S('gancho', '80'), lupitaI: inicio('lupita'), zanahoriasL: S('lupita', 'zanahorias'),
-        abuelitaI: inicio('abuelita'), abuelita: S('abuelita', 'abuelita'), guerraI: inicio('guerra'), mentiraI: inicio('mentira'), verdadI: inicio('verdad'),
+      Object.assign(t_, { mentiraW: S('gancho', LARGA ? 'mentira' : 'engano'), guerraG: S('gancho', 'guerra'), a80: S(LARGA ? 'gancho' : 'abuelita', '80'), lupitaI: inicio('lupita'), zanahoriasL: S('lupita', 'zanahorias'),
+        abuelitaI: inicio('abuelita'), abuelita: S('abuelita', LARGA ? 'abuelita' : 'secreto'), guerraI: inicio('guerra'), mentiraI: inicio('mentira'), verdadI: inicio('verdad'),
         rodrigoI: inicio('rodrigo'), diez: S('rodrigo', '10'), letras: S('rodrigo', 'letras'), arreglaI: inicio('arregla'), campanaI: inicio('campana'), campana: S('campana', 'campana'),
         revisa: S('campana', 'revisa', LARGA ? 1 : 2), sucursal: S('campana', 'sucursal'), cierreI: inicio('cierre'), estamos: S('cierre', 'estamos'), contigo: S('cierre', 'contigo'),
         vitamina: S('verdad', 'vitamina'), luz: S('verdad', 'luz'), zanahoriasM: S('mentira', 'zanahorias'), pilotos: S('guerra', 'pilotos') });
@@ -49,7 +49,8 @@
         piel: S('pero', 'piel'), anaranjada: S('pero', 'anaranjada'), peligroso: S('pero', 'peligroso'), mejora: S('pero', 'mejora'),
         senalesI: inicio('senales'), borroso: S('senales', 'borroso'), celular: S('senales', 'celular'), duelen: S('senales', 'duelen'), nocheS: S('senales', 'noche'),
         a10: S('campana', '10') });
-      t_.salas = [[t_.lupitaI - .25, t_.guerraI - .25], [t_.rodrigoI - .25, t_.arreglaI - .2]];
+      t_.salas = [[t_.lupitaI - .25, LARGA ? t_.guerraI - .25 : t_.abuelitaI - .2], [t_.rodrigoI - .25, t_.arreglaI - .2]];
+      t_.ganchos = LARGA ? [[0, t_.lupitaI - .25]] : [[0, t_.lupitaI - .25], [t_.abuelitaI - .2, t_.guerraI - .25]];
     }
     const enSala = t => t_.salas.some(([a, b]) => t >= a && t < b + .3);
 
@@ -66,14 +67,26 @@
       const hz = [G(s.b, Z.haz(F(1100, 1500))), G(s.b, Z.haz(F(1100, 1500)))];
       G(s.b, `<g transform="translate(0 ${F(1080, 1920)})">${Z.ciudad(W + 200, rnd)}</g>`);
       const av = G(s.st, Z.avion('#8CA4C8', '#5F7699', .7)), hel = av.querySelector('.helice'), zan = G(s.st, Z.zanahoria(true));
-      const sello = G(s.st, Z.sello(['¿MENTIRA?'])), c80 = chip(s.st, 'Hace más de 80 años', 44, NAVY2, YE);
+      const sello = G(s.st, Z.sello([LARGA ? '¿MENTIRA?' : '¡ENGAÑO!'])), c80 = chip(s.st, 'Hace más de 80 años', 44, NAVY2, YE);
+      // corta: el expediente «ULTRASECRETO» desde el primer cuadro; luego «SECRETO MILITAR»
+      const exp = LARGA ? null : G(s.st, Z.expediente()), ultra = LARGA ? null : G(s.st, Z.sello(['ULTRASECRETO'], RED, 520)), mil = LARGA ? null : G(s.st, Z.sello(['SECRETO', 'MILITAR'], RED, 420));
+      if (!LARGA) { op(zan, 0); [sello, mil, c80].forEach(e => s.st.appendChild(e)); }   // los sellos y el letrero, encima del expediente
       return t => {
         hz.forEach((h, i) => tr(h, F(i ? 1750 : 1000, i ? 980 : 100), F(1080, 1920), 1, (i ? -1 : 1) * (18 + 14 * Math.sin(t * .8 + i * 2))));
         const u = ((t + 1.2) / 6) % 1; tr(av, lerp(F(-760, -620), F(760, 620), u), F(-300, -330) + 20 * Math.sin(t * 2), 1, -3); hel.setAttribute('transform', `scale(1 ${Math.cos(t * 50).toFixed(2)})`);
-        tr(zan, 0, F(-20, -60) + 16 * Math.sin(t * 2.2), F(1.3, 1.35), 6 * Math.sin(t * 1.4));
-        ap(sello, t < t_.mentiraW ? 0 : lerp(1.8, 1, eOut(prog(t, t_.mentiraW, .2))), 0, F(250, 270), 1);
-        ap(c80, pop(t, t_.a80 - .2, .4), F(0, 110), F(-390, -340), 1);
-        return { shake: t > t_.mentiraW && t < t_.mentiraW + .12 ? 6 : 0 };
+        if (LARGA) {
+          tr(zan, 0, F(-20, -60) + 16 * Math.sin(t * 2.2), F(1.3, 1.35), 6 * Math.sin(t * 1.4));
+          ap(sello, t < t_.mentiraW ? 0 : lerp(1.8, 1, eOut(prog(t, t_.mentiraW, .2))), 0, F(250, 270), 1);
+          ap(c80, pop(t, t_.a80 - .2, .4), F(0, 110), F(-390, -340), 1);
+          return { shake: t > t_.mentiraW && t < t_.mentiraW + .12 ? 6 : 0 };
+        }
+        const dos = t > t_.abuelitaI - .3;
+        ap(exp, 1, 0, 20 + 8 * Math.sin(t * 1.8), 1.15, -2 + 1.5 * Math.sin(t * 1.3));
+        ap(ultra, lerp(1.7, 1, eOut(prog(t, -.16, .2))), 70, -90, 1, 6);
+        ap(sello, dos ? 0 : t < t_.mentiraW ? 0 : lerp(1.8, 1, eOut(prog(t, t_.mentiraW, .2))), 0, 300, 1.1);
+        ap(c80, dos ? pop(t, t_.a80 - .2, .4) : 0, 110, -380, 1);
+        ap(mil, t < t_.abuelita - .1 ? 0 : lerp(1.8, 1, eOut(prog(t, t_.abuelita - .1, .2))), 0, 300, 1);
+        return { shake: (t < .06) || (t > t_.mentiraW && t < t_.mentiraW + .12) || (t > t_.abuelita - .1 && t < t_.abuelita + .02) ? 7 : 0 };
       };
     };
 
@@ -387,7 +400,7 @@
         ['pero', [[t_.peroI - .2, t_.rodrigoI - .25]]], ['arregla', [[t_.arreglaI - .2, t_.senalesI - .2]]], ['senales', [[t_.senalesI - .2, t_.campanaI - .2]]], ['campana', [[t_.campanaI - .2, t_.cierreI - .15]]],
         ['cierre', [[t_.cierreI - .15, CAL0]]], ['calendario', [[CAL0, DUR + 5]]]
       ] : [
-        ['gancho', [[0, t_.lupitaI - .25]]], ['sala', t_.salas], ['guerra', [[t_.guerraI - .25, t_.mentiraI - .2]]], ['mentira', [[t_.mentiraI - .2, t_.verdadI - .2]]],
+        ['gancho', t_.ganchos], ['sala', t_.salas], ['guerra', [[t_.guerraI - .25, t_.mentiraI - .2]]], ['mentira', [[t_.mentiraI - .2, t_.verdadI - .2]]],
         ['verdad', [[t_.verdadI - .2, t_.rodrigoI - .25]]], ['arregla', [[t_.arreglaI - .2, t_.campanaI - .2]]], ['campana', [[t_.campanaI - .2, t_.cierreI - .15]]],
         ['cierre', [[t_.cierreI - .15, CAL0]]], ['calendario', [[CAL0, DUR + 5]]]
       ];

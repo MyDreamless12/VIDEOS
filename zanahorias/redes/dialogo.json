@@ -1,3 +1,3 @@
-{"salida": "audio/locucion-dialogo-v1.wav", "turnos_js": "animacion/turnos.js", "inicio": 0.15, "pausa": 0.3, "pausa_interna": 0.35,
- "turnos": [["ania", "audio/ania-1-ajustada.wav"], ["lupita", "../comun/tomas/lupita-zanahorias.mp3", 0.3], ["ania", "audio/ania-2-ajustada.wav", 0.3],
+{"salida": "audio/locucion-dialogo-v3.wav", "turnos_js": "animacion/turnos.js", "inicio": 0.1, "pausa": 0.3, "pausa_interna": 0.35,
+ "turnos": [["ania", "audio/ania-g1-ajustada.wav"], ["lupita", "../comun/tomas/lupita-zanahorias.mp3", 0.25], ["ania", "audio/ania-g2-ajustada.wav", 0.3], ["ania", "audio/ania-2b-ajustada.wav", 0.35],
             ["rodrigo", "../comun/tomas/rodrigo-letras.mp3", 0.4], ["ania", "audio/ania-3-ajustada.wav", 0.35]]}
