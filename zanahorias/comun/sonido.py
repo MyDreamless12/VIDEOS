@@ -16,6 +16,7 @@ SR, pon, T_ = S.SR, S.pon, S.T_
 rng = np.random.default_rng(41)
 DUR = {'redes': 88.4, 'sala': 155.1}
 VER = {'redes': 'v3', 'sala': 'v1'}          # la corta v3 tiene el gancho nuevo («¡Tu abuelita cayó en un engaño de guerra!»)
+PAGINAS = 3          # el calendario, desde el 8 de diciembre de 2026: 23 sucursales en 3 páginas de 10 s (igual que en anuncio.js)
 
 
 def sirena(d=3.0, f0=420, f1=720, per=2.2):
@@ -86,9 +87,9 @@ def comunes(fx, T, inicio, larga, dur):
     c = inicio('campana'); pon(fx, S.whoosh(.5), c - .3, -13); pon(fx, S.ding((84, 88, 91)), T('campana', 'campana') - .3, -11)
     pon(fx, S.pop(900), T('campana', 'revisa', 1 if larga else 2) - .3, -12)
     ci = inicio('cierre'); pon(fx, S.brillo(), ci - .2, -11); pon(fx, S.ding((79, 84, 88, 91), .1), T('cierre', 'estamos') - .1, -10)
-    # el calendario: un «whoosh» suave en cada una de las 4 páginas
+    # el calendario: un «whoosh» suave en cada página
     cal0 = dur - 30.4
-    for i in range(4): pon(fx, S.whoosh(.5), cal0 + i * 7.5 - .1, -17)
+    for i in range(PAGINAS): pon(fx, S.whoosh(.5), cal0 + i * 30 / PAGINAS - .1, -17)
 
 
 def redes(fx, T, inicio, dur):

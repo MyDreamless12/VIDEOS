@@ -7,7 +7,15 @@ Video de mito o verdad del 8 de diciembre de 2026, en dos versiones y **sin text
 | `redes/` | 9:16 | 88.4 s (58 s de video + 30 s de calendario) | redes sociales |
 | `sala/` | 16:9 | 155.1 s (124.7 s de video + 30 s de calendario) | pantallas de las salas de espera, más detallada |
 
-Videos vigentes: `pruebas/zanahorias-redes-9x16-v3.mp4` y `pruebas/zanahorias-sala-16x9-v2.mp4`.
+Videos vigentes: `pruebas/zanahorias-redes-9x16-v4.mp4` y `pruebas/zanahorias-sala-16x9-v3.mp4`.
+
+**Corta v4 y larga v3 (8 de diciembre de 2026):**
+- **Ania con lentes** en las dos versiones, solo en este video, por el contexto de la campaña visual.
+  - Sigue el modelo de `marca/annia/referencias/lentes/`: armazón rectangular grueso en el rojo de la marca y micas transparentes.
+  - Se activa con la opción nueva `Ania(svg, { lentes: true })` de `marca/annia/ania.js`; los demás videos no cambian.
+- **Calendario sin las fechas anteriores al martes 8 de diciembre de 2026** (pedido del cliente).
+  - Quedan 23 sucursales, de Plutarco (8 de diciembre) a Oaxaca (6 de marzo de 2027), en 3 páginas de 10 s (8, 8 y 7).
+  - `comun/calendario.js` conserva el calendario completo; el filtro está en `anuncio.js`.
 
 **Corta v3 (8 de diciembre de 2026), gancho nuevo:**
 - **Pedido del cliente:** cambiar el gancho de la versión para redes por «algo que llame más la atención».
@@ -127,7 +135,7 @@ El texto completo está en `sala/guion.json`.
   - Ania se esconde para que se lea bien.
 - **En horizontal:** una tabla de tres columnas a la derecha, y Ania la señala.
 - **Pendientes del calendario:**
-  - **Fechas pasadas:** las 7 primeras fechas (14 de noviembre al 8 de diciembre de 2026) ya pasaron o son hoy. Se dejaron porque el cliente pidió el calendario completo.
+  - **Fechas pasadas:** desde la corta v4 y la larga v3 ya no se muestran las fechas anteriores al 8 de diciembre de 2026, por pedido del cliente.
   - **Posibles erratas del PDF**, que no se corrigieron: «Cincunvalación» (¿Circunvalación?), «Missohri» (¿Missouri?), «Agustin de Iturbide» y «San Agustin» sin acento, y «Santa Teresa L31» (¿Lt 31?).
   - **Qué incluye la campaña visual** y si tiene costo. El video solo dice «campaña visual».
 

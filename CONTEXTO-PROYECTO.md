@@ -110,7 +110,7 @@ Estas son instrucciones explícitas del cliente durante la conversación:
 12. **No empezar la producción hasta tener la voz lista** (indicación del primer anuncio).
 13. **Bocas de Ania:** se usan las de sus videos originales, con colmillos y la lengua que se mueve (2 de diciembre de 2026). Detalle: `marca/annia/sprites/bocas/LEEME.md`.
     - El 3 de diciembre se probó una boca vectorial articulada (más sonidos, posiciones intermedias, sonrisa, barbilla y bigotes que se mueven). **El cliente la descartó:** se queda con las 11 bocas originales sincronizadas con la voz. No volver a proponerla salvo que la pida. El código quedó en el historial de git (commit `444aa18`).
-14. **Ania con lentes:** cuando se pida, seguir el modelo de `marca/annia/referencias/lentes/`: lentes rectangulares grandes, en el rojo de la marca.
+14. **Ania con lentes:** cuando se pida, seguir el modelo de `marca/annia/referencias/lentes/`: lentes rectangulares grandes, en el rojo de la marca. En la Ania articulada: `Ania(svg, { lentes: true })`. Solo en los videos donde lo pida el cliente; por ahora, el de las zanahorias (campaña visual).
 15. **Animación de fondo:** para las escenas explicativas detrás de Ania, tomar como referencia los videos de animación que envió el cliente (sección 8). Ania sigue siendo la protagonista que explica todo.
 16. **Duración por versión** (3 de diciembre de 2026): la vertical 9:16 es la corta, para redes sociales; la horizontal 16:9, para las salas de espera, puede durar lo que haga falta para ser más explicativa y entretenida.
 17. **Tono de la voz:** feliz, con emoción y que no suene automatizada. Con DULA PRO se usa el modelo `drama-3` de Fish Audio, con indicaciones naturales (sección 6.3).
@@ -203,7 +203,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 8 | `truenos/` | ¿Tronarte los dedos da artritis? Video para hacerse viral: el doctor que se tronó una sola mano 60 años, qué es el «crack» (burbuja de gas), cuándo ir al médico y médico 24 h. Gancho: sketch de doña Lupita y el señor Rodrigo. Sin texto legal | 37.3 s (9:16) y 119.8 s (16:9) | `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Todas las sucursales están en Ecatepec de Morelos. Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 25.0 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v2.mp4` (con Ecatepec de Morelos) | **articulada**, voz DULA PRO (`drama-3`) |
 | 10 | `diabetes/` | ¿Un susto te puede dar diabetes? Mito o verdad: el susto no la causa, pero muchas veces la descubre; casi 1 de cada 3 adultos con diabetes en México no lo sabe (ENSANUT 2022). Gancho: doña Lupita cuenta que al compadre Chuy le dio diabetes del susto que le dio el perro del vecino. Cierra con los estudios de chequeo, el laboratorio de análisis clínicos, el médico y la toma de presión ($20; turno nocturno, $30). Sin texto legal | 56.7 s (9:16) y 187 s (16:9) | `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v2.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
-| 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 88.4 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v3.mp4` (gancho nuevo: «¡Tu abuelita cayó en un engaño de guerra!») y `pruebas/zanahorias-sala-16x9-v2.mp4` (el señor Rodrigo sentado en el cojín) | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 88.4 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v4.mp4` (gancho «¡Tu abuelita cayó en un engaño de guerra!») y `pruebas/zanahorias-sala-16x9-v3.mp4`; las dos con Ania con lentes y el calendario desde el 8 de diciembre | **articulada con lentes**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -907,6 +907,10 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
       - «¡Tu abuelita cayó en un engaño de guerra!», con el sello «¡ENGAÑO!»;
       - «Esa idea se hizo famosa hace más de 80 años… para esconder un secreto militar».
     - Solo se grabaron las dos frases nuevas (198 créditos).
+45. **Ania con lentes y calendario recortado** (8 dic): pidió los 2 videos de las zanahorias con Ania con lentes («solo para estos videos debido al contexto») y quitar del calendario las fechas anteriores al martes 8 de diciembre.
+    - **Entregado:** corta v4 y larga v3.
+    - Se agregó la opción `lentes: true` a `marca/annia/ania.js`.
+    - El calendario quedó con 23 sucursales en 3 páginas.
 ---
 
 ## 12. Cuentas, costos y enlaces

@@ -7,8 +7,12 @@
   window.Zanahorias = (M, VER) => {
     const { $, V, W, H, F, NS, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T: Tw, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, eyesAt, bocaAt, mouthAt } = M;
     const Z = ZaDib, D = DiDib, TD = TrDib, GD = GenDib, N = Noche, { OL, NAVY, NAVY2, RED, YE, OK } = Z;
-    const LARGA = VER === 'sala', DUR = window.CONFIG.duracion, TURNOS = window.TURNOS || [], CAL = window.CALENDARIO_VISUAL;
-    const CAL0 = DUR - 30.4, PAG = 4, TPAG = 30 / PAG;                    // el calendario: los últimos 30 s, en 4 páginas
+    const LARGA = VER === 'sala', DUR = window.CONFIG.duracion, TURNOS = window.TURNOS || [];
+    // el calendario: los últimos 30 s; solo las fechas desde el martes 8 de diciembre de 2026 (pedido del cliente), en páginas de hasta 8
+    const MESES = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, octubre: 10, noviembre: 11, diciembre: 12 };
+    const fechaNum = f => { const m = f.match(/(\d+) de (\w+) de (\d+)/); return m ? +m[3] * 10000 + MESES[m[2]] * 100 + +m[1] : 0; };
+    const CAL = { ...window.CALENDARIO_VISUAL, filas: window.CALENDARIO_VISUAL.filas.filter(([, f]) => fechaNum(f) >= 20261208) };
+    const CAL0 = DUR - 30.4, PAG = Math.ceil(CAL.filas.length / 8), TPAG = 30 / PAG;
     const SPR = '../../../marca/annia/sprites/', LOGO = '../../../marca/logos/logo-1-color-recortado.png';
     const AX = F(360, 540), AY = F(1160, 2600), ASC = F(.41, .555);
     const CX = F(1290, 540), CY = F(470, 620), SC = F(.9, 1.15);
@@ -405,7 +409,7 @@
         ['cierre', [[t_.cierreI - .15, CAL0]]], ['calendario', [[CAL0, DUR + 5]]]
       ];
       PASOS = E.map(([n, v]) => { const f = B[n](v); return { n, v, f, s: ESC[ESC.length - 1] }; });
-      SA = scene(); SA.fd.style.zIndex = 9999; A = Ania(G(SA.f, ''), { sprites: SPR });
+      SA = scene(); SA.fd.style.zIndex = 9999; A = Ania(G(SA.f, ''), { sprites: SPR, lentes: true });   // con lentes: video de la campaña visual
     }
     function frame(t) {
       let shake = 0;

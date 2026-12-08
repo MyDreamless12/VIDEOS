@@ -166,6 +166,15 @@
       <g class="oi"><image href="${H0}" width="1720" height="682" clip-path="url(#aoi${id})"/></g><g class="od"><image href="${H0}" width="1720" height="682" clip-path="url(#aod${id})"/></g>
       <g class="cara" clip-path="url(#acara${id})"></g>`;
     const cara = head.querySelector('.cara'), orejas = [head.querySelector('.oi'), head.querySelector('.od')];
+    // Lentes (opcional, Ania({ lentes: true })): modelo de marca/annia/referencias/lentes/ — armazón rectangular grueso en el rojo
+    // de la marca, micas transparentes con un velo blanco, puente recto y bajo, y patitas hacia las orejas. Van encima de la cara.
+    if (opts.lentes) head.insertAdjacentHTML('beforeend', `<g class="lentes">
+      <path d="M552,330 L520,318 M1068,318 L1104,306" stroke="#E23E48" stroke-width="18" stroke-linecap="round"/>
+      <rect x="556" y="302" width="214" height="178" rx="26" fill="#fff" fill-opacity=".16"/><rect x="842" y="288" width="226" height="184" rx="26" fill="#fff" fill-opacity=".16"/>
+      <path d="M590,330 L640,318 M878,316 L930,304" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+      <rect x="556" y="302" width="214" height="178" rx="26" fill="none" stroke="#FD4C56" stroke-width="26"/><rect x="842" y="288" width="226" height="184" rx="26" fill="none" stroke="#FD4C56" stroke-width="26"/>
+      <path d="M770,398 C792,390 820,388 842,392" fill="none" stroke="#FD4C56" stroke-width="22" stroke-linecap="round"/>
+      <path d="M572,312 L752,312 M858,298 L1050,298" stroke="#FF7A82" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>`);
     for (const o of OJOS) for (let m = 0; m < 1; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
     // Bocas sacadas de los videos originales de Ania (colmillos y lengua): se ponen sobre la cara con la boca cerrada original.
     const bocas = {};

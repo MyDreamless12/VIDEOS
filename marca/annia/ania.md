@@ -89,6 +89,8 @@ Proporciones tomadas del dibujo original (pose 6, de pie), con acabado de serie 
 
 Cuando se pida un video de Ania con lentes, el modelo de referencia está en `referencias/lentes/` (lentes rectangulares grandes, rojo de la marca `#FD4C56`, micas transparentes).
 
+En la Ania articulada se activan con `Ania(svg, { sprites, lentes: true })`: armazón rectangular grueso en `#FD4C56`, micas con un velo blanco, puente bajo y patitas hacia las orejas, dibujados en las coordenadas de la cabeza (se mueven con ella). Se usaron por primera vez en `zanahorias/` (campaña visual), solo en ese video, por el contexto.
+
 ## Límites
 
 - En la vista de frente, las orejas y las cejas no se mueven por separado (son parte de la cabeza original).
