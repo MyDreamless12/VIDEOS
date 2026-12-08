@@ -203,7 +203,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 8 | `truenos/` | ¿Tronarte los dedos da artritis? Video para hacerse viral: el doctor que se tronó una sola mano 60 años, qué es el «crack» (burbuja de gas), cuándo ir al médico y médico 24 h. Gancho: sketch de doña Lupita y el señor Rodrigo. Sin texto legal | 37.3 s (9:16) y 119.8 s (16:9) | `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Todas las sucursales están en Ecatepec de Morelos. Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 25.0 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v2.mp4` (con Ecatepec de Morelos) | **articulada**, voz DULA PRO (`drama-3`) |
 | 10 | `diabetes/` | ¿Un susto te puede dar diabetes? Mito o verdad: el susto no la causa, pero muchas veces la descubre; casi 1 de cada 3 adultos con diabetes en México no lo sabe (ENSANUT 2022). Gancho: doña Lupita cuenta que al compadre Chuy le dio diabetes del susto que le dio el perro del vecino. Cierra con los estudios de chequeo, el laboratorio de análisis clínicos, el médico y la toma de presión ($20; turno nocturno, $30). Sin texto legal | 56.7 s (9:16) y 187 s (16:9) | `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v2.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
-| 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 85.8 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v1.mp4` y `pruebas/zanahorias-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 85.8 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v2.mp4` y `pruebas/zanahorias-sala-16x9-v2.mp4` (v2: el señor Rodrigo sentado en el cojín) | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -894,6 +894,13 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Dato nuevo del cliente:** toma de presión a $20, y a $30 en turno nocturno.
 41. **Descripción para publicar el video de la diabetes** (8 dic): pidió descripción y hashtags. Se le dio el texto con el gancho, el dato de ENSANUT 2022, la invitación a los estudios de chequeo, la toma de presión ($20; turno nocturno, $30), «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #MitoOVerdad #Diabetes #Ecatepec #Edomex).
 42. **Las zanahorias y la vista** (8 dic): pidió el tema 8 en las dos versiones, con la campaña visual en la liga y el calendario que adjuntó (PDF) al final por unos 30 segundos. **Entregado:** `zanahorias/`, con la vertical de 85.8 s y la horizontal de 155.1 s, las dos con 30 s de calendario.
+43. **El señor Rodrigo en el respaldo** (8 dic): el cliente notó que el señor Rodrigo se veía sentado en el respaldo del sillón.
+    - **Corrección en la v2 de las zanahorias:**
+      - el sillón se dibuja en capas (respaldo, cojín, personaje, descansabrazos), con `TrDib.sillonCojin` y `sillonBrazos`;
+      - la cadera va sobre el cojín;
+      - el sillón quedó en proporción;
+      - en vertical, los subtítulos van arriba durante la sala.
+    - **Pendiente:** los videos de los dedos y de la diabetes tienen el mismo error.
 ---
 
 ## 12. Cuentas, costos y enlaces
