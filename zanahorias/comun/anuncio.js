@@ -328,7 +328,7 @@
         const p = Math.min(PAG - 1, Math.max(0, Math.floor(u / TPAG)));
         pags.forEach((g, i) => { const a = CAL0 + i * TPAG, ki = eOut(prog(t, a, .45)), ko = i < PAG - 1 ? eIn(prog(t, a + TPAG - .35, .35)) : 0;
           op(g, i === p || (i === p - 1 && ko < 1) ? (1 - ko) * ki : 0); tr(g, (1 - ki) * F(300, 200) - ko * F(300, 200), 0); });
-        pagN.innerHTML = Z.tx(`${p + 1} / ${PAG}`, V ? X1 - 30 : X1 - 30, V ? 112 : 78, V ? 40 : 34, NAVY, 900, 'end'); op(pagN, k0);
+        pagN.innerHTML = Z.tx(`${p + 1} / ${PAG}`, X1 - 30, V ? 112 : 134, V ? 40 : 34, NAVY, 900, 'end'); op(pagN, k0);
         tr(barra, X0, V ? 1890 : 1050); barra.querySelector('.b').setAttribute('width', (WT * cl((u - p * TPAG) / TPAG)).toFixed(1)); op(barra, k0);
       };
     };
