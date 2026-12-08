@@ -168,6 +168,7 @@ nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 cor
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
+zanahorias/                   ← video 11: las zanahorias y la vista, una mentira de guerra (mito o verdad) + calendario de la campaña visual; redes/, sala/ y comun/
 diabetes/                     ← video 10: ¿un susto te puede dar diabetes? (mito o verdad, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
 truenos/                      ← video 8: ¿tronarte los dedos da artritis? (viral, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
 ania-demo/ · ania-prueba/     ← demostraciones de Ania articulada
@@ -202,6 +203,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 8 | `truenos/` | ¿Tronarte los dedos da artritis? Video para hacerse viral: el doctor que se tronó una sola mano 60 años, qué es el «crack» (burbuja de gas), cuándo ir al médico y médico 24 h. Gancho: sketch de doña Lupita y el señor Rodrigo. Sin texto legal | 37.3 s (9:16) y 119.8 s (16:9) | `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Todas las sucursales están en Ecatepec de Morelos. Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 25.0 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v2.mp4` (con Ecatepec de Morelos) | **articulada**, voz DULA PRO (`drama-3`) |
 | 10 | `diabetes/` | ¿Un susto te puede dar diabetes? Mito o verdad: el susto no la causa, pero muchas veces la descubre; casi 1 de cada 3 adultos con diabetes en México no lo sabe (ENSANUT 2022). Gancho: doña Lupita cuenta que al compadre Chuy le dio diabetes del susto que le dio el perro del vecino. Cierra con los estudios de chequeo, el laboratorio de análisis clínicos, el médico y la toma de presión ($20; turno nocturno, $30). Sin texto legal | 56.7 s (9:16) y 187 s (16:9) | `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v2.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 85.8 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v1.mp4` y `pruebas/zanahorias-sala-16x9-v1.mp4` | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -380,6 +382,19 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
   - confirmar que el laboratorio hace el análisis de glucosa;
   - el horario del turno nocturno de la toma de presión.
 - **Detalle, fuentes y pendientes:** `diabetes/guion.md`.
+
+### 5.11 Las zanahorias y la vista: una mentira de guerra (`zanahorias/`)
+
+- **Pedido del cliente:** el tema 8 de la lista, en las dos versiones, sin avisos legales. Al final, la campaña visual, con el calendario que mandó (PDF) durante unos 30 s.
+- **Gancho:** Ania, desde el primer cuadro, en un cielo de guerra con reflectores y una zanahoria con goggles de piloto: «Esta mentira la inventó un gobierno en plena guerra, hace más de 80 años…». Doña Lupita: «¡Cómete tus zanahorias, Rodrigo, para que veas bien!». Ania: «…y tu abuelita te la repitió».
+  - Se cambió «un ejército» por «un gobierno»: fue el gobierno británico, en 1940.
+- **Remate:** el señor Rodrigo: «¡Ya me comí 10 zanahorias… y sigo sin ver las letras!». Ania: «Eso no se arregla con zanahorias»; si no ves bien, revísate; campaña visual.
+- **Calendario:** `zanahorias/comun/calendario.js` (reutilizable), 4 páginas de 7.5 s.
+- **Pendientes:**
+  - qué incluye la campaña visual y su costo;
+  - las posibles erratas del PDF;
+  - las 7 fechas que ya pasaron.
+- **Detalle, fuentes y pendientes:** `zanahorias/guion.md`.
 
 ---
 
@@ -737,6 +752,7 @@ Textos legales actuales:
 
 - **Ubicación:** todas las sucursales están en Ecatepec de Morelos (4 de diciembre de 2026).
 - **Toma de presión:** $20; en turno nocturno, $30 (7 de diciembre de 2026). Falta el horario del turno nocturno.
+- **Campaña visual:** calendario 2026-2027 de 29 sucursales, de 10:00 am a 3:30 pm, del 14 de noviembre de 2026 al 6 de marzo de 2027 (8 de diciembre de 2026). Está en `zanahorias/comun/calendario.js`. Falta: qué incluye y si tiene costo.
 
 ### Datos que debe dar el cliente (bloquean la publicación)
 
@@ -877,6 +893,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - Solo se volvió a grabar el final de Ania.
     - **Dato nuevo del cliente:** toma de presión a $20, y a $30 en turno nocturno.
 41. **Descripción para publicar el video de la diabetes** (8 dic): pidió descripción y hashtags. Se le dio el texto con el gancho, el dato de ENSANUT 2022, la invitación a los estudios de chequeo, la toma de presión ($20; turno nocturno, $30), «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #MitoOVerdad #Diabetes #Ecatepec #Edomex).
+42. **Las zanahorias y la vista** (8 dic): pidió el tema 8 en las dos versiones, con la campaña visual en la liga y el calendario que adjuntó (PDF) al final por unos 30 segundos. **Entregado:** `zanahorias/`, con la vertical de 85.8 s y la horizontal de 155.1 s, las dos con 30 s de calendario.
 ---
 
 ## 12. Cuentas, costos y enlaces
@@ -895,7 +912,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Presentación v2, con Ecatepec (4 dic): 505 créditos de voz. Saldo después: 224,343.
   - Chilena v3 y borreguitos v2 (4 dic): 1,389 créditos de voz. Saldo después: unos 222,954.
   - ¿Un susto te puede dar diabetes? (7 dic): 4,186 créditos de voz, contando una toma descartada. Saldo después: 218,768.
-  - Diabetes v2, con chequeo y toma de presión (7 dic): 788 créditos de voz. **Saldo al 7 de diciembre de 2026: 217,980 créditos.**
+  - Diabetes v2, con chequeo y toma de presión (7 dic): 788 créditos de voz. Saldo después: 217,980.
+  - Las zanahorias y la vista (8 dic): 2,867 créditos de voz. **Saldo al 8 de diciembre de 2026: 215,113 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
