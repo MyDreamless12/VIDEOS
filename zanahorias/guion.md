@@ -7,7 +7,16 @@ Video de mito o verdad del 8 de diciembre de 2026, en dos versiones y **sin text
 | `redes/` | 9:16 | 85.8 s (55.4 s de video + 30 s de calendario) | redes sociales |
 | `sala/` | 16:9 | 155.1 s (124.7 s de video + 30 s de calendario) | pantallas de las salas de espera, más detallada |
 
-Videos de prueba: `pruebas/zanahorias-redes-9x16-v1.mp4` y `pruebas/zanahorias-sala-16x9-v1.mp4`.
+Videos vigentes: `pruebas/zanahorias-redes-9x16-v2.mp4` y `pruebas/zanahorias-sala-16x9-v2.mp4`.
+
+**v2 (8 de diciembre de 2026):**
+- **El problema:** el cliente notó que el señor Rodrigo se veía sentado en el respaldo del sillón.
+- **La causa:** se colocaba con la cadera muy arriba, y el frente del sillón se dibujaba encima de él.
+- **La corrección:**
+  - el sillón ahora se dibuja en capas: respaldo, cojín, el señor Rodrigo y los descansabrazos (`TrDib.sillonCojin` y `TrDib.sillonBrazos`);
+  - la cadera queda sobre el cojín;
+  - el sillón se agrandó para que tenga la proporción del personaje.
+- **Subtítulos:** en vertical, durante la sala, van arriba para no tapar las caras.
 
 ## Pedido del cliente
 

@@ -64,6 +64,10 @@
   const sillonFrente = () => `<rect x="-215" y="20" width="430" height="110" rx="30" fill="#36A2A2" ${st(7)}/><rect x="-260" y="-60" width="90" height="200" rx="40" fill="#2E8C8C" ${st(7)}/><rect x="170" y="-60" width="90" height="200" rx="40" fill="#2E8C8C" ${st(7)}/>
     <rect x="-230" y="130" width="30" height="40" fill="#6B4226"/><rect x="200" y="130" width="30" height="40" fill="#6B4226"/>`;
 
+  // el mismo sillón en piezas, para sentar al señor Rodrigo sobre el cojín: respaldo → cojín → personaje → descansabrazos
+  const sillonCojin = () => `<rect x="-215" y="20" width="430" height="110" rx="30" fill="#36A2A2" ${st(7)}/><rect x="-230" y="130" width="30" height="40" fill="#6B4226"/><rect x="200" y="130" width="30" height="40" fill="#6B4226"/>`;
+  const sillonBrazos = () => `<rect x="-260" y="-60" width="90" height="200" rx="40" fill="#2E8C8C" ${st(7)}/><rect x="170" y="-60" width="90" height="200" rx="40" fill="#2E8C8C" ${st(7)}/>`;
+
   // ---------- la articulación por dentro ----------
   // hueso horizontal con su cabeza redondeada en (0,0) (hacia la derecha) y cartílago azul claro
   const hueso = () => `<path d="M-560,-78 L-130,-78 C-62,-78 -10,-48 -10,0 C-10,48 -62,78 -130,78 L-560,78Z" fill="${HUESO}" ${st(7)}/>
@@ -94,6 +98,6 @@
     <path d="M0,40 L0,250" stroke="#fff" stroke-width="10" stroke-dasharray="16 10" stroke-linecap="round"/>`;
   const zigzag = () => `<path d="M-60,-10 L-36,-30 L-12,-6 L12,-30 L36,-6 L60,-26" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-  window.TrDib = { OL, NAVY, NAVY2, RED, YE, OK, PIEL, PIEL2, HUESO, CART, CAPS, LIQ, st, tx, mano, manoRayos, manoMini, estallido, globo, tarjeta, fondoSala, ventana, cuadro, sillonAtras, sillonFrente,
+  window.TrDib = { OL, NAVY, NAVY2, RED, YE, OK, PIEL, PIEL2, HUESO, CART, CAPS, LIQ, st, tx, mano, manoRayos, manoMini, estallido, globo, tarjeta, fondoSala, ventana, cuadro, sillonAtras, sillonFrente, sillonCojin, sillonBrazos,
     hueso, capsula, burbuja, gota, flechaJalon, manometro, resonancia, pantalla, trofeo, caritaRisa, caritaPiensa, rayo, candado, silueta, zigzag };
 })();

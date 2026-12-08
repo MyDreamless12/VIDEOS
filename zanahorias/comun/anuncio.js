@@ -81,7 +81,7 @@
     B.sala = v => {
       const piso = F(900, 1380), s = nueva(TD.fondoSala(W, H, piso), v);
       G(s.b, `<g transform="translate(${F(1560, 860)} ${F(330, 330)}) scale(${F(1, .8)})">${TD.ventana()}</g><g transform="translate(${F(760, 160)} ${F(300, 760)}) scale(${F(1, .8)})">${TD.cuadro()}</g>`);
-      const capa = G(s.b, ''), sillA = G(capa, TD.sillonAtras()), rg = G(capa, ''), R = Rodrigo(rg), sillF = G(capa, TD.sillonFrente()), lg = G(capa, ''), L = Persona(lg, 'lupita');
+      const capa = G(s.b, ''), sillA = G(capa, TD.sillonAtras()), coj = G(capa, TD.sillonCojin()), rg = G(capa, ''), R = Rodrigo(rg), sillF = G(capa, TD.sillonBrazos()), lg = G(capa, ''), L = Persona(lg, 'lupita');
       const plato = G(s.b, `<ellipse cx="0" cy="20" rx="110" ry="30" fill="#fff" stroke="${OL}" stroke-width="6"/>${[-50, -16, 18, 52].map((x, i) => `<g transform="translate(${x} -10) scale(.8)">${Z.zanahoriaMini(-70 + i * 12)}</g>`).join('')}`);
       const per = G(s.b, `<g transform="scale(.32)">${Z.periodico('¡Ven de noche', 'por comer zanahorias!')}</g>`);
       const diez = G(s.b, rotulo('×10', 80, Z.NAR)), signos = G(s.b, rotulo('¿?', 90, RED));
@@ -89,14 +89,14 @@
       const parp = (t, base) => { if (base !== 'abiertos') return base; for (const b of RB) { const k = Math.round((t - b) * 30); if (k >= 0 && k <= 3) return k === 0 || k === 3 ? 'medio' : 'cerrados'; } return base; };
       return t => {
         const segunda = t > t_.rodrigoI - .4, conAnia = !V;
-        const sx = conAnia ? 1480 : 760, sy = piso + F(60, 50), ss = F(.5, .66);
+        const sx = conAnia ? 1480 : 720, sy = piso + F(-110, 50), ss = F(.5, .66), SK = ss * 1.9;   // sillón proporcionado al señor Rodrigo
         const lx = conAnia ? 1010 : 290, ly = piso + F(100, 80), ls = F(.56, .76);
-        tr(sillA, sx, sy - 10, ss * 1.3); tr(sillF, sx, sy - 10, ss * 1.3);
+        tr(sillA, sx, sy - 10, SK); tr(coj, sx, sy - 10, SK); tr(sillF, sx, sy - 10, SK);
         // el señor Rodrigo lee el periódico; en la segunda parte, con el brazo estirado y los ojos entrecerrados
         const habR = habla('rodrigo', t);
         R.pose({ ojos: segunda ? (habR ? 'feliz' : 'cerrados') : parp(t, 'abiertos'), cejas: segunda ? 'dolor' : 'normal', boca: segunda && !habR ? 'ondulada' : 'cerrada', habla: habR ? mouthAt(t) : 0,
           pIzq: 'sentado', pDer: 'sentado', tilt: habR ? 6 * Math.sin(t * 3) : segunda ? -6 : 0, izq: segunda && habR ? [100 + 10 * Math.sin(t * 7), 72, 'abierta', 182] : 'abajo', der: segunda ? [96, 40, 'tarjeta', 0] : [60, -10, 'tarjeta', 20] })
-          .placeC(sx, sy - 250 * ss * 1.3, ss);
+          .placeC(sx, sy - 10 + 30 * SK, ss);
         const m = R.mano(1, 0, 30); ap(per, 1, m.x + (segunda ? 30 : 0), m.y - 30 * ss / .5, ss / .5 * (segunda ? 1.1 : 1), segunda ? 6 * Math.sin(t * 5) : 0);
         // doña Lupita le ofrece el plato de zanahorias (al final, brazos en jarra)
         const habL = habla('lupita', t);
@@ -404,6 +404,7 @@
         const r = P.f(t) || {}; shake = Math.max(shake, r.shake || 0);
       }
       show(SA, 1); (LARGA ? aniaSala : aniaRedes)(t);
+      if (V) $('subs').style.top = enSala(t) ? '300px' : '1078px';            // en la sala, los subtítulos van arriba para no tapar las caras
       return { shake, logo: (1 - prog(t, t_.cierreI - .15, .3)), legal: 0, subs: t < CAL0 - .1 };
     }
     return { build, frame };
