@@ -911,6 +911,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Entregado:** corta v4 y larga v3.
     - Se agregó la opción `lentes: true` a `marca/annia/ania.js`.
     - El calendario quedó con 23 sucursales en 3 páginas.
+46. **Descripción para publicar el video de las zanahorias** (8 dic): pidió descripción y hashtags. Se le dio el texto con el gancho, la historia del radar (con «según se cuenta»), la vitamina A, la campaña visual de 10:00 a.m. a 3:30 p.m., la invitación a ver el calendario al final, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #MitoOVerdad #SaludVisual #Ecatepec #Edomex). No se dijo si la campaña tiene costo, porque está pendiente.
 ---
 
 ## 12. Cuentas, costos y enlaces
