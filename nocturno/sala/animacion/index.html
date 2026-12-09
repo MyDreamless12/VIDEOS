@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Servicio nocturno: los borreguitos de don Rodrigo (versión para salas de espera, 16:9)</title>
+<title>Servicio nocturno: los borreguitos del señor Rodrigo (versión para salas de espera, 16:9)</title>
 <!-- Versión larga y explicativa del anuncio del servicio médico nocturno y la farmacia 24 horas, para las pantallas de las
      salas de espera. Solo horizontal (?fmt=16x9). Dibujos compartidos en ../../comun/noche.js; motor común en herramientas/motor.js. -->
 <style>
@@ -40,7 +40,7 @@ arrancar(M => {
   const { $, W, H, NS, COL, cl, lerp, prog, eOut, eIn, eIO, eBack, pop, T, inicio, setSeed, rnd, G, tr, op, txt, pill, scene, show, eyesAt, bocaAt } = M;
   const { NAVY, NAVY2, RED } = COL, YE = '#FFD43B', OL = '#3A3A3A', N = Noche;
   const SPR = '../../../marca/annia/sprites/', LOGO = '../../../marca/logos/logo-1-color-recortado.png';
-  const DUR = 101.4, tm = {}, S = {};
+  const DUR = 97.6, tm = {}, S = {};
   const pulso = (t, t0, d = .35) => t < t0 || t > t0 + d ? 0 : Math.sin(Math.PI * (t - t0) / d);
   const en = (t, seq) => { let v = seq[0][1]; for (const [t0, x] of seq) if (t >= t0) v = x; return v; };
   const cam = (z, cx, cy) => Math.abs(z - 1) < 1e-4 ? '' : `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`;
@@ -128,7 +128,7 @@ arrancar(M => {
       s.wob = s.nube.querySelector('.wob'); s.ovejas = s.nube.querySelector('.ovejas'); s.zzN = s.nube.querySelector('.zz');
       s.ov = [0, 1, 2, 3].map(() => G(s.ovejas, ''));
       s.cont = G(s.f, '');
-      s.cartel = G(s.f, N.ovejaCartel(['¡YA, DON RODRIGO,', 'VAYA AL DOCTOR!'], { ancho: 660 }));
+      s.cartel = G(s.f, N.ovejaCartel(['¡YA, SEÑOR RODRIGO,', 'VAYA AL DOCTOR!'], { ancho: 660 }));
       s.polvo = G(s.f, [0, 1, 2].map(i => `<circle cx="${i * 26 - 26}" cy="0" r="${16 - i * 3}" fill="#E7E2D3" stroke="${OL}" stroke-width="4"/>`).join(''));
       s.cof = G(s.f, `<g transform="rotate(-8)">${explosion(64, 9, '#FFFFFF')}${txt('¡COF!', 0, 4, 42, RED, 900)}</g>`);
       s.signos = G(s.f, rotulo('!?', 100, YE, 14));
@@ -205,7 +205,7 @@ arrancar(M => {
     g.innerHTML = N.oveja({ patas: t * 9, ojos });
     g.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - 74 * k - Math.abs(Math.sin(t * 9)) * 6).toFixed(1)}) scale(${(k * dir).toFixed(3)} ${k.toFixed(3)})`);
   }
-  // don Rodrigo caminando (de frente, como en los dibujos animados)
+  // el señor Rodrigo caminando (de frente, como en los dibujos animados)
   function rodCamina(R, x, y, k, t, anda, extra = {}) {
     const ph = t * 8.5;
     R.pose(Object.assign({ izq: anda ? [12 + 16 * Math.sin(ph), -10, 'abierta', 10] : 'abajo', der: anda ? [12 - 16 * Math.sin(ph), -10, 'abierta', 10] : 'abajo',
@@ -249,7 +249,7 @@ arrancar(M => {
           tr(s.cartel, lerp(s.NX - s.NW * .16, s.NX + 20, eOut(prog(t, tm.dijo + .05, .4))), s.NY + 250 + 16 * Math.sin(t * 5) * (t > tm.ya ? 1 : 0), .5 + .5 * k, t > tm.ya ? 3 * Math.sin(t * 9) : 0);
           const L = s.cartel.querySelector('.letrero'); L.setAttribute('transform', `translate(0 ${(120 * (1 - eBack(prog(t, tm.ya - .25, .35)))).toFixed(1)})`); L.setAttribute('opacity', t > tm.ya - .25 ? 1 : 0); }
         if (t > tm.ya && t < tm.ya + .2) shake = 9;
-        // don Rodrigo
+        // el señor Rodrigo
         { const R = s.rod, tos = Math.max(...toses.map(c => pulso(t, c, .45))), mirada = t > tm.miro && t < tm.dijo, susto = t > tm.ya - .05, mira = t > tm.hora + .1;
           R.pose({
             izq: brazoR(t, [[0, [16, -10, 'abierta', 10]], [toses[0] - .2, [44, -150, 'puno', 0], .15], [toses[0] + .55, [16, -10, 'abierta', 10]], [toses[1] - .2, [44, -150, 'puno', 0], .15], [toses[1] + .55, [16, -10, 'abierta', 10]], [tm.ya - .05, [120, 30, 'abierta', 150], .15], [tm.hora, [16, -10, 'abierta', 10]]]),
@@ -266,7 +266,7 @@ arrancar(M => {
           const kz = t > tm.h247 - .1 && t < tm.nos ? 1 + .05 * Math.sin(t * 40) : 1 + .25 * pulso(t, tm.nos - .05, .3); tr(s.reloj, s.relojX, s.relojY, kz * .5 / .5); }
         op(s.nube, 1 - prog(t, tm.ZOOM - .2, .35)); op(s.zz, 0); s.dormidas.forEach(g => op(g, 0));
       } else {
-        // a dormir: don Rodrigo se acuesta, se apaga la luz y los borreguitos se duermen también
+        // a dormir: el señor Rodrigo se acuesta, se apaga la luz y los borreguitos se duermen también
         s.ov.forEach(g => op(g, 0)); op(s.nube, 0); op(s.cont, 0); op(s.cartel, 0); op(s.cof, 0); op(s.signos, 0);
         const R = s.rod, ac = eIO(prog(t, tm.CAMA + .3, .7));
         R.pose({ izq: 'abajo', der: 'abajo', ojos: t > tm.aDormir - .2 ? 'cerrados' : 'feliz', cejas: 'alegre', boca: t > tm.aDormir ? 'cerrada' : 'sonrisa', pIzq: 'sentado', pDer: 'sentado', gorro: true, sombra: false })
@@ -298,7 +298,7 @@ arrancar(M => {
       [[s.lblD, tm.dia - .1, tm.noche - .2], [s.lblN, tm.noche - .1, tm.madrugada - .2], [s.lblM, tm.madrugada - .1, tm.farmacia - .3]].forEach(([g, a, b]) => { const kk = pop(t, a, .4) * (1 - prog(t, b, .2)); op(g, kk > .01 && !cierre ? 1 : 0); tr(g, 720, 100, kk); });
       s.neon.setAttribute('opacity', Math.min(1, .75 + .25 * Math.sin(t * 7) + .6 * pulso(t, tm.v24 - .1, .5)).toFixed(2));
       s.luz.setAttribute('opacity', (.8 + .2 * Math.sin(t * 3)).toFixed(2));
-      // don Rodrigo llega en pantuflas con sus borreguitos (el último trae su letrero) y luego sale con su bolsa
+      // el señor Rodrigo llega en pantuflas con sus borreguitos (el último trae su letrero) y luego sale con su bolsa
       { const R = s.rod, k1 = .19, gy = s.SY + 4, t0 = tm.llegada - .2, entra = tm.borreguitos + 1.2, sale = tm.SALE + .2;
         let x, o = 1, dir = 1, feliz = false, bols = false, vis = true;
         if (t < t0) vis = false;
@@ -337,7 +337,7 @@ arrancar(M => {
         op(s.t1, k1 > .01 ? 1 : 0); tr(s.t1, 1120, 290 - 300 * eIn(prog(t, tm.MED - .05, .3)), k1 * (1 + .06 * pulso(t, tm.c50, .35)));
         op(s.t2, k2 > .01 ? 1 : 0); tr(s.t2, 1120, 570 - 300 * eIn(prog(t, tm.MED - .05, .3)), k2 * (1 + .06 * pulso(t, tm.c100, .35)));
         if (t > tm.c100 + .05 && t < tm.c100 + .22) shake = 6; }
-      // medicinas: no se desvelan; don Rodrigo revisa la etiqueta con lupa
+      // medicinas: no se desvelan; el señor Rodrigo revisa la etiqueta con lupa
       { const out = 1 - prog(t, tm.AVI, .35), kd3 = eOut(prog(t, tm.MED, .45)) * out, kc = pop(t, tm.MED + .1, .5) * out, ke = pop(t, tm.cuestan - .1, .5) * out;
         op(s.disco, kd3 > .01 ? 1 : 0); tr(s.disco, 520, 400, kd3);
         const giro = 180 * eIO(prog(t, tm.noche2 - .35, .5)) - 180 * eIO(prog(t, tm.noche2 + .6, .5)) + 180 * eIO(prog(t, tm.ni, .5));
@@ -369,7 +369,7 @@ arrancar(M => {
         const ka = eOut(prog(t, tm.CALLE + .05, .45)), brinco = Math.sin(Math.PI * prog(t, tm.nos - .05, .5)) * 60;
         s.ania.pose(p).place(lerp(2100, 1610, ka), 1010 - brinco, .35); }
     }
-    return { shake, logo, legal: t > tm.PRE ? prog(t, tm.PRE, .3) : 0, subs: t < DUR - .3 };
+    return { shake, logo, legal: 0, subs: t < DUR - .3 };
   }
   return { build, frame };
 });

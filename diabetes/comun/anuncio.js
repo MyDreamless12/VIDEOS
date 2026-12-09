@@ -68,7 +68,7 @@
     B.sala = v => {
       const piso = F(900, 1380), s = nueva(TD.fondoSala(W, H, piso), v);
       G(s.b, `<g transform="translate(${F(1520, 860)} ${F(330, 330)}) scale(${F(1, .8)})">${TD.ventana()}</g><g transform="translate(${F(1150, 160)} ${F(300, 760)}) scale(${F(1, .8)})">${TD.cuadro()}</g>`);
-      const capa = G(s.b, ''), sillA = G(capa, TD.sillonAtras()), rg = G(capa, ''), R = Rodrigo(rg), sillF = G(capa, TD.sillonFrente()), lg = G(capa, ''), L = Persona(lg, 'lupita');
+      const capa = G(s.b, ''), sillA = G(capa, TD.sillonAtras()), coj = G(capa, TD.sillonCojin()), rg = G(capa, ''), R = Rodrigo(rg), sillF = G(capa, TD.sillonBrazos()), lg = G(capa, ''), L = Persona(lg, 'lupita');
       // la historia del compadre, en una nube que sale de la cabeza de doña Lupita
       const nube = G(s.b, ''), bolitas = [G(s.b, `<circle r="16" fill="#fff" stroke="${OL}" stroke-width="7"/>`), G(s.b, `<circle r="26" fill="#fff" stroke="${OL}" stroke-width="7"/>`)];
       G(nube, D.nubeHistoria(F(640, 760), F(390, 420)));
@@ -79,9 +79,9 @@
       const parp = (t, base) => { if (base !== 'abiertos') return base; for (const b of RB) { const k = Math.round((t - b) * 30); if (k >= 0 && k <= 3) return k === 0 || k === 3 ? 'medio' : 'cerrados'; } return base; };
       return t => {
         const final = LARGA && t > t_.lupita2I - .5, conAnia = final;
-        const sx = conAnia ? 1480 : F(1250, 760), sy = piso + F(60, 50), ss = F(conAnia ? .5 : .58, .66);
+        const sx = conAnia ? 1480 : F(1250, 720), sy = piso + F(-110, 50), ss = F(conAnia ? .5 : .58, .66), SK = ss * 1.9;   // sillón proporcionado al señor Rodrigo
         const lx = conAnia ? 1010 : F(430, 290), ly = piso + F(100, 80), ls = F(conAnia ? .56 : .64, .76);
-        tr(sillA, sx, sy - F(10, 10), ss * 1.3); tr(sillF, sx, sy - F(10, 10), ss * 1.3);
+        tr(sillA, sx, sy - 10, SK); tr(coj, sx, sy - 10, SK); tr(sillF, sx, sy - 10, SK);
         // el señor Rodrigo: brinca del susto con «¡¿Del susto?!»; al final, nervioso con su pan dulce
         const habR = habla('rodrigo', t), brinco = pulso(t, t_.rodrigoI - .1, .45), asust = !final && t > t_.rodrigoI - .1;
         const conPan = final && t > t_.pan - .3, regano = final && t > t_.panI;
@@ -90,14 +90,14 @@
           tilt: habR ? 6 * Math.sin(t * 3) : 0,
           izq: asust ? (habR && LARGA && t > t_.ay - .1 ? [100 + 10 * Math.sin(t * 8), 72, 'abierta', 182] : [150, 20, 'abierta', 172]) : final ? [42, -84, 'puno', -40] : 'abajo',
           der: asust ? [150, 20, 'abierta', 172] : conPan ? [82, 28, 'tarjeta', 0] : final ? [42, -84, 'puno', -40] : 'abajo' };
-        R.pose(pR).placeC(sx, sy - 250 * ss * 1.3 - brinco * 60 * ss, ss);
+        R.pose(pR).placeC(sx, sy - 10 + 30 * SK - brinco * 60 * ss, ss);   // la cadera, sobre el cojín
         // doña Lupita: cuenta el chisme leyendo su celular; al final, brazos en jarra y mirada sospechosa
         const habL = habla('lupita', t);
         L.pose({ ojos: final ? (habL ? 'molesto' : 'medio') : parp(t, 'abiertos'), cejas: final ? 'serio' : habL ? 'arriba' : 'normal', boca: final && !habL ? 'molesta' : 'cerrada', habla: habL ? mouthAt(t) : 0,
           izq: final ? 'jarra' : 'telefono', der: final ? 'jarra' : habL ? [30 + 8 * Math.sin(t * 12), -110, 'abierta', 150] : 'abajo', tilt: habL ? 5 * Math.sin(t * 4) : -3 }).place(lx, ly, ls);
         // la nube con el perro y el compadre (desde el primer cuadro)
         const kn = final ? 0 : eBack(prog(t, -.15, .3)) * (1 - prog(t, t_.rodrigoI + (LARGA ? 1.6 : .8), .3));
-        const cab = L.cabeza(), nx = F(conAnia ? 0 : 900, 560), ny = F(225, 330);
+        const cab = L.cabeza(), nx = F(conAnia ? 0 : 850, 560), ny = F(205, 330);
         ap(nube, kn, nx, ny + 6 * Math.sin(t * 2), 1);
         bolitas.forEach((b, i) => ap(b, kn, lerp(cab.x + 40, nx - F(120, 60), [.3, .62][i]), lerp(cab.y - 120, ny + F(190, 200), [.3, .62][i]), 1));
         const lad = t_.ladridos.map(b => pulso(t, b, .3)).reduce((a, b) => Math.max(a, b), 0);

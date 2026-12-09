@@ -67,23 +67,23 @@
     B.sala = v => {
       const piso = F(900, 1380), s = nueva(D.fondoSala(W, H, piso), v);
       G(s.b, `<g transform="translate(${F(1500, 790)} ${F(330, 330)}) scale(${F(1, .9)})">${D.ventana()}</g><g transform="translate(${F(760, 300)} ${F(300, 330)})">${D.cuadro()}</g>`);
-      const capa = G(s.b, ''), sillA = G(capa, D.sillonAtras()), rg = G(capa, ''), R = Rodrigo(rg), sillF = G(capa, D.sillonFrente()), lg = G(capa, ''), L = Persona(lg, 'lupita');
+      const capa = G(s.b, ''), sillA = G(capa, D.sillonAtras()), coj = G(capa, D.sillonCojin()), rg = G(capa, ''), R = Rodrigo(rg), sillF = G(capa, D.sillonBrazos()), lg = G(capa, ''), L = Persona(lg, 'lupita');
       const crack = [0, 1].map(() => G(s.b, D.estallido('¡CRACK!', 80))), signos = G(s.b, rotulo('!', 120, RED)), mano = G(s.b, txt('¡Bah!', 0, 0, 1, '#fff'));
       const RB = []; { let b = 1.3, k = 0; while (b < 130) { RB.push(b); b += 2.5 + (k++ * .9) % 1.4; } }
       const parp = (t, base) => { if (base !== 'abiertos') return base; for (const b of RB) { const k = Math.round((t - b) * 30); if (k >= 0 && k <= 3) return k === 0 || k === 3 ? 'medio' : 'cerrados'; } return base; };
       return t => {
         const conAnia = t > t_.ganchoI, ultimo = LARGA && t > t_.tranquiloI - .5;
         // acomodo: sin Ania, a pantalla completa; con Ania (versión larga, al final), a la derecha
-        const sx = conAnia ? 1480 : F(1180, 720), sy = piso + F(60, 50), ss = F(conAnia ? .5 : .6, .7);
+        const sx = conAnia ? 1480 : F(1180, 720), sy = piso + F(-110, 50), ss = F(conAnia ? .5 : .6, .7), SK = ss * 1.9;   // sillón proporcionado al señor Rodrigo
         const lx = conAnia ? 1010 : F(640, 280), ly = piso + F(100, 80), ls = F(conAnia ? .56 : .68, .8);
-        tr(sillA, sx, sy - F(10, 10), ss * 1.3); tr(sillF, sx, sy - F(10, 10), ss * 1.3);
+        tr(sillA, sx, sy - 10, SK); tr(coj, sx, sy - 10, SK); tr(sillF, sx, sy - 10, SK);
         // el señor Rodrigo: se truena los dedos; responde «¡ay, vieja!»; al final se asusta con lo de la mesa
         const cr = CRACKS.map(c => pulso(t, c - .05, .3)).reduce((a, b) => Math.max(a, b), 0), habR = habla('rodrigo', t);
         const asustado = ultimo && t > t_.mesa - .2;
         const pR = { ojos: asustado ? 'sorpresa' : cr > .2 ? 'cerrados' : parp(t, 'abiertos'), cejas: asustado ? 'arriba' : ultimo || habR ? 'alegre' : 'normal', boca: asustado ? 'o' : ultimo ? 'sonrisa' : 'cerrada',
           habla: habR ? mouthAt(t) : 0, pIzq: 'sentado', pDer: 'sentado', tilt: habR ? 6 * Math.sin(t * 3) : cr * 4,
           izq: habR ? [100 + 10 * Math.sin(t * 6), 72, 'abierta', 182] : asustado ? [16, -10, 'abierta', 10] : [32, -132 + 8 * cr, 'puno', -40], der: asustado ? [16, -10, 'abierta', 10] : ultimo && !asustado && t > t_.tranquilo + .9 ? 'pulgar' : [32, -132 + 8 * cr, 'puno', -40] };
-        R.pose(pR).placeC(sx, sy - 250 * ss * 1.3 - cr * 6, ss);
+        R.pose(pR).placeC(sx, sy - 10 + 30 * SK - cr * 6, ss);   // la cadera, sobre el cojín
         // doña Lupita: regaña con la mano; al final, brazos en jarra y la boca torcida
         const habL = habla('lupita', t);
         L.pose({ ojos: habL && !ultimo ? 'molesto' : ultimo && !habL ? 'medio' : parp(t, 'abiertos'), cejas: 'serio', boca: ultimo && !habL ? 'molesta' : 'cerrada', habla: habL ? mouthAt(t) : 0,

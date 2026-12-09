@@ -1,4 +1,4 @@
-# Servicio nocturno: los borreguitos de don Rodrigo
+# Servicio nocturno: los borreguitos del señor Rodrigo
 
 Anuncio del **servicio médico nocturno** y la **farmacia 24 horas**, con la Doctora Ania como narradora y don Rodrigo como apoyo cómico.
 
@@ -24,7 +24,17 @@ El horario de $50 que se muestra (8:30 a.m. a 11:50 p.m.) es el resto del día, 
 - **Sonido:** `python3 nocturno/comun/sonido.py redes v2` → `mezcla-v2.wav`.
 - **Video:** `pruebas/nocturno-redes-9x16-v2.mp4`, de 32.2 s, igual que la v1.
 - **Datos:** precios y horarios: los mismos del cliente, pendientes de confirmar por escrito (ver «Pendientes»).
-- **La versión larga** (`sala/`, 16:9) no cambió: sigue diciendo «don Rodrigo» y lleva recuadro legal. Si se necesita, hay que regrabar su voz.
+- **La versión larga** (`sala/`, 16:9) se corrigió el 9 de diciembre (ver abajo).
+
+## Versión larga v2 (9 de diciembre de 2026): «señor Rodrigo» y sin recuadro legal
+
+- **Pedido del cliente:** las versiones para pantallas «con los últimos ajustes».
+- **Voz:** toma nueva de DULA PRO (`drama-3`, 1,559 créditos), con el mismo texto y las mismas indicaciones de la v1, pero con «el señor Rodrigo» en las cuatro menciones (`sala/audio/toma-dulapro-v2.mp3`, 109.8 s).
+  - Se ajustó con `--pausa 0.35 --tempo 1.06`: 96.9 s (`locucion-dulapro-v2.mp3`).
+  - Whisper la transcribió completa.
+- **Letrero del borreguito:** «¡YA, SEÑOR RODRIGO, VAYA AL DOCTOR!».
+- **Sin recuadro legal.** El aviso de que los precios pueden cambiar según el horario se conserva en la voz y en su tarjeta.
+- **Video:** `pruebas/nocturno-sala-16x9-v2.mp4`, de 97.6 s.
 
 ## Gancho
 
@@ -131,6 +141,15 @@ Todo se sintetiza, salvo el tic-tac; no se generó ningún efecto de pago.
 - Don Rodrigo en pijama: `Rodrigo(svg, { ropa: 'pijama' })` con `gorro`, `ojeras` y `termometro` (en `marca/personajes/rodrigo.js`).
 
 ## Cómo regenerar
+
+Versión larga vigente (v2):
+
+```bash
+python3 herramientas/ajustar_voz.py nocturno/sala/audio/toma-dulapro-v2.mp3 nocturno/sala/audio/locucion-dulapro-v2.mp3 --pausa 0.35 --tempo 1.06
+PYTHON=.venv/bin/python herramientas/preparar_locucion.sh nocturno/sala nocturno/sala/audio/locucion-dulapro-v2.mp3
+python3 nocturno/comun/sonido.py sala v2
+FORMATOS=16x9 herramientas/generar_videos.sh nocturno/sala nocturno/pruebas nocturno-sala 97.6 v2 nocturno/sala/audio/mezcla-v2.wav
+```
 
 Versión corta vigente (v2):
 

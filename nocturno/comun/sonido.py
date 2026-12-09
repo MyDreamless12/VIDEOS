@@ -3,7 +3,7 @@
 Uso: python3 nocturno/comun/sonido.py redes|sala [v1|v2]   (por omisión v1)
 Lee nocturno/<versión>/audio/locucion-dulapro-<v>.mp3 y tiempos-dulapro-<v>.json (los mismos tiempos que usa la animación)
 y escribe nocturno/<versión>/audio/efectos-<v>.wav y mezcla-<v>.wav.
-v2 (solo redes): la toma nueva que dice «el señor Rodrigo».
+v2: la toma nueva que dice «el señor Rodrigo» (redes: 4 de diciembre; sala: 9 de diciembre de 2026).
 Todo se sintetiza aquí, salvo el tic-tac del reloj (biblioteca gratuita de Fish Audio, comun/efectos/reloj-tictac.mp3).
 La música es una canción de cuna original (no es una melodía conocida): cajita de música en la recámara y la misma
 melodía, más rápida y alegre, en la calle. Baja sola cuando habla Ania.
@@ -172,7 +172,7 @@ def main():
     v = sys.argv[1]; ver = sys.argv[2] if len(sys.argv) > 2 else 'v1'; A = os.path.join(RAIZ, v, 'audio')
     D, T, inicio = tiempos(v, ver)
     voz = carga(os.path.join(A, f'locucion-dulapro-{ver}.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .89
-    DUR = {'redes': 32.2, 'sala': 101.4}[v]
+    DUR = {'redes': 32.2, 'sala': 101.4 if ver == 'v1' else 97.6}[v]          # sala v2: voz nueva con «señor Rodrigo»
     fx = np.zeros(int(DUR * SR), np.float32); mus = np.zeros_like(fx)
     {'redes': redes, 'sala': sala}[v](fx, mus, T, inicio, DUR)
     vz = np.pad(voz, (0, max(0, len(fx) - len(voz))))[:len(fx)]
