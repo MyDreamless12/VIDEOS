@@ -58,9 +58,16 @@
 ## Voz
 
 - No se usa DULA PRO (es solo de Ania).
-- Se elige entre voces públicas populares de Fish Audio, en español latino, sin acento marcado; se prefiere «Esqueleto voz» (`a335d470fff248e8890dce6550a2874b`, muy usada para redes y contenido educativo).
+- Se eligió **«Esqueleto voz»** (`a335d470fff248e8890dce6550a2874b`, modelo s3-pro): voz pública de Fish Audio en español latino, usada más de 528 mil veces, pensada para redes y contenido educativo. Se comparó con «Verity» (femenina, de personaje) y «Adam» (más lenta, de anuncio): las tres se entienden perfecto (transcripción sin errores); Esqueleto es la más dinámica (dijo el gancho en 3 s y tiene más variación de tono). Las pruebas están en `audio/prueba-*.mp3`.
 - **Pendiente:** confirmar de oído que no tiene acento, y revisar los derechos de uso comercial de una voz pública de Fish Audio.
 - **Pendiente:** cómo se pronuncia la marca («ce eme nútrishon» o «si em nútrishon»).
+
+## Producción
+
+- Fotos realistas y clips: Fish Audio (nano-banana-2-1 a 2K; minimax-sol-h3 a 1080P), aprobados por el cliente: 10 fotos y 3 clips, 12,500 créditos. Lista en `ia/generaciones.md`.
+- Animación: `animacion/` (fotos y clips con movimientos de cámara y transiciones, frasco 3D de `../marca/frasco3d.js`, datos animados, subtítulos palabra por palabra, grano de película). Antes de renderizar: `bash preparar.sh`.
+- Sonido: `sonido.py` (beat original de gimnasio en La menor a 100 por minuto, sintetizado; efectos sincronizados; la música baja bajo la voz).
+- El remate cambió un poco al producirlo: el globo «¿Ya comiste, mijo?» sale sobre la abuelita mientras chocan el puño, y el frasco aparece hasta la tarjeta final, solo (nadie lo sostiene ni lo toma).
 
 ## Pendientes
 

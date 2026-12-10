@@ -22,6 +22,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 10. [Pendientes y mejoras abiertas](#10-pendientes-y-mejoras-abiertas)
 11. [Historial de la conversación](#11-historial-de-la-conversación)
 12. [Cuentas, costos y enlaces](#12-cuentas-costos-y-enlaces)
+13. [CM Nutrition: otra marca del cliente](#13-cm-nutrition-otra-marca-del-cliente)
 
 ---
 
@@ -35,6 +36,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 - **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
 - **Hay nueve videos de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela, el servicio nocturno (los borreguitos de don Rodrigo), «¿genérico o de patente?» el video para redes «¿tronarte los dedos da artritis?» y la presentación de Ania para la cuenta nueva de redes. Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
 - **Ania ya es un personaje articulado en 2D** (`marca/annia/ania.js`) que camina, gesticula, habla, mueve las orejas y brinca con movimientos naturales. Es la versión que se usa de aquí en adelante.
+- **Otra marca del cliente: CM Nutrition** (creatina). Tiene sus propias reglas: no usa a Ania ni la voz DULA PRO, y su animación es más realista (frasco 3D, fotos y clips generados con IA). Ver la sección 13.
 
 ---
 
@@ -945,3 +947,42 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 - **Fuera del repositorio** (los tiene el cliente):
   - los 4 videos de referencia;
   - la foto original de la caja de Bronkitose.
+
+---
+
+## 13. CM Nutrition: otra marca del cliente
+
+Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutrition**, su marca de suplementos. Todo está en `cm-nutrition/`.
+
+### Producto y marca
+
+- **Creatina monohidratada CM Nutrition, 300 g:** 60 porciones de 5 g, un solo ingrediente, pureza 99.5 % por HPLC según el certificado de análisis (COA) de cada lote, sin sabor. Lema de la etiqueta: «Para quienes entrenan».
+- Los diseños salieron de un chat del cliente en claude.ai («CM nutrition»), que no se puede leer desde Claude Code. Sus páginas sí: «Etiqueta creatina 300 g (v2)» (https://claude.ai/artifact/MZ5uHhQd7fwf9KWpxa3jQs) y la hoja de costos.
+- `cm-nutrition/marca/`:
+  - `etiqueta-plata-espejo.html`: copia fiel de la etiqueta **plata espejo**, la que eligió el cliente para la animación (`?lado=frente|reverso`; con `&textura=1` solo la tinta, para el 3D);
+  - `etiqueta-frente/reverso-plata-espejo.png` (2080 × 1510) y `tinta-frente/reverso-plata-espejo.png`;
+  - `logo-cm-nutrition.svg`, `qr-coa.svg` y `fuentes/` (Barlow Condensed e Inter);
+  - `frasco3d.js`: el frasco 3D (Three.js) con la etiqueta envuelta, plata metálico real que refleja un estudio fotográfico, tapa estriada, piso brillante y sombra. Se usa como módulo ES; `herramientas/render_video.js` ya abre Chromium con `--allow-file-access-from-files` para eso. Three.js r187 está en `herramientas/vendor/three/`.
+- **Supuesto:** frasco y tapa negros satinados; el envase real no está definido.
+
+### Reglas del cliente para CM Nutrition
+
+- **No se usa la voz DULA PRO** (es exclusiva de Ania). Se usa una voz pública popular de Fish Audio en español latino neutro, sin acento marcado: **«Esqueleto voz»** (`a335d470fff248e8890dce6550a2874b`, modelo s3-pro). Se eligió entre Esqueleto, Verity y Adam por claridad, ritmo y variedad de tono (`escuchar_voz.py`); el cliente debe confirmarla de oído.
+- **Animación más realista y detallada que la de Ania.**
+- **Lo más importante es el gancho.** Por ahora solo la versión para redes (9:16).
+- Las imágenes y los clips con IA se generan con Fish Audio (nano-banana-2-1 a 2K, 680 créditos por foto; minimax-sol-h3 a 1080P y 5 s, 1,900 por clip), **siempre con la aprobación del cliente del gasto antes de generar**.
+
+### Video 1: «¿Qué tienen en común un fisicoculturista y tu abuelita?» (`cm-nutrition/creatina-redes/`)
+
+- **Guion, normatividad, fuentes y pendientes:** `guion.md`. Locución: `locucion.txt` y `audio/locucion-esqueleto-v1.mp3` (60.8 s).
+- **Gancho:** pantalla partida desde el primer cuadro: el fisicoculturista flexionando en el escenario y la abuelita flexionando en su cocina (clips de IA), con «¿QUÉ TIENEN EN COMÚN?». Broma falsa: «No, no es que los dos coman cada tres horas» (sello «NO ES ESO»). Respuesta: el enemigo es perder músculo.
+- **Fotos y clips de IA:** `ia/` (lista y object_key de Fish en `ia/generaciones.md`). Los personajes son consistentes porque las fotos se hicieron con la foto base como referencia.
+- **Cómo se renderiza:**
+  1. `bash cm-nutrition/creatina-redes/preparar.sh` (extrae los cuadros de los clips a `animacion/cuadros/`, que no va en git);
+  2. `node herramientas/render_video.js cm-nutrition/creatina-redes/animacion/index.html 9x16 video <mudo.mp4> 0 62.54`;
+  3. `.venv/bin/python cm-nutrition/creatina-redes/sonido.py` (música original de gimnasio sintetizada + efectos → `audio/mezcla-v1.wav`);
+  4. unir video y audio con ffmpeg (normalizado a −14 LUFS).
+- **Normatividad (RLGSMP):** la publicidad de suplementos necesita permiso de COFEPRIS (art. 79 fr. II) y la leyenda que fije el permiso (art. 28): **pendientes**. Mientras, el video lleva la leyenda de la etiqueta y «Permiso de publicidad COFEPRIS: pendiente» desde el producto hasta el final (más de ¼ del anuncio). Sin afirmaciones de curar o prevenir; los datos llevan fuente y palabras modestas; el fisicoculturista nunca aparece tomando el producto.
+- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio (adultos mayores y rendimiento); código de barras real (el de la etiqueta parece de ejemplo); pronunciación de la marca; derechos de uso comercial de la voz pública; color real del envase; precio y liga de compra (el video no los menciona).
+- **Créditos de Fish Audio (10 dic):** voz, 1,434 (3 pruebas de 143 y la locución de 1,005); imágenes y clips, 12,500 (10 fotos y 3 clips, aprobados por el cliente).
+
