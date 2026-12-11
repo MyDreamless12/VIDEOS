@@ -347,7 +347,8 @@ const BLOQUES = [];
 let bloqueActual = -1;
 function subtitulos(t) {
   const e = escenaEn(t);
-  const k = (e === 'gancho' || t > FINAL || (e === 'cerebro' && t < CER1())) ? -1 : BLOQUES.findIndex((b) => t >= b.t0 && t < b.t1);
+  let k = (e === 'gancho' || t > FINAL || (e === 'cerebro' && t < CER1())) ? -1 : BLOQUES.findIndex((b) => t >= b.t0 && t < b.t1);
+  if (k >= 0 && e === 'cerebro' && BLOQUES[k].pal[0].t0 < CER1()) k = -1;   // la frase del chiste no se arrastra al corte
   if (k !== bloqueActual) {
     bloqueActual = k;
     SUBS.innerHTML = k < 0 ? '' : `<div class="linea">${BLOQUES[k].pal.map((p, j) => `<span data-j="${j}">${p.w.replace(/^[¿¡]+/, '').replace(/[?!,.:;…]+$/, '')}</span>`).join(' ')}</div>`;
