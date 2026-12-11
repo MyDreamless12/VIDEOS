@@ -19,3 +19,17 @@ Aprobado por el cliente el 10 dic 2026: 10 fotos + 3 clips (≈12,500 créditos)
 | clipI-los-dos.mp4 | clip 5 s de I (9:16) | tasks/2026-12-10/7596501d9744bf0c21011b77dbcc5266/0.mp4 |
 
 Gasto: 10 fotos × 680 + 3 clips × 1,900 = 12,500 créditos.
+
+## v2: escena del cerebro
+
+Aprobado por el cliente el 11 dic 2026: 4 fotos + 1 clip (4,620 créditos).
+
+| Archivo | Qué es | object_key en Fish |
+|---|---|---|
+| K-fisicoculturista-cuenta.jpg | pierde la cuenta de sus repeticiones (1:1, ref. A) | tasks/2026-12-11/26c5d4a35318c23d028a877bd6c25142/0.jpg |
+| L-abuelita-lentes.jpg | busca los lentes que trae en la cabeza (1:1, ref. B) | tasks/2026-12-11/e7446c5ffcc234c9db6d35e27c18410c/0.jpg |
+| M-cerebro-energia.jpg | cerebro realista con energía verde lima (9:16) | tasks/2026-12-11/21c0776438007e77f79247bcd5427f50/0.jpg |
+| N-abuelita-crucigrama.jpg | resuelve un crucigrama (9:16, ref. B) | tasks/2026-12-11/54e7d7dc7166ed77ddf56cb58f50ed7c/0.jpg |
+| clipL-abuelita-lentes.mp4 | clip 5 s de L: encuentra los lentes en su cabeza y se ríe (1:1) | tasks/2026-12-11/eab74d7c32c946eee608ed652d0ccc5c/0.mp4 |
+
+Gasto: 4 fotos × 680 + 1 clip × 1,900 = 4,620 créditos.

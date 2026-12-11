@@ -1,8 +1,8 @@
 """Sonido del anuncio de Creatina CM Nutrition (redes, 9:16): locución + música original + efectos.
 
 Uso: python3 cm-nutrition/creatina-redes/sonido.py
-Lee audio/locucion-esqueleto-v1.mp3 y audio/tiempos-esqueleto-v1.json (los mismos tiempos que usa la animación,
-animacion/anuncio.js) y escribe audio/efectos-v1.wav (música + efectos) y audio/mezcla-v1.wav (todo), en estéreo.
+Lee audio/locucion-esqueleto-v2.mp3 y audio/tiempos-esqueleto-v2.json (los mismos tiempos que usa la animación,
+animacion/anuncio.js) y escribe audio/efectos-v2.wav (música + efectos) y audio/mezcla-v2.wav (todo), en estéreo.
 La música es original y se sintetiza aquí: un beat de gimnasio en La menor a 100 por minuto (bombo, 808, palmas,
 hi-hats y un colchón de sintetizador) que cambia por secciones y baja sola cuando habla la voz. Los efectos
 (golpes, barridos, rayón de disco, sello, carga de batería, pesas, brillos) también son sintéticos; algunos vienen
@@ -16,10 +16,10 @@ _spec = importlib.util.spec_from_file_location('sonido_genericos', os.path.join(
 S = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(S)
 SR, pon, T_, midi, seno = S.SR, S.pon, S.T_, S.midi, S.seno
 rng = np.random.default_rng(57)
-ORDEN = ['gancho', 'broma', 'enemigo', 'dato', 'fuerza', 'bateria', 'mayores', 'entrenan', 'producto', 'uso', 'remate']
+ORDEN = ['gancho', 'broma', 'enemigo', 'dato', 'fuerza', 'bateria', 'mayores', 'entrenan', 'cerebro', 'producto', 'uso', 'remate']
 
 # ---------- tiempos (mismo criterio que anuncio.js) ----------
-TI = json.load(open(os.path.join(AQUI, 'audio', 'tiempos-esqueleto-v1.json')))
+TI = json.load(open(os.path.join(AQUI, 'audio', 'tiempos-esqueleto-v2.json')))
 PAL = TI['palabras']; DUR = round(TI['duracion'] + 1.75, 2)
 norm = lambda s: re.sub(r'[^a-z0-9%]', '', ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn'))
 ESC = {e: [p for p in PAL if p['escena'] == e] for e in ORDEN}
@@ -97,7 +97,7 @@ def musica():
             if t >= DUR - .5: break
             if s == 'broma' and t < INI['broma'] + 2.0: continue   # el rayón de disco corta la música
             lleno = s in ('gancho', 'fuerza', 'entrenan', 'producto', 'uso')
-            ligero = s in ('dato', 'mayores', 'remate', 'bateria', 'broma')
+            ligero = s in ('dato', 'mayores', 'remate', 'bateria', 'broma', 'cerebro')
             if k in (0, 10) or (lleno and k == 7): ambos(bombo(), t)
             if k in (0, 10) and s not in ('broma',): ambos(ocho(bajo + (12 if s == 'remate' else 0), .8), t)
             if k in (4, 12) and s not in ('enemigo',): ambos(palmas(1.0 if lleno else .7), t)
@@ -137,11 +137,16 @@ def ascenso(d=1.0):
     for i in range(len(n)): k = .02 + .3 * (t[i] / d) ** 2; acc += k * (n[i] - acc); y[i] = acc
     return y * (t / d) ** 2 * 1.2
 
+def duda(k=1.0):
+    """«¿Eh?»: tono que sube, como pregunta de caricatura."""
+    t = T_(.34); f = (420 + 320 * (t / .34) ** 1.5) * k * (1 + .015 * np.sin(2 * np.pi * 9 * t))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / .02) * np.exp(-t * 4) * .4
+
 def efectos(fx):
     pop, whoosh, sello, ding, brillo, bip, golpe = S.pop, S.whoosh, S.sello, S.ding, S.brillo, S.bip, S.golpe
     pon(fx, impacto(1.0), 0.0, -5)                                            # golpe de entrada del gancho
     pon(fx, pop(780), P('gancho', 'fisicoculturista…'), -6); pon(fx, pop(1050), P('gancho', 'abuelita?'), -6)
-    for e in ('broma', 'fuerza', 'mayores', 'entrenan'): pon(fx, whoosh(.42), INI[e] - .26, -4)
+    for e in ('broma', 'fuerza', 'mayores', 'entrenan', 'cerebro'): pon(fx, whoosh(.42), INI[e] - .26, -4)
     pon(fx, rayon(), P('broma', 'No,') - .06, -2)
     pon(fx, pop(900), P('broma', 'coman') - .1, -6)
     pon(fx, sello(), P('broma', 'horas.', fin=True) + .05, 0)
@@ -162,6 +167,17 @@ def efectos(fx):
     pon(fx, ding((84, 91)), P('mayores', 'sumarle') - .1, -10); pon(fx, ding((86, 93)), P('mayores', 'poco') - .1, -10)
     s0 = P('entrenan', 'si') - .1
     for i, t in enumerate((s0, P('entrenan', 'esfuerzos'), P('entrenan', 'repiten.'))): pon(fx, pesa(), t, -6 - i)
+    # cerebro: el chiste, el cerebro con sus datos y la recarga, y la memoria (las letras del crucigrama)
+    c1 = P('cerebro', 'pesa') - .15; c2 = P('cerebro', 'en') - .15; rec = P('cerebro', 'creatina', 2) - .1
+    pon(fx, duda(), INI['cerebro'] + .2, -8); pon(fx, duda(1.25), INI['cerebro'] + .55, -8)
+    pon(fx, brillo(1.0), P('cerebro', 'tu') - .05, -7)
+    pon(fx, whoosh(.3), c1 - .22, -6); pon(fx, impacto(.5), c1, -7)
+    pon(fx, pop(900), P('cerebro', '2') - .1, -8); pon(fx, pop(1150), P('cerebro', '20') - .1, -7)
+    pon(fx, carga(.9), rec - .2, -6, sal=.05); pon(fx, zap(), rec + .7, -5)
+    pon(fx, whoosh(.35), c2 - .2, -8)
+    l0 = P('cerebro', 'encontraron'); l1 = P('cerebro', 'memoria.', fin=True) - .15
+    for i in range(7): pon(fx, bip(1100 + i * 90, .06), l0 + (l1 - l0) * i / 7, -12)
+    pon(fx, ding((84, 88, 91)), l1 + .05, -9)
     pon(fx, ascenso(1.2), INI['producto'] - 1.2, -6)
     pon(fx, whoosh(.9, sube=False), INI['producto'] + .1, -5); pon(fx, brillo(1.2), INI['producto'] + 1.4, -6)
     for w, d in (('solo', -.1), ('99.5', -.1)): pon(fx, pop(950), P('producto', w) + d, -8)
@@ -178,7 +194,7 @@ def guardar(ruta, L, R):
 
 def main():
     A = os.path.join(AQUI, 'audio'); n = int(DUR * SR)
-    voz = S.carga(os.path.join(A, 'locucion-esqueleto-v1.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .9
+    voz = S.carga(os.path.join(A, 'locucion-esqueleto-v2.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .9
     vz = np.pad(voz, (0, max(0, n - len(voz))))[:n]
     fx = np.zeros(n, np.float32); efectos(fx)
     mL, mR = musica()
@@ -189,10 +205,10 @@ def main():
     dfx = 10 ** (-4 * np.clip(env * 4, 0, 1) / 20); dfx = np.convolve(dfx, np.ones(k) / k, 'same')   # los efectos bajan 4 dB bajo la voz
     L = vz + fx * dfx * .9 + mL * duck * mus; R = vz + fx * dfx * .9 + mR * duck * mus
     for nombre, a in (('voz', vz), ('resto', (fx * dfx * .9 + (mL + mR) / 2 * duck * mus))):
-        print(nombre, ' '.join(f'{20 * np.log10(np.sqrt(np.mean(a[int(x * SR):int(y * SR)] ** 2)) + 1e-9):6.1f}' for x, y in ((0, 3), (3.6, 6.2), (6.3, 10), (10, 17), (17.3, 21), (21, 27.5), (27.7, 35), (35, 40.4), (40.4, 48), (48, 55.7), (55.7, 60.6))))
+        print(f'{nombre:6s}', ' '.join(f'{e[:4]}{20 * np.log10(np.sqrt(np.mean(a[int(INI[e] * SR):int(FIN[e] * SR)] ** 2)) + 1e-9):6.1f}' for e in ORDEN))
     pico = max(np.abs(L).max(), np.abs(R).max()); g = 1 / max(1.0, pico / .95)
-    guardar(os.path.join(A, 'efectos-v1.wav'), (fx * .9 + mL * mus) * g, (fx * .9 + mR * mus) * g)
-    guardar(os.path.join(A, 'mezcla-v1.wav'), L * g, R * g)
+    guardar(os.path.join(A, 'efectos-v2.wav'), (fx * .9 + mL * mus) * g, (fx * .9 + mR * mus) * g)
+    guardar(os.path.join(A, 'mezcla-v2.wav'), L * g, R * g)
     print('listo', round(n / SR, 2), 's; pico', round(pico, 2))
 
 if __name__ == '__main__':

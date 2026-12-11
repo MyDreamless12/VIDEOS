@@ -6,9 +6,9 @@ import * as THREE from 'three';
 import { crearFrasco3D } from '../../marca/frasco3d.js';
 const f = await crearFrasco3D(THREE, { canvas: document.getElementById('c'), base: '../../marca/' });
 window.renderFrame = (t) => {
-  f.frasco.rotation.y = -0.5 + t * 0.6;
-  const a = t * 0.15;
-  f.camara.position.set(Math.sin(a) * 10, 12, 60); f.camara.lookAt(0, 8.2, 0);
+  // el frasco da una vuelta completa cada 8 s
+  f.frasco.rotation.y = -t * Math.PI / 4;
+  f.camara.position.set(0, 9, 44); f.camara.lookAt(0, 5.6, 0);
   f.render();
 };
 window.renderFrame(0); window.READY = true;

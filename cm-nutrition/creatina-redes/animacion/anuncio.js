@@ -8,7 +8,7 @@ const W = 1080, H = 1920, ACENTO = '#D4FF3F';
 const TI = window.TIEMPOS, PAL = TI.palabras;
 const DUR = +(TI.duracion + 1.75).toFixed(2);          // cola de la tarjeta final
 window.DURACION = DUR;
-const ORDEN = ['gancho', 'broma', 'enemigo', 'dato', 'fuerza', 'bateria', 'mayores', 'entrenan', 'producto', 'uso', 'remate'];
+const ORDEN = ['gancho', 'broma', 'enemigo', 'dato', 'fuerza', 'bateria', 'mayores', 'entrenan', 'cerebro', 'producto', 'uso', 'remate'];
 
 // ---------- tiempos ----------
 const ESC = {};
@@ -27,6 +27,9 @@ const P = (esc, w, n) => palabra(esc, w, n).t0;      // cuándo empieza la palab
 const P1 = (esc, w, n) => palabra(esc, w, n).t1;     // cuándo termina
 const escenaEn = (t) => { let e = ORDEN[0]; for (const k of ORDEN) if (t >= INI[k]) e = k; return e; };
 const FINAL = ESC.remate.t1 + 0.3;                    // empieza la tarjeta final
+// cerebro: tres partes (el chiste en pantalla partida, el cerebro con sus datos y la memoria)
+const CER1 = () => P('cerebro', 'pesa') - 0.15, CER2 = () => P('cerebro', 'en') - 0.15;
+const RECARGA = () => P('cerebro', 'creatina', 2) - 0.1;
 
 // ---------- utilidades ----------
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -50,9 +53,11 @@ const FOTOS = {
   A: 'A-fisicoculturista-escenario.jpg', B: 'B-abuelita-cocina.jpg', C: 'C-fisicoculturista-toper.jpg', D: 'D-abuelita-plato.jpg',
   E: 'E-abuelita-escaleras.jpg', F: 'F-fisicoculturista-gym.jpg', G: 'G-abuelita-liga.jpg', H: 'H-abuelita-mancuernas.jpg',
   I: 'I-los-dos-cocina.jpg', J: 'J-fibras-musculo.jpg',
+  K: 'K-fisicoculturista-cuenta.jpg', L: 'L-abuelita-lentes.jpg', M: 'M-cerebro-energia.jpg', N: 'N-abuelita-crucigrama.jpg',
 };
 const IMG = {};
-const CLIPS = { A: { n: 120, fps: 24 }, B: { n: 120, fps: 24 }, I: { n: 0, fps: 30 } };
+const CLIPS = { A: { n: 120, fps: 24 }, B: { n: 120, fps: 24 }, I: { n: 0, fps: 30 }, L: { n: 0, fps: 24 } };
+const VEL_L = 1.3;   // el clip de los lentes va un poco más rápido para que el chiste quepa en su frase
 const cache = new Map();
 function cuadro(c, lt) {
   const k = cl(Math.floor(lt * CLIPS[c].fps + 1e-6), 0, CLIPS[c].n - 1);
@@ -129,6 +134,32 @@ const PINTA = {
     const g = c.createLinearGradient(0, 700, 0, 1500); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)');
     c.fillStyle = g; c.fillRect(0, 700, W, 1220);
   },
+  async cerebro(c, t, lt) {
+    const c1 = CER1(), c2 = CER2();
+    if (t < c1) {             // el chiste: él perdió la cuenta, ella busca los lentes que trae en la cabeza
+      const l = CLIPS.L.n ? await cuadro('L', lt * VEL_L) : IMG.L, z = lerp(1.0, 1.07, lt / 3.4);
+      cubrir(c, IMG.K, ARR, { zoom: z, fx: 0.5, fy: 0.08, filtro: GRADO });
+      cubrir(c, l, ABA, { zoom: z, fx: 0.5, fy: 0.05, filtro: GRADO });
+      divisor(c);
+    } else if (t < c2) {      // el cerebro, con energía verde lima que se enciende en la recarga
+      const u = t - c1, k = r(t, RECARGA() - 0.1, RECARGA() + 0.5), pulso = k * (0.75 + 0.25 * Math.sin((t - RECARGA()) * 9));
+      const z = lerp(1.08, 1.2, u / 7.5);
+      cubrir(c, IMG.M, TODO, { zoom: z, fx: 0.5, fy: 0.5, filtro: `${GRADO} brightness(${lerp(0.92, 1.2, k).toFixed(3)}) saturate(${lerp(1, 1.3, k).toFixed(3)})` });
+      if (pulso > 0) {
+        const s = 0.7031 * z, dh = 2752 * s, oy = Math.max(H - dh, Math.min(0, H / 2 - 0.5 * dh)), cy = oy + 0.43 * dh;
+        c.save(); c.globalCompositeOperation = 'lighter';
+        const g = c.createRadialGradient(540, cy, 0, 540, cy, 560 * z);
+        g.addColorStop(0, `rgba(212,255,63,${(0.34 * pulso).toFixed(3)})`); g.addColorStop(0.45, `rgba(212,255,63,${(0.12 * pulso).toFixed(3)})`); g.addColorStop(1, 'rgba(212,255,63,0)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+      }
+    } else {                  // la memoria: la abuelita con su crucigrama
+      cubrir(c, IMG.N, TODO, { zoom: lerp(1.0, 1.1, (t - c2) / 4.2), fx: 0.5, fy: 0.42, filtro: GRADO });
+      const g = c.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.fillRect(0, 0, W, 560);
+      const g2 = c.createLinearGradient(0, 1100, 0, 1920); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(0.45, 'rgba(0,0,0,.6)'); g2.addColorStop(1, 'rgba(0,0,0,.7)');
+      c.fillStyle = g2; c.fillRect(0, 1100, W, 820);
+    }
+  },
   async producto(c) { c.fillStyle = '#020203'; c.fillRect(0, 0, W, H); },
   async uso(c) { c.fillStyle = '#020203'; c.fillRect(0, 0, W, H); },
   async remate(c, t, lt) {
@@ -142,7 +173,7 @@ const PINTA = {
 };
 
 // Transiciones al entrar a cada escena.
-const TRANS = { broma: 'latigo', enemigo: 'destello', dato: 'corte', fuerza: 'latigo', bateria: 'destello', mayores: 'latigo', entrenan: 'latigo', producto: 'destello', uso: null, remate: 'destello' };
+const TRANS = { broma: 'latigo', enemigo: 'destello', dato: 'corte', fuerza: 'latigo', bateria: 'destello', mayores: 'latigo', entrenan: 'latigo', cerebro: 'latigo', producto: 'destello', uso: null, remate: 'destello' };
 const ES3D = (e) => e === 'producto' || e === 'uso';
 
 async function pintarFoto(c, t) {
@@ -252,6 +283,23 @@ const ET = {
   fuente: nodo('<div class="fuente" style="top:1452px">Fuente: EFSA, 2016; Reglamento (UE) 2017/672. Animación ilustrativa.</div>'),
 };
 const SERIES = [...ET.series.querySelectorAll('.serie')], ENER = ET.barra.querySelector('.en');
+// cerebro
+const CE = {
+  cuenta: nodo('<div class="etq" style="left:40px;top:700px">¿IBAN 8 O 9?</div>'),
+  lentes: nodo('<div class="etq" style="left:40px;top:1690px">¿Y MIS LENTES?</div>'),
+  titulo: nodo('<div class="placa" style="top:868px;font-size:92px">TU CEREBRO TAMBIÉN<br><span class="ac">USA CREATINA</span></div>'),
+  peso: nodo(`<div class="chip" style="left:44px;top:140px;width:478px;padding:20px 26px"><span class="n">2 %</span><div class="t">del peso<br>de tu cuerpo</div></div>`),
+  energia: nodo(`<div class="chip" style="left:558px;top:140px;width:478px;padding:20px 26px;border-color:rgba(212,255,63,.7)"><span class="n">20 %</span><div class="t">de tu<br>energía</div></div>`),
+  recarga: nodo(`<div class="placa" style="top:170px;font-size:100px">RECARGA <span class="ac">RÁPIDA</span>
+    <svg style="vertical-align:-6px;margin-left:8px" width="56" height="84" viewBox="0 0 96 140"><path d="M58 4L12 80h30l-8 56 50-82H52z" fill="#D4FF3F" stroke="#0B0B0B" stroke-width="6" stroke-linejoin="round"/></svg></div>`),
+  fuente1: nodo('<div class="fuente" style="top:1452px">Fuentes: Raichle y Gusnard, 2002, PNAS 99:10237; Andres et al., 2008, Brain Res Bull 76:329.</div>'),
+  letras: nodo(`<div style="position:absolute;left:50%;top:170px;margin-left:-415px;width:830px;display:flex;gap:10px">${[...'MEMORIA'].map((l) => `
+    <div class="casilla bc" style="width:110px;height:120px;border-radius:8px;background:#F4F1E8;border:4px solid #0B0B0B;color:#0B0B0B;font-size:96px;line-height:120px;text-align:center;
+      box-shadow:0 14px 34px rgba(0,0,0,.5)"><span style="display:inline-block">${l}</span></div>`).join('')}</div>`),
+  mayores: nodo('<div class="bc" style="position:absolute;left:0;right:0;top:318px;text-align:center;font-size:54px;color:#fff;letter-spacing:.04em;text-shadow:0 4px 18px rgba(0,0,0,.8)">EN ADULTOS MAYORES · ALGUNOS ESTUDIOS</div>'),
+  fuente2: nodo('<div class="fuente" style="top:1452px">Fuente: Prokopidis et al., 2023, Nutrition Reviews 81(4):416 (metaanálisis).</div>'),
+};
+const CASILLAS = [...CE.letras.querySelectorAll('.casilla')];
 // producto
 const PR = {
   nombre: nodo(`<div class="bc" style="position:absolute;left:50px;top:200px;font-size:84px;line-height:.92;color:#fff">CREATINA<br><span style="color:${ACENTO}">MONOHIDRATADA</span></div>`),
@@ -277,8 +325,7 @@ const RE = {
 };
 // subtítulos y leyenda
 const SUBS = nodo('<div id="subs"></div>');
-const LEY = nodo(`<div id="leyenda"><b>SUPLEMENTO ALIMENTICIO.</b> Este producto no es un medicamento. El consumo de este producto es responsabilidad de quien lo recomienda y de quien lo usa.
-  <span class="p">Permiso de publicidad COFEPRIS: pendiente</span></div>`);
+const LEY = nodo(`<div id="leyenda"><b>SUPLEMENTO ALIMENTICIO.</b> Este producto no es un medicamento. El consumo de este producto es responsabilidad de quien lo recomienda y de quien lo usa.</div>`);
 
 // Bloques de subtítulos: hasta 3 palabras, cortando en pausas y signos.
 const BLOQUES = [];
@@ -300,7 +347,7 @@ const BLOQUES = [];
 let bloqueActual = -1;
 function subtitulos(t) {
   const e = escenaEn(t);
-  const k = (e === 'gancho' || t > FINAL) ? -1 : BLOQUES.findIndex((b) => t >= b.t0 && t < b.t1);
+  const k = (e === 'gancho' || t > FINAL || (e === 'cerebro' && t < CER1())) ? -1 : BLOQUES.findIndex((b) => t >= b.t0 && t < b.t1);
   if (k !== bloqueActual) {
     bloqueActual = k;
     SUBS.innerHTML = k < 0 ? '' : `<div class="linea">${BLOQUES[k].pal.map((p, j) => `<span data-j="${j}">${p.w.replace(/^[¿¡]+/, '').replace(/[?!,.:;…]+$/, '')}</span>`).join(' ')}</div>`;
@@ -317,26 +364,29 @@ let F1 = null, F2 = null;
 const glCanvas = document.getElementById('gl'), gl2Canvas = document.getElementById('gl2');
 function camara(f, pos, mira) { f.camara.position.set(...pos); f.camara.lookAt(...mira); }
 const mezcla = (a, b, x) => a.map((v, i) => lerp(v, b[i], x));
+// El frasco gira siempre, como en una tornamesa, para que se vean las dos etiquetas (una vuelta cada 8.4 s).
+// El giro es continuo del producto al uso; la etiqueta del frente mira a la cámara cuando la voz dice «CM Nutrition».
+const GIRO = -0.75;   // rad/s (negativo: la etiqueta pasa de derecha a izquierda y se lee de inicio a fin)
+const giro = (t) => GIRO * (t - P('producto', 'cm'));
 function estudio3D(t) {
   const lt = t - INI.producto, f = F1;
   const a = eo(r(lt, 0, 2.0)), u = eio(r(t, INI.uso - 0.1, INI.uso + 1.0));
-  // giro de entrada y vaivén lento
-  f.frasco.rotation.y = lerp(-2.7, 0, a) + 0.2 * Math.sin(Math.max(0, lt - 2.0) * 0.5) * r(lt, 2.0, 3.0) + lerp(0, 0.35, u);
+  // entra girando más rápido y se asienta en la velocidad de la tornamesa
+  f.frasco.rotation.y = giro(t) + 2.4 * (1 - eo(r(lt, 0, 1.8)));
   f.escena.environmentRotation.y = lerp(-1.5, 0.25, eio(r(lt, 0, 2.6))) + 0.12 * Math.sin(lt * 0.35);
   // producto: frasco a la derecha, textos a la izquierda · uso: frasco arriba al centro, íconos abajo
-  const pA = mezcla([10, 9, 26], [0, 12, 78], a), mA = mezcla([0, 8.6, 0], [-4.6, 3.2, 0], a);
-  const empuje = lerp(0, -5, r(lt, 2, 8));
-  pA[2] += empuje;
-  const pB = [3, 15, 80 - lerp(0, 4, r(t, INI.uso, FIN.uso))], mB = [0, -0.4, 0];
+  const pA = mezcla([9, 7, 24], [0, 10, 70], a), mA = mezcla([0, 6.2, 0], [-3.6, 0.6, 0], a);
+  pA[2] -= lerp(0, 4.5, r(lt, 2, 8));
+  const pB = [2.5, 11, 64 - lerp(0, 4, r(t, INI.uso, FIN.uso))], mB = [0, -2.6, 0];
   camara(f, mezcla(pA, pB, u), mezcla(mA, mB, u));
   f.render();
 }
 function frascoFinal(t) {
   const f = F2, k = eo(r(t, FINAL + 0.15, FINAL + 0.95));
-  f.frasco.position.y = lerp(-14, 0, k);
-  f.frasco.rotation.y = lerp(-1.6, 0.12, k) + 0.08 * Math.sin((t - FINAL) * 0.8);
+  f.frasco.position.y = lerp(-11, 0, k);
+  f.frasco.rotation.y = GIRO * (t - FINAL - 1.0) + 1.6 * (1 - k);
   f.escena.environmentRotation.y = lerp(-1, 0.3, k);
-  camara(f, [0, 20, 110], [0, 5.9, 0]);
+  camara(f, [0, 12, 72], [0, 2.3, 0]);
   f.render();
 }
 
@@ -352,6 +402,14 @@ function particulas(t) {
     const lt = t - INI.bateria;
     for (const p of CHISPAS) {
       const y = ((p.y - p.v * lt) % H + H) % H, x = (p.x + 0.35 * p.v * lt) % W, a = 0.5 + 0.5 * Math.sin(p.f + lt * 3);
+      const g = fx.createRadialGradient(x, y, 0, x, y, p.s * 3); g.addColorStop(0, `rgba(230,255,140,${0.9 * a})`); g.addColorStop(1, 'rgba(212,255,63,0)');
+      fx.fillStyle = g; fx.fillRect(x - p.s * 3, y - p.s * 3, p.s * 6, p.s * 6);
+    }
+  }
+  if (e === 'cerebro' && t >= RECARGA() - 0.1 && t < CER2()) {
+    const lt = t - RECARGA(), k = r(t, RECARGA() - 0.1, RECARGA() + 0.3);
+    for (const p of CHISPAS) {
+      const y = ((p.y - p.v * lt) % H + H) % H, x = (p.x + 0.35 * p.v * lt) % W, a = (0.5 + 0.5 * Math.sin(p.f + lt * 3)) * k;
       const g = fx.createRadialGradient(x, y, 0, x, y, p.s * 3); g.addColorStop(0, `rgba(230,255,140,${0.9 * a})`); g.addColorStop(1, 'rgba(212,255,63,0)');
       fx.fillStyle = g; fx.fillRect(x - p.s * 3, y - p.s * 3, p.s * 6, p.s * 6);
     }
@@ -399,7 +457,7 @@ async function renderFrame(t) {
   // destellos en los cortes
   let fl = 0;
   for (const k of ORDEN) if (TRANS[k] === 'destello') fl = Math.max(fl, 1 - Math.abs(t - INI[k]) / 0.14);
-  fl = Math.max(fl, 0.8 * (1 - Math.abs(t - P('enemigo', 'enemigo:')) / 0.12));
+  fl = Math.max(fl, 0.8 * (1 - Math.abs(t - P('enemigo', 'enemigo:')) / 0.12), 0.7 * (1 - Math.abs(t - CER1()) / 0.12));
   ver(destello, cl(fl) * 0.85, null);
   destello.style.background = Math.abs(t - P('enemigo', 'enemigo:')) < 0.15 ? '#FF3B30' : '#fff';
 
@@ -468,6 +526,22 @@ function textos(t, e) {
       el.style.borderColor = on || hecha ? ACENTO : 'rgba(255,255,255,.35)'; });
     ENER.style.width = (100 * nivel).toFixed(1) + '%'; }
   ver(ET.fuente, r(t, INI.entrenan + 0.3, INI.entrenan + 0.6) * (1 - r(t, FIN.entrenan - 0.2, FIN.entrenan)), null);
+  // cerebro
+  const c1 = CER1(), c2 = CER2(), rec = RECARGA();
+  { const a = entra(t, INI.cerebro + 0.2, { sale: c1 - 0.12, ds: 0.12 }); ver(CE.cuenta, a.o, `scale(${a.s}) rotate(-3deg)`); }
+  { const a = entra(t, INI.cerebro + 0.55, { sale: c1 - 0.12, ds: 0.12 }); ver(CE.lentes, a.o, `scale(${a.s}) rotate(2deg)`); }
+  { const a = entra(t, P('cerebro', 'tu') - 0.08, { desde: 1.3, d: 0.3, sale: c1 - 0.12, ds: 0.12 }); ver(CE.titulo, a.o, tx(a.o, a.s)); }
+  { const a = entra(t, P('cerebro', '2') - 0.1, { desde: 0.7, sale: rec - 0.15, ds: 0.15 }); ver(CE.peso, a.o, `scale(${a.s})`); }
+  { const a = entra(t, P('cerebro', '20') - 0.1, { desde: 0.6, sale: rec - 0.15, ds: 0.15 }); ver(CE.energia, a.o, `scale(${a.s})`); }
+  { const a = entra(t, rec, { desde: 1.4, sale: c2 - 0.12, ds: 0.12 }); ver(CE.recarga, a.o, tx(a.o, a.s)); }
+  ver(CE.fuente1, r(t, c1 + 0.3, c1 + 0.6) * (1 - r(t, c2 - 0.2, c2)), null);
+  { const fin = FIN.cerebro - 0.05, a = entra(t, c2 + 0.12, { desde: 0.8, d: 0.3, sale: fin, ds: 0.1 }); ver(CE.letras, a.o, `scale(${a.s})`);
+    const l0 = P('cerebro', 'encontraron'), l1 = P1('cerebro', 'memoria.') - 0.15;
+    CASILLAS.forEach((el, i) => { const ti = l0 + (l1 - l0) * i / 7, x = r(t, ti, ti + 0.18), lista = t >= l1 + 0.05;
+      const span = el.firstChild; span.style.opacity = x.toFixed(2); span.style.transform = `scale(${lerp(1.6, 1, back(x)).toFixed(3)})`;
+      el.style.background = lista ? ACENTO : '#F4F1E8'; }); }
+  { const a = entra(t, P('cerebro', 'adultos') - 0.1, { desde: 0.9, sale: FIN.cerebro - 0.05, ds: 0.1 }); ver(CE.mayores, a.o, `scale(${a.s})`); }
+  ver(CE.fuente2, r(t, c2 + 0.3, c2 + 0.6) * (1 - r(t, FIN.cerebro - 0.2, FIN.cerebro)), null);
   // producto
   { const a = entra(t, P('producto', 'creatina') - 0.05, { desde: 1.2, sale: INI.uso - 0.15, ds: 0.2 }); ver(PR.nombre, a.o, `scale(${a.s})`); }
   { const a = entra(t, P('producto', 'solo') - 0.1, { desde: 0.8, sale: INI.uso - 0.15, ds: 0.2 }); ver(PR.c1, a.o, `translateX(${(-60 * (1 - eo(a.x))).toFixed(1)}px) scale(${a.s})`); }
@@ -499,7 +573,7 @@ function textos(t, e) {
     try { const c = (await import('./cuadros/cuenta.js')).default; for (const k in c) CLIPS[k].n = c[k]; } catch { CLIPS.I.n = 0; console.warn('faltan los cuadros de los clips: correr preparar.sh'); }
     F1 = await crearFrasco3D(THREE, { canvas: glCanvas, base: '../../marca/', fondo: true });
     F2 = await crearFrasco3D(THREE, { canvas: gl2Canvas, base: '../../marca/', fondo: false });
-    GOLPES.push([P('enemigo', 'enemigo:'), 16], [P1('broma', 'horas.') + 0.1, 12], [P('fuerza', 'ejercicios'), 8], [P('enemigo', 'perder'), 10], [P('dato', '3'), 6]);
+    GOLPES.push([P('enemigo', 'enemigo:'), 16], [P1('broma', 'horas.') + 0.1, 12], [P('fuerza', 'ejercicios'), 8], [P('enemigo', 'perder'), 10], [P('dato', '3'), 6], [RECARGA(), 7]);
     window.renderFrame = renderFrame;
     await renderFrame(0);
     window.READY = true;

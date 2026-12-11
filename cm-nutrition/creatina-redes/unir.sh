@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Une el video sin audio con la mezcla y deja el MP4 final para redes (H.264 + AAC, −14 LUFS).
-# Uso: bash cm-nutrition/creatina-redes/unir.sh video/mudo-9x16-v1.mp4 audio/mezcla-v1.wav video/creatina-redes-9x16-v1.mp4
+# Uso: bash cm-nutrition/creatina-redes/unir.sh video/mudo-9x16-v2.mp4 audio/mezcla-v2.wav video/creatina-redes-9x16-v2.mp4
 set -euo pipefail
 A="$(cd "$(dirname "$0")" && pwd)"; cd "$A"
 # dos pasadas: primero se mide la mezcla y luego se ajusta de forma lineal (sin bombeo)

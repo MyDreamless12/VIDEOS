@@ -962,8 +962,9 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
   - `etiqueta-plata-espejo.html`: copia fiel de la etiqueta **plata espejo**, la que eligió el cliente para la animación (`?lado=frente|reverso`; con `&textura=1` solo la tinta, para el 3D);
   - `etiqueta-frente/reverso-plata-espejo.png` (2080 × 1510) y `tinta-frente/reverso-plata-espejo.png`;
   - `logo-cm-nutrition.svg`, `qr-coa.svg` y `fuentes/` (Barlow Condensed e Inter);
-  - `frasco3d.js`: el frasco 3D (Three.js) con la etiqueta envuelta, plata metálico real que refleja un estudio fotográfico, tapa estriada, piso brillante y sombra. Se usa como módulo ES; `herramientas/render_video.js` ya abre Chromium con `--allow-file-access-from-files` para eso. Three.js r187 está en `herramientas/vendor/three/`.
-- **Supuesto:** frasco y tapa negros satinados; el envase real no está definido.
+  - `frasco3d.js`: el frasco 3D (Three.js) igual al envase real, con plata metálico real que refleja un estudio fotográfico, piso brillante y sombra. Se usa como módulo ES; `herramientas/render_video.js` ya abre Chromium con `--allow-file-access-from-files` para eso. Three.js r187 está en `herramientas/vendor/three/`.
+- **Envase real** (foto y medidas del cliente, 11 dic 2026): bote **negro mate** de 10 cm de alto sin la tapa, tapa de rosca **negra brillante y lisa** de 1.5 cm, circunferencia de 29.5 cm en los dos (9.39 cm de diámetro). **Dos etiquetas** de 8 × 11 cm, frente y reverso, centradas en el alto; entre ellas se ve el bote negro (dos franjas de 3.75 cm).
+- **Cuando sale el frasco en un video, debe verse girando** para que se aprecie la etiqueta (pedido del cliente).
 
 ### Reglas del cliente para CM Nutrition
 
@@ -974,15 +975,16 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
 
 ### Video 1: «¿Qué tienen en común un fisicoculturista y tu abuelita?» (`cm-nutrition/creatina-redes/`)
 
-- **Guion, normatividad, fuentes y pendientes:** `guion.md`. Locución: `locucion.txt` y `audio/locucion-esqueleto-v1.mp3` (60.8 s).
+- **Guion, normatividad, fuentes y pendientes:** `guion.md`. Locución: `locucion.txt` y `audio/locucion-esqueleto-v2.mp3` (75.9 s).
+- **Versiones:** v1 (10 dic, 62.5 s). **v2 (11 dic, 77.7 s):** frasco con las medidas reales y girando; escena nueva del cerebro (por qué la creatina le sirve: gasta ~20 % de la energía y usa creatina para recargarla; memoria en adultos mayores); sin el aviso «Permiso de publicidad COFEPRIS: pendiente» en pantalla, a petición del cliente (la leyenda de suplemento sí se queda).
 - **Gancho:** pantalla partida desde el primer cuadro: el fisicoculturista flexionando en el escenario y la abuelita flexionando en su cocina (clips de IA), con «¿QUÉ TIENEN EN COMÚN?». Broma falsa: «No, no es que los dos coman cada tres horas» (sello «NO ES ESO»). Respuesta: el enemigo es perder músculo.
 - **Fotos y clips de IA:** `ia/` (lista y object_key de Fish en `ia/generaciones.md`). Los personajes son consistentes porque las fotos se hicieron con la foto base como referencia.
 - **Cómo se renderiza:**
   1. `bash cm-nutrition/creatina-redes/preparar.sh` (extrae los cuadros de los clips a `animacion/cuadros/`, que no va en git);
-  2. `node herramientas/render_video.js cm-nutrition/creatina-redes/animacion/index.html 9x16 video <mudo.mp4> 0 62.54`;
-  3. `.venv/bin/python cm-nutrition/creatina-redes/sonido.py` (música original de gimnasio sintetizada + efectos → `audio/mezcla-v1.wav`);
-  4. unir video y audio con ffmpeg (normalizado a −14 LUFS).
-- **Normatividad (RLGSMP):** la publicidad de suplementos necesita permiso de COFEPRIS (art. 79 fr. II) y la leyenda que fije el permiso (art. 28): **pendientes**. Mientras, el video lleva la leyenda de la etiqueta y «Permiso de publicidad COFEPRIS: pendiente» desde el producto hasta el final (más de ¼ del anuncio). Sin afirmaciones de curar o prevenir; los datos llevan fuente y palabras modestas; el fisicoculturista nunca aparece tomando el producto.
-- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio (adultos mayores y rendimiento); código de barras real (el de la etiqueta parece de ejemplo); pronunciación de la marca; derechos de uso comercial de la voz pública; color real del envase; precio y liga de compra (el video no los menciona).
-- **Créditos de Fish Audio (10 dic):** voz, 1,434 (3 pruebas de 143 y la locución de 1,005); imágenes y clips, 12,500 (10 fotos y 3 clips, aprobados por el cliente).
+  2. `node herramientas/render_video.js cm-nutrition/creatina-redes/animacion/index.html 9x16 video cm-nutrition/creatina-redes/video/mudo-9x16-v2.mp4 0 77.68` (unos 17 min);
+  3. `.venv/bin/python cm-nutrition/creatina-redes/sonido.py` (música original de gimnasio sintetizada + efectos → `audio/mezcla-v2.wav`);
+  4. `bash cm-nutrition/creatina-redes/unir.sh video/mudo-9x16-v2.mp4 audio/mezcla-v2.wav video/creatina-redes-9x16-v2.mp4` (normalizado a −14 LUFS).
+- **Normatividad (RLGSMP):** la publicidad de suplementos necesita permiso de COFEPRIS (art. 79 fr. II) y la leyenda que fije el permiso (art. 28): **pendientes**. Mientras, el video lleva la leyenda de la etiqueta desde el producto hasta el final (más de ¼ del anuncio). Desde la v2, por indicación del cliente, ya no se muestra «Permiso de publicidad COFEPRIS: pendiente» en pantalla; el permiso sigue pendiente. Sin afirmaciones de curar o prevenir; los datos llevan fuente y palabras modestas; el fisicoculturista nunca aparece tomando el producto.
+- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio (adultos mayores, rendimiento y, la más delicada, la memoria); código de barras real (el de la etiqueta parece de ejemplo); pronunciación de la marca; derechos de uso comercial de la voz pública; precio y liga de compra (el video no los menciona).
+- **Créditos de Fish Audio:** 10 dic: voz, 1,434 (3 pruebas de 143 y la locución de 1,005); imágenes y clips, 12,500 (10 fotos y 3 clips, aprobados por el cliente). 11 dic (v2): voz, 268 (la frase del cerebro); imágenes y clip, 4,620 (4 fotos y 1 clip, aprobados por el cliente).
 
