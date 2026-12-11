@@ -410,7 +410,9 @@ const BLOQUES = [];
     if (corta) { b = { esc: p.escena, pal: [] }; BLOQUES.push(b); }
     b.pal.push(p);
   });
-  BLOQUES.forEach((b, i) => { b.t0 = b.pal[0].t0 - 0.04; b.t1 = Math.min(BLOQUES[i + 1] ? BLOQUES[i + 1].pal[0].t0 - 0.04 : 1e9, b.pal.at(-1).t1 + 0.45); });
+  // un bloque no pasa al plano siguiente: se quita en el primer corte después de su última palabra
+  const corte = (t) => (PLANOS.find(([, t0]) => t0 > t) || [0, 1e9])[1];
+  BLOQUES.forEach((b, i) => { b.t0 = b.pal[0].t0 - 0.04; b.t1 = Math.min(BLOQUES[i + 1] ? BLOQUES[i + 1].pal[0].t0 - 0.04 : 1e9, b.pal.at(-1).t1 + 0.45, corte(b.pal.at(-1).t1)); });
 }
 let bloqueActual = -1;
 function subtitulos(t) {
