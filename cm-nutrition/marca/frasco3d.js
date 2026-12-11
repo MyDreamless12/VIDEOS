@@ -2,7 +2,8 @@
 //
 // Envase real (foto del cliente, 11 dic 2026): bote negro mate con tapa de rosca negra brillante y lisa.
 // Lleva dos etiquetas separadas, frente y reverso, de 8 × 11 cm; entre ellas se ve el bote negro.
-// El plata no está pintado: es un material metálico real con laminado brillante, así que
+// La etiqueta es de BOPP metalizado con acabado brillante (dato del cliente): el plata no está pintado, es
+// un material metálico casi espejo con laminado brillante encima, así que
 // los reflejos se mueven cuando el frasco gira. La tinta sale de tinta-frente/reverso-plata-espejo.png
 // (etiqueta-plata-espejo.html?textura=1).
 //
@@ -41,7 +42,7 @@ function texturasEtiqueta(THREE, frente, reverso, maxAniso) {
   t.globalCompositeOperation = 'source-in'; t.fillStyle = 'rgb(0,104,0)'; t.fillRect(0, 0, W, H);   // tinta: rugosidad .41, sin metal
   const orm = document.createElement('canvas'); orm.width = W; orm.height = H;
   const o = orm.getContext('2d');
-  o.fillStyle = 'rgb(0,46,255)'; o.fillRect(0, 0, W, H);           // plata: rugosidad .18, metal 1
+  o.fillStyle = 'rgb(0,26,255)'; o.fillRect(0, 0, W, H);           // plata: rugosidad .10, metal 1 (BOPP metalizado brillante: casi espejo)
   o.drawImage(tinta, 0, 0);
 
   const mapa = new THREE.CanvasTexture(color); mapa.colorSpace = THREE.SRGBColorSpace;

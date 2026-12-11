@@ -14,3 +14,17 @@ Aprobado por el cliente el 11 dic 2026: 4 fotos + 4 clips (10,320 créditos).
 | clipR-polvo-agua.mp4 | clip de R: el polvo se disuelve en nubes blancas | tasks/2026-12-11/3a765600dccddfc1e7876c30fc6dd619/0.mp4 |
 
 Gasto: 4 fotos × 680 + 4 clips × 1,900 = 10,320 créditos. Locución: 919 créditos.
+
+## v2 (11 dic 2026): fondo nuevo para el frasco gigante
+
+El cliente pidió un fondo más moderno y minimalista que la plaza. Aprobó foto + clip de una explanada de concreto (2,580 créditos) y, ya hechos, la cambió por un gimnasio industrial minimalista (otra foto + clip, 2,580 créditos). A las dos fotos se les recortó el encuadre (1372 × 2439) para que el horizonte quedara en y ≈ 1028 del video, y el clip salió de ese recorte.
+
+| Archivo | Qué es | object_key en Fish |
+|---|---|---|
+| T-gimnasio.jpg | nave industrial clara: concreto, vigas de acero negro, ventanales a la izquierda, equipos negros a los lados, centro vacío | tasks/2026-12-11/792eda3c260d917c9b7c1a9f112db54d/0.jpg |
+| T-gimnasio-encuadre.jpg | el recorte de T que usa la animación (y del que salió el clip) | media_gen_ref/2026-12-11/b40606fc619c4c269f95cfa2e17277d7/1259b63f5dcb4108b708d51daa87b339/T-gimnasio-encuadre.jpg |
+| clipT-gimnasio.mp4 | clip de T con la cámara fija (la persona del fondo entrena, luz y polvo sutiles) | tasks/2026-12-11/60616f67cb0ac9f5e624e122de1bc79f/0.mp4 |
+| (descartada, no está en el repositorio) | explanada de concreto claro con edificios blancos | tasks/2026-12-11/f9c4be6185216c58b600b0d71a3eca83/0.jpg |
+| (descartado, no está en el repositorio) | clip de la explanada (sus primeros 10 cuadros traían un objeto raro en el piso) | tasks/2026-12-11/a7c57ff4ad995ecbda03908a64942a76/0.mp4 |
+
+Gasto v2: 2 fotos × 680 + 2 clips × 1,900 = 5,160 créditos. Frase nueva del gancho: 80 créditos (TTS 8e777f6d834c447bb323201d29ab5bde).

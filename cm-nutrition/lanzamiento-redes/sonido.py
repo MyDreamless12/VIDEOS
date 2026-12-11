@@ -1,10 +1,10 @@
 """Sonido del video de lanzamiento de Creatina CM Nutrition (redes, 9:16): locución + música original + efectos.
 
 Uso: python3 cm-nutrition/lanzamiento-redes/sonido.py
-Lee audio/locucion-esqueleto-v1.mp3 y audio/tiempos-esqueleto-v1.json (los mismos tiempos que usa la animación,
-animacion/anuncio.js) y escribe audio/efectos-v1.wav (música + efectos) y audio/mezcla-v1.wav (todo), en estéreo.
+Lee audio/locucion-esqueleto-v2.mp3 y audio/tiempos-esqueleto-v2.json (los mismos tiempos que usa la animación,
+animacion/anuncio.js) y escribe audio/efectos-v2.wav (música + efectos) y audio/mezcla-v2.wav (todo), en estéreo.
 La música es original y se sintetiza aquí: un beat de gimnasio en Re menor a 112 por minuto (bombo, 808, palmas,
-hi-hats, un colchón de sintetizador y un motivo pulsado) que arranca de golpe cuando el frasco cae en la plaza,
+hi-hats, un colchón de sintetizador y un motivo pulsado) que arranca de golpe cuando el frasco cae en el gimnasio,
 cambia por secciones y baja sola cuando habla la voz. Los efectos (silbido de caída, impacto, piedritas, hojas,
 contador, marcador, sello, pesas, brillos) también son sintéticos; algunos vienen de genericos/comun/sonido.py.
 """
@@ -19,7 +19,7 @@ rng = np.random.default_rng(61)
 ORDEN = ['gancho', 'porque', 'efectiva', 'segura', 'esteroide', 'entrenas', 'producto', 'uso', 'cierre']
 
 # ---------- tiempos (mismo criterio que anuncio.js) ----------
-TI = json.load(open(os.path.join(AQUI, 'audio', 'tiempos-esqueleto-v1.json')))
+TI = json.load(open(os.path.join(AQUI, 'audio', 'tiempos-esqueleto-v2.json')))
 PAL = TI['palabras']; DUR = round(TI['duracion'] + 1.75, 2)
 norm = lambda s: re.sub(r'\.$', '', re.sub(r'[^a-z0-9%.]', '', ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn')))
 ESC = {e: [p for p in PAL if p['escena'] == e] for e in ORDEN}
@@ -32,8 +32,8 @@ def P(e, w, n=1, fin=False):
             k += 1
             if k == n: return p['t1' if fin else 't0']
     raise KeyError((e, w, n))
-T_CAE = 0.42                                       # el frasco toca el piso de la plaza
-C1 = P('porque', 'porque') - .12                   # plaza → hojas
+T_CAE = 0.42                                       # el frasco toca el piso del gimnasio
+C1 = P('porque', 'porque') - .12                   # gimnasio → hojas
 C2 = P('efectiva', 'y') - .1                       # hojas → documento
 C_O = P('entrenas', 'mas', 3) - .1                 # kettlebell → barra
 HOJA0, HOJA1 = C1 + .05, P('porque', 'detrás,', fin=True) - .35   # las hojas caen en este intervalo
@@ -153,13 +153,13 @@ def swing(d=.45):
 
 def efectos(fx):
     pop, whoosh, sello, ding, brillo, bip, golpe = S.pop, S.whoosh, S.sello, S.ding, S.brillo, S.bip, S.golpe
-    # gancho: el frasco cae, se estrella y se levanta el polvo; luego «solo vendemos 1»
+    # gancho: el frasco cae, se estrella y se levanta el polvo; luego «empieza por ESTE»
     pon(fx, caida(T_CAE), 0.0, -9)
     pon(fx, impacto(1.3), T_CAE, -6); pon(fx, golpe_grave(), T_CAE, -7); pon(fx, escombros(), T_CAE + .03, -10)
     pon(fx, whoosh(1.4, sube=False), T_CAE + .02, -13)
-    pon(fx, pop(820), P('gancho', 'suplementos') - .04, -9); pon(fx, pop(980), P('gancho', 'que') - .04, -10)
-    pon(fx, whoosh(.25), P('gancho', 'solo') - .2, -9); pon(fx, pop(900), P('gancho', 'solo') - .06, -8)
-    pon(fx, sello(), P('gancho', 'uno') - .03, -4); pon(fx, golpe(70, .4), P('gancho', 'uno') - .03, -7)
+    pon(fx, pop(820), P('gancho', 'un') - .04, -9); pon(fx, pop(980), P('gancho', 'para') - .04, -10)
+    pon(fx, whoosh(.25), P('gancho', 'empieza') - .2, -9); pon(fx, pop(900), P('gancho', 'empieza') - .06, -8)
+    pon(fx, sello(), P('gancho', 'este') - .03, -4); pon(fx, golpe(70, .4), P('gancho', 'este') - .03, -7)
     pon(fx, pop(1100), P('porque', '¿por') - .08, -8)
     # hojas y contador
     pon(fx, whoosh(.42), C1 - .26, -4)
@@ -198,7 +198,7 @@ def efectos(fx):
     pon(fx, whoosh(.42), INI['uso'] - .26, -6)
     for w in ('5', 'agua', 'dia', 'entrenar'): pon(fx, pop(900 + 60 * len(w)), P('uso', w) - .08, -9)
     pon(fx, bip(880, .12), P('uso', 'si') - .2, -10)
-    # cierre: de vuelta a la plaza
+    # cierre: de vuelta al gimnasio
     pon(fx, impacto(.9), INI['cierre'] - .02, -3); pon(fx, brillo(1.4), INI['cierre'] + .15, -6)
     pon(fx, pop(1300), INI['cierre'] + .7, -8)
     pon(fx, ding((84, 88, 91)), P('cierre', 'etiqueta') - .1, -9)
@@ -211,7 +211,7 @@ def guardar(ruta, L, R):
 
 def main():
     A = os.path.join(AQUI, 'audio'); n = int(DUR * SR)
-    voz = S.carga(os.path.join(A, 'locucion-esqueleto-v1.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .9
+    voz = S.carga(os.path.join(A, 'locucion-esqueleto-v2.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .9
     vz = np.pad(voz, (0, max(0, n - len(voz))))[:n]
     fx = np.zeros(n, np.float32); efectos(fx)
     mL, mR = musica()
@@ -224,8 +224,8 @@ def main():
     for nombre, a in (('voz', vz), ('resto', (fx * dfx * .9 + (mL + mR) / 2 * duck * mus))):
         print(f'{nombre:6s}', ' '.join(f'{e[:4]}{20 * np.log10(np.sqrt(np.mean(a[int(INI[e] * SR):int(FIN[e] * SR)] ** 2)) + 1e-9):6.1f}' for e in ORDEN))
     pico = max(np.abs(L).max(), np.abs(R).max()); g = 1 / max(1.0, pico / .95)
-    guardar(os.path.join(A, 'efectos-v1.wav'), (fx * .9 + mL * mus) * g, (fx * .9 + mR * mus) * g)
-    guardar(os.path.join(A, 'mezcla-v1.wav'), L * g, R * g)
+    guardar(os.path.join(A, 'efectos-v2.wav'), (fx * .9 + mL * mus) * g, (fx * .9 + mR * mus) * g)
+    guardar(os.path.join(A, 'mezcla-v2.wav'), L * g, R * g)
     print('listo', round(n / SR, 2), 's; pico', round(pico, 2))
 
 if __name__ == '__main__':

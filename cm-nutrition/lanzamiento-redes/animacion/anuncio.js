@@ -59,7 +59,7 @@ function ver(el, o, tr = '') { el.style.opacity = o.toFixed(3); el.style.visibil
 async function cargar(src) { const i = new Image(); i.src = src; await i.decode(); return i; }
 
 // ---------- fotos y clips ----------
-const FOTOS = { P: 'P-plaza.jpg', O: 'O-fisicoculturista-peso-muerto.jpg', Q: 'Q-atleta-kettlebell.jpg', R: 'R-polvo-agua.jpg' };
+const FOTOS = { P: 'T-gimnasio-encuadre.jpg', O: 'O-fisicoculturista-peso-muerto.jpg', Q: 'Q-atleta-kettlebell.jpg', R: 'R-polvo-agua.jpg' };
 const IMG = {};
 // P y R vienen alargados e interpolados a 30 cuadros/s (preparar.sh); O y Q, a 24.
 const CLIPS = { P: { n: 0, fps: 30 }, O: { n: 0, fps: 24 }, Q: { n: 0, fps: 24 }, R: { n: 0, fps: 30 } };
@@ -138,14 +138,14 @@ async function latigo(c, t, a, b, tc) {
   c.save(); c.translate(W * (1 - eio(x)), 0); c.filter = `blur(${bl}px)`; await PINTA[b](c, t, Math.max(0, t - PL[b].t0)); c.restore();
 }
 
-// ---------- el frasco gigante en la plaza (3D sobre el clip) ----------
-// La cámara 3D imita la del clip: horizonte en y ≈ 1028, campo vertical de 65°, cámara baja mirando un poco arriba.
-// El frasco (11.5 de alto) queda a unos 27 de distancia, con la base en y ≈ 1240 y la tapa en y ≈ 470:
-// con la cámara a la altura de los ojos, mediría unos 6 m.
+// ---------- el frasco gigante en el gimnasio (3D sobre el clip; en el código el plano se sigue llamando «plaza») ----------
+// La cámara 3D imita la del clip: horizonte en y ≈ 1028 (la foto se recortó para eso), campo vertical de 65°,
+// cámara baja mirando un poco arriba. El frasco (11.5 de alto) queda a unos 27 de distancia, con la base en y ≈ 1240
+// y la tapa en y ≈ 470. En la nave (techo a unas 4.6 alturas de la cámara) mediría unos 7 m y cabe bajo el techo.
 const CAMP = { pos: [0, 3.12, 26.96], mira: [0, 4.33, 0], fov: 65 };
 const GIRO = -0.75;                                    // rad/s: la tornamesa (una vuelta cada 8.4 s)
 const T_CAE = 0.42, ALTURA = 13;                       // en el primer cuadro ya está en el aire; toca el piso a los 0.42 s
-const T_FRENTE = P('gancho', 'uno') + 0.3;             // la etiqueta del frente mira a la cámara entre «uno» y «¿por qué este?»
+const T_FRENTE = P('gancho', 'este') + 0.4;            // la etiqueta del frente mira a la cámara entre «este» y «¿por qué este?»
 const T_FRENTE2 = P('cierre', 'cm') + 0.2;             // y en el cierre, en «CM Nutrition»
 function poseFrasco(t, plano) {
   if (plano === 'cierre') return { y: 0, ry: GIRO * (t - T_FRENTE2), rx: 0, rz: 0 };
@@ -164,7 +164,7 @@ function ponerFrasco(t, plano) {
   f.frasco.position.y = s.y; f.frasco.rotation.set(s.rx, s.ry, s.rz);
   const k = cl(1 - s.y / 20);
   f.sombra.material.opacity = 0.8 * k; f.sombra.scale.setScalar(1 + s.y / 10);
-  sombraLarga.material.opacity = 0.5 * k;
+  sombraLarga.material.opacity = 0.3 * k;
 }
 function frascoPlaza(t, plano) {
   jarra.clearRect(0, 0, W, H);
@@ -172,36 +172,56 @@ function frascoPlaza(t, plano) {
   jarra.save(); jarra.globalCompositeOperation = 'lighter'; jarra.globalAlpha = 1 / N;
   for (let k = 0; k < N; k++) { ponerFrasco(Math.max(0, t - k * dt), plano); F3.renderer.render(F3.escena, F3.camara); jarra.drawImage(gl3, 0, 0); }
   jarra.restore();
+  reflejoPiso();
 }
-// Luz de la plaza: cielo de atardecer, la misma plaza detrás de la cámara (la etiqueta de plata la refleja) y el sol bajo.
+// reflejo del frasco en el concreto pulido: el frasco en espejo sobre la línea del piso, borroso y que se desvanece hacia abajo
+const reflejo = document.getElementById('reflejo').getContext('2d'), refl = document.createElement('canvas'); refl.width = W; refl.height = H;
+function reflejoPiso() {
+  const y0 = aPantalla(0, 0, 0).y, c = refl.getContext('2d');
+  c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
+  c.save(); c.filter = 'blur(7px)'; c.translate(0, 2 * y0); c.scale(1, -1); c.drawImage(jarra.canvas, 0, 0); c.restore();
+  const g = c.createLinearGradient(0, y0, 0, y0 + 420); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, W, H);
+  reflejo.clearRect(0, 0, W, H); reflejo.globalAlpha = 0.3; reflejo.drawImage(refl, 0, 0); reflejo.globalAlpha = 1;
+}
+// Luz del gimnasio: nave de concreto gris con techo oscuro de acero, ventanales a la izquierda, lámparas lineales en el techo
+// y el mismo gimnasio detrás de la cámara (la etiqueta de plata, BOPP metalizado brillante, refleja todo eso).
 function entornoPlaza(f, img) {
   const s = new THREE.Scene();
   s.add(new THREE.Mesh(new THREE.SphereGeometry(40, 64, 32), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false,
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
     fragmentShader: `varying vec3 vD; void main(){ float y = vD.y;
-      vec3 hor = vec3(1.05,.84,.62), zen = vec3(.30,.50,.88), piso = vec3(.40,.32,.24);
-      vec3 c = y > 0. ? mix(hor, zen, pow(clamp(y,0.,1.), .55)) : mix(hor*.7, piso*.5, pow(clamp(-y,0.,1.), .35));
+      vec3 muro = vec3(.62,.62,.61), techo = vec3(.09,.09,.10), piso = vec3(.55,.55,.54);
+      vec3 c = y > 0. ? mix(muro, techo, smoothstep(.25, .6, y)) : mix(muro*.8, piso*.6, pow(clamp(-y,0.,1.), .35));
       gl_FragColor = vec4(c, 1.); }`,
   })));
+  // ventanales (izquierda) y lámparas lineales (techo): paneles muy brillantes que dejan reflejos largos en el plata
+  const brillo = (k, col = [1, 1, 1]) => new THREE.MeshBasicMaterial({ color: new THREE.Color(...col).multiplyScalar(k), side: THREE.DoubleSide });
+  for (let i = 0; i < 6; i++) {
+    const v = new THREE.Mesh(new THREE.PlaneGeometry(5, 11), brillo(4.5, [0.95, 0.97, 1]));
+    v.position.set(-16, 8, -30 + i * 10); v.rotation.y = Math.PI / 2; s.add(v);
+  }
+  for (let i = 0; i < 5; i++) {
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(12, 0.35), brillo(9, [1, 0.97, 0.92]));
+    l.position.set(0, 17, -24 + i * 12); l.rotation.x = Math.PI / 2; s.add(l);
+  }
   const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(36, 64), new THREE.MeshBasicMaterial({ map: tex }));
   panel.position.set(0, 64 * (0.5 - 0.535), 26); panel.rotation.y = Math.PI; s.add(panel);
-  const sol = new THREE.Mesh(new THREE.SphereGeometry(1.5, 24, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.8, 0.55).multiplyScalar(36) }));
-  sol.position.set(15, 7, 30); s.add(sol);
   const pm = new THREE.PMREMGenerator(f.renderer); const env = pm.fromScene(s, 0.02, 0.1, 100).texture; pm.dispose();
   return env;
 }
 function montarPlaza(f) {
   f.escena.environment = entornoPlaza(f, IMG.P);
-  const luz = new THREE.DirectionalLight(0xffd4a0, 1.6); luz.position.set(15, 7, 30); f.escena.add(luz);
+  const luz = new THREE.DirectionalLight(0xf4f6ff, 1.3); luz.position.set(-20, 12, 8);   // luz de los ventanales f.escena.add(luz);
   f.frasco.rotation.order = 'XZY';
-  // sombra proyectada: el sol está detrás de la cámara, a la derecha, así que la sombra se va hacia atrás y a la izquierda
+  // sombra proyectada: la luz entra por los ventanales de la izquierda, así que una sombra suave se va a la derecha y un poco atrás
   const sc = document.createElement('canvas'); sc.width = 64; sc.height = 256;
   const g = sc.getContext('2d');
   for (let x = 0; x < 64; x++) { const bx = Math.sin(Math.PI * (x + 0.5) / 64) ** 0.7; const gr = g.createLinearGradient(0, 0, 0, 256);
     gr.addColorStop(0, `rgba(0,0,0,${0.75 * bx})`); gr.addColorStop(0.55, `rgba(0,0,0,${0.35 * bx})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x, 0, 1, 256); }
-  const dir = new THREE.Vector3(-15, 0, -30).normalize(), largo = 26;
+  const dir = new THREE.Vector3(20, 0, -8).normalize(), largo = 15;
   sombraLarga = new THREE.Mesh(new THREE.PlaneGeometry(9, largo), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
   sombraLarga.rotation.order = 'YXZ'; sombraLarga.rotation.set(-Math.PI / 2, Math.atan2(dir.x, dir.z), 0);   // el extremo oscuro queda junto al frasco
   sombraLarga.position.set(dir.x * largo / 2, 0.015, dir.z * largo / 2); f.escena.add(sombraLarga);
@@ -229,7 +249,7 @@ function polvoAterrizaje(t) {
   if (u < 0.6) {
     const rad = R0 + 22 * eo(u / 0.6), a = 0.5 * (1 - u / 0.6);
     for (const ctx of [polvoAtras, polvoFrente]) {
-      ctx.save(); ctx.strokeStyle = `rgba(245,228,200,${a})`; ctx.lineWidth = 10; ctx.filter = 'blur(6px)'; ctx.beginPath();
+      ctx.save(); ctx.strokeStyle = `rgba(240,236,228,${a})`; ctx.lineWidth = 10; ctx.filter = 'blur(6px)'; ctx.beginPath();
       for (let i = 0; i <= 64; i++) { const ang = Math.PI * (ctx === polvoAtras ? i / 64 : 1 + i / 64), q = aPantalla(rad * Math.cos(ang), 0, -rad * Math.sin(ang)); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
       ctx.stroke(); ctx.restore();
     }
@@ -239,7 +259,7 @@ function polvoAterrizaje(t) {
     if (u > n.vida) continue;
     const dist = R0 + n.v * (1 - Math.exp(-u * 2.2)) / 2.2, y = n.sube * u * 0.9 + 0.3, x = dist * Math.cos(n.a), z = dist * Math.sin(n.a);
     const q = aPantalla(x, y, z), rad = (n.s + u * 2.2) * FOCAL / q.d, a = 0.55 * Math.pow(1 - u / n.vida, 1.6) * cl(u / 0.06);
-    const ctx = z < 0 ? polvoAtras : polvoFrente, c0 = Math.round(lerp(176, 222, n.tono)), c1 = Math.round(lerp(158, 200, n.tono)), c2 = Math.round(lerp(132, 170, n.tono));
+    const ctx = z < 0 ? polvoAtras : polvoFrente, c0 = Math.round(lerp(188, 232, n.tono)), c1 = Math.round(lerp(184, 228, n.tono)), c2 = Math.round(lerp(176, 220, n.tono));   // polvo de concreto claro
     const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, rad); g.addColorStop(0, `rgba(${c0},${c1},${c2},${a})`); g.addColorStop(0.6, `rgba(${c0},${c1},${c2},${a * 0.45})`); g.addColorStop(1, `rgba(${c0},${c1},${c2},0)`);
     ctx.fillStyle = g; ctx.fillRect(q.x - rad, q.y - rad, rad * 2, rad * 2);
   }
@@ -247,7 +267,7 @@ function polvoAterrizaje(t) {
   for (const p of PIEDRAS) {
     const y = p.vy * u - 20 * u * u; if (y < 0 && u > 0.05) continue;
     const dist = R0 + p.v * u, x = dist * Math.cos(p.a), z = dist * Math.sin(p.a), q = aPantalla(x, Math.max(0, y), z), rad = Math.max(1.2, p.s * FOCAL / q.d);
-    const ctx = z < 0 ? polvoAtras : polvoFrente, g = Math.round(lerp(96, 150, p.tono)); ctx.fillStyle = `rgba(${g},${Math.round(g * 0.88)},${Math.round(g * 0.74)},.9)`; ctx.beginPath(); ctx.arc(q.x, q.y, rad, 0, 6.283); ctx.fill();
+    const ctx = z < 0 ? polvoAtras : polvoFrente, g = Math.round(lerp(112, 168, p.tono)); ctx.fillStyle = `rgba(${g},${Math.round(g * 0.97)},${Math.round(g * 0.92)},.9)`; ctx.beginPath(); ctx.arc(q.x, q.y, rad, 0, 6.283); ctx.fill();
   }
 }
 
@@ -282,12 +302,13 @@ const ICONO = {
 };
 
 // gancho (plaza)
+const FLECHA = '<svg width="124" height="194" viewBox="0 0 96 150" style="vertical-align:middle;margin:0 14px"><path d="M48 8L88 60H62v82H34V60H8z" fill="#D4FF3F" stroke="#0B0B0B" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/></svg>';
 const G = {
-  de: nodo(`<div class="placa" style="top:1330px;font-size:80px;line-height:1">
-    <div class="l1">DE TODOS LOS</div><div class="l2 ac" style="font-size:136px;line-height:.92">SUPLEMENTOS</div><div class="l3" style="font-size:62px">QUE EXISTEN…</div></div>`),
-  solo: nodo('<div class="placa" style="top:1300px;font-size:112px">SOLO VENDEMOS</div>'),
-  uno: nodo(`<div class="bc grande" style="top:1395px;font-size:450px;line-height:.86;color:${ACENTO};-webkit-text-stroke:20px #0B0B0B;
-    text-shadow:0 0 70px rgba(212,255,63,.55),0 24px 60px rgba(0,0,0,.6);transform-origin:50% 55%">1</div>`),
+  de: nodo(`<div class="placa" style="top:1330px;font-size:84px;line-height:1">
+    <div class="l1">SI VAS A TOMAR</div><div class="l2 ac" style="font-size:136px;line-height:.92">UN SUPLEMENTO</div><div class="l3" style="font-size:72px">PARA ENTRENAR…</div></div>`),
+  solo: nodo('<div class="placa" style="top:1300px;font-size:112px">EMPIEZA POR</div>'),
+  uno: nodo(`<div class="bc grande" style="top:1440px;font-size:300px;line-height:.86;color:${ACENTO};-webkit-text-stroke:18px #0B0B0B;
+    text-shadow:0 0 70px rgba(212,255,63,.55),0 24px 60px rgba(0,0,0,.6);transform-origin:50% 50%">${FLECHA}ESTE${FLECHA}</div>`),
   porque: nodo('<div class="placa" style="top:150px;font-size:118px">¿POR QUÉ <span class="ac">ESTE?</span></div>'),
 };
 const G_L = ['.l1', '.l2', '.l3'].map((s) => G.de.querySelector(s));
@@ -466,7 +487,7 @@ const RUIDO = Array.from({ length: 4 }, (_, k) => {
 // ---------- cuadro ----------
 const foto = document.getElementById('foto').getContext('2d');
 const destello = document.getElementById('destello'), escenaEl = document.getElementById('escena'), mundo = document.getElementById('mundo');
-const CAPAS_PLAZA = ['jarra', 'polvoAtras', 'polvo'].map((id) => document.getElementById(id));
+const CAPAS_PLAZA = ['jarra', 'reflejo', 'polvoAtras', 'polvo'].map((id) => document.getElementById(id));
 const GOLPES = [];   // [tiempo, fuerza] sacudidas de cámara
 
 async function renderFrame(t) {
@@ -477,7 +498,7 @@ async function renderFrame(t) {
   // plaza: el frasco 3D y el polvo, dentro de #mundo (se acercan junto con el fondo)
   const c1 = PL.papeles.t0, enLat = t >= c1 - 0.13 && t < c1 + 0.13;
   if (PLAZA(p) || enLat) { frascoPlaza(t, p === 'cierre' ? 'cierre' : 'plaza'); polvoAterrizaje(p === 'cierre' ? -1 : t); }
-  else { jarra.clearRect(0, 0, W, H); polvoAterrizaje(-1); }
+  else { jarra.clearRect(0, 0, W, H); reflejo.clearRect(0, 0, W, H); polvoAterrizaje(-1); }
   // en el barrido de la plaza a los papeles, el frasco se va con el fondo (el fondo lo mueve latigo())
   const xl = r(t, c1 - 0.13, c1 + 0.13);
   for (const el of CAPAS_PLAZA) { el.style.transform = enLat ? `translateX(${(-W * eio(xl)).toFixed(1)}px)` : ''; el.style.filter = enLat ? `blur(${(22 * Math.sin(Math.PI * xl)).toFixed(1)}px)` : 'none'; }
@@ -511,12 +532,12 @@ async function renderFrame(t) {
 function textos(t, p) {
   const tx = (s, extra = '') => `translateX(-50%) ${extra} scale(${s.toFixed(3)})`;
   const c1 = PL.papeles.t0, c2 = PL.documento.t0;
-  // gancho: «De todos los suplementos que existen…» entra palabra por palabra; luego «solo vendemos 1»
-  { const a = entra(t, -0.12, { desde: 1.15, d: 0.24, sale: P('gancho', 'solo') - 0.14, ds: 0.1 }); ver(G.de, a.o, tx(a.s, 'rotate(-2deg)'));   // ya se ve en el primer cuadro
+  // gancho: «Si vas a tomar un suplemento para entrenar…» entra renglón por renglón; luego «empieza por ESTE» (flechas al frasco)
+  { const a = entra(t, -0.12, { desde: 1.15, d: 0.24, sale: P('gancho', 'empieza') - 0.14, ds: 0.1 }); ver(G.de, a.o, tx(a.s, 'rotate(-2deg)'));   // ya se ve en el primer cuadro
     // la placa crece hacia abajo con cada renglón
-    [-0.14, P('gancho', 'suplementos') - 0.04, P('gancho', 'que') - 0.04].forEach((t0, i) => { const x = r(t, t0, t0 + 0.14); G_L[i].style.opacity = x.toFixed(2); G_L[i].style.display = t >= t0 ? '' : 'none'; }); }
-  { const a = entra(t, P('gancho', 'solo') - 0.06, { desde: 1.3, sale: c1 - 0.14, ds: 0.12 }); ver(G.solo, a.o, tx(a.s, 'rotate(-2deg)')); }
-  { const a = entra(t, P('gancho', 'uno') - 0.05, { desde: 2.6, d: 0.2, sale: c1 - 0.14, ds: 0.12 }); ver(G.uno, a.o, `scale(${a.s.toFixed(3)}) rotate(-4deg)`); }
+    [-0.14, P('gancho', 'un') - 0.04, P('gancho', 'para') - 0.04].forEach((t0, i) => { const x = r(t, t0, t0 + 0.14); G_L[i].style.opacity = x.toFixed(2); G_L[i].style.display = t >= t0 ? '' : 'none'; }); }
+  { const a = entra(t, P('gancho', 'empieza') - 0.06, { desde: 1.3, sale: c1 - 0.14, ds: 0.12 }); ver(G.solo, a.o, tx(a.s, 'rotate(-2deg)')); }
+  { const a = entra(t, P('gancho', 'este') - 0.05, { desde: 2.2, d: 0.2, sale: c1 - 0.14, ds: 0.12 }); ver(G.uno, a.o, `translateY(${(-10 * Math.abs(Math.sin((t - P('gancho', 'este')) * 7))).toFixed(1)}px) scale(${a.s.toFixed(3)}) rotate(-3deg)`); }
   { const a = entra(t, P('porque', '¿por') - 0.08, { desde: 1.4, sale: c1 - 0.14, ds: 0.12 }); ver(G.porque, a.o, tx(a.s, 'rotate(2deg)')); }
   // papeles: las hojas vuelan y se apilan; el contador sube a 500
   const fp = P1('porque', 'detrás,') - 0.35;
@@ -603,7 +624,7 @@ function textos(t, p) {
     F1 = await crearFrasco3D(THREE, { canvas: glCanvas, base: '../../marca/', fondo: true });
     F3 = await crearFrasco3D(THREE, { canvas: gl3, base: '../../marca/', fondo: false });
     montarPlaza(F3);
-    GOLPES.push([T_CAE, 30], [P('gancho', 'uno') - 0.02, 12], [P('esteroide', 'no', 2), 16], [PL.cargada.t0, 8], [P('entrenas', 'mas', 5) - 0.05, 8]);
+    GOLPES.push([T_CAE, 30], [P('gancho', 'este') - 0.02, 12], [P('esteroide', 'no', 2), 16], [PL.cargada.t0, 8], [P('entrenas', 'mas', 5) - 0.05, 8]);
     window.renderFrame = renderFrame;
     await renderFrame(0);
     window.READY = true;
