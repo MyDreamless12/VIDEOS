@@ -988,3 +988,18 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
 - **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio (adultos mayores, rendimiento y, la más delicada, la memoria); código de barras real (el de la etiqueta parece de ejemplo); pronunciación de la marca; derechos de uso comercial de la voz pública; precio y liga de compra (el video no los menciona).
 - **Créditos de Fish Audio:** 10 dic: voz, 1,434 (3 pruebas de 143 y la locución de 1,005); imágenes y clips, 12,500 (10 fotos y 3 clips, aprobados por el cliente). 11 dic (v2): voz, 268 (la frase del cerebro); imágenes y clip, 4,620 (4 fotos y 1 clip, aprobados por el cliente).
 
+### Video 2: lanzamiento «Solo vendemos uno» (`cm-nutrition/lanzamiento-redes/`)
+
+- **Para qué:** presentar la creatina como producto nuevo de una marca nueva (por ahora su primer y único producto). Misma voz («Esqueleto voz»), mismo frasco 3D (`marca/frasco3d.js` sin cambios) y sin el aviso de COFEPRIS en pantalla, a petición del cliente (la leyenda de suplemento sí va).
+- **Guion, investigación del estilo, normatividad, fuentes y pendientes:** `guion.md`. Locución: `locucion.txt` y `audio/locucion-esqueleto-v1.mp3` (57.3 s). Video: 59.1 s, solo 9:16.
+- **Estilo (investigado):** CGI realista sobre video real («FOOH»), el formato de lanzamiento más viral: un frasco gigante de CM Nutrition cae del cielo en una plaza colonial mexicana (clip de IA con cámara fija + frasco 3D con la luz de la plaza, sombra, polvo y desenfoque de movimiento). El frasco se ve desde el cuadro 1 y aterriza a los 0.4 s; texto «DE TODOS LOS SUPLEMENTOS QUE EXISTEN… SOLO VENDEMOS 1».
+- **Contenido:** más de 500 publicaciones (Antonio 2021); la ISSN la llama el suplemento más efectivo para el ejercicio de alta intensidad (cita de Kreider 2017, resaltada); segura y bien tolerada en personas sanas en estudios de hasta 5 años; no es un esteroide, el cuerpo la produce; beneficios para quien entrena (más repeticiones, fuerza, potencia y, con el entrenamiento, músculo); producto (1 ingrediente, 99.5 % de pureza, certificado de análisis por lote); modo de uso y advertencia; cierre en la plaza con «Etiqueta a quien entrena contigo».
+- **No se dice «el más seguro» ni «el más estudiado»** como superlativos: no hay fuente que los respalde. Se usan los datos verificados de arriba.
+- **Cómo se renderiza:**
+  1. `bash cm-nutrition/lanzamiento-redes/preparar.sh` (unos 6 min: interpola la plaza y el polvo a 30 cuadros/s);
+  2. `node herramientas/render_video.js cm-nutrition/lanzamiento-redes/animacion/index.html 9x16 video cm-nutrition/lanzamiento-redes/video/mudo-9x16-v1.mp4 0 59.09`;
+  3. `python3 cm-nutrition/lanzamiento-redes/sonido.py` (beat original en Re menor a 112 por minuto que arranca cuando el frasco toca el piso → `audio/mezcla-v1.wav`);
+  4. `bash cm-nutrition/lanzamiento-redes/unir.sh video/mudo-9x16-v1.mp4 audio/mezcla-v1.wav video/lanzamiento-redes-9x16-v1.mp4`.
+- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio; confirmar que el QR de la etiqueta abre el certificado de análisis (el video no dice «escanéalo»); precio, liga de compra y usuario de redes (no se inventaron).
+- **Créditos de Fish Audio (11 dic):** voz, 919; imágenes y clips, 10,320 (4 fotos y 4 clips, aprobados por el cliente).
+
