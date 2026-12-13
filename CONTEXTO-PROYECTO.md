@@ -114,6 +114,7 @@ Estas son instrucciones explícitas del cliente durante la conversación:
 15. **Animación de fondo:** para las escenas explicativas detrás de Ania, tomar como referencia los videos de animación que envió el cliente (sección 8). Ania sigue siendo la protagonista que explica todo.
 16. **Duración por versión** (3 de diciembre de 2026): la vertical 9:16 es la corta, para redes sociales; la horizontal 16:9, para las salas de espera, puede durar lo que haga falta para ser más explicativa y entretenida.
 17. **Tono de la voz:** feliz, con emoción y que no suene automatizada. Con DULA PRO se usa el modelo `drama-3` de Fish Audio, con indicaciones naturales (sección 6.3).
+18. **Elenco de los videos de mitos de salud** (13 de diciembre de 2026): solo Ania, que explica; como apoyo pueden salir el señor Rodrigo y doña Lupita, su esposa. No se usan los demás personajes del elenco (Abraham, Daniela, Camila, Beto) en estos videos.
 
 ---
 
@@ -915,7 +916,16 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 47. **Versiones para pantallas con los últimos ajustes** (9 dic): pidió solo las horizontales de genéricos, dedos, borreguitos, diabetes y zanahorias.
     - **Genéricos v2 y zanahorias v3:** ya tenían todo; se volvieron a mandar.
     - **Borreguitos v2:** voz nueva con «señor Rodrigo» (1,559 créditos), sin recuadro legal, y el letrero «¡YA, SEÑOR RODRIGO…!».
-    - **Dedos v2 y diabetes v3:** el señor Rodrigo sentado en el cojín.
+    - **Dedos v2 y diabetes v3:** el señor Rodrigo sentado en el cojín.48. **Más ideas de mitos de salud** (13 dic): se le propusieron 8 temas nuevos:
+    - los bizcos;
+    - «se me bajó la presión», con la toma de presión a $20/$30;
+    - el piso frío y los riñones;
+    - el agua oxigenada;
+    - el jugo de toronja con medicinas;
+    - «me vacuné y me dio gripa»;
+    - el agua con limón para «desintoxicar»;
+    - la vitamina C y la gripa.
+    - **Elenco:** pidió que en los mitos solo salgan Ania (que explica), el señor Rodrigo y doña Lupita (regla 18). Los favoritos propuestos son la presión, los bizcos y el piso frío.
 ---
 
 ## 12. Cuentas, costos y enlaces
