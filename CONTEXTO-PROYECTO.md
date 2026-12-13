@@ -948,6 +948,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Gancho:** el señor Rodrigo, mareado, pide su refresco y su sal; Ania: «¡Alto, doña Lupita! ¿Y si no es la presión baja?». Remate: doña Lupita le mide la presión, sale 150/95 y le quita la sal.
     - **Liga:** toma de presión $20; turno nocturno, $30. En la larga, también «tenemos médico para revisarte».
     - **Entregado:** `presion/pruebas/presion-redes-9x16-v1.mp4` (50.8 s) y `presion-sala-16x9-v1.mp4` (139 s). 2,810 créditos de voz.
+50. **Descripción para publicar el video de la presión** (13 dic): pidió descripción y hashtags. Se le dio el texto con el gancho («¡Alto! Antes del refresco y la sal…»), las causas del mareo, «casi la mitad no lo sabe» (ENSANUT 2022), «¡mídela!», la toma de presión $20 y $30 en turno nocturno, el aviso del 9-1-1, una invitación a etiquetar, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #MitoOVerdad #PresiónArterial #Ecatepec #Edomex). No se dio el horario del turno nocturno, porque está pendiente.
 
 ---
 
