@@ -158,7 +158,7 @@
       return t => {
         const t0 = v[0][0]; ap(tit, pop(t, t0 + .1, .4), F(0, 70), F(-400, -262), 1);
         it.forEach((g, i) => ap(g, pop(t, t_[L[i][2]] - .25, .4), pos[i][0], pos[i][1] + 4 * Math.sin(t * 2 + i), F(1.25, 1)));
-        if (LARGA) ap(cP, pop(t, t_.pararte - .3, .4) * (1 - prog(t, t_.mAlta - .3, .3)), -300, 75, 1.15);
+        if (LARGA) ap(cP, pop(t, t_.pararte - .3, .4) * (1 - prog(t, t_.mAlta - .3, .3)), -130, 75, 1.15);
       };
     };
 
@@ -182,7 +182,7 @@
       const L = [['silla', ['Siéntate', 'o acuéstate'], 'sientate'], ['piernas', ['Si te desmayas,', 'sube las piernas'], 'piernas'], ['vaso', ['Toma agua'], 'agua2'], ['medir', ['Mide tu', 'presión'], 'mide2']];
       const it = L.map(([k, l], i) => { const g = G(s.st, ''); G(g, P.icono(k)); G(g, `<g transform="translate(0 130)">${D.etiqueta(l, 30)}</g><g transform="translate(-62 -62)"><circle r="26" fill="${NAVY}" stroke="#fff" stroke-width="5"/>${txt(String(i + 1), 0, 2, 30, '#fff', 900)}</g>`); return g; });
       const tit = chip(s.st, 'Si te mareas…', 46, '#fff', NAVY);
-      return t => { const t0 = v[0][0]; ap(tit, pop(t, t0 + .1, .4), 0, -380, 1.2); it.forEach((g, i) => ap(g, pop(t, t_[L[i][2]] - .3, .4), -500 + i * 340, -60 + 4 * Math.sin(t * 2 + i), 1.15)); };
+      return t => { const t0 = v[0][0]; ap(tit, pop(t, t0 + .1, .4), 0, -380, 1.2); it.forEach((g, i) => ap(g, pop(t, t_[L[i][2]] - .3, .4), -450 + i * 335, -60 + 4 * Math.sin(t * 2 + i), 1.15)); };
     };
 
     // 8) (larga) Señales de alarma: llama al 9-1-1
