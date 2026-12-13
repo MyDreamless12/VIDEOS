@@ -1,0 +1,18 @@
+{"escenas": [
+ ["rodrigo", "¡Ay, vieja… se me bajó la presión!"],
+ ["lupita", "¡Ahorita te traigo un refresco bien frío y tu sal!"],
+ ["gancho", "¡Alto, doña Lupita! ¿Y si no es la presión baja? Sin medirla, nadie sabe."],
+ ["que", "Mira: la presión es la fuerza con la que tu sangre empuja las paredes de tus arterias. Tiene dos números: el de arriba, cuando el corazón late, y el de abajo, cuando descansa."],
+ ["cifras", "Lo ideal es menos de 120 sobre 80. Si llega a 140 sobre 90 o más, es presión alta. Y menos de 90 sobre 60 suele ser presión baja."],
+ ["mareo", "¿Y el mareo? Puede ser presión baja, por ejemplo, al pararte muy rápido. Pero también puede ser presión alta, azúcar baja, que te falta agua, o hasta un problema del oído."],
+ ["sal", "Por eso no hay que adivinar: la sal y el refresco no le hacen nada bien a quien tiene la presión alta o diabetes."],
+ ["hacer", "Si te mareas: siéntate o acuéstate; si sientes que te desmayas, sube las piernas; toma agua… y mide tu presión."],
+ ["alarma", "Y si además hay dolor en el pecho, te falta el aire, te desmayas, o se te tuerce la cara, se te duerme un brazo o hablas raro: llama al 9-1-1."],
+ ["silencio", "Lo más peligroso es que la presión alta casi nunca avisa. En México, casi 3 de cada 10 adultos la tienen… y casi la mitad no lo sabe. Con los años, daña el corazón, el cerebro, los riñones y la vista."],
+ ["medir", "Para que la medición salga bien: no tomes café ni fumes media hora antes; siéntate con la espalda apoyada y los pies en el piso; el brazo, a la altura del corazón… y no hables."],
+ ["lupita2", "¡No era baja, viejo: 150 sobre 95! ¡Se acabó la sal!"],
+ ["rodrigo2", "¿Y mis tacos de canasta?"],
+ ["medico", "Con esa medida, lo mejor es que lo revise un médico, señor Rodrigo."],
+ ["farmacia", "En Farmacias 24 Horas te tomamos la presión por 20 pesos; en el turno nocturno, 30. Y tenemos médico para revisarte."],
+ ["cierre", "Farmacias 24 Horas: ¡estamos contigo!"]
+]}
