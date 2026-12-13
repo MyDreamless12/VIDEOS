@@ -169,6 +169,7 @@ nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 cor
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
+presion/                      ← video 12: «¡se me bajó la presión!» (mito o verdad, con doña Lupita y el señor Rodrigo) + toma de presión $20/$30; redes/, sala/ y comun/
 zanahorias/                   ← video 11: las zanahorias y la vista, una mentira de guerra (mito o verdad) + calendario de la campaña visual; redes/, sala/ y comun/
 diabetes/                     ← video 10: ¿un susto te puede dar diabetes? (mito o verdad, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
 truenos/                      ← video 8: ¿tronarte los dedos da artritis? (viral, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
@@ -205,6 +206,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 9 | `presentacion/` | Presentación de Ania para la cuenta nueva de redes (primer video; no menciona la red social). Gancho: «¿Una gata… doctora? ¡Así es!». Todas las sucursales están en Ecatepec de Morelos. Servicios: consulta 24 h (disponibilidad según sucursal), laboratorio de análisis clínicos y servicio a domicilio (Ania en su motoneta). Sin texto legal | 25.0 s (solo 9:16) | `pruebas/presentacion-ania-9x16-v2.mp4` (con Ecatepec de Morelos) | **articulada**, voz DULA PRO (`drama-3`) |
 | 10 | `diabetes/` | ¿Un susto te puede dar diabetes? Mito o verdad: el susto no la causa, pero muchas veces la descubre; casi 1 de cada 3 adultos con diabetes en México no lo sabe (ENSANUT 2022). Gancho: doña Lupita cuenta que al compadre Chuy le dio diabetes del susto que le dio el perro del vecino. Cierra con los estudios de chequeo, el laboratorio de análisis clínicos, el médico y la toma de presión ($20; turno nocturno, $30). Sin texto legal | 56.7 s (9:16) y 187 s (16:9) | `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v3.mp4` (v3: el señor Rodrigo sentado en el cojín) | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 88.4 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v4.mp4` (gancho «¡Tu abuelita cayó en un engaño de guerra!») y `pruebas/zanahorias-sala-16x9-v3.mp4`; las dos con Ania con lentes y el calendario desde el 8 de diciembre | **articulada con lentes**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 12 | `presion/` | «¡Se me bajó la presión!» Mito o verdad: un mareo no siempre es presión baja (puede ser presión alta, azúcar baja, falta de agua…), la sal y el refresco le hacen daño a quien tiene presión alta o diabetes, y casi la mitad de quienes tienen presión alta en México no lo sabe (ENSANUT 2022). Remate: doña Lupita le mide la presión al señor Rodrigo: 150/95. Toma de presión $20; turno nocturno, $30. Sin texto legal | 50.8 s (9:16) y 139 s (16:9) | `pruebas/presion-redes-9x16-v1.mp4` y `pruebas/presion-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -396,6 +398,20 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
   - las posibles erratas del PDF;
   - las 7 fechas que ya pasaron.
 - **Detalle, fuentes y pendientes:** `zanahorias/guion.md`.
+
+### 5.12 ¡Se me bajó la presión! (`presion/`)
+
+- **Pedido del cliente:** el tema 2 de la segunda lista de mitos, en las dos versiones, sin avisos legales y solo con Ania (que explica), el señor Rodrigo y doña Lupita.
+- **Gancho:** el señor Rodrigo, mareado en el sillón (ojos en espiral, estrellitas, el cuarto que da vueltas): «¡Ay, vieja… se me bajó la presión!». Doña Lupita, con la charola: «¡Ahorita te traigo un refresco bien frío y tu sal!». Ania, con un letrero de ¡ALTO!: «¿Y si no es la presión baja?».
+- **Respuesta de Ania:** un mareo puede ser presión baja, pero también presión alta, azúcar baja o falta de agua; la sal y el refresco le hacen daño a quien tiene presión alta o diabetes; la presión alta casi nunca avisa. No adivines: mídela.
+- **Remate:** doña Lupita le mide la presión: 150/95. «¡Se acabó la sal!».
+- **Datos:** ENSANUT 2022: 29.4 % de los adultos tiene presión alta (140/90 o más, criterio JNC-8) y 43.9 % de ellos no lo sabía.
+- **Versión larga:** qué es la presión y sus dos números, las cifras (120/80, 140/90, 90/60), qué hacer si te mareas, las señales de alarma (9-1-1), los órganos que daña, cómo medirla bien (AHA) y los tacos de canasta del señor Rodrigo; «lo mejor es que lo revise un médico».
+- **Liga:** toma de presión $20; en turno nocturno, $30.
+- **Pendientes:**
+  - visto bueno médico de los datos y de los consejos;
+  - el horario del turno nocturno de la toma de presión.
+- **Detalle, fuentes y pendientes:** `presion/guion.md`.
 
 ---
 
@@ -752,7 +768,7 @@ Textos legales actuales:
 ### Datos que ya dio el cliente
 
 - **Ubicación:** todas las sucursales están en Ecatepec de Morelos (4 de diciembre de 2026).
-- **Toma de presión:** $20; en turno nocturno, $30 (7 de diciembre de 2026). Falta el horario del turno nocturno.
+- **Toma de presión:** $20; en turno nocturno, $30 (7 de diciembre de 2026). Se usa en los videos de diabetes y de la presión. Falta el horario del turno nocturno.
 - **Campaña visual:** calendario 2026-2027 de 29 sucursales, de 10:00 am a 3:30 pm, del 14 de noviembre de 2026 al 6 de marzo de 2027 (8 de diciembre de 2026). Está en `zanahorias/comun/calendario.js`. Falta: qué incluye y si tiene costo.
 
 ### Datos que debe dar el cliente (bloquean la publicación)
@@ -769,6 +785,7 @@ Textos legales actuales:
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 | Genéricos | Confirmar con el área regulatoria si basta con «Consulta a tu médico» en voz y en el cierre, porque el cliente pidió quitar el recuadro legal. Confirmar que todas las sucursales tienen medicamento genérico (si no, «en sucursales participantes»). Aviso de publicidad COFEPRIS. Revisión médica y regulatoria de las frases comparativas («la misma sustancia, en la misma cantidad», «la misma medicina… sin pagar el apellido», «se comporta igual en tu cuerpo»). Escuchar la voz acelerada. |
 | Tronarse los dedos | Visto bueno médico de los datos y de los avisos de salud (no lleva texto legal en pantalla, por decisión del cliente). Escuchar las voces de Ania, doña Lupita y el señor Rodrigo. |
+| Presión | Visto bueno médico de los datos y de los consejos (qué hacer si te mareas, señales de alarma y 9-1-1). Horario del turno nocturno de la toma de presión y si todas las sucursales la ofrecen. Escuchar las voces. |
 | Presentación | Confirmar en qué sucursales hay laboratorio de análisis clínicos y servicio a domicilio (si no es en todas, agregar «en sucursales participantes»). Escuchar la voz. |
 
 ### Mejoras de producción sugeridas
@@ -916,7 +933,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 47. **Versiones para pantallas con los últimos ajustes** (9 dic): pidió solo las horizontales de genéricos, dedos, borreguitos, diabetes y zanahorias.
     - **Genéricos v2 y zanahorias v3:** ya tenían todo; se volvieron a mandar.
     - **Borreguitos v2:** voz nueva con «señor Rodrigo» (1,559 créditos), sin recuadro legal, y el letrero «¡YA, SEÑOR RODRIGO…!».
-    - **Dedos v2 y diabetes v3:** el señor Rodrigo sentado en el cojín.48. **Más ideas de mitos de salud** (13 dic): se le propusieron 8 temas nuevos:
+    - **Dedos v2 y diabetes v3:** el señor Rodrigo sentado en el cojín.
+48. **Más ideas de mitos de salud** (13 dic): se le propusieron 8 temas nuevos:
     - los bizcos;
     - «se me bajó la presión», con la toma de presión a $20/$30;
     - el piso frío y los riñones;
@@ -926,6 +944,11 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - el agua con limón para «desintoxicar»;
     - la vitamina C y la gripa.
     - **Elenco:** pidió que en los mitos solo salgan Ania (que explica), el señor Rodrigo y doña Lupita (regla 18). Los favoritos propuestos son la presión, los bizcos y el piso frío.
+49. **«¡Se me bajó la presión!»** (13 dic): eligió el tema 2, en las dos versiones, sin avisos legales y solo con Ania, el señor Rodrigo y doña Lupita.
+    - **Gancho:** el señor Rodrigo, mareado, pide su refresco y su sal; Ania: «¡Alto, doña Lupita! ¿Y si no es la presión baja?». Remate: doña Lupita le mide la presión, sale 150/95 y le quita la sal.
+    - **Liga:** toma de presión $20; turno nocturno, $30. En la larga, también «tenemos médico para revisarte».
+    - **Entregado:** `presion/pruebas/presion-redes-9x16-v1.mp4` (50.8 s) y `presion-sala-16x9-v1.mp4` (139 s). 2,810 créditos de voz.
+
 ---
 
 ## 12. Cuentas, costos y enlaces
@@ -947,7 +970,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Diabetes v2, con chequeo y toma de presión (7 dic): 788 créditos de voz. Saldo después: 217,980.
   - Las zanahorias y la vista (8 dic): 2,867 créditos de voz. Saldo después: 215,113.
   - Gancho nuevo de la corta de las zanahorias (8 dic): 198 créditos. Saldo después: 214,915.
-  - Voz nueva de los borreguitos largos (9 dic): 1,559 créditos. **Saldo al 9 de diciembre de 2026: 213,356 créditos.**
+  - Voz nueva de los borreguitos largos (9 dic): 1,559 créditos. Saldo después: 213,356.
+  - «¡Se me bajó la presión!» (13 dic): 2,810 créditos de voz. **Saldo al 13 de diciembre de 2026: unos 210,546 créditos.**
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
