@@ -169,6 +169,7 @@ nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 cor
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
+antibioticos/                 ← video 13: ¿antibiótico para la gripa? (mito o verdad, con doña Lupita y el señor Rodrigo): solo con receta; redes/, sala/ y comun/
 presion/                      ← video 12: «¡se me bajó la presión!» (mito o verdad, con doña Lupita y el señor Rodrigo) + toma de presión $20/$30; redes/, sala/ y comun/
 zanahorias/                   ← video 11: las zanahorias y la vista, una mentira de guerra (mito o verdad) + calendario de la campaña visual; redes/, sala/ y comun/
 diabetes/                     ← video 10: ¿un susto te puede dar diabetes? (mito o verdad, con doña Lupita y el señor Rodrigo); redes/, sala/ y comun/
@@ -207,6 +208,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 10 | `diabetes/` | ¿Un susto te puede dar diabetes? Mito o verdad: el susto no la causa, pero muchas veces la descubre; casi 1 de cada 3 adultos con diabetes en México no lo sabe (ENSANUT 2022). Gancho: doña Lupita cuenta que al compadre Chuy le dio diabetes del susto que le dio el perro del vecino. Cierra con los estudios de chequeo, el laboratorio de análisis clínicos, el médico y la toma de presión ($20; turno nocturno, $30). Sin texto legal | 56.7 s (9:16) y 187 s (16:9) | `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v3.mp4` (v3: el señor Rodrigo sentado en el cojín) | **articulada**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 88.4 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v4.mp4` (gancho «¡Tu abuelita cayó en un engaño de guerra!») y `pruebas/zanahorias-sala-16x9-v3.mp4`; las dos con Ania con lentes y el calendario desde el 8 de diciembre | **articulada con lentes**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 12 | `presion/` | «¡Se me bajó la presión!» Mito o verdad: un mareo no siempre es presión baja (puede ser presión alta, azúcar baja, falta de agua…), la sal y el refresco le hacen daño a quien tiene presión alta o diabetes, y casi la mitad de quienes tienen presión alta en México no lo sabe (ENSANUT 2022). Remate: doña Lupita le mide la presión al señor Rodrigo: 150/95. Toma de presión $20; turno nocturno, $30. Sin texto legal | 50.8 s (9:16) y 139 s (16:9) | `pruebas/presion-redes-9x16-v1.mp4` y `pruebas/presion-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 13 | `antibioticos/` | ¿Antibiótico para la gripa? Mito o verdad: la gripa y el resfriado los causan virus y el antibiótico solo mata bacterias («como echarle insecticida a un ratón»); tomarlo sin necesidad crea superbacterias. En Farmacias 24 Horas los antibióticos solo se venden con receta, y hay médico para revisarte. Gancho: el señor Rodrigo estornuda y presume las pastillas que le sobraron al compadre. Sin texto legal | 64.6 s (9:16) y 154.6 s (16:9) | `pruebas/antibioticos-redes-9x16-v1.mp4` y `pruebas/antibioticos-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -412,6 +414,16 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
   - visto bueno médico de los datos y de los consejos;
   - el horario del turno nocturno de la toma de presión.
 - **Detalle, fuentes y pendientes:** `presion/guion.md`.
+
+### 5.13 ¿Antibiótico para la gripa? (`antibioticos/`)
+
+- **Pedido del cliente:** el tema 2 de la lista de gripa y resfriado, en las dos versiones, sin avisos legales y solo con Ania, el señor Rodrigo y doña Lupita. Dato del cliente: en Farmacias 24 Horas los antibióticos solo se venden con receta.
+- **Gancho:** el señor Rodrigo, con gripa (gorro, nariz roja), estornuda «¡Achú!» y presume «las pastillas que le sobraron al compadre». Doña Lupita: «¡Son antibióticos… esos curan todo!». Ania, con un letrero de ¡ALTO!: «Para la gripa, el antibiótico no sirve».
+- **Respuesta de Ania:** la gripa y el resfriado los causan virus; el antibiótico solo mata bacterias («como echarle insecticida a un ratón: ¡ni cosquillas le hace!»); tomarlo sin necesidad crea bacterias resistentes.
+- **Remate:** caldito de pollo y a la cama; las pastillas, de regreso al compadre.
+- **Versión larga:** bacteria contra virus, la pared de la bacteria, los daños de tomarlo sin necesidad, las superbacterias, Fleming (1945), más de un millón de muertes en 2019 (*The Lancet*, 2022), la ley de 2010, cómo tomarlo si te lo recetan, qué hacer con la gripa y cuándo ir al médico (CDC).
+- **Liga:** los antibióticos solo se venden con receta, y hay médico para revisarte (sin decir «24 horas»).
+- **Detalle, fuentes y pendientes:** `antibioticos/guion.md`.
 
 ---
 
@@ -769,6 +781,7 @@ Textos legales actuales:
 
 - **Ubicación:** todas las sucursales están en Ecatepec de Morelos (4 de diciembre de 2026).
 - **Toma de presión:** $20; en turno nocturno, $30 (7 de diciembre de 2026). Se usa en los videos de diabetes y de la presión. Falta el horario del turno nocturno.
+- **Antibióticos:** en Farmacias 24 Horas solo se venden con receta, «por ley COFEPRIS» (14 de diciembre de 2026). Es el acuerdo publicado en el DOF el 27 de mayo de 2010.
 - **Campaña visual:** calendario 2026-2027 de 29 sucursales, de 10:00 am a 3:30 pm, del 14 de noviembre de 2026 al 6 de marzo de 2027 (8 de diciembre de 2026). Está en `zanahorias/comun/calendario.js`. Falta: qué incluye y si tiene costo.
 
 ### Datos que debe dar el cliente (bloquean la publicación)
@@ -785,6 +798,7 @@ Textos legales actuales:
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 | Genéricos | Confirmar con el área regulatoria si basta con «Consulta a tu médico» en voz y en el cierre, porque el cliente pidió quitar el recuadro legal. Confirmar que todas las sucursales tienen medicamento genérico (si no, «en sucursales participantes»). Aviso de publicidad COFEPRIS. Revisión médica y regulatoria de las frases comparativas («la misma sustancia, en la misma cantidad», «la misma medicina… sin pagar el apellido», «se comporta igual en tu cuerpo»). Escuchar la voz acelerada. |
 | Tronarse los dedos | Visto bueno médico de los datos y de los avisos de salud (no lleva texto legal en pantalla, por decisión del cliente). Escuchar las voces de Ania, doña Lupita y el señor Rodrigo. |
+| Antibióticos | Visto bueno médico de los datos y de cuándo ir al médico. Escuchar el estornudo del señor Rodrigo. |
 | Presión | Visto bueno médico de los datos y de los consejos (qué hacer si te mareas, señales de alarma y 9-1-1). Horario del turno nocturno de la toma de presión y si todas las sucursales la ofrecen. Escuchar las voces. |
 | Presentación | Confirmar en qué sucursales hay laboratorio de análisis clínicos y servicio a domicilio (si no es en todas, agregar «en sucursales participantes»). Escuchar la voz. |
 
@@ -959,6 +973,9 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - el caldo de pollo;
     - la vitamina C y «me vacuné y me dio gripa» (ya estaban en la lista anterior).
     - Los favoritos propuestos: el antibiótico, las tres cobijas y los mocos verdes. Falta confirmar si las sucursales aplican la vacuna contra la influenza.
+52. **¿Antibiótico para la gripa?** (14 dic): eligió el tema 2 y confirmó que en Farmacias 24 Horas los antibióticos solo se venden con receta («por ley COFEPRIS»).
+    - **Gancho:** el señor Rodrigo estornuda y presume las pastillas que le sobraron al compadre; doña Lupita: «¡esos curan todo!»; Ania: «¡Alto ahí!».
+    - **Entregado:** `antibioticos/pruebas/antibioticos-redes-9x16-v1.mp4` (64.6 s) y `antibioticos-sala-16x9-v1.mp4` (154.6 s). 3,532 créditos de voz.
 
 ---
 
@@ -982,7 +999,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Las zanahorias y la vista (8 dic): 2,867 créditos de voz. Saldo después: 215,113.
   - Gancho nuevo de la corta de las zanahorias (8 dic): 198 créditos. Saldo después: 214,915.
   - Voz nueva de los borreguitos largos (9 dic): 1,559 créditos. Saldo después: 213,356.
-  - «¡Se me bajó la presión!» (13 dic): 2,810 créditos de voz. **Saldo al 13 de diciembre de 2026: unos 210,546 créditos.**
+  - «¡Se me bajó la presión!» (13 dic): 2,810 créditos de voz. Saldo calculado después: unos 210,546, sin contar otros usos de la cuenta.
+  - ¿Antibiótico para la gripa? (14 dic): 3,532 créditos de voz. **Saldo real al 14 de diciembre de 2026: 171,713 créditos.** La diferencia con el saldo calculado viene de otros audios generados en la misma cuenta (por ejemplo, del 10 y 11 de diciembre), que no son de este proyecto.
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
