@@ -977,6 +977,10 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Gancho:** el señor Rodrigo estornuda y presume las pastillas que le sobraron al compadre; doña Lupita: «¡esos curan todo!»; Ania: «¡Alto ahí!».
     - **Entregado:** `antibioticos/pruebas/antibioticos-redes-9x16-v1.mp4` (64.6 s) y `antibioticos-sala-16x9-v1.mp4` (154.6 s). 3,532 créditos de voz.
 53. **Descripción para publicar el video de los antibióticos** (14 dic): pidió descripción y hashtags. Se le dio el texto con el gancho del estornudo, «virus contra bacterias», el insecticida y el ratón, las superbacterias, «nunca te tomes los que le sobraron a otro», «solo con receta» y «médico para revisarte» (sin decir «24 horas»), una invitación a etiquetar, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #MitoOVerdad #Antibióticos #Ecatepec #Edomex).
+54. **Puesto de banqueta con tomas de glucosa y presión** (14 dic): mandó una foto de un letrero afuera de una sucursal («Tomas de glucosa $30 · Presión $15 · Lunes a viernes»), de personas ajenas a la farmacia. Pidió opciones de video con humor ácido que hagan burla de eso y resalten que en el consultorio esos servicios los hace un profesional de la salud con cédula.
+    - **Opciones propuestas:** «¡Me ahorré cinco pesos!»; la toma en banquito contra las reglas para medir bien (espalda apoyada, pies en el piso, sin hablar); el documental del «consultorio de banqueta»; el infomercial «glucosa con vista a la calle»; «¿quién te picó el dedo?» (lanceta nueva y su desecho).
+    - **Cuidados:** no mostrar la foto, la sucursal ni a esas personas; burlarse de la práctica, no de alguien; no afirmar que hacen algo ilegal o sucio, sino preguntar; no competir por precio (su presión cuesta $15 y la nuestra $20).
+    - **Pendiente del cliente:** precio y horario de la toma de glucosa en el consultorio, quién hace las tomas y, si el anuncio lo pide, nombre y cédula del profesional. La foto no se guardó en el repositorio.
 
 ---
 
