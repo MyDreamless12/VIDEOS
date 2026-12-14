@@ -31,7 +31,9 @@ Video final de cada uno: `vNN-…/video/creatina-vNN-…-9x16.mp4`.
 
 ## Orden de publicación recomendado (16 videos)
 
-Junto con la **presentación** (`../lanzamiento-redes/video/lanzamiento-redes-9x16-v2.mp4`) y el **video de la abuelita** (`../creatina-redes/video/creatina-redes-9x16-v2.mp4`). Cuatro publicaciones por semana durante cuatro semanas. Dos videos del mismo tema nunca van seguidos.
+Junto con la **presentación** (`../lanzamiento-redes/video/lanzamiento-redes-9x16-v2.mp4`) y el **video de la abuelita** (`../creatina-redes/video/creatina-redes-9x16-v2.mp4`). Cuatro publicaciones por semana (por ejemplo lunes, miércoles, viernes y domingo) durante cuatro semanas. Dos videos del mismo tema nunca van seguidos, y el tipo de cierre (comentar, guardar, mandar, seguir) va cambiando.
+
+**Lo que se vio al revisarlos:** los ganchos más fuertes en el primer segundo son la presentación (el frasco gigante en el gimnasio), la abuelita (dos caras que nadie pondría juntas), V09 («4 ERRORES» en rojo), V13 («¿DAÑA tus riñones?») y V12 (granos y pelo). Los de arranque más tranquilo (V03, V04, V07) van a media serie, cuando ya hay seguidores. La abuelita es el más largo (78 s); los demás duran de 40 a 60 s.
 
 | Orden | Video | Por qué ahí |
 |---|---|---|
@@ -48,8 +50,8 @@ Junto con la **presentación** (`../lanzamiento-redes/video/lanzamiento-redes-9x
 | **Semana 3 · usarla bien (quien ya la compró)** | | |
 | 9 | V06 30 días | Qué esperar el primer mes. |
 | 10 | V09 4 errores | Evita que el cliente la deje antes de tiempo. |
-| 11 | V08 ¿Cuándo se nota? | Responde «no veo nada» antes de que lo comenten. |
-| 12 | V10 ¿La necesitas? | El más honesto: da confianza en la marca justo cuando ya hay audiencia. |
+| 11 | V10 ¿La necesitas? | El más honesto: da confianza en la marca justo cuando ya hay audiencia. Separa el 6 del 8, que hablan de lo mismo (qué esperar). |
+| 12 | V08 ¿Cuándo se nota? | Responde «no veo nada» antes de que lo comenten. |
 | **Semana 4 · públicos nuevos** | | |
 | 13 | V02 Cerebro semana a semana | Abre a estudiantes y desvelados, que no entrenan. |
 | 14 | V07 Sin gym | Sigue con quien no va al gym. |
