@@ -152,7 +152,9 @@ def rodar(d=1.0):
     return out
 def swing(d=.45): t = T_(d); return lp(rng.standard_normal(len(t)), 1800) * np.sin(np.pi * t / d) ** 2 * 1.4
 def caida(d=.8):
-    t = T_(d); return (seno(1400 * (1 - .6 * t / d)) * .2 + lp(rng.standard_normal(len(t)), 600 + 3000 * t / d) * (t / d) ** 1.5 * 1.6) * np.minimum(1, (d - t) / .01)
+    # el ruido se abre de grave a agudo: mezcla de dos filtros fijos (lp no acepta un corte que cambia en el tiempo)
+    t = T_(d); u = t / d; ru = rng.standard_normal(len(t))
+    return (seno(1400 * (1 - .6 * u)) * .2 + (lp(ru, 600) * (1 - u) + lp(ru, 3600) * u) * u ** 1.5 * 1.6) * np.minimum(1, (d - t) / .01)
 
 
 def efecto(c):
@@ -177,7 +179,7 @@ def efecto(c):
     if tipo == 'check': return check()
     if tipo == 'subida': return ascenso(d or .35)
     if tipo == 'ascenso': return ascenso(d or 1.2)
-    if tipo == 'brillo': return S.brillo(d or 1.0)
+    if tipo == 'brillo': return S.brillo(max(d or 1.0, .6))
     if tipo == 'latido': return latido()
     if tipo == 'agua': return agua(d or 1.0)
     if tipo == 'electrico': return electrico(d or .5)
