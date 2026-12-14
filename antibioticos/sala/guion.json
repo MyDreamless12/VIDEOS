@@ -1,0 +1,72 @@
+{
+ "escenas": [
+  [
+   "rodrigo",
+   "¡Achú! ¡Vieja, ya tengo la cura pa' mi gripa: las pastillas que le sobraron al compadre!"
+  ],
+  [
+   "lupita",
+   "¡Ándale, viejo! Son antibióticos… ¡esos curan todo!"
+  ],
+  [
+   "gancho",
+   "¡Alto ahí, señor Rodrigo! Para la gripa, el antibiótico no sirve. Y mucha gente cree que sí."
+  ],
+  [
+   "microbios",
+   "Mira: hay dos tipos de microbios muy distintos. Las bacterias son seres vivos de una sola célula. Los virus son muchísimo más chiquitos, y para multiplicarse se meten dentro de tus células. La gripa y el resfriado los causan virus."
+  ],
+  [
+   "pared",
+   "Los antibióticos atacan partes que solo tienen las bacterias, como su pared. Los virus no las tienen. Es como echarle insecticida a un ratón: ¡ni cosquillas le hace!"
+  ],
+  [
+   "danos",
+   "Y tomarlo sin necesidad no es gratis: no te cura más rápido, te puede dar diarrea o una alergia, y también mata las bacterias buenas de tu panza."
+  ],
+  [
+   "resiste",
+   "Lo peor: las bacterias que sobreviven aprenden a resistirlo. Se vuelven superbacterias… y el día que de verdad lo necesites, ya no te va a servir."
+  ],
+  [
+   "fleming",
+   "Alexander Fleming, el que descubrió la penicilina, ya lo advirtió en 1945. Y en 2019, las infecciones resistentes causaron más de un millón de muertes en el mundo."
+  ],
+  [
+   "ley",
+   "En México, antes de 2010, entre 4 y 6 de cada 10 antibióticos se vendían sin receta. Por eso la ley cambió: hoy solo se venden con receta médica, y la farmacia la sella."
+  ],
+  [
+   "reglas",
+   "Si tu médico te lo receta, tómalo como te dijo: a sus horas y hasta terminar. Y nunca te tomes los que le sobraron a otra persona."
+  ],
+  [
+   "cuidate",
+   "Para la gripa: descanso, mucho líquido, y lo que tu médico te indique para las molestias. Casi siempre se quita sola en una semana, o un poquito más."
+  ],
+  [
+   "alarma",
+   "Pero ve al médico si te falta el aire, si la fiebre dura más de 4 días, si llevas más de 10 días sin mejorar, o si ya te sentías mejor y de repente empeoras."
+  ],
+  [
+   "lupita2",
+   "¡Ay, viejo! Pues entonces… ¡caldito de pollo y a la cama!"
+  ],
+  [
+   "rodrigo2",
+   "¿Y las pastillas del compadre?"
+  ],
+  [
+   "regresa",
+   "¡Se las regresa, señor Rodrigo! Y que él tampoco se las tome sin receta."
+  ],
+  [
+   "farmacia",
+   "En Farmacias 24 Horas, los antibióticos solo se venden con receta, como marca la ley. Y si te sientes mal, tenemos médico para revisarte."
+  ],
+  [
+   "cierre",
+   "Farmacias 24 Horas: ¡estamos contigo!"
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "escenas": [
+  [
+   "rodrigo",
+   "¡Achú! ¡Vieja, ya tengo la cura pa' mi gripa: las pastillas que le sobraron al compadre!"
+  ],
+  [
+   "lupita",
+   "¡Ándale, viejo! Son antibióticos… ¡esos curan todo!"
+  ],
+  [
+   "gancho",
+   "¡Alto ahí, señor Rodrigo! Para la gripa, el antibiótico no sirve."
+  ],
+  [
+   "virus",
+   "La gripa y el resfriado los causan virus… y los antibióticos solo matan bacterias."
+  ],
+  [
+   "raton",
+   "Es como echarle insecticida a un ratón: ¡ni cosquillas le hace!"
+  ],
+  [
+   "resiste",
+   "Y lo peor: si los tomas sin necesidad, las bacterias aprenden a resistirlos… y el día que de verdad los necesites, ya no te van a servir."
+  ],
+  [
+   "lupita2",
+   "¡Pues entonces, caldito de pollo y a la cama, viejo!"
+  ],
+  [
+   "caldo",
+   "¡Eso sí! Descanso y mucho líquido… y las pastillas, ¡se las regresa al compadre!"
+  ],
+  [
+   "medico",
+   "Si no mejoras, que te revise un médico: él sabe si de verdad necesitas antibiótico."
+  ],
+  [
+   "farmacia",
+   "Por eso, en Farmacias 24 Horas los antibióticos solo se venden con receta… y tenemos médico para revisarte."
+  ],
+  [
+   "cierre",
+   "¡Estamos contigo!"
+  ]
+ ]
+}
