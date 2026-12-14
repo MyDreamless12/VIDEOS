@@ -1001,6 +1001,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - consultorio nuevo: camilla, bata colgada, diplomas, reloj, repisa, escritorio con computadora, silla con respaldo y contenedor rojo para lancetas;
     - **regla nueva (19):** sin «viejo» ni «vieja». Se volvieron a grabar «¡Lupita! Me tomaron la presión…» y «¡Ay, Rodrigo! Te ahorraste 5 pesos…» (274 créditos).
     - **Entregado:** `banqueta/pruebas/banqueta-redes-9x16-v2.mp4` y `banqueta-sala-16x9-v2.mp4`.
+57. **Descripción para publicar el video de la banqueta** (14 dic): pidió descripción y hashtags. Se le dio el texto con el «¿te ahorraste 5 pesos?», las preguntas (¿cédula?, ¿espalda apoyada?, ¿ya habías comido?), «tu salud no es tianguis», las tomas con el médico en el consultorio (presión $20, nocturno $30; glucosa $30; 24 h en sucursales con médico), una invitación a etiquetar, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #TuSaludNoEsTianguis #PresiónArterial #Ecatepec #Edomex). Sin señalar a nadie.
 
 ---
 
