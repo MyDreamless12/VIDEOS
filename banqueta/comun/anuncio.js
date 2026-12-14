@@ -34,7 +34,7 @@
     const t_ = {};
     function tiempos() {
       const S = (esc, w, n) => Tw(esc, w, n);
-      Object.assign(t_, { vieja: S('rodrigo', 'vieja'), p15: S('rodrigo', '15'), ahorre: S('rodrigo', 'ahorre'), lupitaI: inicio('lupita'), rodrigo2I: inicio('rodrigo2'), banquitoR: S('rodrigo2', 'banquito'),
+      Object.assign(t_, { lupitaW: S('rodrigo', 'lupita'), p15: S('rodrigo', '15'), ahorre: S('rodrigo', 'ahorre'), lupitaI: inicio('lupita'), rodrigo2I: inicio('rodrigo2'), banquitoR: S('rodrigo2', 'banquito'),
         ganchoI: inicio('gancho'), felicidades: S('gancho', 'felicidades'), cedula: S('gancho', 'cedula'), banquitoG: S('gancho', 'banquito'),
         reglasI: inicio('reglas'), sentado: S('reglas', 'sentado'), espalda: S('reglas', 'espalda'), respaldo: S('reglas', 'respaldo'), pies: S('reglas', 'pies'), orilla: S('reglas', 'orilla'),
         hablar: S('reglas', 'hablar'), microbus: S('reglas', 'microbus'), numeroI: inicio('numero'), numero2: S('numero', 'numero', 2),
@@ -72,7 +72,7 @@
           cejas: final ? 'arriba' : apenado ? 'duda' : 'alegre', boca: final ? 'o' : presume && !habR ? 'sonrisa' : 'cerrada', habla: habR ? mouthAt(t) : 0, pIzq: 'sentado', pDer: 'sentado', sombra: false,
           tilt: habR ? 5 * Math.sin(t * 3) : apenado ? -6 : 0,
           izq: apenado ? [150, 95 + 8 * Math.sin(t * 6), 'abierta', 250] : 'abajo',
-          der: presume && t > t_.ahorre - .4 ? 'pulgar' : presume ? [96, 40, 'tarjeta', 0] : final ? [96, 40, 'tarjeta', 0] : 'abajo' }).placeC(sx, sy - 10 + 30 * SK, ss);
+          der: presume && t > t_.ahorre - .4 ? 'pulgar' : presume && t > t_.p15 - .4 ? [96, 40, 'puno', 0] : final ? [96, 40, 'puno', 0] : 'abajo' }).placeC(sx, sy - 10 + 30 * SK, ss);
         // la moneda de 5 pesos «ahorrados»: en la mano al presumir; al final se le cae
         const md = R.mano(1, 0, 20), cae = final ? eIn(prog(t, t_.cuanto, .6)) : 0;
         ap(mon, (presume && t > t_.p15 - .3) || (final && cae < 1) ? 1 : 0, md.x + 10 * k, lerp(md.y - 40 * k, piso + 40, cae), k * .55 * (1 + .2 * pulso(t, t_.ahorre - .1, .4)), 720 * cae);
@@ -110,14 +110,14 @@
       const G0 = F(250, 230), su = N.sucursal(F(1100, 900), LOGO); G(s.st, `<g transform="translate(${F(60, 0)} ${G0}) scale(${F(.75, .7)})">${su.fondo}</g>`); G(s.st, `<g transform="translate(0 ${G0})">${Q.calle(3000)}</g>`);
       const micro = G(s.st, Q.microbus()), piip = G(s.st, TD.estallido('¡PIIIP!', 90, YE, RED)), glo = LARGA ? G(s.st, TD.globo(['¡Tamales,', 'tamales!'], 300, 130, [80, 1])) : null;
       const ban2 = G(s.st, Q.banquito()), mon = G(s.st, P.monitor()), cab = G(s.st, Q.caballete(CART, 170));
-      const rg = G(s.st, ''), R = Rodrigo(rg), ban = G(s.st, Q.banquito()), cuff = G(s.b, Q.brazalete()), jar = LARGA ? G(s.b, Q.jarrito()) : null, flecha = G(s.st, `<path d="M0,0 L60,0 M40,-22 L64,0 L40,22" fill="none" stroke="${RED}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`);
+      const ban = G(s.st, Q.banquito()), rg = G(s.st, ''), R = Rodrigo(rg), cuff = G(s.b, Q.brazalete()), jar = LARGA ? G(s.b, Q.jarrito()) : null, flecha = G(s.st, `<path d="M0,0 L60,0 M40,-22 L64,0 L40,22" fill="none" stroke="${RED}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`);
       const aro = G(s.st, `<ellipse rx="120" ry="50" fill="none" stroke="${RED}" stroke-width="10" stroke-dasharray="20 12"/>`);
       const tit = LARGA ? G(s.st, D.etiqueta(['Reglas para medir bien la presión', '(Asociación Americana del Corazón)'], 34)) : null;
       // cada regla: [texto, palabra en que aparece, palabra en que se tacha]
       const REG = LARGA ? [['Sin café ni cigarro, 30 min antes', 'cafe', 'cafecito'], ['Espalda apoyada', 'espalda', 'respaldo'], ['Pies en el piso', 'pies', 'orilla'], ['Brazo apoyado, a la altura del corazón', 'brazo', 'colgando'],
         ['Brazalete sobre la piel', 'brazalete', 'ropa'], ['Sin hablar, tranquilo', 'hablar', 'microbus']] : [['Espalda apoyada', 'espalda', 'respaldo'], ['Pies en el piso', 'pies', 'orilla'], ['Sin hablar, tranquilo', 'hablar', 'microbus']];
       const chips = REG.map(([l]) => { const g = G(s.st, ''); pill(g, l, F(40, 42), '#fff', NAVY, 900, 30, 16); G(g, `<g class="x" transform="translate(0 0)">${tache(30)}</g>`); return g; });
-      const RX = F(-330, -170), RS = F(.55, .42), PIE = G0 + 112, HIP = PIE - 335 * RS, BS = (335 * RS - 30) / 150;
+      const RX = F(-330, -170), RS = F(.55, .42), PIE = G0 + 112, HIP = PIE - 335 * RS, SEAT = HIP + 6, BSY = (PIE - 22 - SEAT) / 150, BSX = BSY * 1.55;   // el banquito, detrás y más ancho que la cadera
       return t => {
         const t0 = v[0][0], brinco = pulso(t, t_.microbus - .05, .45), tamb = 4 * Math.sin(t * 9) * prog(t, t_.respaldo - .2, .3) * (1 - prog(t, t_.respaldo + 1.2, .3));
         // el microbús pasa pitando por la calle
@@ -125,13 +125,13 @@
         ap(piip, pulso(t, t_.microbus - .05, .8) > .02 ? .6 + .4 * pulso(t, t_.microbus - .05, .8) : 0, F(250, 230), G0 + F(60, 40), F(1, .8), 8);
         if (LARGA) ap(glo, pop(t, t_.tamales - .4, .35) * (1 - prog(t, t_.tamales + 1.4, .3)), 520, -300, .9);
         // banquitos, monitor y caballete con la cartulina
-        ap(ban, 1, RX, HIP + 30, BS, tamb); ap(ban2, 1, RX + F(330, 260), G0 - 150 * .8, .8); ap(mon, 1, RX + F(330, 260), G0 - 150 * .8 - 120, .55);
+        op(ban, 1); ban.setAttribute('transform', `translate(${RX} ${(SEAT - 60 * brinco).toFixed(1)}) rotate(${tamb.toFixed(2)}) scale(${BSX.toFixed(3)} ${BSY.toFixed(3)})`); ap(ban2, 1, RX + F(330, 260), G0 - 150 * .8, .8); ap(mon, 1, RX + F(330, 260), G0 - 150 * .8 - 120, .55);
         const um2 = (t * 2.3) % 1; setNum(mon, um2 < .7 ? Math.round(90 + 90 * Math.abs(Math.sin(t * 7))) : '¿?', um2 < .7 ? Math.round(55 + 50 * Math.abs(Math.cos(t * 5))) : '¿?');
         ap(cab, 1, F(470, 330), G0 - F(400, 380), 1, -2);
         // el señor Rodrigo en el banquito, sin respaldo, en la orilla, con el brazalete sobre la ropa
         const habR = false, conCafe = LARGA && t > t_.cafecito - .4 && t < t_.espalda;
         R.pose({ ojos: brinco > .1 ? 'sorpresa' : 'abiertos', cejas: brinco > .1 ? 'arriba' : 'normal', boca: brinco > .1 ? 'o' : 'cerrada', pIzq: 'sentado', pDer: 'sentado', sombra: false, tilt: tamb * .6,
-          izq: 'abajo', der: conCafe ? [70, -60, 'abierta', 30] : 'abajo' }).placeC(RX, HIP - 60 * brinco, RS, 1, tamb);
+          izq: [12, -40, 'abierta', -25], der: conCafe ? [70, -60, 'abierta', 30] : [12, -40, 'abierta', -25] }).placeC(RX, HIP - 60 * brinco, RS, 1, tamb);
         const pc = R.cabeza(350 + (205 - 350) / 1.14, 420 + (585 - 420) / 1.14); ap(cuff, 1, pc.x, pc.y, RS * SC * 1.05, 4);
         if (LARGA) { const mj = R.mano(1, 0, 20); ap(jar, conCafe ? pop(t, t_.cafecito - .4, .3) : 0, mj.x, mj.y - 30 * RS * SC, RS * SC * 1.1); jar.querySelector('.vapor').setAttribute('transform', `translate(0 ${(-10 * ((t * .8) % 1)).toFixed(1)})`); }
         // reglas: una a la vez, arriba; se tacha cuando Ania dice el pero
@@ -189,19 +189,20 @@
     // 7) Farmacias 24 Horas: en el consultorio, con el médico; presión $20 (nocturno $30), glucosa $30; 24 h en sucursales con médico
     B.farmacia = v => {
       setSeed(11); const s = nueva(GD.fondo.calma(W, H), v);
-      const con = G(s.st, Q.consultorio()), pr = G(s.st, D.presion()), glu = G(s.st, Q.glucometro('98')), est = G(s.st, GD.estetoscopio());
+      const con = G(s.st, Q.consultorio({ pr: D.presion(), glu: Q.glucometro('98'), est: GD.estetoscopio() })), its = Object.fromEntries([...con.querySelectorAll('.it')].map(e => [e.dataset.k, e]));
       const cM = chip(s.st, 'Te las hace el médico', F(42, 40), '#fff', NAVY);
       const pP = G(s.st, D.precio('Toma de presión', '$20', `<g transform="scale(.28)">${P.monitor()}</g>`)), pG = G(s.st, D.precio('Toma de glucosa', '$30', `<g transform="scale(.32)">${Q.glucometro('')}</g>`));
       const c24 = G(s.st, D.etiqueta(['Las 24 horas, en sucursales con médico', 'Turno nocturno: presión $30'], F(32, 28), '#fff', NAVY2));
       const oks = LARGA ? [['Sentado y tranquilo', 'sentadoF'], ['Lanceta nueva, frente a ti', 'lancetaF'], ['Si sale alto, te dice qué hacer', 'altoF']].map(([l]) => { const g = G(s.st, ''); G(g, `<g transform="translate(-30 0)">${palomita(24)}</g>`); pill(G(g, '', { transform: 'translate(0 0)' }), l, 32, NAVY2, '#fff', 900, 24, 12); return g; }) : [];
+      const crece = (e, k) => { e.setAttribute('opacity', k > .005 ? 1 : 0); e.setAttribute('transform', `scale(${Math.max(k, .001).toFixed(3)})`); };
       return t => {
         const t0 = v[0][0];
-        ap(con, pop(t, t0 + .05, .45), F(-200, 0), F(-120, -40), F(.85, .74));
-        ap(pr, pop(t, t_.consultorio - .3, .4), F(-150, 80), F(-150, -75), F(.55, .47)); ap(glu, pop(t, t_.consultorio - .1, .4), F(0, 180), F(-160, -85), F(.45, .4)); ap(est, pop(t, t_.medicoF - .4, .4), F(-330, -140), F(-180, -100), F(.5, .42));
-        ap(cM, pop(t, t_.medicoF - .2, .4), F(-200, 60), F(-370, -255), 1);
-        ap(pP, pop(t, t_.presionF - .35, .45), F(470, -165), F(-240, 215), F(.95, .78), -2); ap(pG, pop(t, t_.glucosaF - .35, .45), F(470, 165), F(20, 215), F(.95, .78), 2);
-        ap(c24, pop(t, t_.sucursales - .4, .4), F(-200, 0), F(300, 350), 1);
-        oks.forEach((g, i) => ap(g, pop(t, t_[['sentadoF', 'lancetaF', 'altoF'][i]] - .2, .35) * (1 - prog(t, t_.presionF - .5, .3)), 470, -240 + i * 110, 1));
+        ap(con, pop(t, t0 + .05, .45), F(-180, 0), F(-90, -45), F(.95, .82));
+        crece(its.pr, pop(t, t_.consultorio - .3, .4)); crece(its.glu, pop(t, t_.consultorio - .1, .4)); crece(its.est, pop(t, t_.medicoF - .4, .4));
+        ap(cM, pop(t, t_.medicoF - .2, .4) * (V ? 1 - prog(t, t_.presionF - .6, .3) : 1), F(-180, 0), F(-405, 110), 1);
+        ap(pP, pop(t, t_.presionF - .35, .45), F(470, -165), F(-240, 215), F(.95, .76), -2); ap(pG, pop(t, t_.glucosaF - .35, .45), F(470, 165), F(20, 215), F(.95, .76), 2);
+        ap(c24, pop(t, t_.sucursales - .4, .4), F(-180, 0), F(300, 345), 1);
+        oks.forEach((g, i) => ap(g, pop(t, t_[['sentadoF', 'lancetaF', 'altoF'][i]] - .2, .35) * (1 - prog(t, t_.presionF - .5, .3)), 450, -240 + i * 110, 1));
       };
     };
 

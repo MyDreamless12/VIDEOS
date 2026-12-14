@@ -7,7 +7,14 @@ Video del 14 de diciembre de 2026, en dos versiones y **sin texto legal en panta
 | `redes/` | 9:16 | 71.2 s | redes sociales |
 | `sala/` | 16:9 | 125.2 s | pantallas de las salas de espera, más detallada |
 
-Videos: `pruebas/banqueta-redes-9x16-v1.mp4` y `pruebas/banqueta-sala-16x9-v1.mp4`.
+Videos vigentes: `pruebas/banqueta-redes-9x16-v2.mp4` y `pruebas/banqueta-sala-16x9-v2.mp4`.
+
+**Versión 2 (14 de diciembre de 2026), correcciones del cliente:**
+- **La credencial:** el señor Rodrigo ya no tiene la credencial INAPAM en la mano; ahora sostiene la moneda de $5.
+- **El banquito:** queda detrás del señor Rodrigo, más ancho que su cadera, y él con las manos en las rodillas, para que se vea sentado.
+- **Consultorio nuevo:** camilla, bata colgada, diplomas, reloj, repisa con cajas, escritorio con computadora, silla con respaldo, contenedor rojo para lancetas, y el baumanómetro, el glucómetro y el estetoscopio sobre el escritorio.
+- **Sin «viejo» ni «vieja»** (regla nueva del cliente): «¡Lupita! Me tomaron la presión…» y «¡Ay, Rodrigo! Te ahorraste 5 pesos…» (`comun/tomas/rodrigo-ahorre-v2.mp3` y `lupita-cuanto-v2.mp3`, 274 créditos).
+- Los videos v1 quedan en `pruebas/` como referencia. Las tablas de abajo ya tienen el texto de la v2.
 
 ## Pedido del cliente
 
@@ -31,11 +38,11 @@ Afuera de una sucursal, unas personas ajenas a la farmacia pusieron un letrero: 
 
 ## El gancho
 
-1. **El señor Rodrigo**, orgulloso en el sillón, con una moneda de $5: «¡Vieja! Me tomaron la presión aquí afuera de la farmacia… ¡en 15 pesos! ¡Me ahorré 5!».
+1. **El señor Rodrigo**, orgulloso en el sillón, con una moneda de $5: «¡Lupita! Me tomaron la presión aquí afuera de la farmacia… ¡en 15 pesos! ¡Me ahorré 5!».
 2. **Doña Lupita**, sospechosa: «¿Ah, sí? ¿Y quién te la tomó?».
 3. **El señor Rodrigo**, apenado: «Pues… unos de un banquito, aquí afuerita».
 4. **Ania**, irónica, con la cartulina real en un caballete: «¿Se ahorró 5 pesos, señor Rodrigo? ¡Felicidades!» (confeti). «¿Y la cédula?» (sello rojo «¿CÉDULA?» sobre la cartulina). «¿O nomás traían banquito?».
-5. **Remate:** doña Lupita: «¡Ay, viejo! Te ahorraste 5 pesos… ¡y no sabes ni cuánto tienes!» (se le cae la moneda). Ania: «Tu salud no es tianguis».
+5. **Remate:** doña Lupita: «¡Ay, Rodrigo! Te ahorraste 5 pesos… ¡y no sabes ni cuánto tienes!» (se le cae la moneda). Ania: «Tu salud no es tianguis».
 
 ## Datos y su respaldo
 
@@ -53,14 +60,14 @@ Afuera de una sucursal, unas personas ajenas a la farmacia pusieron un letrero: 
 
 | Escena | Quién | Texto |
 |---|---|---|
-| sala | Señor Rodrigo | ¡Vieja! Me tomaron la presión aquí afuera de la farmacia… ¡en 15 pesos! ¡Me ahorré 5! |
+| sala | Señor Rodrigo | ¡Lupita! Me tomaron la presión aquí afuera de la farmacia… ¡en 15 pesos! ¡Me ahorré 5! |
 | sala | Doña Lupita | ¿Ah, sí? ¿Y quién te la tomó? |
 | sala | Señor Rodrigo | Pues… unos de un banquito, aquí afuerita. |
 | gancho | Ania | ¿Se ahorró 5 pesos, señor Rodrigo? ¡Felicidades! ¿Y la cédula? ¿O nomás traían banquito? |
 | calle | Ania | A ver: para que la presión salga bien, va sentado, con la espalda apoyada… y el banquito no tiene respaldo. Los pies en el piso… no en la orilla de la banqueta. Y sin hablar, tranquilo… ¡con el microbús pitando! |
 | número | Ania | Así, ese número… nomás es un número. |
 | glucosa | Ania | ¿Y la glucosa? ¿Le preguntaron si ya había comido? Porque no es lo mismo en ayunas… que después de unos tacos. |
-| remate | Doña Lupita | ¡Ay, viejo! Te ahorraste 5 pesos… ¡y no sabes ni cuánto tienes! |
+| remate | Doña Lupita | ¡Ay, Rodrigo! Te ahorraste 5 pesos… ¡y no sabes ni cuánto tienes! |
 | tianguis | Ania | Tu salud no es tianguis. |
 | farmacia | Ania | En Farmacias 24 Horas, las tomas te las hace el médico, en el consultorio: presión, 20 pesos; glucosa, 30. Y en sucursales con médico, las 24 horas. |
 | cierre | Ania | ¡Estamos contigo! |
@@ -92,7 +99,7 @@ El texto completo está en `sala/guion.json`.
   - **Doña Lupita:** «Señora then».
   - **El señor Rodrigo:** «Rick».
 - **Revisión:** Whisper transcribió todas las tomas y dicen su texto completo. En la larga, Ania dice «Con la lanceta nueva»; el subtítulo dice «Con lanceta nueva».
-- **Créditos de Fish Audio:** 2,930.
+- **Créditos de Fish Audio:** 2,930 en la v1 y 274 en la v2.
 
 ## Sonido
 
@@ -112,7 +119,7 @@ El texto completo está en `sala/guion.json`.
 - **`comun/`:**
   - `img/cartulina.jpg`: el letrero recortado de la foto del cliente;
   - `tomas/`: las voces originales;
-  - `dibujos.js`: banquito, caballete con la cartulina, calle, microbús, brazalete, glucómetro, lanceta, taco, moneda, sello, jarrito, tianguis y consultorio;
+  - `dibujos.js`: banquito, caballete con la cartulina, calle, microbús, brazalete, glucómetro, lanceta, taco, moneda, sello, jarrito, tianguis y consultorio (con camilla, bata, escritorio y contenedor de punzocortantes);
   - `anuncio.js`: escenas y actuación;
   - `sonido.py`.
 - **Usa también:** `presion/comun/dibujos.js` (monitor), `diabetes/comun/dibujos.js` (tarjetas de precio, baumanómetro, etiquetas), `truenos/comun/dibujos.js` (sala, sillón, estallidos, globos), `genericos/comun/dibujos.js` (fondos, estetoscopio), `nocturno/comun/noche.js` (sucursal) y `marca/personajes/`.

@@ -115,6 +115,7 @@ Estas son instrucciones explícitas del cliente durante la conversación:
 16. **Duración por versión** (3 de diciembre de 2026): la vertical 9:16 es la corta, para redes sociales; la horizontal 16:9, para las salas de espera, puede durar lo que haga falta para ser más explicativa y entretenida.
 17. **Tono de la voz:** feliz, con emoción y que no suene automatizada. Con DULA PRO se usa el modelo `drama-3` de Fish Audio, con indicaciones naturales (sección 6.3).
 18. **Elenco de los videos de mitos de salud** (13 de diciembre de 2026): solo Ania, que explica; como apoyo pueden salir el señor Rodrigo y doña Lupita, su esposa. No se usan los demás personajes del elenco (Abraham, Daniela, Camila, Beto) en estos videos.
+19. **Sin «viejo» ni «vieja»** (14 de diciembre de 2026): el señor Rodrigo y doña Lupita ya no se dicen «viejo» ni «vieja»; se llaman por su nombre («¡Lupita!», «¡Ay, Rodrigo!»). Aplica de aquí en adelante. Los videos anteriores que sí lo dicen (tronar dedos larga, presión, antibióticos) no se han cambiado.
 
 ---
 
@@ -210,7 +211,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 88.4 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v4.mp4` (gancho «¡Tu abuelita cayó en un engaño de guerra!») y `pruebas/zanahorias-sala-16x9-v3.mp4`; las dos con Ania con lentes y el calendario desde el 8 de diciembre | **articulada con lentes**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 12 | `presion/` | «¡Se me bajó la presión!» Mito o verdad: un mareo no siempre es presión baja (puede ser presión alta, azúcar baja, falta de agua…), la sal y el refresco le hacen daño a quien tiene presión alta o diabetes, y casi la mitad de quienes tienen presión alta en México no lo sabe (ENSANUT 2022). Remate: doña Lupita le mide la presión al señor Rodrigo: 150/95. Toma de presión $20; turno nocturno, $30. Sin texto legal | 50.8 s (9:16) y 139 s (16:9) | `pruebas/presion-redes-9x16-v1.mp4` y `pruebas/presion-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 13 | `antibioticos/` | ¿Antibiótico para la gripa? Mito o verdad: la gripa y el resfriado los causan virus y el antibiótico solo mata bacterias («como echarle insecticida a un ratón»); tomarlo sin necesidad crea superbacterias. En Farmacias 24 Horas los antibióticos solo se venden con receta, y hay médico para revisarte. Gancho: el señor Rodrigo estornuda y presume las pastillas que le sobraron al compadre. Sin texto legal | 64.6 s (9:16) y 154.6 s (16:9) | `pruebas/antibioticos-redes-9x16-v1.mp4` y `pruebas/antibioticos-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
-| 14 | `banqueta/` | «Tu salud no es tianguis»: humor ácido contra las tomas de glucosa y presión en la banqueta (cartulina real recortada, sin personas). El señor Rodrigo presume que se ahorró 5 pesos; Ania revisa la medición con las reglas para medir bien. En el consultorio las hace el médico: presión $20, glucosa $30; 24 h en sucursales con médico. Sin texto legal | 71.2 s (9:16) y 125.2 s (16:9) | `pruebas/banqueta-redes-9x16-v1.mp4` y `pruebas/banqueta-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 14 | `banqueta/` | «Tu salud no es tianguis»: humor ácido contra las tomas de glucosa y presión en la banqueta (cartulina real recortada, sin personas). El señor Rodrigo presume que se ahorró 5 pesos; Ania revisa la medición con las reglas para medir bien. En el consultorio las hace el médico: presión $20, glucosa $30; 24 h en sucursales con médico. Sin texto legal | 71.2 s (9:16) y 125.2 s (16:9) | `pruebas/banqueta-redes-9x16-v2.mp4` y `pruebas/banqueta-sala-16x9-v2.mp4` (sin «viejo/vieja», consultorio nuevo) | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -994,6 +995,12 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Pendiente del cliente:** precio y horario de la toma de glucosa en el consultorio, quién hace las tomas y, si el anuncio lo pide, nombre y cédula del profesional. La foto no se guardó en el repositorio.
 55. **Video «Tu salud no es tianguis»** (14 dic): eligió juntar las opciones 1 y 2, con la imagen real de la cartulina. Datos: glucosa $30, presión $20, 24 horas en sucursales con médico, las hace el médico, sin nombre ni cédula en el anuncio.
     - **Entregado:** `banqueta/pruebas/banqueta-redes-9x16-v1.mp4` (71.2 s) y `banqueta-sala-16x9-v1.mp4` (125.2 s). 2,930 créditos de voz.
+56. **Correcciones del video de la banqueta (v2)** (14 dic):
+    - el señor Rodrigo ya no tiene la credencial INAPAM en la mano (era la mano «tarjeta»; ahora sostiene la moneda);
+    - el banquito queda detrás del señor Rodrigo, más ancho que su cadera, y él con las manos en las rodillas;
+    - consultorio nuevo: camilla, bata colgada, diplomas, reloj, repisa, escritorio con computadora, silla con respaldo y contenedor rojo para lancetas;
+    - **regla nueva (19):** sin «viejo» ni «vieja». Se volvieron a grabar «¡Lupita! Me tomaron la presión…» y «¡Ay, Rodrigo! Te ahorraste 5 pesos…» (274 créditos).
+    - **Entregado:** `banqueta/pruebas/banqueta-redes-9x16-v2.mp4` y `banqueta-sala-16x9-v2.mp4`.
 
 ---
 
