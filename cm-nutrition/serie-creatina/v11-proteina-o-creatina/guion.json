@@ -1,0 +1,11 @@
+{"escenas": [
+ ["gancho", "Si solo te alcanza para uno: ¿proteína o creatina?"],
+ ["piezas", "No hacen lo mismo. La proteína son las piezas del carro: con ellas tu cuerpo arma y repara el músculo."],
+ ["nitro", "La creatina es el nitro: un empujón de unos segundos para tus esfuerzos más fuertes."],
+ ["calcula", "¿Cuál primero? Multiplica tu peso por 1.6. Si pesas 70 kilos, son 112 gramos de proteína al día."],
+ ["no_llegas", "¿No llegas con tu comida? Primero la proteína: sin carro, el nitro no tiene nada que empujar."],
+ ["si_llegas", "¿Ya llegas? Entonces la creatina es de los extras más baratos: 5 gramos al día."],
+ ["juntas", "Y sí: se pueden tomar juntas."],
+ ["producto", "Para tu nitro: creatina CM Nutrition."],
+ ["cierre", "Comenta: ¿proteína, creatina o las dos?"]
+]}
