@@ -976,6 +976,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 52. **¿Antibiótico para la gripa?** (14 dic): eligió el tema 2 y confirmó que en Farmacias 24 Horas los antibióticos solo se venden con receta («por ley COFEPRIS»).
     - **Gancho:** el señor Rodrigo estornuda y presume las pastillas que le sobraron al compadre; doña Lupita: «¡esos curan todo!»; Ania: «¡Alto ahí!».
     - **Entregado:** `antibioticos/pruebas/antibioticos-redes-9x16-v1.mp4` (64.6 s) y `antibioticos-sala-16x9-v1.mp4` (154.6 s). 3,532 créditos de voz.
+53. **Descripción para publicar el video de los antibióticos** (14 dic): pidió descripción y hashtags. Se le dio el texto con el gancho del estornudo, «virus contra bacterias», el insecticida y el ratón, las superbacterias, «nunca te tomes los que le sobraron a otro», «solo con receta» y «médico para revisarte» (sin decir «24 horas»), una invitación a etiquetar, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #MitoOVerdad #Antibióticos #Ecatepec #Edomex).
 
 ---
 
