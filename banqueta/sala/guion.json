@@ -1,0 +1,48 @@
+{
+ "escenas": [
+  [
+   "rodrigo",
+   "¡Vieja! Me tomaron la presión aquí afuera de la farmacia… ¡en 15 pesos! ¡Me ahorré 5!"
+  ],
+  [
+   "lupita",
+   "¿Ah, sí? ¿Y quién te la tomó?"
+  ],
+  [
+   "rodrigo2",
+   "Pues… unos de un banquito, aquí afuerita."
+  ],
+  [
+   "gancho",
+   "¿Se ahorró 5 pesos, señor Rodrigo? ¡Felicidades! ¿Y quién se la tomó? ¿Tenían cédula… o nomás traían banquito?"
+  ],
+  [
+   "reglas",
+   "Vamos a revisar esa medición, con las reglas de la Asociación Americana del Corazón. Media hora antes, nada de café ni cigarro… ¿y el cafecito de olla del desayuno? Sentado, con la espalda apoyada… el banquito no tiene respaldo. Los pies en el piso… no en la orilla de la banqueta. El brazo apoyado, a la altura del corazón… no colgando. El brazalete, sobre la piel… no sobre la ropa. Y sin hablar, tranquilo… ¡con el microbús pitando y el de los tamales gritando!"
+  ],
+  [
+   "numero",
+   "Así, ese número puede salir más alto, o más bajo… y nomás es un número. ¿Y si sale alto? ¿Quién le dice qué hacer? ¿El banquito?"
+  ],
+  [
+   "glucosa",
+   "Con la glucosa, igual: ¿vio que abrieran una lanceta nueva frente a usted? ¿Y a dónde fue a dar la usada? ¿Y le preguntaron si ya había comido? Porque no es lo mismo en ayunas… que después de unos tacos."
+  ],
+  [
+   "lupita2",
+   "¡Ay, viejo! Te ahorraste 5 pesos… ¡y no sabes ni cuánto tienes!"
+  ],
+  [
+   "tianguis",
+   "Tu salud no es tianguis."
+  ],
+  [
+   "farmacia",
+   "En Farmacias 24 Horas, las tomas te las hace el médico, en el consultorio: sentado, tranquilo y bien hecho. Con lanceta nueva, frente a ti. Y si algo sale alto, ahí mismo te dice qué hacer. Presión, 20 pesos; en el turno nocturno, 30. Glucosa, 30. Y en las sucursales con médico, las 24 horas."
+  ],
+  [
+   "cierre",
+   "Farmacias 24 Horas: ¡estamos contigo!"
+  ]
+ ]
+}

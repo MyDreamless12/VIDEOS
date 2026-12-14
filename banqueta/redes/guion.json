@@ -1,0 +1,48 @@
+{
+ "escenas": [
+  [
+   "rodrigo",
+   "¡Vieja! Me tomaron la presión aquí afuera de la farmacia… ¡en 15 pesos! ¡Me ahorré 5!"
+  ],
+  [
+   "lupita",
+   "¿Ah, sí? ¿Y quién te la tomó?"
+  ],
+  [
+   "rodrigo2",
+   "Pues… unos de un banquito, aquí afuerita."
+  ],
+  [
+   "gancho",
+   "¿Se ahorró 5 pesos, señor Rodrigo? ¡Felicidades! ¿Y la cédula? ¿O nomás traían banquito?"
+  ],
+  [
+   "reglas",
+   "A ver: para que la presión salga bien, va sentado, con la espalda apoyada… y el banquito no tiene respaldo. Los pies en el piso… no en la orilla de la banqueta. Y sin hablar, tranquilo… ¡con el microbús pitando!"
+  ],
+  [
+   "numero",
+   "Así, ese número… nomás es un número."
+  ],
+  [
+   "glucosa",
+   "¿Y la glucosa? ¿Le preguntaron si ya había comido? Porque no es lo mismo en ayunas… que después de unos tacos."
+  ],
+  [
+   "lupita2",
+   "¡Ay, viejo! Te ahorraste 5 pesos… ¡y no sabes ni cuánto tienes!"
+  ],
+  [
+   "tianguis",
+   "Tu salud no es tianguis."
+  ],
+  [
+   "farmacia",
+   "En Farmacias 24 Horas, las tomas te las hace el médico, en el consultorio: presión, 20 pesos; glucosa, 30. Y en sucursales con médico, las 24 horas."
+  ],
+  [
+   "cierre",
+   "¡Estamos contigo!"
+  ]
+ ]
+}
