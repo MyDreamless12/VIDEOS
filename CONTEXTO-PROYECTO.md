@@ -1004,3 +1004,11 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
 - **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio; confirmar que el QR de la etiqueta abre el certificado de análisis (el video no dice «escanéalo»); precio, liga de compra y usuario de redes (no se inventaron).
 - **Créditos de Fish Audio (11 dic):** voz, 919 + 80 (gancho nuevo); imágenes y clips, 10,320 en la v1 (4 fotos y 4 clips) + 5,160 en la v2 (explanada descartada y gimnasio: 2 fotos y 2 clips), todo aprobado por el cliente.
 
+
+### Serie de 14 videos de creatina (`cm-nutrition/serie-creatina/`)
+
+- **Pedido (14 dic):** 14 videos que promocionan la creatina CM Nutrition, cada uno basado en una de las 14 referencias que mandó el cliente (`cm-nutrition/referencias/`, no se suben al repositorio). Animación «más detallada y profesional», **sin el estilo realista del video de la abuelita** (sin fotos ni clips de IA, así que no gastan créditos de imagen o video), con los colores de la marca, el frasco 3D y los datos del producto; se permiten datos extra con fuente. Solo 9:16 y **sin el aviso de COFEPRIS** (la leyenda de suplemento sí va en la escena del producto).
+- **Todo está en** `cm-nutrition/serie-creatina/README.md`: lista de videos, cómo se producen (`comun/producir.sh`) y el **orden de publicación recomendado** de los 16 videos (la serie, la presentación y el de la abuelita). Cada video tiene su `guion.md` con la locución y las fuentes.
+- **Motor propio** en `comun/`: escenas con transiciones, titulares que salen palabra por palabra con la voz, subtítulos, ilustraciones de neón (cuerpo, cerebro, músculo, riñones, atleta, carro, cabeza), gráficas, tarjetas de estudios, el frasco 3D y una música original por video con efectos sincronizados.
+- **Voz:** «Esqueleto voz», unos 10,600 créditos de Fish Audio para las 14 locuciones.
+- **Pendientes:** permiso de publicidad de COFEPRIS; precio, liga de compra y usuario de redes.
