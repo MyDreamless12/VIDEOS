@@ -169,6 +169,7 @@ nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 cor
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
+banqueta/                     ← video 14: «tu salud no es tianguis» (humor ácido contra las tomas de banqueta, con la cartulina real); redes/, sala/ y comun/
 antibioticos/                 ← video 13: ¿antibiótico para la gripa? (mito o verdad, con doña Lupita y el señor Rodrigo): solo con receta; redes/, sala/ y comun/
 presion/                      ← video 12: «¡se me bajó la presión!» (mito o verdad, con doña Lupita y el señor Rodrigo) + toma de presión $20/$30; redes/, sala/ y comun/
 zanahorias/                   ← video 11: las zanahorias y la vista, una mentira de guerra (mito o verdad) + calendario de la campaña visual; redes/, sala/ y comun/
@@ -209,6 +210,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 11 | `zanahorias/` | Las zanahorias y la vista: una mentira de guerra. En 1940, el radar secreto de los cazas nocturnos británicos se habría ocultado diciendo que los pilotos comían zanahorias. La vitamina A sí sirve para ver con poca luz, pero comer más no da supervista. Cierra con la campaña visual y su calendario (29 sucursales) durante 30 s. Sin texto legal | 88.4 s (9:16) y 155.1 s (16:9), con 30 s de calendario | `pruebas/zanahorias-redes-9x16-v4.mp4` (gancho «¡Tu abuelita cayó en un engaño de guerra!») y `pruebas/zanahorias-sala-16x9-v3.mp4`; las dos con Ania con lentes y el calendario desde el 8 de diciembre | **articulada con lentes**, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 12 | `presion/` | «¡Se me bajó la presión!» Mito o verdad: un mareo no siempre es presión baja (puede ser presión alta, azúcar baja, falta de agua…), la sal y el refresco le hacen daño a quien tiene presión alta o diabetes, y casi la mitad de quienes tienen presión alta en México no lo sabe (ENSANUT 2022). Remate: doña Lupita le mide la presión al señor Rodrigo: 150/95. Toma de presión $20; turno nocturno, $30. Sin texto legal | 50.8 s (9:16) y 139 s (16:9) | `pruebas/presion-redes-9x16-v1.mp4` y `pruebas/presion-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 13 | `antibioticos/` | ¿Antibiótico para la gripa? Mito o verdad: la gripa y el resfriado los causan virus y el antibiótico solo mata bacterias («como echarle insecticida a un ratón»); tomarlo sin necesidad crea superbacterias. En Farmacias 24 Horas los antibióticos solo se venden con receta, y hay médico para revisarte. Gancho: el señor Rodrigo estornuda y presume las pastillas que le sobraron al compadre. Sin texto legal | 64.6 s (9:16) y 154.6 s (16:9) | `pruebas/antibioticos-redes-9x16-v1.mp4` y `pruebas/antibioticos-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 14 | `banqueta/` | «Tu salud no es tianguis»: humor ácido contra las tomas de glucosa y presión en la banqueta (cartulina real recortada, sin personas). El señor Rodrigo presume que se ahorró 5 pesos; Ania revisa la medición con las reglas para medir bien. En el consultorio las hace el médico: presión $20, glucosa $30; 24 h en sucursales con médico. Sin texto legal | 71.2 s (9:16) y 125.2 s (16:9) | `pruebas/banqueta-redes-9x16-v1.mp4` y `pruebas/banqueta-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -424,6 +426,13 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 - **Versión larga:** bacteria contra virus, la pared de la bacteria, los daños de tomarlo sin necesidad, las superbacterias, Fleming (1945), más de un millón de muertes en 2019 (*The Lancet*, 2022), la ley de 2010, cómo tomarlo si te lo recetan, qué hacer con la gripa y cuándo ir al médico (CDC).
 - **Liga:** los antibióticos solo se venden con receta, y hay médico para revisarte (sin decir «24 horas»).
 - **Detalle, fuentes y pendientes:** `antibioticos/guion.md`.
+
+### 5.14 «Tu salud no es tianguis»: tomas de banqueta (`banqueta/`)
+
+- **Pedido del cliente:** afuera de una sucursal, personas ajenas pusieron un letrero de tomas de glucosa ($30) y presión ($15). Pidió humor ácido que se burle de eso y resalte que en el consultorio las hace el médico. Eligió juntar «¡me ahorré cinco pesos!» y el banquito contra las reglas para medir bien, con la imagen real de la cartulina.
+- **Cuidados:** solo el letrero recortado (`banqueta/comun/img/cartulina.jpg`), sin personas ni calle; preguntas en lugar de acusaciones; la foto completa no se guardó.
+- **Liga:** en el consultorio, con el médico: presión $20 (nocturno $30), glucosa $30; las 24 horas en sucursales con médico.
+- **Detalle y pendientes:** `banqueta/guion.md`.
 
 ---
 
@@ -781,6 +790,7 @@ Textos legales actuales:
 
 - **Ubicación:** todas las sucursales están en Ecatepec de Morelos (4 de diciembre de 2026).
 - **Toma de presión:** $20; en turno nocturno, $30 (7 de diciembre de 2026). Se usa en los videos de diabetes y de la presión. Falta el horario del turno nocturno.
+- **Tomas en el consultorio** (14 de diciembre de 2026): glucosa $30 y presión $20; las hace el médico; las 24 horas en sucursales con médico. No se dice el nombre ni la cédula del médico.
 - **Antibióticos:** en Farmacias 24 Horas solo se venden con receta, «por ley COFEPRIS» (14 de diciembre de 2026). Es el acuerdo publicado en el DOF el 27 de mayo de 2010.
 - **Campaña visual:** calendario 2026-2027 de 29 sucursales, de 10:00 am a 3:30 pm, del 14 de noviembre de 2026 al 6 de marzo de 2027 (8 de diciembre de 2026). Está en `zanahorias/comun/calendario.js`. Falta: qué incluye y si tiene costo.
 
@@ -798,6 +808,7 @@ Textos legales actuales:
 | Progela | Autorización de Progela para usar su nombre y su logotipo oficial. Confirmar que sus productos se venden en Farmacias 24 Horas. Pronunciación de «Progela». Revisión médica y regulatoria de las frases comparativas («menos de la mitad del tiempo», «se traga fácil», «lo cuida del aire y la humedad»). |
 | Genéricos | Confirmar con el área regulatoria si basta con «Consulta a tu médico» en voz y en el cierre, porque el cliente pidió quitar el recuadro legal. Confirmar que todas las sucursales tienen medicamento genérico (si no, «en sucursales participantes»). Aviso de publicidad COFEPRIS. Revisión médica y regulatoria de las frases comparativas («la misma sustancia, en la misma cantidad», «la misma medicina… sin pagar el apellido», «se comporta igual en tu cuerpo»). Escuchar la voz acelerada. |
 | Tronarse los dedos | Visto bueno médico de los datos y de los avisos de salud (no lleva texto legal en pantalla, por decisión del cliente). Escuchar las voces de Ania, doña Lupita y el señor Rodrigo. |
+| Banqueta | Precio de la glucosa en el turno nocturno. Revisión del uso de la cartulina real. Confirmar que la lanceta se abre frente al paciente. |
 | Antibióticos | Visto bueno médico de los datos y de cuándo ir al médico. Escuchar el estornudo del señor Rodrigo. |
 | Presión | Visto bueno médico de los datos y de los consejos (qué hacer si te mareas, señales de alarma y 9-1-1). Horario del turno nocturno de la toma de presión y si todas las sucursales la ofrecen. Escuchar las voces. |
 | Presentación | Confirmar en qué sucursales hay laboratorio de análisis clínicos y servicio a domicilio (si no es en todas, agregar «en sucursales participantes»). Escuchar la voz. |
@@ -981,6 +992,8 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Opciones propuestas:** «¡Me ahorré cinco pesos!»; la toma en banquito contra las reglas para medir bien (espalda apoyada, pies en el piso, sin hablar); el documental del «consultorio de banqueta»; el infomercial «glucosa con vista a la calle»; «¿quién te picó el dedo?» (lanceta nueva y su desecho).
     - **Cuidados:** no mostrar la foto, la sucursal ni a esas personas; burlarse de la práctica, no de alguien; no afirmar que hacen algo ilegal o sucio, sino preguntar; no competir por precio (su presión cuesta $15 y la nuestra $20).
     - **Pendiente del cliente:** precio y horario de la toma de glucosa en el consultorio, quién hace las tomas y, si el anuncio lo pide, nombre y cédula del profesional. La foto no se guardó en el repositorio.
+55. **Video «Tu salud no es tianguis»** (14 dic): eligió juntar las opciones 1 y 2, con la imagen real de la cartulina. Datos: glucosa $30, presión $20, 24 horas en sucursales con médico, las hace el médico, sin nombre ni cédula en el anuncio.
+    - **Entregado:** `banqueta/pruebas/banqueta-redes-9x16-v1.mp4` (71.2 s) y `banqueta-sala-16x9-v1.mp4` (125.2 s). 2,930 créditos de voz.
 
 ---
 
