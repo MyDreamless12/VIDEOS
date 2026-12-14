@@ -1,6 +1,6 @@
 # Serie de creatina CM Nutrition · 14 videos para redes (9:16)
 
-Catorce videos cortos (41–53 s) que promocionan la **Creatina monohidratada CM Nutrition**. Cada uno toma como base una de las 14 referencias que mandó el cliente (`../referencias/ref01–14.mp4`, no se suben al repositorio).
+Catorce videos cortos (40–55 s) que promocionan la **Creatina monohidratada CM Nutrition**. Cada uno toma como base una de las 14 referencias que mandó el cliente (`../referencias/ref01–14.mp4`, no se suben al repositorio).
 
 - **Formato:** solo 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps, sonido a −14 LUFS.
 - **Estilo:** motion graphics 2D detallados con los colores de la marca (lima `#D4FF3F`, negro `#0B0B0B`, plata; rojo `#FF3B30` para mitos y errores) y el **frasco 3D** con la etiqueta plata espejo, que siempre gira. **Sin fotos ni clips de IA**: el cliente pidió no usar el estilo realista del video de la abuelita.

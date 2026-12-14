@@ -14,13 +14,18 @@ function etapa(el, de, a, t0) { const lt = lineaTiempo(el, { x: 540, y: 196, anc
 // 1. Gancho: el espejo no cambia… ¿cuándo se nota?
 M.escena('gancho', 0, { subs: false, luz: 1.15 }, (el) => {
   const tE = P('gancho', 'espejo'), tI = P('gancho', 'igual'), tC = P('gancho', 'cuándo');
-  const es = espejo(el, { x: 540, y: 1130, alto: 640 });
+  const es = espejo(el, { x: 540, y: 1170, alto: 640 });
+  // contador de días que corre desde el primer cuadro y se frena en rojo en «igual»
+  const dia = nodo(el, '<div class="tag oscuro" style="left:540px;top:790px;font-size:46px;white-space:nowrap">DÍA 1</div>');
   const tit = M.titular(el, 'gancho', [{ txt: 'TOMAS *CREATINA…*', tam: 116 }, { txt: 'Y EN EL ESPEJO', tam: 116 }, { txt: 'SIGUES !IGUAL!', tam: 150 }, { txt: '¿CUÁNDO SE *NOTA?*', tam: 130 }], { top: 180 });
   const q = nodo(el, '<div class="abs num" style="left:700px;top:820px;font-size:200px;color:#D4FF3F;text-shadow:0 0 40px #D4FF3F">?</div>');
-  M.sfx(tI, 'error', -14); M.golpe(tC, 10);
+  M.sfx(0.05, 'whoosh', -10); M.sfx(0.15, 'rodar', -16, { d: tI - 0.2 }); M.sfx(tI, 'error', -12); M.golpe(tC, 10);
   return (t) => {
     tit(t);
-    const a = entra(t, tE - 0.2, { desde: 0.85 }); ver(es.el, a.o, `scale(${a.s.toFixed(3)})`);
+    const a = entra(t, 0.02, { desde: 0.85 }); ver(es.el, a.o, `scale(${a.s.toFixed(3)}) translateY(${lerp(60, 0, eo(r(t, 0.02, 0.5))).toFixed(1)}px)`);
+    dia.textContent = `DÍA ${1 + Math.floor(20 * eo(r(t, 0.15, tI)))}`;
+    const rojo = t >= tI; dia.style.background = rojo ? '#FF3B30' : ''; dia.style.color = rojo ? '#fff' : '';
+    verTag(dia, t, 0.1);
     es.el.querySelector('.reflejo').setAttribute('transform', `translate(0 ${(((t * 160) % 900) - 300).toFixed(1)})`);
     const b = entra(t, tC, { desde: 2 }); ver(q, b.o, `scale(${b.s.toFixed(3)}) rotate(${(10 * Math.sin(t * 3)).toFixed(1)}deg)`);
   };

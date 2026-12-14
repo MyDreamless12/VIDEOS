@@ -21,12 +21,15 @@ M.escena('gancho', 0, { subs: false, luz: 1.15 }, (el) => {
   const A = lado(el, 290, 560, 'vaso', 'PROTEÍNA', false), B = lado(el, 790, 560, 'nitro', 'CREATINA', true);
   const vs = nodo(el, '<div class="abs num" style="left:440px;top:720px;width:200px;text-align:center;font-size:170px;color:#fff;font-style:italic;text-shadow:0 0 40px #D4FF3F,0 0 10px #fff">VS</div>');
   const q = nodo(el, '<div class="abs bc" style="left:0;right:0;top:1150px;text-align:center;font-size:64px;color:rgba(255,255,255,.85)">¿CUÁL ELIGES?</div>');
-  M.sfx(tP - 0.1, 'whoosh', -8); M.sfx(tC - 0.1, 'whoosh', -8, { pan: 0.4 }); M.sfx(tO, 'impacto', -8); M.golpe(tO, 14); M.destello(tO, 0.5);
+  M.sfx(0.03, 'whoosh', -8); M.sfx(tP, 'golpe', -8, { pan: -0.4 }); M.sfx(tC, 'golpe', -8, { pan: 0.4 }); M.sfx(tO, 'impacto', -8); M.golpe(tO, 14); M.destello(tO, 0.5);
   return (t) => {
     tit(t);
-    const a = r(t, tP - 0.15, tP + 0.25), b = r(t, tC - 0.15, tC + 0.25);
-    ver(A, cl(a * 3), `translateX(${lerp(-600, 0, eo(a)).toFixed(1)}px) rotate(${lerp(-8, -2, eo(a)).toFixed(2)}deg)`);
-    ver(B, cl(b * 3), `translateX(${lerp(600, 0, eo(b)).toFixed(1)}px) rotate(${lerp(8, 2, eo(b)).toFixed(2)}deg)`);
+    // las dos tarjetas entran desde el primer cuadro, apagadas; cada una se enciende cuando la voz la nombra
+    const e = eo(r(t, 0.03, 0.45)), a = r(t, tP - 0.1, tP + 0.15), b = r(t, tC - 0.1, tC + 0.15);
+    const pulso = (tt) => 1 + 0.08 * Math.exp(-Math.max(0, t - tt) * 7) * (t > tt);
+    ver(A, e * (0.3 + 0.7 * a), `translateX(${lerp(-600, 0, e).toFixed(1)}px) rotate(${lerp(-8, -2, eo(a)).toFixed(2)}deg) scale(${pulso(tP).toFixed(3)})`);
+    ver(B, e * (0.3 + 0.7 * b), `translateX(${lerp(600, 0, e).toFixed(1)}px) rotate(${lerp(8, 2, eo(b)).toFixed(2)}deg) scale(${pulso(tC).toFixed(3)})`);
+    A.style.filter = `grayscale(${(1 - a).toFixed(2)})`; B.style.filter = `grayscale(${(1 - b).toFixed(2)})`;
     const v = entra(t, tO - 0.05, { desde: 3 }); ver(vs, v.o, `scale(${(v.s * (1 + 0.04 * Math.sin(t * 14))).toFixed(3)}) rotate(-6deg)`);
     ver(q, r(t, tC + 0.4, tC + 0.7), null);
   };
