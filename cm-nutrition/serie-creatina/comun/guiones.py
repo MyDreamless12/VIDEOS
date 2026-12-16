@@ -1,4 +1,4 @@
-"""Guiones de la serie de 14 videos de Creatina CM Nutrition (redes, 9:16).
+"""Guiones de la serie de videos de Creatina CM Nutrition (redes, 9:16).
 
 Uso: python3 cm-nutrition/serie-creatina/comun/guiones.py
 Escribe en cada carpeta vNN-…/ el guion.json (texto como se ve en subtítulos, por escenas) y locucion.txt
@@ -184,6 +184,53 @@ V = {
   'Y con meses de pesas: en veintidós estudios, la fuerza subió veinte por ciento con creatina, contra doce por ciento sin ella.'),
  ('producto', 'No es magia: es una batería. Cárgala con CM Nutrition.', None),
  ('cierre', 'Síguenos para entrenar con ciencia.', None),
+],
+'v15-mujeres': [
+ ('gancho', '¿La creatina te hace ver más grande… o te hincha?', None),
+ ('agua', 'El miedo es verte inflada. Pero el agua que jala la creatina se guarda dentro del músculo, no debajo de la piel.', None),
+ ('grande', '¿Y verte grande? Eso toma años de pesas pesadas y comer de más. 5 gramos al día no lo hacen solos.',
+  '¿Y verte grande? Eso toma años de pesas pesadas y comer de más. Cinco gramos al día no lo hacen solos.'),
+ ('revision', 'Una revisión de 2021 sobre creatina en la salud de la mujer concluye que esos miedos, en general, no tienen base. Y señala algo que casi nadie cuenta: las mujeres suelen tener menos creatina guardada que los hombres.',
+  'Una revisión de dos mil veintiuno sobre creatina en la salud de la mujer concluye que esos miedos, en general, no tienen base. Y señala algo que casi nadie cuenta: las mujeres suelen tener menos creatina guardada que los hombres.'),
+ ('fuerza', 'En mujeres que empezaban con pesas, la fuerza subió de 20 a 25 % más con creatina que sin ella.',
+  'En mujeres que empezaban con pesas, la fuerza subió de veinte a veinticinco por ciento más con creatina que sin ella.'),
+ ('producto', 'Creatina monohidratada CM Nutrition: un solo ingrediente y 99.5 % de pureza.', 'PUREZA'),
+ ('cierre', 'Etiqueta a la amiga que todavía le tiene miedo.', None),
+],
+'v16-vegetarianos': [
+ ('gancho', 'Si eres vegetariano, la creatina te sirve más.', None),
+ ('comida', 'La creatina de tu comida viene de la carne y el pescado. Si no los comes, solo tienes la que fabrica tu cuerpo.', None),
+ ('reservas', 'Por eso tus músculos guardan menos. En un estudio, los vegetarianos empezaron con 10 % menos.',
+  'Por eso tus músculos guardan menos. En un estudio, los vegetarianos empezaron con diez por ciento menos.'),
+ ('responden', 'Y al tomarla con pesas por 8 semanas, subieron más su creatina, su músculo y su rendimiento que quienes comen carne.',
+  'Y al tomarla con pesas por ocho semanas, subieron más su creatina, su músculo y su rendimiento que quienes comen carne.'),
+ ('memoria', 'Hasta en la memoria: en otro estudio, la creatina la mejoró en vegetarianas… pero no en las que comen carne.', None),
+ ('origen', '¿Y viene de animales? No: la creatina de suplemento se fabrica por síntesis, no se saca de la carne.', None),
+ ('producto', 'Creatina monohidratada CM Nutrition: un solo ingrediente y 99.5 % de pureza.', 'PUREZA'),
+ ('cierre', 'Mándaselo a tu amigo que no come carne.', None),
+],
+'v17-no-solo-pesas': [
+ ('gancho', '¿Juegas fut, básquet o haces crossfit? La creatina no es solo para las pesas.', None),
+ ('comun', 'Esos deportes tienen algo en común: arrancones cortos y explosivos, uno tras otro.', None),
+ ('bateria', 'Cada arrancón gasta tu fosfocreatina, la batería rápida del músculo. Y en una pausa de segundos no alcanza a llenarse otra vez.', None),
+ ('llena', 'Con creatina, esa batería empieza más llena. Así tu último sprint se parece más al primero.', None),
+ ('estudio', 'En futbolistas de alto nivel, 6 días de creatina mejoraron sus sprints repetidos y frenaron la caída de sus saltos.',
+  'En futbolistas de alto nivel, seis días de creatina mejoraron sus sprints repetidos y frenaron la caída de sus saltos.'),
+ ('honesto', 'Eso sí: no les dio más resistencia para correr todo el partido. Lo suyo son los esfuerzos que se repiten.', None),
+ ('producto', 'Creatina monohidratada CM Nutrition: 5 gramos al día, juegues o descanses.', 'Creatina monohidratada CM Nutrition: cinco gramos al día, juegues o descanses.'),
+ ('cierre', 'Guárdalo para tu próximo partido.', None),
+],
+'v18-despues-de-los-40': [
+ ('gancho', 'Después de los 40, tu músculo se va yendo… sin hacer ruido.', 'Después de los cuarenta, tu músculo se va yendo… sin hacer ruido.'),
+ ('dato', 'Si no lo entrenas, desde los 30 puedes perder de 3 a 5 % de músculo cada década.',
+  'Si no lo entrenas, desde los treinta puedes perder de tres a cinco por ciento de músculo cada década.'),
+ ('importa', 'Y es el músculo que te levanta de la silla, carga las bolsas del súper y te sostiene en la escalera.', None),
+ ('base', 'Lo primero: pesas y suficiente proteína. Eso va antes que cualquier suplemento.', None),
+ ('creatina', 'Y sumando creatina a las pesas, adultos mayores ganaron más músculo y fuerza que solo con pesas. Hasta se levantaban más veces de la silla en 30 segundos.',
+  'Y sumando creatina a las pesas, adultos mayores ganaron más músculo y fuerza que solo con pesas. Hasta se levantaban más veces de la silla en treinta segundos.'),
+ ('honesto', 'No previene ni cura nada, ni reemplaza el ejercicio. Si tomas medicamentos o tienes algo de riñón, primero tu médico.', None),
+ ('producto', 'Creatina monohidratada CM Nutrition: para hombres y mujeres, 5 gramos al día.', 'Creatina monohidratada CM Nutrition: para hombres y mujeres, cinco gramos al día.'),
+ ('cierre', 'Síguenos: ciencia para entrenar a cualquier edad.', None),
 ],
 }
 

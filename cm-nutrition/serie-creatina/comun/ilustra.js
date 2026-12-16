@@ -528,3 +528,56 @@ export function barrera(padre, { x = 540, y = 720, ancho = 1080, alto = 640, xPa
     },
   };
 }
+
+// =============================================================================================================
+// SILUETA de frente, mujer u hombre (viewBox 600 × 1300). forma(inflado, volumen): inflado = se infla como globo,
+// volumen = hombros y brazos más grandes. nivel(k, t): «músculo» lima que llena la figura desde abajo.
+// =============================================================================================================
+const MITAD_MUJER = [[0, 40], [34, 46], [54, 76], [57, 114], [51, 150], [36, 178], [27, 198], [30, 222], [70, 236], [108, 246], [134, 264], [148, 302],
+  [156, 362], [164, 432], [174, 502], [186, 580], [196, 650], [204, 716], [214, 760], [212, 806], [196, 830], [180, 822], [174, 778], [168, 724],
+  [156, 654], [144, 582], [132, 508], [122, 438], [114, 372], [108, 344], [110, 408], [100, 462], [88, 516], [96, 566], [120, 626], [136, 686],
+  [138, 746], [132, 826], [120, 906], [110, 976], [114, 1046], [104, 1124], [84, 1202], [90, 1246], [100, 1270], [60, 1282], [30, 1278], [32, 1230],
+  [40, 1142], [38, 1062], [34, 992], [26, 892], [14, 800], [0, 762]];
+const MITAD_PELO = [[0, 20], [50, 28], [74, 64], [80, 124], [82, 186], [92, 248], [106, 306], [84, 318], [62, 266], [54, 204], [58, 150], [60, 108], [52, 72], [26, 54], [0, 52]];
+export function silueta(padre, { x = 540, y = 900, alto = 1000, tipo = 'mujer', css = '' } = {}) {
+  const ancho = alto * 600 / 1300, s = lienzo(padre, { x, y, ancho, vb: [600, 1300], css: 'overflow:visible;' + css }), id = uid('si');
+  const base = tipo === 'mujer' ? MITAD_MUJER : MITAD_CUERPO;
+  let scan = ''; for (let yy = 30; yy < 1300; yy += 12) scan += `<rect x="-200" y="${yy}" width="1000" height="2.2"/>`;
+  s.innerHTML = `<defs><clipPath id="${id}c"><path class="clip"/></clipPath>
+      <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4FF3F" stop-opacity=".18"/><stop offset="1" stop-color="#D4FF3F" stop-opacity=".07"/></linearGradient>
+      <linearGradient id="${id}n" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#86B000" stop-opacity=".95"/><stop offset=".85" stop-color="#D4FF3F" stop-opacity=".8"/><stop offset="1" stop-color="#F2FFB8"/></linearGradient></defs>
+    <ellipse class="aura" cx="300" cy="680" rx="360" ry="640" fill="url(#rLima)" opacity=".25"/>
+    <ellipse cx="300" cy="1288" rx="200" ry="22" fill="url(#rLima)" opacity=".7"/>
+    ${tipo === 'mujer' ? `<path class="pelo" d="${suave(espejo(MITAD_PELO, 300))}" fill="#1C2026" stroke="#C9CFD7" stroke-width="3"/>` : ''}
+    <path class="relleno" fill="url(#${id}f)"/>
+    <g clip-path="url(#${id}c)"><g fill="rgba(212,255,63,.07)">${scan}</g>
+      <rect class="nivel" x="-200" y="1300" width="1000" height="1400" fill="url(#${id}n)"/><path class="ola" fill="#F2FFB8" opacity="0"/></g>
+    <path class="contorno" fill="none" stroke="#D4FF3F" stroke-width="5" filter="url(#neon)"/>
+    <path class="filo" fill="none" stroke="#F4FFD0" stroke-width="1.5" opacity=".8"/>`;
+  const q = (c) => s.querySelector(c), paths = ['.clip', '.relleno', '.contorno', '.filo'].map(q);
+  const o = {
+    el: s,
+    forma(inflado = 0, volumen = 0, t = 0) {
+      const P = base.map(([dx, yy]) => {
+        if (dx === 0) return [dx, yy];
+        const cuerpo = yy > 200 ? 1 : 0, sup = yy > 220 && yy < 860 ? Math.sin(Math.PI * (yy - 220) / 640) : 0;
+        const globo = cuerpo * inflado * (46 + 0.32 * dx) * (1 + 0.04 * Math.sin(t * 9 + yy / 60));
+        return [dx + globo + volumen * sup * (0.22 * dx + 18), yy];
+      });
+      const d = suave(espejo(P, 300));
+      paths.forEach((e) => e.setAttribute('d', d));
+    },
+    nivel(k, t = 0) {
+      const yy = 1290 - 1270 * k; q('.nivel').setAttribute('y', yy.toFixed(1));
+      const P = Array.from({ length: 30 }, (_, i) => [-100 + i / 29 * 800, yy + 9 * Math.sin(i * 0.8 + t * 4)]);
+      q('.ola').setAttribute('d', suave(P, false) + `L700,${yy + 8}L-100,${yy + 8}Z`); q('.ola').setAttribute('opacity', k > 0.01 && k < 0.99 ? 0.8 : 0);
+    },
+    color(rojo) {
+      const c = rojo ? '#FF3B30' : '#D4FF3F'; q('.contorno').setAttribute('stroke', c);
+      q('.aura').setAttribute('fill', rojo ? 'url(#rRojo)' : 'url(#rLima)');
+    },
+    aura(k) { q('.aura').setAttribute('opacity', k.toFixed(2)); },
+  };
+  o.forma(0, 0); o.nivel(0);
+  return o;
+}

@@ -5,7 +5,7 @@ Lee <video>/audio/locucion-esqueleto.mp3 y <video>/audio/cues.json (lo escribe c
 la animación: M.sfx(t, tipo, dB) y las escenas con su tema de color) y escribe <video>/audio/mezcla.wav en estéreo.
 
 La música es original y se sintetiza aquí: un beat de gimnasio con bombo, 808, palmas, hi-hats, colchón, arpegio y un
-motivo; cada video tiene su propio tempo, tonalidad, progresión y motivo (tabla ESTILOS), así que los 14 no suenan
+motivo; cada video tiene su propio tempo, tonalidad, progresión y motivo (tabla ESTILOS), así que los videos no suenan
 iguales. Cambia por escenas: el gancho arranca filtrado, las escenas rojas (mitos, «no») suenan tensas y a medio tiempo,
 las demás alternan medio y lleno, y el cierre con el frasco lleva el motivo completo. Baja sola cuando habla la voz.
 Los efectos también son sintéticos; algunos vienen de genericos/comun/sonido.py.
@@ -26,6 +26,7 @@ ESTILOS = {
     'v05': (120, 57, 0, 15), 'v06': (116, 59, 2, 16), 'v07': (110, 62, 1, 17), 'v08': (112, 64, 3, 18),
     'v09': (124, 60, 2, 19), 'v10': (106, 57, 0, 20), 'v11': (122, 65, 1, 21), 'v12': (110, 59, 3, 22),
     'v13': (100, 62, 2, 23), 'v14': (118, 64, 0, 24),
+    'v15': (114, 60, 1, 25), 'v16': (120, 62, 3, 26), 'v17': (126, 57, 2, 27), 'v18': (108, 65, 0, 28),
 }
 # grados (semitonos sobre la tónica) y calidad del acorde: 0 = menor, 1 = mayor
 PROGRESIONES = [

@@ -51,6 +51,15 @@ const I = {
   carro: '<path d="M8,64 V54 C10,48 18,46 26,46 L36,32 C40,28 46,26 54,26 H66 C74,26 80,32 84,40 L92,48 V64Z"/><circle cx="28" cy="66" r="9"/><circle cx="74" cy="66" r="9"/>',
   piezas: '<path d="M14,40 H38 C38,32 50,32 50,40 H74 V62 C66,62 66,74 74,74 V90 H14Z"/>',
   nitro: '<rect x="30" y="20" width="40" height="70" rx="12"/><path d="M42,8 H58 V20 H42Z"/><path d="M54,36 L40,58 H52 L46,76 L62,52 H50Z" fill="currentColor" stroke="none"/>',
+  balon: '<circle cx="50" cy="50" r="40"/><path d="M50,35 L64,45 L59,61 H41 L36,45Z" fill="currentColor" stroke="none"/><path d="M50,35 V11 M64,45 L87,38 M59,61 L73,83 M41,61 L27,83 M36,45 L13,38"/>',
+  basquet: '<circle cx="50" cy="50" r="40"/><path d="M10,50 H90 M50,10 V90"/><path d="M23,22 C37,38 37,62 23,78 M77,22 C63,38 63,62 77,78"/>',
+  kettlebell: '<path d="M27,54 C19,34 28,12 50,12 C72,12 81,34 73,54"/><path d="M37,47 C34,33 40,24 50,24 C60,24 66,33 63,47"/><path d="M31,88 A28,28 0 1 1 69,88 Z" fill="currentColor" fill-opacity=".18"/><path d="M38,66 C42,60 48,58 54,58" opacity=".6"/>',
+  bolsa: '<path d="M18,34 H82 L76,90 H24Z"/><path d="M36,44 V26 C36,12 64,12 64,26 V44"/>',
+  escalera: '<path d="M10,90 H30 V72 H50 V54 H70 V36 H90"/><path d="M90,36 V90 H10" opacity=".45"/>',
+  silla: '<path d="M30,10 V56 H74 M30,56 V92 M74,56 V92"/><path d="M30,26 H40" opacity=".6"/>',
+  corredor: '<circle cx="62" cy="15" r="9"/><path d="M56,28 L44,56 L60,68 L54,92 M44,56 L30,72 L12,68 M53,34 L70,46 L86,40 M51,31 L34,36 L24,50"/>',
+  mujer: '<circle cx="50" cy="24" r="13"/><path d="M37,24 C34,40 36,48 40,52 M63,24 C66,40 64,48 60,52"/><path d="M28,92 L36,58 C40,50 60,50 64,58 L72,92Z"/>',
+  hombre: '<circle cx="50" cy="22" r="13"/><path d="M24,92 V60 C24,50 34,44 50,44 C66,44 76,50 76,60 V92"/>',
 };
 export function icono(nombre, { tam = 120, color = '#D4FF3F', grosor = 6, brillo = true, css = '' } = {}) {
   return `<svg viewBox="0 0 100 100" width="${tam}" height="${tam}" style="color:${color};${css}" fill="none" stroke="currentColor" stroke-width="${grosor}"
