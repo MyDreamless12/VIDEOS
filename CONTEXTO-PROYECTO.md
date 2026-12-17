@@ -36,7 +36,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 - **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
 - **Hay nueve videos de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela, el servicio nocturno (los borreguitos de don Rodrigo), «¿genérico o de patente?» el video para redes «¿tronarte los dedos da artritis?» y la presentación de Ania para la cuenta nueva de redes. Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
 - **Ania ya es un personaje articulado en 2D** (`marca/annia/ania.js`) que camina, gesticula, habla, mueve las orejas y brinca con movimientos naturales. Es la versión que se usa de aquí en adelante.
-- **Otra marca del cliente: CM Nutrition** (creatina). Tiene sus propias reglas: no usa a Ania ni la voz DULA PRO, y su animación es más realista (frasco 3D, fotos y clips generados con IA). Ver la sección 13.
+- **Otra marca del cliente: CM Nutrition** (creatina). Va separada de Ania: no usa a Ania ni ningún personaje, ni la voz DULA PRO (solo es de Ania); usa «Esqueleto voz». Sus reglas y el flujo para publicar con Metricool están en `cm-nutrition/CLAUDE.md`. Ver la sección 13.
 
 ---
 
@@ -1004,6 +1004,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **regla nueva (19):** sin «viejo» ni «vieja». Se volvieron a grabar «¡Lupita! Me tomaron la presión…» y «¡Ay, Rodrigo! Te ahorraste 5 pesos…» (274 créditos).
     - **Entregado:** `banqueta/pruebas/banqueta-redes-9x16-v2.mp4` y `banqueta-sala-16x9-v2.mp4`.
 57. **Descripción para publicar el video de la banqueta** (14 dic): pidió descripción y hashtags. Se le dio el texto con el «¿te ahorraste 5 pesos?», las preguntas (¿cédula?, ¿espalda apoyada?, ¿ya habías comido?), «tu salud no es tianguis», las tomas con el médico en el consultorio (presión $20, nocturno $30; glucosa $30; 24 h en sucursales con médico), una invitación a etiquetar, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #TuSaludNoEsTianguis #PresiónArterial #Ecatepec #Edomex). Sin señalar a nadie.
+58. **CM Nutrition separada de Ania y publicación en redes** (17 dic): mandó un CLAUDE.md para CM Nutrition (marca, reglas de contenido, flujo con Metricool, datos por completar). Aclaró que la voz DULA solo es para Ania y que CM Nutrition usa «Esqueleto voz»; Ania solo sale en sus videos. Se guardó corregido en `cm-nutrition/CLAUDE.md` y se unieron las ramas de las dos marcas. Preguntó cómo subir y programar los videos en las cuatro redes a la vez sin conectores de paga (ver sección 13).
 
 ---
 
@@ -1041,7 +1042,11 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 
 ## 13. CM Nutrition: otra marca del cliente
 
-Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutrition**, su marca de suplementos. Todo está en `cm-nutrition/`.
+Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutrition**, su marca de suplementos. Todo está en `cm-nutrition/`. Las reglas de la marca, el flujo para publicar con Metricool y los datos por completar están en **`cm-nutrition/CLAUDE.md`** (lo mandó el cliente el 17 dic 2026, corregido con sus respuestas).
+
+**Ania y CM Nutrition van separadas** (cliente, 17 dic 2026): «La voz de DULA solo es para los videos de Ania, los de CM Nutrition es con la voz de "Esqueleto voz"». Ania solo sale en sus videos (Farmacias 24 Horas); CM Nutrition no lleva personaje.
+
+Hasta el 17 dic, CM Nutrition vivía en la rama `claude/happy-cray-o899od` y lo de Farmacias posterior al 9 dic (presión, antibióticos, banqueta) en `claude/laughing-thompson-bkp0ww`; las dos se unieron en `claude/eager-thompson-8ss62p`.
 
 ### Producto y marca
 
@@ -1058,9 +1063,13 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
 
 ### Reglas del cliente para CM Nutrition
 
-- **No se usa la voz DULA PRO** (es exclusiva de Ania). Se usa una voz pública popular de Fish Audio en español latino neutro, sin acento marcado: **«Esqueleto voz»** (`a335d470fff248e8890dce6550a2874b`, modelo s3-pro). Se eligió entre Esqueleto, Verity y Adam por claridad, ritmo y variedad de tono (`escuchar_voz.py`); el cliente debe confirmarla de oído.
+- **No se usa la voz DULA PRO** (es exclusiva de Ania). Se usa una voz pública popular de Fish Audio en español latino neutro, sin acento marcado: **«Esqueleto voz»** (`a335d470fff248e8890dce6550a2874b`, modelo s3-pro). Se eligió entre Esqueleto, Verity y Adam por claridad, ritmo y variedad de tono (`escuchar_voz.py`); **el cliente la confirmó el 17 dic 2026**.
 - **Animación más realista y detallada que la de Ania.**
 - **Lo más importante es el gancho.** Por ahora solo la versión para redes (9:16).
+- **Sin personaje:** Ania es solo de Farmacias 24 Horas.
+- **Precio de venta planeado:** $250 MXN (dato del cliente, 17 dic 2026). Ningún video lo menciona todavía.
+- **Afirmaciones de salud:** el cliente pide evitar claims de salud o médicos (curar, quemar grasa, aumentar un porcentaje de fuerza) porque las plataformas los restringen en suplementos. Antes de publicar los 20 videos conviene revisar las frases de beneficio contra esta regla, sobre todo memoria y cerebro (abuelita, V02, V04), fuerza y repeticiones (lanzamiento) y después de los 40 (V18).
+- **Color de acento por confirmar:** los videos usan lima `#D4FF3F`; el archivo del cliente dice `#78E813`.
 - Las imágenes y los clips con IA se generan con Fish Audio (nano-banana-2-1 a 2K, 680 créditos por foto; minimax-sol-h3 a 1080P y 5 s, 1,900 por clip), **siempre con la aprobación del cliente del gasto antes de generar**.
 
 ### Video 1: «¿Qué tienen en común un fisicoculturista y tu abuelita?» (`cm-nutrition/creatina-redes/`)
