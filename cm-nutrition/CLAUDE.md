@@ -64,7 +64,7 @@ Notas técnicas:
 
 - Cada red es su propia publicación en Metricool. Editar una no cambia las demás.
 - **Instagram:** el Reel requiere video.
-- **TikTok:** el título es obligatorio, y solo funciona con una cuenta Business conectada.
+- **TikTok:** el título es obligatorio. La cuenta de TikTok de la marca no es de empresa (TikTok for Business pide la constancia de situación fiscal, 17 dic 2026). Según la ayuda de Metricool, eso no impide programar ni publicar solo: lo que importa es el tipo de conexión que se elige en Metricool (personal o Business), sin cambiar nada en TikTok. Con la conexión Business hay más métricas. El texto de TikTok no admite saltos de línea.
 - **Plan gratis de Metricool:** 1 marca (CM Nutrition), 1 perfil por red y hasta 20 publicaciones programadas al mes. El conector (MCP) de Metricool funciona con el plan gratis, pero los límites del plan siguen. Llevar la cuenta y avisarme si me acerco al límite. **Por confirmar:** si un video en 4 redes cuenta como 1 publicación o como 4 (si cuenta como 4, el plan gratis alcanza para 5 videos al mes).
 
 ## Reglas de seguridad
