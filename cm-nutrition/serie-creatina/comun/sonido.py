@@ -1,4 +1,5 @@
 """Sonido de la serie «Creatina CM Nutrition» (redes, 9:16): locución + música original + efectos.
+Los videos POV (pNN-…) no tienen locución: su mezcla es solo música y efectos.
 
 Uso (desde la raíz del repo): python3 cm-nutrition/serie-creatina/comun/sonido.py v01-mira-esto-primero [v02-… …]
 Lee <video>/audio/locucion-esqueleto.mp3 y <video>/audio/cues.json (lo escribe comun/cues.js con los efectos que anota
@@ -27,6 +28,8 @@ ESTILOS = {
     'v09': (124, 60, 2, 19), 'v10': (106, 57, 0, 20), 'v11': (122, 65, 1, 21), 'v12': (110, 59, 3, 22),
     'v13': (100, 62, 2, 23), 'v14': (118, 64, 0, 24),
     'v15': (114, 60, 1, 25), 'v16': (120, 62, 3, 26), 'v17': (126, 57, 2, 27), 'v18': (108, 65, 0, 28),
+    # videos POV (sin voz)
+    'p01': (124, 62, 1, 31), 'p02': (118, 59, 3, 32), 'p03': (126, 64, 0, 33), 'p04': (120, 57, 2, 34), 'p05': (114, 60, 1, 35),
 }
 # grados (semitonos sobre la tónica) y calidad del acorde: 0 = menor, 1 = mayor
 PROGRESIONES = [
@@ -294,7 +297,10 @@ def mezclar(video):
     A = os.path.join(SERIE, video, 'audio')
     C = json.load(open(os.path.join(A, 'cues.json')))
     dur = C['duracion']; n = int(dur * SR)
-    voz = S.carga(os.path.join(A, 'locucion-esqueleto.mp3')); voz = voz / (np.abs(voz).max() + 1e-9) * .9
+    # los videos POV no tienen locución: solo música y efectos (la música no baja porque no hay voz)
+    ruta_voz = os.path.join(A, 'locucion-esqueleto.mp3')
+    voz = S.carga(ruta_voz) if os.path.exists(ruta_voz) else np.zeros(n)
+    voz = voz / (np.abs(voz).max() + 1e-9) * .9
     vz = np.pad(voz, (0, max(0, n - len(voz))))[:n]
     fxL, fxR = np.zeros(n, np.float32), np.zeros(n, np.float32)
     for c in C['cues']:

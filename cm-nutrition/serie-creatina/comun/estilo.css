@@ -76,3 +76,46 @@ svg{overflow:visible}
 #destello{background:#fff;mix-blend-mode:screen;opacity:0}
 #barrido{width:1500px;height:2600px;left:-210px;top:-340px;background:linear-gradient(90deg,rgba(212,255,63,0),#D4FF3F 30%,#EFFFB0 50%,#D4FF3F 70%,rgba(212,255,63,0));visibility:hidden}
 #grano{mix-blend-mode:overlay;opacity:.32}
+
+/* videos POV (pNN-…): encabezado fijo, chat genérico y globos de diálogo (ver comun/pov.js) */
+.pov-enc{width:1080px;height:1920px;pointer-events:none}
+.pov-bloque{position:absolute;left:0;width:1080px;height:600px;transform-origin:50% 0}
+.pov-pill{position:absolute;left:50%;top:0;padding:10px 40px 2px;background:var(--lima);color:#0B0B0B;border-radius:16px;
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:96px;line-height:1;letter-spacing:.08em;
+  box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 50px rgba(212,255,63,.35)}
+.pov-chat{position:absolute;border-radius:42px;overflow:hidden;background:linear-gradient(180deg,#16181C,#0B0C0E);
+  border:1.5px solid rgba(255,255,255,.13);box-shadow:0 40px 110px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1)}
+.pov-chat-barra{position:absolute;left:0;right:0;top:0;height:120px;display:flex;align-items:center;gap:24px;padding:0 34px;
+  background:rgba(255,255,255,.05);border-bottom:1.5px solid rgba(255,255,255,.08)}
+.pov-av{width:78px;height:78px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F6F8FA,#8C939C);
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:46px;color:#0B0B0B}
+.pov-nom{font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:40px;color:#fff;line-height:1.1}
+.pov-est{font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:27px;color:var(--lima);line-height:1.3}
+.pov-chat-area{position:absolute;left:0;right:0;top:120px;bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 46px);mask-image:linear-gradient(180deg,transparent 0,#000 46px)}
+.pov-chat-lista{position:absolute;left:0;right:0;top:0}
+.pov-msg{position:absolute;max-width:78%;padding:22px 30px 16px;border-radius:36px;font-family:'Inter',Arial,sans-serif;font-weight:600;
+  font-size:52px;line-height:1.14;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.pov-msg.yo{right:30px;background:var(--lima);color:#0B0B0B;border-bottom-right-radius:10px}
+.pov-msg.otro{left:30px;background:#2A2D33;border-bottom-left-radius:10px}
+.pov-msg.grande{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:112px;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+.pov-msg .hora{display:block;text-align:right;font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:22px;opacity:.62;margin-top:8px;text-transform:none;letter-spacing:0}
+.pov-escribe{display:flex;gap:12px;padding:30px 34px}
+.pov-escribe i{display:block;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.7)}
+.pov-globo{position:absolute;padding:30px 40px 26px;border-radius:44px;background:#fff;color:#0B0B0B;text-align:center;
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;line-height:.98;text-transform:uppercase;
+  box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.pov-globo .pov-quien{position:absolute;left:34px;top:-30px;padding:8px 18px 4px;background:#0E0F11;color:var(--lima);border:2px solid var(--lima);border-radius:12px;
+  font-size:38px;line-height:1;letter-spacing:.05em;white-space:nowrap}
+.pov-globo .pov-cola{position:absolute;bottom:-52px;fill:#fff}
+.pov-globo.rojo{background:var(--rojo);color:#fff}
+.pov-globo.rojo .pov-cola{fill:var(--rojo)}
+.pov-dato{position:absolute;display:flex;align-items:center;gap:30px;padding:26px 36px;border-radius:30px;transform-origin:0 50%;
+  background:linear-gradient(180deg,rgba(26,28,32,.94),rgba(10,11,13,.94));border:2px solid rgba(212,255,63,.55);
+  box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 40px rgba(212,255,63,.12)}
+.pov-dato.rojo{border-color:rgba(255,59,48,.7);box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 40px rgba(255,59,48,.15)}
+.pov-dato-ic{flex:none;display:flex}
+.pov-dato-t{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;line-height:.95;text-transform:uppercase;color:#fff}
+.pov-dato-t .l{color:var(--lima)} .pov-dato-t .r{color:var(--rojo)}
+.pov-dato-s{font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:34px;line-height:1.25;color:rgba(255,255,255,.7);margin-top:8px}
+.pov-globo .r{color:var(--rojo)} .pov-globo .l{color:#7FA000}
+.min{text-transform:none}

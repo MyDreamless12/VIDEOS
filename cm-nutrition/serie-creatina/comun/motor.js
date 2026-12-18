@@ -71,7 +71,7 @@ export class Motor {
     this.ESC = {}; this.ORDEN = [];
     for (const p of this.PAL) { if (!this.ESC[p.escena]) { this.ESC[p.escena] = { pal: [] }; this.ORDEN.push(p.escena); } this.ESC[p.escena].pal.push(p); }
     for (const e of this.ORDEN) { const s = this.ESC[e]; s.t0 = s.pal[0].t0; s.t1 = s.pal.at(-1).t1; }
-    this.escenas = []; this.cues = []; this.golpes = []; this.chispazos = []; this.destellos = [];
+    this.escenas = []; this.cues = []; this.golpes = []; this.chispazos = []; this.destellos = []; this.fijos = [];
     this.montarDOM();
   }
 
@@ -333,12 +333,16 @@ export class Motor {
     for (const [tg, kg] of this.golpes) { const v = t - tg; if (v >= 0 && v < 0.5) { const a = kg * Math.exp(-v * 9); sx += a * Math.sin(v * 95); sy += a * Math.cos(v * 77); } }
     this.capas.style.transform = sx || sy ? `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)` : '';
     this.subtitulos(t, s);
+    for (const f of this.fijos) f(t, s);
     ver(this.leyEl, this.leyDesde !== undefined ? r(t, this.leyDesde, this.leyDesde + 0.3) : 0, null);
     ver(this.marcaEl, s.op.marca === false ? 0 : 0.92, null);
     if (this.etqEl) ver(this.etqEl, s.op.marca === false ? 0 : 1, null);
     this.granoC.putImageData(this.RUIDO[Math.floor(t * 30) % 4], 0, 0);
   }
   leyenda(desde) { this.leyDesde = desde; }
+  // Capa fija encima de las escenas (debajo de subtítulos y logo): no cambia con los cortes ni con la sacudida de cámara.
+  // upd(t, escena) se llama en cada cuadro. Los videos POV la usan para el encabezado «POV: …».
+  fijo(html, upd) { const n = nodo(this.escenaEl, html); this.escenaEl.insertBefore(n, this.subsEl); if (upd) this.fijos.push(upd); return n; }
 
   async arrancar() {
     try {
