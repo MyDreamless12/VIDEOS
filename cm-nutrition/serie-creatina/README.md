@@ -48,6 +48,8 @@ El cliente aprobó aplicar a los 20 videos las reglas de su skill de contenido v
 - **Mitos en serie:** V12, V15 y V13 llevan «MITO 1/3», «2/3» y «3/3» junto al logo, para que quien vea uno busque los otros.
 - **Zona de botones:** chips, subtítulos y leyenda ya no pasan de x = 960, donde la app pone los botones de me gusta, comentar y compartir.
 - La voz no se volvió a grabar: `comun/editar_voz.py` recorta la grabación original (guardada en `audio/locucion-original.mp3`) y empalma las frases nuevas (`audio/frase-*.mp3`).
+- **Subtítulos con más espacio entre palabras:** la palabra que se está diciendo se agranda (escala 1.12 → 1.06) y, si era larga («monohidratada», «carbohidratos», «fosfocreatina»), tapaba el espacio y se leía pegada a la de al lado («YMONOHIDRATADA»). Cada palabra lleva ahora un margen de 0.1 em (`#subs .linea span` en `comun/estilo.css`). V03, V05, V08 y V09, que tenían palabras pegadas todo el tiempo que se decían, se volvieron a renderizar; en V01, V02 y V15 solo se juntaban unos 3 cuadros al entrar la palabra y se quedaron así, y V06 y V07 no tenían ningún caso. Para medirlo en un video nuevo: renderizar cuadros con la palabra larga encendida y revisar que el hueco entre cajas sea de 14 px o más.
+- **V04:** los dos medidores (2 % y 20 %) bajaron 150 px para que no rocen el titular nuevo del gancho.
 
 ## Orden de publicación recomendado (20 videos)
 
