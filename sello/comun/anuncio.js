@@ -142,7 +142,7 @@
           ap(ti, pop(t, t_.tianguis - .5, .45), 0, -60, 1.3); ap(xT, golpe(t, t_.tianguis - .1), 0, -60, 1.2); ap(cT, pop(t, t_.tianguis, .4), 0, 270, 1);
         } else {
           const k1 = 1 - prog(t, t_.tianguis - .6, .3);
-          ap(tit, pop(t, t_.tres - .4, .4) * k1, 0, -380, 1.25); its.forEach(([g, w], i) => ap(g, pop(t, t_[w] - .3, .4) * k1, -450 + i * 450, -100, 1.25));
+          ap(tit, pop(t, t0 + .15, .4) * k1, 0, -380, 1.25); its.forEach(([g, w], i) => ap(g, pop(t, t_[w] - .3, .4) * k1, -450 + i * 450, -100, 1.25));
           ap(ti, pop(t, t_.tianguis - .5, .45), -150, -100, 1.7); ap(xT, golpe(t, t_.tianguis - .1), -150, -100, 1.5); ap(cT, pop(t, t_.calle - .3, .4), 300, 220, 1.3);
         }
         return { shake: t > t_.tianguis - .1 && t < t_.tianguis + .05 ? 5 : 0 };
@@ -152,7 +152,7 @@
     // 8) Farmacias 24 Horas: medicinas selladas y con registro sanitario (larga: y médico para revisarte)
     B.farmacia = v => {
       setSeed(12); const s = K.nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
-      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="600" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="1400" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon'), caja = G(s.st, Q.caja()), ok = G(s.st, palomita(40));
       const c1 = chip(s.st, 'Selladas', 42, '#fff', OK), c2 = chip(s.st, 'Con registro sanitario', 40, '#fff', NAVY), cM = LARGA ? chip(s.st, 'Médico para revisarte', 38, NAVY2, YE) : null;
       return t => {
