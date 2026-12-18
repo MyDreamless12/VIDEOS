@@ -12,14 +12,14 @@ const verTag = (e, t, t0, op = {}) => { const a = entra(t, t0, { desde: 0.7, ...
 // 1. Gancho (dic 2026): el cerebro pesa el 2 % del cuerpo y gasta el 20 % de la energía. El titular sale completo en 1.2 s.
 M.escena('energia', 0, { subs: false, luz: 1.2 }, (el) => {
   const t2 = P('energia', '2'), t20 = P('energia', '20');
-  const A = anillo(el, { x: 290, y: 700, r: 165, grosor: 36, color: '#C9CFD7' }), B = anillo(el, { x: 790, y: 700, r: 165, grosor: 36 });
-  const nA = nodo(el, '<div class="abs num" style="left:140px;width:300px;top:640px;text-align:center;font-size:120px;color:#fff"></div>');
-  const nB = nodo(el, '<div class="abs num" style="left:640px;width:300px;top:640px;text-align:center;font-size:120px;color:#D4FF3F"></div>');
-  const eA = nodo(el, '<div class="abs bc" style="left:90px;width:400px;top:960px;text-align:center;font-size:56px;color:#fff">DE TU PESO</div>');
-  const eB = nodo(el, '<div class="abs bc" style="left:590px;width:400px;top:960px;text-align:center;font-size:56px;color:#D4FF3F">DE TU ENERGÍA</div>');
+  const A = anillo(el, { x: 290, y: 850, r: 165, grosor: 36, color: '#C9CFD7' }), B = anillo(el, { x: 790, y: 850, r: 165, grosor: 36 });
+  const nA = nodo(el, '<div class="abs num" style="left:140px;width:300px;top:790px;text-align:center;font-size:120px;color:#fff"></div>');
+  const nB = nodo(el, '<div class="abs num" style="left:640px;width:300px;top:790px;text-align:center;font-size:120px;color:#D4FF3F"></div>');
+  const eA = nodo(el, '<div class="abs bc" style="left:90px;width:400px;top:1110px;text-align:center;font-size:56px;color:#fff">DE TU PESO</div>');
+  const eB = nodo(el, '<div class="abs bc" style="left:590px;width:400px;top:1110px;text-align:center;font-size:56px;color:#D4FF3F">DE TU ENERGÍA</div>');
   const tit = M.titular(el, 'energia', [{ txt: 'TU *CEREBRO*', tam: 150 }, { txt: 'GASTA EL *20* *%*', tam: 130 }, { txt: 'DE TU ENERGÍA', tam: 96 }], { top: 150 });
-  const tg = nodo(el, '<div class="tag" style="left:540px;top:1090px;font-size:50px">PESA POCO, GASTA MUCHO</div>');
-  const fu = fuente(el, 'Raichle y Gusnard, 2002 · <b>PNAS</b>', { y: 1200, t0: t2 });
+  const tg = nodo(el, '<div class="tag" style="left:540px;top:1250px;font-size:50px">PESA POCO, GASTA MUCHO</div>');
+  const fu = fuente(el, 'Raichle y Gusnard, 2002 · <b>PNAS</b>', { y: 1370, t0: t2 });
   M.sfx(t2, 'trazo', -12, { d: 0.6 }); M.sfx(t20, 'trazo', -10, { d: 1.0 }); M.sfx(t20 + 1, 'golpe', -9);
   return (t) => {
     fu(t); tit(t);
