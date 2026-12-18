@@ -1002,6 +1002,16 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **regla nueva (19):** sin «viejo» ni «vieja». Se volvieron a grabar «¡Lupita! Me tomaron la presión…» y «¡Ay, Rodrigo! Te ahorraste 5 pesos…» (274 créditos).
     - **Entregado:** `banqueta/pruebas/banqueta-redes-9x16-v2.mp4` y `banqueta-sala-16x9-v2.mp4`.
 57. **Descripción para publicar el video de la banqueta** (14 dic): pidió descripción y hashtags. Se le dio el texto con el «¿te ahorraste 5 pesos?», las preguntas (¿cédula?, ¿espalda apoyada?, ¿ya habías comido?), «tu salud no es tianguis», las tomas con el médico en el consultorio (presión $20, nocturno $30; glucosa $30; 24 h en sucursales con médico), una invitación a etiquetar, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #TuSaludNoEsTianguis #PresiónArterial #Ecatepec #Edomex). Sin señalar a nadie.
+58. **Ideas con la skill ViralLab** (18 dic): pidió ideas para otros videos de Ania siguiendo la skill «virallab». Se propusieron 8, cada una con un formato distinto, todas con Ania, el señor Rodrigo y doña Lupita (sin «viejo/vieja»):
+    - «¿Pasta de dientes en una quemadura?» (cohetes y cocina de Año Nuevo), mito;
+    - serie «Doña Lupita vs. Ania: calificamos remedios de la abuela», con remedios que pide la gente en comentarios;
+    - «Una sola toma de presión no dice nada», opinión fuerte que sigue a la banqueta;
+    - «POV: 24 de diciembre, tercer plato de romeritos», situacional, con toma de glucosa y presión;
+    - «La noche que el señor Rodrigo se tomó las pastillas de Lupita», historia;
+    - «Tu botiquín: antes y después», revisión de fin de año;
+    - «3 cosas que haces con tus medicinas en diciembre», lista;
+    - «¿El menudo cura la cruda?», mito, si el cliente acepta tocar el alcohol.
+    - Prioridades: la quemadura, la serie de remedios y la de una sola toma de presión. Todos los datos se verifican antes del guion.
 
 ---
 
