@@ -62,7 +62,7 @@ svg{overflow:visible}
 #subs{position:absolute;left:80px;right:140px;top:1300px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center}
 #subs .linea{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:84px;line-height:.98;text-transform:uppercase;color:#fff;
   paint-order:stroke fill;-webkit-text-stroke:13px #000;text-shadow:0 8px 24px rgba(0,0,0,.6);transform-origin:50% 60%}
-#subs .linea span{display:inline-block;transition:none}
+#subs .linea span{display:inline-block;margin:0 .1em;transition:none}
 #subs .on{color:var(--lima)}
 
 /* marca fija arriba, leyenda y efectos */
