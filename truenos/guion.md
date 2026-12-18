@@ -10,6 +10,8 @@ Video para redes (pensado para hacerse viral), del 4 de diciembre de 2026, en do
 Videos de prueba: `pruebas/truenos-redes-9x16-v1.mp4` y `pruebas/truenos-sala-16x9-v1.mp4`.
 
 **Larga v2 (9 de diciembre de 2026):** `pruebas/truenos-sala-16x9-v2.mp4`.
+
+**Vigentes desde el 18 de diciembre de 2026:** `pruebas/truenos-redes-9x16-v2.mp4` y `pruebas/truenos-sala-16x9-v3.mp4` (farmacia nueva y piso corregido; en la corta, el señor Rodrigo sentado en el cojín; mismo audio).
 - **Corrección:** el señor Rodrigo queda sentado en el cojín del sillón, no en el respaldo.
 - **Cómo:** el sillón se dibuja en capas (respaldo, cojín, personaje, descansabrazos), con la proporción del personaje.
 - Es el mismo arreglo de las zanahorias v2. La corta no se volvió a renderizar.

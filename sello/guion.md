@@ -7,7 +7,7 @@ Video del 18 de diciembre de 2026, en dos versiones y **sin texto legal en panta
 | `redes/` | 9:16 | 52.8 s | redes sociales |
 | `sala/` | 16:9 | 111.5 s | pantallas de las salas de espera, más detallada |
 
-Videos vigentes: `pruebas/sello-redes-9x16-v1.mp4` y `pruebas/sello-sala-16x9-v1.mp4`.
+Videos vigentes: `pruebas/sello-redes-9x16-v2.mp4` y `pruebas/sello-sala-16x9-v2.mp4` (v2, 18 dic: farmacia nueva; la v1 queda como referencia).
 
 ## Pedido del cliente
 

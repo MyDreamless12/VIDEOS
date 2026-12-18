@@ -7,7 +7,7 @@ Video del 14 de diciembre de 2026, en dos versiones y **sin texto legal en panta
 | `redes/` | 9:16 | 71.2 s | redes sociales |
 | `sala/` | 16:9 | 125.2 s | pantallas de las salas de espera, más detallada |
 
-Videos vigentes: `pruebas/banqueta-redes-9x16-v2.mp4` y `pruebas/banqueta-sala-16x9-v2.mp4`.
+Videos vigentes: `pruebas/banqueta-redes-9x16-v3.mp4` y `pruebas/banqueta-sala-16x9-v3.mp4` (v3, 18 dic: farmacia nueva; mismo audio que la v2).
 
 **Versión 2 (14 de diciembre de 2026), correcciones del cliente:**
 - **La credencial:** el señor Rodrigo ya no tiene la credencial INAPAM en la mano; ahora sostiene la moneda de $5.

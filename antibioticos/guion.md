@@ -7,7 +7,7 @@ Video de mito o verdad del 14 de diciembre de 2026, en dos versiones y **sin tex
 | `redes/` | 9:16 | 64.6 s | redes sociales |
 | `sala/` | 16:9 | 154.6 s | pantallas de las salas de espera, más detallada |
 
-Videos: `pruebas/antibioticos-redes-9x16-v1.mp4` y `pruebas/antibioticos-sala-16x9-v1.mp4`.
+Videos vigentes: `pruebas/antibioticos-redes-9x16-v2.mp4` y `pruebas/antibioticos-sala-16x9-v2.mp4` (v2, 18 dic: farmacia nueva y piso corregido; mismo audio). La v1 queda como referencia.
 
 ## Pedido del cliente
 

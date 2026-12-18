@@ -7,7 +7,7 @@ Video de mito o verdad del 7 de diciembre de 2026, en dos versiones y **sin text
 | `redes/` | 9:16 | 56.7 s | redes sociales |
 | `sala/` | 16:9 | 187 s | pantallas de las salas de espera, más detallada |
 
-Videos vigentes: `pruebas/diabetes-redes-9x16-v2.mp4` y `pruebas/diabetes-sala-16x9-v3.mp4`.
+Videos vigentes: `pruebas/diabetes-redes-9x16-v3.mp4` y `pruebas/diabetes-sala-16x9-v4.mp4` (18 dic: farmacia nueva, piso corregido y, en la vertical, el señor Rodrigo sentado en el cojín; mismo audio).
 
 **Larga v3 (9 de diciembre de 2026):**
 - **Corrección:** el señor Rodrigo queda sentado en el cojín del sillón, con el sillón en capas y proporcionado, como en las zanahorias v2.

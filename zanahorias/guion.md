@@ -7,7 +7,7 @@ Video de mito o verdad del 8 de diciembre de 2026, en dos versiones y **sin text
 | `redes/` | 9:16 | 88.4 s (58 s de video + 30 s de calendario) | redes sociales |
 | `sala/` | 16:9 | 155.1 s (124.7 s de video + 30 s de calendario) | pantallas de las salas de espera, más detallada |
 
-Videos vigentes: `pruebas/zanahorias-redes-9x16-v4.mp4` y `pruebas/zanahorias-sala-16x9-v3.mp4`.
+Videos vigentes: `pruebas/zanahorias-redes-9x16-v5.mp4` y `pruebas/zanahorias-sala-16x9-v4.mp4` (18 dic: farmacia nueva y piso corregido; mismo audio).
 
 **Corta v4 y larga v3 (8 de diciembre de 2026):**
 - **Ania con lentes** en las dos versiones, solo en este video, por el contexto de la campaña visual.
