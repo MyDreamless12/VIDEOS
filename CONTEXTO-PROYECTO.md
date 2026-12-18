@@ -170,6 +170,10 @@ nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 cor
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
+curita/                       ← video 17: la curita se inventó por amor (historia + primeros auxilios de cortes y quemaduras; curaciones con el médico); redes/, sala/ y comun/
+ulcera/                       ← video 16: el doctor que se tomó un vaso de bacterias (¿el chile da úlcera?); redes/, sala/ y comun/
+sello/                        ← video 15: ese sellito existe por 7 muertes (Chicago, 1982); redes/, sala/ y comun/
+herramientas/kit_mitos.js · herramientas/sonido_mitos.py ← kit común de escenas (sala con sillón, letreros, armado) y de sonido para los videos de mitos e historias (desde el 15)
 banqueta/                     ← video 14: «tu salud no es tianguis» (humor ácido contra las tomas de banqueta, con la cartulina real); redes/, sala/ y comun/
 antibioticos/                 ← video 13: ¿antibiótico para la gripa? (mito o verdad, con doña Lupita y el señor Rodrigo): solo con receta; redes/, sala/ y comun/
 presion/                      ← video 12: «¡se me bajó la presión!» (mito o verdad, con doña Lupita y el señor Rodrigo) + toma de presión $20/$30; redes/, sala/ y comun/
@@ -212,6 +216,9 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 12 | `presion/` | «¡Se me bajó la presión!» Mito o verdad: un mareo no siempre es presión baja (puede ser presión alta, azúcar baja, falta de agua…), la sal y el refresco le hacen daño a quien tiene presión alta o diabetes, y casi la mitad de quienes tienen presión alta en México no lo sabe (ENSANUT 2022). Remate: doña Lupita le mide la presión al señor Rodrigo: 150/95. Toma de presión $20; turno nocturno, $30. Sin texto legal | 50.8 s (9:16) y 139 s (16:9) | `pruebas/presion-redes-9x16-v1.mp4` y `pruebas/presion-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 13 | `antibioticos/` | ¿Antibiótico para la gripa? Mito o verdad: la gripa y el resfriado los causan virus y el antibiótico solo mata bacterias («como echarle insecticida a un ratón»); tomarlo sin necesidad crea superbacterias. En Farmacias 24 Horas los antibióticos solo se venden con receta, y hay médico para revisarte. Gancho: el señor Rodrigo estornuda y presume las pastillas que le sobraron al compadre. Sin texto legal | 64.6 s (9:16) y 154.6 s (16:9) | `pruebas/antibioticos-redes-9x16-v1.mp4` y `pruebas/antibioticos-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 14 | `banqueta/` | «Tu salud no es tianguis»: humor ácido contra las tomas de glucosa y presión en la banqueta (cartulina real recortada, sin personas). El señor Rodrigo presume que se ahorró 5 pesos; Ania revisa la medición con las reglas para medir bien. En el consultorio las hace el médico: presión $20, glucosa $30; 24 h en sucursales con médico. Sin texto legal | 71.2 s (9:16) y 125.2 s (16:9) | `pruebas/banqueta-redes-9x16-v2.mp4` y `pruebas/banqueta-sala-16x9-v2.mp4` (sin «viejo/vieja», consultorio nuevo) | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 15 | `sello/` | «Ese sellito existe por 7 muertes»: el envenenamiento de cápsulas para el dolor en Chicago (1982), el culpable que nunca se encontró y por qué desde entonces las medicinas traen sellos de seguridad. Gancho: el señor Rodrigo pelea con el sellito. Cierre: medicinas selladas y con registro sanitario (sala: y médico para revisarte). Sin marcas ni texto legal | 52.8 s (9:16) y 111.5 s (16:9) | `pruebas/sello-redes-9x16-v1.mp4` y `pruebas/sello-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 16 | `ulcera/` | «El doctor que se tomó un vaso de bacterias»: ¿el chile da úlcera? Warren y Marshall, la *H. pylori* y el Nobel de 2005; hoy las causas más comunes son esa bacteria y los antiinflamatorios. Gancho: doña Lupita regaña al señor Rodrigo por el chile. Cierre: «que te revise un médico» y «tenemos médico para revisarte». Sin texto legal | 62.2 s (9:16) y 138.7 s (16:9) | `pruebas/ulcera-redes-9x16-v1.mp4` y `pruebas/ulcera-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 17 | `curita/` | «La curita se inventó por amor»: Earle Dickson y su esposa Josephine (hace más de cien años), y primeros auxilios de cortes y quemaduras (NHS). Gancho: doña Lupita se corta y el señor Rodrigo promete «inventarle algo». Cierre: el médico hace la curación de cortes, heridas y quemaduras, 24 h en sucursales con médico. Sin marcas ni texto legal | 67.2 s (9:16) y 126.5 s (16:9) | `pruebas/curita-redes-9x16-v1.mp4` y `pruebas/curita-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -434,6 +441,30 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 - **Cuidados:** solo el letrero recortado (`banqueta/comun/img/cartulina.jpg`), sin personas ni calle; preguntas en lugar de acusaciones; la foto completa no se guardó.
 - **Liga:** en el consultorio, con el médico: presión $20 (nocturno $30), glucosa $30; las 24 horas en sucursales con médico.
 - **Detalle y pendientes:** `banqueta/guion.md`.
+
+### 5.15 «Ese sellito existe por 7 muertes» (`sello/`)
+
+- **Pedido del cliente:** la primera de las 7 ideas «más interesantes» (18 dic).
+- **Historia:** Chicago, 1982: alguien envenenó cápsulas para el dolor en las tiendas; 7 muertes (la más pequeña, de 12 años); nunca se encontró al culpable. Después vinieron el retiro de frascos, los sellos de seguridad y la ley de 1983.
+- **Liga:** «En Farmacias 24 Horas, todas tus medicinas llegan selladas y con registro sanitario» (frase aprobada por el cliente); en la larga, «revisa 3 cosas» y «tenemos médico para revisarte».
+- **Detalle y fuentes:** `sello/guion.md`.
+
+### 5.16 «El doctor que se tomó un vaso de bacterias» (`ulcera/`)
+
+- **Pedido del cliente:** la segunda idea. Cierre pedido por el cliente: solo «que te revise un médico»; sin la prueba de laboratorio.
+- **Historia:** Warren ve la bacteria en espiral; Marshall la cultiva por accidente en Semana Santa de 1982 y en 1984 se toma un vaso; Nobel 2005. Hoy: *H. pylori* y antiinflamatorios (NIDDK); la comida no causa úlceras. En la larga, además, las señales de alarma.
+- **Cuidados:** Warren y Marshall solo como silueta, sin rasgos; no se usa el estrés como causa.
+- **Detalle y fuentes:** `ulcera/guion.md`.
+
+### 5.17 «La curita se inventó por amor» (`curita/`)
+
+- **Pedido del cliente:** la tercera idea.
+- **Datos del cliente:**
+  - curaciones de cortes, heridas y quemaduras, hechas por el médico, las 24 horas, en sucursales con médico;
+  - no se venden pastilleros.
+- **Historia:** Earle Dickson armó la primera curita para su esposa Josephine (la empresa dice 1920; otras fuentes, 1921; el guion dice «hace más de cien años»). Las primeras tiras medían casi medio metro.
+- **Primeros auxilios** (NHS): cortes (presionar, lavar, tapar; cuándo ir al médico; tétanos) y quemaduras (agua corriendo 20 minutos; nada de hielo, mantequilla ni cremas).
+- **Detalle y fuentes:** `curita/guion.md`.
 
 ---
 
@@ -1022,6 +1053,17 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - el «mal del puerco» después del pozole (liga: toma de glucosa);
     - «¿tu sangre es azul?», video corto en bucle.
     - Sin marcas comerciales. Los datos se verifican antes del guion.
+60. **Los tres primeros videos de las ideas nuevas** (18 dic): pidió «los primeros 3». Antes del guion se le preguntó lo necesario y contestó:
+    - sí se hacen curaciones de cortes, heridas y quemaduras, las 24 horas, y las hace el médico;
+    - el de la úlcera cierra con «que te revise un médico»;
+    - el de la úlcera solo dice que hay médico para revisarte;
+    - la frase «todas tus medicinas llegan selladas y con registro sanitario» está bien.
+61. **Kit común para los videos de mitos e historias** (18 dic): `herramientas/kit_mitos.js` reúne las medidas, letreros, apariciones, la sala con el sillón en capas y el armado de escenas; `herramientas/sonido_mitos.py`, la mezcla de diálogo, marimba y efectos. Cada video nuevo solo escribe sus dibujos, sus escenas y sus efectos.
+62. **Entregados** (18 dic), los tres en 9:16 y 16:9, sin texto legal y sin «viejo/vieja»:
+    - `sello/pruebas/sello-redes-9x16-v1.mp4` (52.8 s) y `sello-sala-16x9-v1.mp4` (111.5 s);
+    - `ulcera/pruebas/ulcera-redes-9x16-v1.mp4` (62.2 s) y `ulcera-sala-16x9-v1.mp4` (138.7 s);
+    - `curita/pruebas/curita-redes-9x16-v1.mp4` (67.2 s) y `curita-sala-16x9-v1.mp4` (126.5 s).
+    - **Arreglo de paso:** en la sucursal de los videos verticales el piso gris no llegaba hasta abajo (se veía cielo detrás de Ania). Se corrigió en el sello, la úlcera y la curita; los videos anteriores (presión, antibióticos, truenos, diabetes, zanahorias) siguen con ese detalle.
 
 ---
 
@@ -1047,6 +1089,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
   - Voz nueva de los borreguitos largos (9 dic): 1,559 créditos. Saldo después: 213,356.
   - «¡Se me bajó la presión!» (13 dic): 2,810 créditos de voz. Saldo calculado después: unos 210,546, sin contar otros usos de la cuenta.
   - ¿Antibiótico para la gripa? (14 dic): 3,532 créditos de voz. **Saldo real al 14 de diciembre de 2026: 171,713 créditos.** La diferencia con el saldo calculado viene de otros audios generados en la misma cuenta (por ejemplo, del 10 y 11 de diciembre), que no son de este proyecto.
+  - Sello, úlcera y curita (18 dic): unos 9,000 créditos de voz (las 6 tomas de Ania y las 8 del señor Rodrigo y doña Lupita). **Saldo real al 18 de diciembre de 2026: 145,687 créditos.** Desde el saldo anterior (171,713) bajó 26,026: unos 3,200 fueron de la banqueta (con su v2) y unos 9,000 de estos tres videos; el resto no salió de este proyecto (conviene revisar el historial de Fish Audio).
 - **GitHub:** repositorio privado `MyDreamless12/VIDEOS`, rama `claude/laughing-thompson-bkp0ww`. Los videos de prueba están dentro del repositorio.
 - **Páginas creadas en la cuenta de Claude del cliente** (privadas; el equipo solo las ve si el cliente las comparte):
   - Guía visual del análisis: https://claude.ai/artifact/PHAJ7KTvoUCE3pexPUUsXZ (copia en `guia-visual/index.html`).
