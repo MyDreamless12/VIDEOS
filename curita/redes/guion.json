@@ -1,0 +1,44 @@
+{
+ "escenas": [
+  [
+   "lupita",
+   "¡Ay! ¡Otra vez me corté!"
+  ],
+  [
+   "rodrigo",
+   "¡Espérame, Lupita! Ahorita te invento algo."
+  ],
+  [
+   "gancho",
+   "¿Sabías que la curita se inventó así? Por un esposo… y una esposa que se cortaba todos los días en la cocina."
+  ],
+  [
+   "historia",
+   "Hace más de cien años, en Estados Unidos, Josephine Dickson se cortaba y se quemaba seguido cocinando. Su esposo, Earle, trabajaba en una empresa que hacía gasas y vendas."
+  ],
+  [
+   "invento",
+   "Así que pegó cuadritos de gasa en una cinta adhesiva, y los tapó con una tela para que no se pegaran. Así ella se podía curar sola. Su jefe lo vio… y así nació la curita."
+  ],
+  [
+   "lupita2",
+   "¡Ay, Rodrigo! ¿Y tú cuándo me inventas algo?"
+  ],
+  [
+   "corte",
+   "Si te cortas: presiona para que deje de sangrar, lava con agua y tápalo."
+  ],
+  [
+   "quemada",
+   "Si te quemas: agua fresca corriendo, 20 minutos. Nada de hielo ni mantequilla."
+  ],
+  [
+   "farmacia",
+   "Y si es grande, profunda o no deja de sangrar, ven: en Farmacias 24 Horas, el médico te hace la curación. En sucursales con médico, las 24 horas."
+  ],
+  [
+   "cierre",
+   "¡Estamos contigo!"
+  ]
+ ]
+}

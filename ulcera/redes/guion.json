@@ -1,0 +1,44 @@
+{
+ "escenas": [
+  [
+   "lupita",
+   "¡Rodrigo, deja ese chile, que te va a dar úlcera!"
+  ],
+  [
+   "gancho",
+   "¿El chile da úlcera? Un doctor se tomó un vaso de bacterias para demostrar que no."
+  ],
+  [
+   "historia",
+   "En los años ochenta, todos creían que la úlcera venía del chile, del estrés o del exceso de ácido. Pero dos médicos en Australia encontraron una bacteria en el estómago de sus pacientes… y nadie les creyó."
+  ],
+  [
+   "vaso",
+   "Así que el doctor Barry Marshall se tomó un vaso con esas bacterias. A los pocos días… se enfermó del estómago. ¡Tenía razón!"
+  ],
+  [
+   "nobel",
+   "En 2005 ganaron el Premio Nobel."
+  ],
+  [
+   "hoy",
+   "Hoy se sabe que las causas más comunes de la úlcera son esa bacteria, la Helicobacter pylori, y abusar de los antiinflamatorios."
+  ],
+  [
+   "rodrigo",
+   "¿Entonces sí me puedo comer mi chile?"
+  ],
+  [
+   "consejo",
+   "Si te cae bien, sí. Pero si te arde el estómago seguido, no te automediques: que te revise un médico."
+  ],
+  [
+   "farmacia",
+   "En Farmacias 24 Horas tenemos médico para revisarte."
+  ],
+  [
+   "cierre",
+   "¡Estamos contigo!"
+  ]
+ ]
+}

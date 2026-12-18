@@ -1,0 +1,56 @@
+{
+ "escenas": [
+  [
+   "lupita",
+   "¡Ay! ¡Otra vez me corté!"
+  ],
+  [
+   "rodrigo",
+   "¡Espérame, Lupita! Ahorita te invento algo."
+  ],
+  [
+   "gancho",
+   "¿Sabías que la curita se inventó así? Por un esposo… y una esposa que se cortaba todos los días en la cocina."
+  ],
+  [
+   "historia",
+   "Hace más de cien años, en Estados Unidos, Josephine Dickson se cortaba y se quemaba seguido cocinando. Las vendas de entonces no se le quedaban en los dedos. Su esposo, Earle, trabajaba en una empresa que hacía gasas y vendas."
+  ],
+  [
+   "invento",
+   "Así que pegó cuadritos de gasa en una cinta adhesiva, y los tapó con una tela para que no se pegaran. Así ella se podía curar sola. Su jefe lo vio… y así nació la curita."
+  ],
+  [
+   "ventas",
+   "Las primeras eran tiras de casi medio metro que había que cortar con tijeras, y casi no se vendían. Hasta que salieron ya cortaditas… y hoy hay curitas en todas las casas."
+  ],
+  [
+   "lupita2",
+   "¡Ay, Rodrigo! ¿Y tú cuándo me inventas algo?"
+  ],
+  [
+   "corte",
+   "Si te cortas: presiona con una gasa o un trapo limpio hasta que deje de sangrar; si sigue, presiona otros 10 minutos. Lava con agua limpia y tápalo con una gasa o una curita."
+  ],
+  [
+   "cortemed",
+   "Ve con el médico si la herida es grande o profunda, si es en la cara o en la palma de la mano, si se te duerme alrededor, o si se pone roja, hinchada o con pus. Y si fue con algo sucio u oxidado, pregunta por tu vacuna del tétanos."
+  ],
+  [
+   "quemada",
+   "Si te quemas: pon la quemadura bajo agua fresca corriendo 20 minutos, lo antes posible. Nada de hielo, ni mantequilla, ni cremas. Quita anillos o pulseras cerca, y tápala con plástico de cocina limpio."
+  ],
+  [
+   "quemamed",
+   "Y ve con el médico si es grande o profunda, si es en la cara, las manos o los pies, o si salen ampollas grandes."
+  ],
+  [
+   "farmacia",
+   "En Farmacias 24 Horas, el médico te hace la curación de cortes, heridas y quemaduras. En sucursales con médico, las 24 horas."
+  ],
+  [
+   "cierre",
+   "Farmacias 24 Horas: ¡estamos contigo!"
+  ]
+ ]
+}
