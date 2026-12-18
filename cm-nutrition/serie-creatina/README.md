@@ -98,7 +98,7 @@ bash cm-nutrition/serie-creatina/comun/portadas.sh v01-mira-esto-primero    # po
 python3 cm-nutrition/serie-creatina/comun/fichas.py       # guion.md de cada video
 ```
 
-`producir.sh` acepta varias carpetas. Cada video tarda unos 12 minutos solo, o unos 9 minutos cada uno con dos a la vez (4 núcleos).
+`producir.sh` acepta varias carpetas. Cada video tarda unos 10 minutos solo; con tres o cuatro renders a la vez (4 núcleos) cada uno tarda unos 17 minutos o más, pero el lote completo termina antes que si se hicieran uno por uno.
 
 - `comun/motor.js`: escenas, transiciones, titulares que salen palabra por palabra con la voz, subtítulos, efectos y el frasco 3D.
 - `comun/ilustra.js`, `graficas.js`, `bloques.js`, `iconos.js`: cuerpo, cerebro, músculo, riñones, atleta, carro, cabeza, silueta de mujer y de hombre, baterías, tanque, medidor, calendario, cronómetro, gráficas, tarjetas de estudios, sellos y el cierre con el frasco.
