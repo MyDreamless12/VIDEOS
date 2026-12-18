@@ -791,6 +791,7 @@ Textos legales actuales:
 
 - **Ubicación:** todas las sucursales están en Ecatepec de Morelos (4 de diciembre de 2026).
 - **Toma de presión:** $20; en turno nocturno, $30 (7 de diciembre de 2026). Se usa en los videos de diabetes y de la presión. Falta el horario del turno nocturno.
+- **Curaciones y pastilleros** (18 de diciembre de 2026): sí hacen curaciones de quemaduras; no venden pastilleros.
 - **Tomas en el consultorio** (14 de diciembre de 2026): glucosa $30 y presión $20; las hace el médico; las 24 horas en sucursales con médico. No se dice el nombre ni la cédula del médico.
 - **Antibióticos:** en Farmacias 24 Horas solo se venden con receta, «por ley COFEPRIS» (14 de diciembre de 2026). Es el acuerdo publicado en el DOF el 27 de mayo de 2010.
 - **Campaña visual:** calendario 2026-2027 de 29 sucursales, de 10:00 am a 3:30 pm, del 14 de noviembre de 2026 al 6 de marzo de 2027 (8 de diciembre de 2026). Está en `zanahorias/comun/calendario.js`. Falta: qué incluye y si tiene costo.
@@ -1012,6 +1013,15 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - «3 cosas que haces con tus medicinas en diciembre», lista;
     - «¿El menudo cura la cruda?», mito, si el cliente acepta tocar el alcohol.
     - Prioridades: la quemadura, la serie de remedios y la de una sola toma de presión. Todos los datos se verifican antes del guion.
+59. **Ideas más interesantes** (18 dic): las 8 anteriores no lo convencieron. Se propusieron 7 con historia o dato sorprendente:
+    - el sello de seguridad de las medicinas y los envenenamientos de 1982;
+    - el médico que se tomó un vaso de bacterias (úlcera: no era el chile ni los corajes);
+    - la curita, inventada para una esposa que se cortaba en la cocina (liga: curaciones);
+    - el señor que tuvo hipo 68 años;
+    - «¿planchar y mojarte te tuerce la cara?» (las señales reales de una embolia);
+    - el «mal del puerco» después del pozole (liga: toma de glucosa);
+    - «¿tu sangre es azul?», video corto en bucle.
+    - Sin marcas comerciales. Los datos se verifican antes del guion.
 
 ---
 
