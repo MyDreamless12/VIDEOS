@@ -111,7 +111,7 @@ M.escena('carne', M.ini('carne'), { tr: 'glitch', tema: 'rojo' }, (el) => {
   const pila = nodo(el, '<div class="abs" style="left:110px;top:500px;width:460px;height:640px"></div>');
   const C = Array.from({ length: 6 }, (_, i) => nodo(pila, `<div class="abs" style="left:${(i % 2) * 220 + 10}px;bottom:${Math.floor(i / 2) * 190}px">${icono('carne', { tam: 190, color: '#FF7A6E' })}</div>`));
   const kg = nodo(el, '<div class="abs num" style="left:80px;width:520px;top:1170px;text-align:center;font-size:110px;color:#FF3B30;text-shadow:0 0 40px rgba(255,59,48,.5)">+1 KG</div>');
-  const vs = nodo(el, '<div class="abs bc" style="left:510px;top:820px;font-size:90px;color:rgba(255,255,255,.5)">VS</div>');
+  const vs = nodo(el, '<div class="abs bc" style="left:555px;top:820px;font-size:90px;color:rgba(255,255,255,.5)">VS</div>');
   const cu = nodo(el, `<div class="abs" style="left:640px;top:700px;text-align:center;width:360px">${icono('cuchara', { tam: 300 })}<div class="num" style="font-size:120px;color:#D4FF3F">5 g</div></div>`);
   const fu = fuente(el, '≈ 4–5 g de creatina por kilo de carne cruda · Balsom y cols., 1994 · <b>Sports Medicine</b>', { y: 1236, t0: tK });
   C.forEach((_, i) => M.sfx(lerp(t5, tK, i / 5), 'golpe', -14));
