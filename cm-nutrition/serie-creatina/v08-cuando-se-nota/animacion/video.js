@@ -103,7 +103,7 @@ M.escena('meses', M.ini('meses'), { tr: 'latigo' }, (el) => {
 // 6. Ojo: cada persona responde distinto; quien come mucha carne ya trae reservas altas y nota menos.
 M.escena('cada', M.ini('cada'), { tr: 'glitch', tema: 'ambar' }, (el) => {
   const tC = P('cada', 'cada'), tD = P('cada', 'distinto'), tQ = P('cada', 'quien'), tCa = P('cada', 'carne'), tAl = P('cada', 'altas'), tM = P1('cada', 'menos');
-  const tit = M.titular(el, 'cada', [{ txt: '!OJO:!', tam: 150 }, { txt: 'CADA PERSONA RESPONDE *DISTINTO*', tam: 78 }], { top: 190 });
+  const tit = M.titular(el, 'cada', [{ txt: '!OJO:!', tam: 150 }, { txt: 'CADA PERSONA RESPONDE *DISTINTO*', tam: 70 }], { top: 190 });
   const cols = [{ x: 200, base: 0.45, ic: 'hoja', et: 'POCA CARNE' }, { x: 540, base: 0.6, ic: 'persona', et: 'PROMEDIO' }, { x: 880, base: 0.8, ic: 'carne', et: 'MUCHA CARNE' }];
   const C = cols.map((c, i) => ({
     ...c,
