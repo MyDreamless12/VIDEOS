@@ -1079,6 +1079,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Se volvieron a renderizar, con el mismo audio,** los 9 videos donde sale la sucursal, en sus dos versiones: sello, úlcera y curita (v2), presión y antibióticos (v2), truenos (9:16 v2, 16:9 v3), diabetes (9:16 v3, 16:9 v4), zanahorias (9:16 v5, 16:9 v4) y banqueta (v3).
     - **De paso:** en los verticales de diabetes y truenos el señor Rodrigo ahora sale sentado en el cojín, como en las pantallas.
     - **Lección:** en una cola de renders hecha con `while read`, `ffmpeg` necesita `-nostdin` (y `node`, `< /dev/null`); si no, se come la siguiente línea de la lista y la mitad de los trabajos falla.
+64. **Descripción para TikTok del video del sello** (18 dic): pidió descripción y hashtags «del video del seguro» (se entendió el del sellito de seguridad). Se le dio el texto con el gancho («¿Te desespera el sellito…? Existe por 7 muertes»), el caso de Chicago 1982 sin marcas, «si el sello está roto, no te la lleves», «no compres medicinas en el tianguis», la frase aprobada de medicinas selladas y con registro sanitario, una pregunta para comentarios, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #SelloDeSeguridad #DatoCurioso #Ecatepec #Edomex).
 
 ---
 
