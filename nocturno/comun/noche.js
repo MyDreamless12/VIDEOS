@@ -145,24 +145,64 @@
       <text x="-46" y="-20" font-size="38" font-weight="900" fill="${NAVY}" text-anchor="middle" dominant-baseline="middle">${l1}</text><text x="-46" y="26" font-size="28" font-weight="800" fill="${NAVY}" text-anchor="middle" dominant-baseline="middle">${l2}</text></g>`;
   }
 
-  // ---------- fachada de la sucursal de noche ----------  Origen: centro de la banqueta frente a la puerta.
-  // w: ancho de la fachada. Devuelve { fondo, luz } (luz: brillo que se puede animar).
+  // ---------- fachada de la sucursal ----------  Origen: centro de la banqueta frente a la puerta.
+  // w: ancho de la fachada (alto ≈ 0.66 w). Devuelve { fondo, luz, h }; en fondo, .neon es el letrero «ABIERTO 24 H» (se puede animar).
+  // Diseño v2 (18 dic 2026): letrero con marco azul y franja roja, toldo de gajos, aparadores de vidrio con reflejos
+  // (anaqueles de la farmacia a la izquierda, camilla y cortina del consultorio a la derecha), puerta de vidrio,
+  // placas «FARMACIA» y «CONSULTORIO», lámparas, macetas y banqueta con juntas.
   function sucursal(w, logo) {
-    const h = w * .66, x0 = -w / 2, y0 = -h, banda = h * .27, toldo = h * .08;
-    const puerta = `<rect x="${-w * .13}" y="${-h * .47}" width="${w * .26}" height="${h * .47}" rx="10" fill="#FFF3C9" ${st(7)}/><rect x="${-w * .11}" y="${-h * .44}" width="${w * .1}" height="${h * .42}" rx="6" fill="#FFE59A" opacity=".7"/><rect x="${w * .01}" y="${-h * .44}" width="${w * .1}" height="${h * .42}" rx="6" fill="#FFE59A" opacity=".7"/><line x1="0" y1="${-h * .47}" x2="0" y2="0" stroke="${OL}" stroke-width="6"/>`;
-    const vw = w * .27, vh = h * .3, vy = -h * .47;
-    const vit = (x, titulo) => `<rect x="${x}" y="${vy}" width="${vw}" height="${vh}" rx="10" fill="#FFF7DB" ${st(7)}/>${[0, 1].map(i => `<rect x="${x + 16}" y="${vy + vh * .42 + i * vh * .38}" width="${vw - 32}" height="8" rx="4" fill="#E7C987"/>`).join('')}
-      ${[0, 1].map(i => [0, 1, 2, 3, 4].map(j => `<rect x="${x + 22 + j * (vw - 44) / 5}" y="${vy + vh * .42 + i * vh * .38 - vh * .26}" width="${(vw - 44) / 5 - 8}" height="${vh * .26}" rx="4" fill="${['#7FB4E3', '#F28B82', '#A7D98B', '#F6C760', '#C8B6F0'][(i + j) % 5]}"/>`).join('')).join('')}
-      <rect x="${x + vw * .1}" y="${vy + vh + 12}" width="${vw * .8}" height="${h * .085}" rx="${h * .0425}" fill="${AZUL}" ${st(5)}/><text x="${x + vw / 2}" y="${vy + vh + 12 + h * .0425}" font-size="${h * .05}" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">${titulo}</text>`;
-    const lh = banda * .78, lw = lh * 180 / 79;
-    const fondo = `<rect x="${x0 - 20}" y="${y0 - 20}" width="${w + 40}" height="${h + 20}" rx="16" fill="#E9EEF6" ${st(7)}/><rect x="${x0 - 20}" y="${y0 - 20}" width="${w + 40}" height="${banda + 20}" rx="16" fill="#FFFFFF" ${st(7)}/>
-      <image href="${logo}" x="${-lw / 2}" y="${y0 + (banda - lh) / 2 - 6}" width="${lw}" height="${lh}"/>
-      <path d="M${x0 - 40},${y0 + banda} L${x0 + w + 40},${y0 + banda} L${x0 + w + 20},${y0 + banda + toldo} L${x0 - 20},${y0 + banda + toldo}Z" fill="${ROJO}" ${st(6)}/>${Array.from({ length: 9 }, (_, i) => `<path d="M${x0 - 30 + i * (w + 60) / 9},${y0 + banda + 3} L${x0 - 30 + (i + .5) * (w + 60) / 9},${y0 + banda + 3} L${x0 - 26 + (i + .5) * (w + 60) / 9},${y0 + banda + toldo - 3} L${x0 - 26 + i * (w + 60) / 9},${y0 + banda + toldo - 3}Z" fill="#fff" opacity=".85"/>`).join('')}
-      ${vit(x0 + w * .04, 'Farmacia')}${vit(x0 + w * .69, 'Consultorio')}${puerta}
-      <rect x="${x0 - 60}" y="0" width="${w + 120}" height="26" fill="#9AA3B5" ${st(5)}/>`;
-    const ny = y0 + banda + toldo + h * .03, nh = -h * .47 - ny - h * .03;
-    const neon = `<g class="neon"><rect x="${-w * .15}" y="${ny}" width="${w * .3}" height="${nh}" rx="${nh / 2}" fill="#0F1E45" ${st(5)}/><text x="0" y="${ny + nh / 2 + 2}" font-size="${nh * .56}" font-weight="900" fill="#7CFFB2" text-anchor="middle" dominant-baseline="middle" style="filter:drop-shadow(0 0 6px #3CFF8E) drop-shadow(0 0 14px #3CFF8E)">ABIERTO 24 H</text></g>`;
-    return { fondo: fondo + neon, luz: `<ellipse cx="0" cy="40" rx="${w * .75}" ry="${w * .12}" fill="#FFE9A3" opacity=".35"/>`, h };
+    const h = w * .66, x0 = -w / 2, y0 = -h, banda = h * .25, toldo = h * .1, k = w / 760, f = n => (+n).toFixed(1);
+    const yA = y0 + banda, vy = -h * .47, vyb = -h * .09, zocalo = -h * .06, vw = w * .29;
+    const VID = '#D6ECFA', MARCO = '#8E9AAD', MURO = '#F3EEE4';
+    // muro, juntas y zócalo
+    const muro = `<rect x="${f(x0)}" y="${f(yA)}" width="${f(w)}" height="${f(-yA)}" fill="${MURO}" ${st(7)}/>
+      ${Array.from({ length: 7 }, (_, i) => `<path d="M${f(x0 + (i + 1) * w / 8)},${f(yA + 6)} L${f(x0 + (i + 1) * w / 8)},${f(zocalo)}" stroke="#E6DDCB" stroke-width="${f(3 * k)}"/>`).join('')}
+      <rect x="${f(x0)}" y="${f(zocalo)}" width="${f(w)}" height="${f(-zocalo)}" fill="#AEB6C4" ${st(5)}/>`;
+    // letrero: cornisa, panel blanco con marco azul, franja roja y logo
+    const lh = banda * .7, lw = lh * 180 / 79;
+    const letrero = `<rect x="${f(x0 - 26)}" y="${f(y0 - 24)}" width="${f(w + 52)}" height="${f(26)}" rx="6" fill="#C9D3E3" ${st(6)}/>
+      <rect x="${f(x0 - 16)}" y="${f(y0)}" width="${f(w + 32)}" height="${f(banda)}" fill="#fff" ${st(7)}/>
+      <rect x="${f(x0 - 4)}" y="${f(y0 + 10)}" width="${f(w + 8)}" height="${f(banda - 30)}" rx="10" fill="none" stroke="${AZUL}" stroke-width="${f(6 * k)}"/>
+      <rect x="${f(x0 - 16)}" y="${f(yA - 12)}" width="${f(w + 32)}" height="12" fill="${ROJO}" ${st(4)}/>
+      <image href="${logo}" x="${f(-lw / 2)}" y="${f(y0 + (banda - 12 - lh) / 2)}" width="${f(lw)}" height="${f(lh)}"/>`;
+    // toldo de gajos rojos y blancos, con su sombra sobre el muro
+    const N = 11, tx0 = x0 - 30, tw = w + 60, yb = yA + toldo * .68, ry = toldo * .32;
+    const sombra = `<rect x="${f(x0 + 4)}" y="${f(yA + toldo * .6)}" width="${f(w - 8)}" height="${f(toldo * .7)}" fill="#000" opacity=".1"/>`;
+    const toldoSvg = Array.from({ length: N }, (_, i) => { const a = tx0 + i * tw / N, b = a + tw / N; return `<path d="M${f(a)},${f(yA)} L${f(b)},${f(yA)} L${f(b)},${f(yb)} A${f(tw / N / 2)},${f(ry)} 0 0 1 ${f(a)},${f(yb)}Z" fill="${i % 2 ? '#fff' : ROJO}" ${st(5)}/>`; }).join('')
+      + `<rect x="${f(tx0 - 6)}" y="${f(yA - 4)}" width="${f(tw + 12)}" height="12" rx="6" fill="#C63F48" ${st(5)}/>`;
+    // aparadores
+    const reflejo = (x, y1, y2, ww) => `<path d="M${f(x + ww * .5)},${f(y1 + 8)} L${f(x + ww * .66)},${f(y1 + 8)} L${f(x + ww * .32)},${f(y2 - 8)} L${f(x + ww * .16)},${f(y2 - 8)}Z" fill="#fff" opacity=".38"/><path d="M${f(x + ww * .72)},${f(y1 + 8)} L${f(x + ww * .78)},${f(y1 + 8)} L${f(x + ww * .44)},${f(y2 - 8)} L${f(x + ww * .38)},${f(y2 - 8)}Z" fill="#fff" opacity=".3"/>`;
+    const vidrio = (x, interior) => { const gx = x + 9, gy = vy + 9, gw = vw - 18, gh = vyb - vy - 18;
+      return `<rect x="${f(x)}" y="${f(vy)}" width="${f(vw)}" height="${f(vyb - vy)}" rx="6" fill="${MARCO}" ${st(6)}/><rect x="${f(gx)}" y="${f(gy)}" width="${f(gw)}" height="${f(gh)}" fill="${VID}"/>${interior(gx, gy, gw, gh)}
+        <rect x="${f(x + vw / 2 - 4)}" y="${f(gy)}" width="8" height="${f(gh)}" fill="${MARCO}"/>${reflejo(gx, gy, gy + gh, gw)}
+        <rect x="${f(x - 8)}" y="${f(vyb)}" width="${f(vw + 16)}" height="${f(zocalo - vyb)}" rx="3" fill="#DDE4EE" ${st(4)}/>`; };
+    const COL = ['#7FB4E3', '#F28B82', '#A7D98B', '#F6C760', '#C8B6F0'];
+    const farmacia = (gx, gy, gw, gh) => `<rect x="${f(gx)}" y="${f(gy)}" width="${f(gw)}" height="${f(gh)}" fill="#EAF2FB"/>${[0, 1, 2].map(r => { const yy = gy + gh * (.3 + r * .31);
+      return `<rect x="${f(gx)}" y="${f(yy)}" width="${f(gw)}" height="${f(7 * k)}" fill="#C9A26B"/>${Array.from({ length: 7 }, (_, c) => { const bw = gw / 7.6, bh = gh * (.15 + ((c * 7 + r * 3) % 4) * .02);
+        return `<rect x="${f(gx + gw * .04 + c * gw / 7.3)}" y="${f(yy - bh)}" width="${f(bw - 3)}" height="${f(bh)}" rx="3" fill="${COL[(c + r) % 5]}"/>`; }).join('')}`; }).join('')}`;
+    const consultorio = (gx, gy, gw, gh) => `<rect x="${f(gx)}" y="${f(gy)}" width="${f(gw)}" height="${f(gh)}" fill="#E3F4EE"/>
+      <rect x="${f(gx + gw * .1)}" y="${f(gy + gh * .12)}" width="${f(gw * .22)}" height="${f(gh * .26)}" rx="4" fill="#fff" stroke="#B7C3D4" stroke-width="3"/><path d="M${f(gx + gw * .21)},${f(gy + gh * .17)} L${f(gx + gw * .21)},${f(gy + gh * .33)} M${f(gx + gw * .15)},${f(gy + gh * .25)} L${f(gx + gw * .27)},${f(gy + gh * .25)}" stroke="${ROJO}" stroke-width="${f(7 * k)}"/>
+      <rect x="${f(gx + gw * .08)}" y="${f(gy + gh * .62)}" width="${f(gw * .56)}" height="${f(gh * .1)}" rx="5" fill="#7FC4B8"/><rect x="${f(gx + gw * .08)}" y="${f(gy + gh * .56)}" width="${f(gw * .14)}" height="${f(gh * .08)}" rx="5" fill="#fff"/>
+      ${[.12, .58].map(a => `<rect x="${f(gx + gw * a)}" y="${f(gy + gh * .72)}" width="${f(5 * k)}" height="${f(gh * .24)}" fill="#8E9AAD"/>`).join('')}
+      <path d="M${f(gx + gw * .72)},${f(gy)} L${f(gx + gw)},${f(gy)} L${f(gx + gw)},${f(gy + gh * .86)} Q${f(gx + gw * .86)},${f(gy + gh * .8)} ${f(gx + gw * .72)},${f(gy + gh * .86)}Z" fill="#A9D2EE"/>${[.78, .86, .94].map(a => `<path d="M${f(gx + gw * a)},${f(gy)} L${f(gx + gw * a)},${f(gy + gh * .82)}" stroke="#8CBFE3" stroke-width="3"/>`).join('')}`;
+    // puerta de vidrio corrediza
+    const dw = w * .26, dx = -dw / 2;
+    const puerta = `<rect x="${f(dx - 8)}" y="${f(vy - 8)}" width="${f(dw + 16)}" height="${f(-vy + 8)}" rx="6" fill="${MARCO}" ${st(6)}/>
+      ${[0, 1].map(i => { const px = dx + 4 + i * dw / 2, pw = dw / 2 - 8; return `<rect x="${f(px)}" y="${f(vy + 4)}" width="${f(pw)}" height="${f(-vy - 12)}" fill="#FFF1C4"/>${reflejo(px, vy + 4, -8, pw)}<rect x="${f(px)}" y="${f(vy + 4)}" width="${f(pw)}" height="${f(-vy - 12)}" fill="none" stroke="${MARCO}" stroke-width="6"/>`; }).join('')}
+      <rect x="${f(-14)}" y="${f(vy * .62)}" width="7" height="${f(-vy * .26)}" rx="3" fill="#C9D3E3" ${st(3)}/><rect x="7" y="${f(vy * .62)}" width="7" height="${f(-vy * .26)}" rx="3" fill="#C9D3E3" ${st(3)}/>
+      <rect x="${f(dx - 22)}" y="-8" width="${f(dw + 44)}" height="10" rx="3" fill="#C9CED9" ${st(4)}/>`;
+    // placas y lámparas
+    const ny = yA + toldo + h * .035, nh = vy - ny - h * .035;
+    const placa = (cx, t) => `<rect x="${f(cx - vw * .42)}" y="${f(ny + nh * .08)}" width="${f(vw * .84)}" height="${f(nh * .84)}" rx="${f(nh * .2)}" fill="${AZUL}" ${st(5)}/><text x="${f(cx)}" y="${f(ny + nh / 2 + 2)}" font-size="${f(nh * .46)}" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">${t}</text>`;
+    const lampara = x => `<circle cx="${f(x)}" cy="${f(vy - nh * .25)}" r="${f(26 * k)}" fill="#FFE9A3" opacity=".45"/><path d="M${f(x - 9 * k)},${f(vy - nh * .45)} L${f(x + 9 * k)},${f(vy - nh * .45)} L${f(x + 13 * k)},${f(vy - nh * .1)} L${f(x - 13 * k)},${f(vy - nh * .1)}Z" fill="${AMARILLO}" ${st(4)}/>`;
+    // macetas en las esquinas y banqueta
+    const maceta = x => `<g transform="translate(${f(x)} 0) scale(${f(k)})"><path d="M-26,-4 L26,-4 L20,-46 L-20,-46Z" fill="#C98B4E" ${st(5)}/><rect x="-24" y="-54" width="48" height="10" rx="3" fill="#A86E38" ${st(4)}/>
+      ${[[-16, -84, 16], [4, -96, 19], [20, -78, 14], [-4, -70, 15]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#4E9A4A" ${st(4)}/>`).join('')}</g>`;
+    const banqueta = `<rect x="${f(x0 - 60)}" y="0" width="${f(w + 120)}" height="26" fill="#9AA3B5" ${st(5)}/>${Array.from({ length: 6 }, (_, i) => `<path d="M${f(x0 - 60 + (i + 1) * (w + 120) / 7)},2 L${f(x0 - 60 + (i + 1) * (w + 120) / 7)},24" stroke="#7F889A" stroke-width="3"/>`).join('')}`;
+    const fondo = muro + sombra + vidrio(x0 + w * .035, farmacia) + vidrio(x0 + w * .965 - vw, consultorio) + puerta + placa(x0 + w * .035 + vw / 2, 'FARMACIA') + placa(x0 + w * .965 - vw / 2, 'CONSULTORIO')
+      + lampara(-dw / 2 - 30 * k) + lampara(dw / 2 + 30 * k) + toldoSvg + letrero + maceta(x0 - 6 * k) + maceta(x0 + w + 6 * k) + banqueta;
+    const neon = `<g class="neon"><rect x="${f(-w * .15)}" y="${f(ny)}" width="${f(w * .3)}" height="${f(nh)}" rx="${f(nh / 2)}" fill="#0F1E45" ${st(5)}/><text x="0" y="${f(ny + nh / 2 + 2)}" font-size="${f(nh * .56)}" font-weight="900" fill="#7CFFB2" text-anchor="middle" dominant-baseline="middle" style="filter:drop-shadow(0 0 6px #3CFF8E) drop-shadow(0 0 14px #3CFF8E)">ABIERTO 24 H</text></g>`;
+    return { fondo: fondo + neon, luz: `<ellipse cx="0" cy="40" rx="${f(w * .75)}" ry="${f(w * .12)}" fill="#FFE9A3" opacity=".35"/>`, h };
   }
 
   // ---------- teléfono de emergencia ----------

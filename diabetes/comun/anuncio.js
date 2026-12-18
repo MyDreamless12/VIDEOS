@@ -354,7 +354,7 @@
     B.farmacia = v => {
       setSeed(17); const s = nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
       G(s.st, Array.from({ length: 4 }, (_, i) => `<g transform="translate(${-520 + i * 340} ${-360 + (i % 2) * 50})" opacity=".9"><ellipse rx="90" ry="34" fill="#fff"/><ellipse cx="-40" cy="-16" rx="50" ry="34" fill="#fff"/><ellipse cx="40" cy="-20" rx="54" ry="38" fill="#fff"/></g>`).join(''));
-      const sol = G(s.st, N.sol(56)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="600" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(56)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon');
       const tubo = G(s.st, D.tubo()), est = G(s.st, GD.estetoscopio());
       const lLab = chip(s.st, 'Laboratorio de análisis clínicos', F(38, 36), NAVY2, YE), lMed = chip(s.st, 'Médico', 40, '#fff', NAVY);

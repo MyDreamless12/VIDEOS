@@ -246,7 +246,7 @@
       const nocheC = s.b.querySelector('.nocheC');
       const est = G(s.st, Array.from({ length: 24 }, () => `<g transform="translate(${((rnd() - .5) * 1300).toFixed(0)} ${(-420 + rnd() * 300).toFixed(0)})">${N.estrella(4 + rnd() * 6)}</g>`).join(''));
       const sol = G(s.st, N.sol(60)), luna = G(s.st, N.luna(54));
-      const su = N.sucursal(760, LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="600" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const su = N.sucursal(760, LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const luz = G(s.st, su.luz), tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon');
       const b24 = G(s.st, `<circle r="80" fill="${NAVY}" stroke="#fff" stroke-width="9"/>${txt('24 h', 0, 4, 56, '#fff', 900)}`), ch = chip(s.st, 'Médico a cualquier hora', 42, NAVY2, YE);
       return t => {

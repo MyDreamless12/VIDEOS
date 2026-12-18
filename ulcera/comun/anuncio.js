@@ -171,7 +171,7 @@
     // 11) Farmacias 24 Horas: médico para revisarte
     B.farmacia = v => {
       setSeed(15); const s = K.nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
-      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="1400" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon'), est = G(s.st, GD.estetoscopio()), cM = chip(s.st, 'Médico para revisarte', F(46, 42), '#fff', NAVY);
       return t => {
         const t0 = v[0][0]; ap(sol, 1, F(-500, 380), F(-330, 60), 1, t * 10);

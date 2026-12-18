@@ -202,7 +202,7 @@
     // 10) Farmacias 24 Horas: el médico te hace la curación (corta: si es grande, profunda o no deja de sangrar)
     B.farmacia = v => {
       setSeed(14); const s = K.nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
-      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="1400" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon'), est = G(s.st, GD.estetoscopio()), cu = G(s.st, Q.curita());
       const cM = LARGA ? G(s.st, D.etiqueta(['Curación de cortes,', 'heridas y quemaduras'], 40, '#fff', NAVY)) : chip(s.st, 'El médico te hace la curación', 36, '#fff', NAVY), c24 = chip(s.st, '24 h en sucursales con médico', F(36, 34), NAVY2, YE);
       const al = LARGA ? [] : [['Grande', 'grandeF'], ['Profunda', 'profunda'], ['No deja de sangrar', 'sangrar']].map(([l, w]) => [chip(s.st, l, 42, '#fff', RED), w]);
@@ -211,8 +211,8 @@
         al.forEach(([c, w], i) => ap(c, pop(t, t_[w] - .2, .35) * kA, 0, F(-250 + i * 130, -150 + i * 140), F(1.3, 1.5), -3 + 3 * i));
         ap(sol, t > ini ? 1 : 0, F(-420, 380), F(-330, 60), 1, t * 10);
         const kt = t > ini ? 1 : 0; op(tienda, kt); tr(tienda, F(-220, 0), F(300, 380) + 200 * (1 - eOut(prog(t, ini + .05, .45))), F(.72, .7)); if (neon) neon.setAttribute('opacity', (.75 + .25 * Math.sin(t * 7)).toFixed(2));
-        ap(est, t > ini ? pop(t, t_.medicoF - .4, .45) : 0, F(420, -300), F(-250, -20), F(1, .75), 4 * Math.sin(t * 2)); ap(cu, t > ini ? pop(t, t_.curacion - .3, .4) : 0, F(130, 300), F(-250, -10), F(.75, .55), -12);
-        ap(cM, t > ini ? pop(t, t_.curacion - .2, .4) : 0, F(380, 0), F(0, -200), F(1.1, 1)); ap(c24, t > ini ? pop(t, t_.sucursales - .2, .4) : 0, F(380, 0), F(160, -115), F(.95, 1));
+        ap(est, t > ini ? pop(t, t_.medicoF - .4, .45) : 0, F(420, -330), F(-250, -60), F(1, .6), 4 * Math.sin(t * 2)); ap(cu, t > ini ? pop(t, t_.curacion - .3, .4) : 0, F(130, 330), F(-250, -60), F(.75, .55), -12);
+        ap(cM, t > ini ? pop(t, t_.curacion - .2, .4) : 0, F(380, 0), F(0, -200), F(1.1, 1)); ap(c24, t > ini ? pop(t, t_.sucursales - .2, .4) : 0, F(380, 0), F(160, -115), F(.95, .95));
       };
     };
 

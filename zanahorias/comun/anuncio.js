@@ -279,7 +279,7 @@
     // 12) Campaña visual en Farmacias 24 Horas: revisa la fecha y la sucursal
     B.campana = v => {
       setSeed(15); const s = nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
-      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="600" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon'), car = G(s.st, Z.cartilla());
       const cC = chip(s.st, 'Campaña visual', 56, NAVY2, YE), cH = chip(s.st, 'De 10:00 a.m. a 3:30 p.m.', 38, '#fff', NAVY);
       const cal = G(s.st, GD.calendario()), num = cal.querySelector('.num'), cRev = chip(s.st, 'Revisa fecha y sucursal', 40, '#fff', RED);

@@ -257,7 +257,7 @@
     // 13) Farmacias 24 Horas: toma de presión $20 (turno nocturno $30)
     B.farmacia = v => {
       setSeed(17); const s = nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
-      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="600" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon');
       const dia = G(s.st, D.precio('Toma de presión', '$20', N.sol(40))), noche = G(s.st, D.precio('Turno nocturno', '$30', N.luna(36), true));
       const cMed = LARGA ? chip(s.st, 'Y médico para revisarte', 38, '#fff', NAVY) : null;

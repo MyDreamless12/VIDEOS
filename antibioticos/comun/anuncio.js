@@ -319,7 +319,7 @@
     // 15) Farmacias 24 Horas: antibióticos solo con receta, y médico para revisarte
     B.farmacia = v => {
       setSeed(19); const s = nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
-      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="600" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon'), rec = G(s.st, A_.receta()), sello = rec.querySelector('.sello');
       const cR = G(s.st, D.etiqueta(['Antibióticos:', 'solo con receta'], F(40, 38), '#fff', RED)), est = G(s.st, GD.estetoscopio()), cM = chip(s.st, 'Médico para revisarte', F(40, 38), '#fff', NAVY);
       return t => {

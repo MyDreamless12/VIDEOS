@@ -152,7 +152,7 @@
     // 8) Farmacias 24 Horas: medicinas selladas y con registro sanitario (larga: y médico para revisarte)
     B.farmacia = v => {
       setSeed(12); const s = K.nueva(`<rect width="${W}" height="${H}" fill="#8FD0FF"/>`, v);
-      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-1200" y="300" width="2400" height="1400" fill="#8F98AE"/><rect x="-1200" y="300" width="2400" height="22" fill="#C9CED9"/>`);
+      const sol = G(s.st, N.sol(50)), su = N.sucursal(760, K.LOGO); G(s.st, `<rect x="-2000" y="300" width="4000" height="1400" fill="#8F98AE"/><rect x="-2000" y="300" width="4000" height="22" fill="#C9CED9"/>`);
       const tienda = G(s.st, su.fondo), neon = tienda.querySelector('.neon'), caja = G(s.st, Q.caja()), ok = G(s.st, palomita(40));
       const c1 = chip(s.st, 'Selladas', 42, '#fff', OK), c2 = chip(s.st, 'Con registro sanitario', 40, '#fff', NAVY), cM = LARGA ? chip(s.st, 'Médico para revisarte', 38, NAVY2, YE) : null;
       return t => {
