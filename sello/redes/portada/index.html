@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portada para redes (9:16): «Ese sellito existe por 7 muertes»</title>
+<!-- Portada fija de 1080 × 1920 para TikTok, Reels y Shorts. Se genera con:
+     node herramientas/render_video.js sello/redes/portada/index.html 9x16 fijas <carpeta> 0
+     Lo importante queda entre y = 240 y y = 1680 (lo que se ve en la cuadrícula del perfil, 3:4) y lejos de la columna de botones de la derecha. -->
+<style>
+html,body{margin:0;background:#12162A;overflow:hidden}
+svg{display:block}
+text{font-family:Inter,sans-serif}
+</style>
+</head>
+<body>
+<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#34406A"/><stop offset=".55" stop-color="#1E2440"/><stop offset="1" stop-color="#0E1122"/></radialGradient>
+    <radialGradient id="foco" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9A3" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#fondo)"/>
+  <g id="rayos" opacity=".10"></g>
+  <g id="escena"></g>
+  <g id="ania"></g>
+  <g id="frente"></g>
+</svg>
+<script src="../../../marca/annia/ania.js"></script>
+<script src="../../comun/dibujos.js"></script>
+<script>
+(() => {
+  const NAVY = '#245AA7', NAVY2 = '#17295A', RED = '#FD4E57', YE = '#FFD43B';
+  const $ = id => document.getElementById(id);
+  // letrero con contorno blanco grueso y contorno azul (el mismo estilo de los rótulos de los videos)
+  const rotulo = (s, x, y, size, fill, extra = '') => `<g transform="translate(${x} ${y}) ${extra}">
+      <text x="0" y="0" font-size="${size}" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="${size * .3}" stroke-linejoin="round" paint-order="stroke">${s}</text>
+      <text x="0" y="0" font-size="${size}" font-weight="900" fill="${fill}" text-anchor="middle" dominant-baseline="middle" stroke="${NAVY2}" stroke-width="${size * .14}" stroke-linejoin="round" paint-order="stroke">${s}</text></g>`;
+  const chip = (s, x, y, size, fg, bg) => { const w = s.length * size * .58 + size * 1.4, h = size * 1.7;
+    return `<g transform="translate(${x} ${y})"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${bg}" stroke="#fff" stroke-width="5"/><text x="0" y="3" font-size="${size}" font-weight="900" fill="${fg}" text-anchor="middle" dominant-baseline="middle">${s}</text></g>`; };
+
+  // rayos de luz detrás del frasco
+  $('rayos').innerHTML = Array.from({ length: 14 }, (_, i) => `<path d="M720,880 L${720 + 1400 * Math.cos(i * Math.PI / 7)},${880 + 1400 * Math.sin(i * Math.PI / 7)} L${720 + 1400 * Math.cos(i * Math.PI / 7 + .18)},${880 + 1400 * Math.sin(i * Math.PI / 7 + .18)}Z" fill="#fff"/>`).join('');
+
+  // logo (igual que en los videos)
+  const logo = `<rect x="56" y="150" width="256" height="120" rx="22" fill="#fff"/><image href="../../../marca/logos/logo-1-color-recortado.png" x="74" y="162" width="220" height="96"/>`;
+  // título
+  const titulo = rotulo('ESE SELLITO', 540, 410, 118, '#FFFFFF') + rotulo('EXISTE POR', 540, 540, 92, YE);
+  // el frasco con su sello resaltado
+  const frasco = `<circle cx="720" cy="900" r="300" fill="url(#foco)"/>
+    <g transform="translate(720 925) rotate(8) scale(1.85)">${SeDib.frasco()}<ellipse cx="0" cy="-117" rx="98" ry="40" fill="none" stroke="${YE}" stroke-width="9" stroke-dasharray="18 10"/></g>`;
+  // el «7» y «MUERTES»
+  const siete = rotulo('7', 330, 860, 430, RED, 'rotate(-6)') + rotulo('MUERTES', 470, 1150, 150, '#FFFFFF', 'rotate(-3)');
+  const dato = chip('Historia real · Chicago, 1982', 540, 1285, 40, NAVY2, YE);
+  $('escena').innerHTML = frasco + siete;
+  $('frente').innerHTML = logo + titulo + dato;
+
+  // Ania abajo, sorprendida, señalando hacia arriba
+  const a = Ania($('ania'), { sprites: '../../../marca/annia/sprites/' });
+  const pose = () => a.pose({ t: 0, ojos: 'abiertos', boca: 'o', izq: 'explica', der: [150, 12, 'senala', 176], tilt: -6, cola: 0 }).place(540, 2650, .55);
+  pose();
+
+  // espera a que carguen todas las imágenes antes de avisar que está lista
+  const urls = [...document.querySelectorAll('image')].map(i => i.getAttribute('href'));
+  Promise.all(urls.map(u => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = u; }))).then(() => {
+    window.renderFrame = () => pose();
+    window.READY = true;
+  });
+})();
+</script>
+</body>
+</html>

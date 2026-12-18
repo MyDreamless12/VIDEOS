@@ -1080,6 +1080,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **De paso:** en los verticales de diabetes y truenos el señor Rodrigo ahora sale sentado en el cojín, como en las pantallas.
     - **Lección:** en una cola de renders hecha con `while read`, `ffmpeg` necesita `-nostdin` (y `node`, `< /dev/null`); si no, se come la siguiente línea de la lista y la mitad de los trabajos falla.
 64. **Descripción para TikTok del video del sello** (18 dic): pidió descripción y hashtags «del video del seguro» (se entendió el del sellito de seguridad). Se le dio el texto con el gancho («¿Te desespera el sellito…? Existe por 7 muertes»), el caso de Chicago 1982 sin marcas, «si el sello está roto, no te la lleves», «no compres medicinas en el tianguis», la frase aprobada de medicinas selladas y con registro sanitario, una pregunta para comentarios, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #SelloDeSeguridad #DatoCurioso #Ecatepec #Edomex).
+65. **Portada para redes del video del sello** (18 dic): pidió la imagen de portada. **Entregado:** `sello/redes/portada/portada-sello-9x16.png` (1080 × 1920), hecha con `sello/redes/portada/index.html`: título «ESE SELLITO EXISTE POR 7 MUERTES», el frasco con el sello resaltado, la etiqueta «Historia real · Chicago, 1982», el logo y Ania sorprendida señalando hacia arriba. Lo importante queda dentro del recorte 3:4 de la cuadrícula del perfil (y de 240 a 1680) y lejos de los botones de la derecha. Para otro video se copia esa página y se cambian el título y el dibujo.
 
 ---
 
