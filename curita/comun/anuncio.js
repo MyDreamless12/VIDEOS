@@ -178,7 +178,7 @@
       return t => {
         const t0 = v[0][0], k1 = 1 - prog(t, t_.hielo - .6, .3), f2 = t > t_.hielo - .5, k2 = f2 ? 1 - (LARGA ? prog(t, t_.anillos - .6, .3) : 0) : 0, f3 = LARGA && t > t_.anillos - .5;
         ap(tit, pop(t, t0 + .1, .4), F(40, 0), F(-400, -205), F(1.3, 1.05));
-        ap(gri, pop(t, t_.agua - .4, .45) * k1, F(-250, -170), F(-50, 20), F(1.6, 1.15)); chorro.setAttribute('opacity', (.75 + .25 * Math.sin(t * 20)).toFixed(2));
+        ap(gri, pop(t, Math.min(t_.agua - .4, t0 + .5), .45) * k1, F(-250, -170), F(-50, 20), F(1.6, 1.15)); chorro.setAttribute('opacity', (.75 + .25 * Math.sin(t * 20)).toFixed(2));
         ap(rel, pop(t, t_.veinte - .4, .45) * k1, F(370, 240), F(-90, -60), F(1.7, 1.2)); arco.setAttribute('stroke-dasharray', `${(440 * prog(t, t_.veinte - .2, 3)).toFixed(0)} 440`);
         ap(cA, pop(t, t_.agua - .1, .4) * k1, F(-250, 0), F(320, 300), F(1.3, 1.2)); if (LARGA) ap(cP, pop(t, t_.antes - .2, .4) * k1, 370, 160, 1.3);
         no.forEach(([g, w], i) => ap(g, f2 ? pop(t, t_[w] - .3, .4) * k2 : 0, LARGA ? -300 + i * 420 : F(-160 + i * 480, -210 + i * 420), F(-110, -20), F(1.55, 1.3)));
