@@ -2,7 +2,7 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 09: lista de errores numerados.
-**Duración:** locución 51.1 s; video 53.3 s.
+**Duración:** locución 46.9 s; video 48.1 s.
 **Video final:** `video/creatina-v09-4-errores-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
@@ -18,7 +18,7 @@
 | 4 | e3 | Error 3: tomarla a la carrera y mal disuelta. Mézclala bien y tómala con una comida: los carbohidratos ayudan a que tu músculo guarde más. |
 | 5 | e4 | Error 4: pagar de más por versiones “premium”. Ni el clorhidrato ni las gomitas han demostrado ser mejores que la monohidratada, la forma más estudiada. |
 | 6 | resumen | Diario, con paciencia, con comida… y monohidratada. |
-| 7 | producto | Como la de CM Nutrition: un solo ingrediente, 99.5 % de pureza. |
+| 7 | producto | Como la de CM Nutrition. |
 | 8 | cierre | Guárdalo para no desperdiciar ni un gramo. |
 
 ## Fuentes en pantalla

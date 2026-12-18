@@ -2,11 +2,11 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 14: minuto a minuto.
-**Duración:** locución 48.1 s; video 50.3 s.
+**Duración:** locución 49.1 s; video 50.3 s.
 **Video final:** `video/creatina-v14-minuto-a-minuto-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
-**Cierre:** SÍGUENOS · PARA ENTRENAR CON CIENCIA (ícono «seguir»).
+**Cierre:** MÁNDASELO · A QUIEN ESPERA EFECTO EN 5 MINUTOS (ícono «compartir»).
 
 ## Guion (locución = subtítulos)
 
@@ -20,7 +20,7 @@
 | 6 | semanas | Comiendo normal, esa batería está entre 60 y 80 %. Tomándola diario, en 3 a 4 semanas sube de 20 a 40 % más. |
 | 7 | meses | Y con meses de pesas: en 22 estudios, la fuerza subió 20 % con creatina, contra 12 % sin ella. |
 | 8 | producto | No es magia: es una batería. Cárgala con CM Nutrition. |
-| 9 | cierre | Síguenos para entrenar con ciencia. |
+| 9 | cierre | Mándaselo a quien cree que hace efecto en 5 minutos. |
 
 ## Fuentes en pantalla
 

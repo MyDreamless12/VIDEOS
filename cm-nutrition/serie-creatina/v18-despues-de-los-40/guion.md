@@ -2,11 +2,11 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** tema nuevo: adultos de 40 a 60.
-**Duración:** locución 46.0 s; video 48.2 s.
+**Duración:** locución 42.3 s; video 43.5 s.
 **Video final:** `video/creatina-v18-despues-de-los-40-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
-**Cierre:** SÍGUENOS · CIENCIA A CUALQUIER EDAD (ícono «seguir»).
+**Cierre:** MÁNDASELO · A TU MAMÁ O A TU PAPÁ (ícono «compartir»).
 
 ## Guion (locución = subtítulos)
 
@@ -18,8 +18,8 @@
 | 4 | base | Lo primero: pesas y suficiente proteína. Eso va antes que cualquier suplemento. |
 | 5 | creatina | Y sumando creatina a las pesas, adultos mayores ganaron más músculo y fuerza que solo con pesas. Hasta se levantaban más veces de la silla en 30 segundos. |
 | 6 | honesto | No previene ni cura nada, ni reemplaza el ejercicio. Si tomas medicamentos o tienes algo de riñón, primero tu médico. |
-| 7 | producto | Creatina monohidratada CM Nutrition: para hombres y mujeres, 5 gramos al día. |
-| 8 | cierre | Síguenos: ciencia para entrenar a cualquier edad. |
+| 7 | producto | Creatina monohidratada CM Nutrition. |
+| 8 | cierre | Mándaselo a tu mamá o a tu papá. |
 
 ## Fuentes en pantalla
 

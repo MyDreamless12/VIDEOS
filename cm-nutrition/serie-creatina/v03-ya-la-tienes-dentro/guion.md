@@ -2,7 +2,7 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 03: de dónde sale y para qué sirve.
-**Duración:** locución 48.6 s; video 50.8 s.
+**Duración:** locución 44.3 s; video 45.5 s.
 **Video final:** `video/creatina-v03-ya-la-tienes-dentro-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
@@ -17,7 +17,7 @@
 | 3 | pila | ¿Para qué? Tu músculo se mueve con ATP, una pila que se acaba en unos 2 segundos de esfuerzo máximo. La fosfocreatina la recarga… pero solo alcanza para unos 10 segundos. Por eso descansas entre series. |
 | 4 | tanque | Comiendo normal, tu tanque está lleno entre 60 y 80 %. Tomar creatina lo sube de 20 a 40 % más. Lo que sobra, tu cuerpo lo elimina. |
 | 5 | carne | ¿Y por qué no solo con comida? Para juntar 5 gramos tendrías que comer más de un kilo de carne al día. |
-| 6 | producto | O una cucharada de CM Nutrition: un solo ingrediente, 99.5 % de pureza. |
+| 6 | producto | O una cucharada de CM Nutrition. |
 | 7 | cierre | Mándaselo a ese amigo que no sale del gym. |
 
 ## Fuentes en pantalla

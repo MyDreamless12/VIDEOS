@@ -2,7 +2,7 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 08: qué esperar y cuándo.
-**Duración:** locución 41.9 s; video 44.1 s.
+**Duración:** locución 41.9 s; video 43.1 s.
 **Video final:** `video/creatina-v08-cuando-se-nota-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.

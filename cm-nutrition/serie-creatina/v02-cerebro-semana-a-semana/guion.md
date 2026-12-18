@@ -2,7 +2,7 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 02: el cerebro semana a semana.
-**Duración:** locución 47.1 s; video 49.3 s.
+**Duración:** locución 44.6 s; video 45.8 s.
 **Video final:** `video/creatina-v02-cerebro-semana-a-semana-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
@@ -18,7 +18,7 @@
 | 4 | sube | Con el tiempo, la creatina en tu cerebro sube alrededor de 5 a 10 %. Parece poco, pero tu cerebro gasta el 20 % de tu energía. |
 | 5 | dias | ¿Cuándo se nota? En los días pesados: cuando dormiste mal o tu cabeza ya no da más. Ahí es donde los estudios han visto más diferencia. |
 | 6 | honesto | No te vuelve un genio: le da energía de reserva a tu cerebro cuando más la necesita. |
-| 7 | producto | Creatina monohidratada CM Nutrition: 5 gramos al día, entrenes o no. |
+| 7 | producto | Creatina monohidratada CM Nutrition. |
 | 8 | cierre | Mándaselo a quien siempre anda desvelado. |
 
 ## Fuentes en pantalla

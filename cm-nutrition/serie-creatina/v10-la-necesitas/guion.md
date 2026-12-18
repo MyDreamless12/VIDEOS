@@ -2,11 +2,11 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 10: la respuesta honesta.
-**Duración:** locución 52.6 s; video 54.8 s.
+**Duración:** locución 52.1 s; video 53.3 s.
 **Video final:** `video/creatina-v10-la-necesitas-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
-**Cierre:** SÍGUENOS · PARA MÁS (ícono «seguir»).
+**Cierre:** COMENTA · ¿LA TOMAS? SÍ O NO, Y POR QUÉ (ícono «comentar»).
 
 ## Guion (locución = subtítulos)
 
@@ -19,8 +19,8 @@
 | 5 | basico | Pero primero va lo básico: entrenar con constancia y comer suficiente proteína. |
 | 6 | uso | Si la tomas: monohidratada, de 3 a 5 gramos al día, a la hora que quieras. |
 | 7 | veredicto | ¿La necesitas? No. ¿Te puede ayudar? Si entrenas, sí. |
-| 8 | producto | Y si la vas a tomar, que sea pura: CM Nutrition, 99.5 %. |
-| 9 | cierre | Síguenos para más. |
+| 8 | producto | Y si la vas a tomar, que sea pura: CM Nutrition. |
+| 9 | cierre | ¿Tú la tomas? Comenta sí o no, y por qué. |
 
 ## Fuentes en pantalla
 
