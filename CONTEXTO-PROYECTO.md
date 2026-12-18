@@ -757,6 +757,15 @@ De estas referencias se toma la técnica para ilustrar el tema **detrás de Ania
 - **Cierre en la marca:** logo grande, lema, el servicio en un recuadro rojo y Ania despidiéndose con un guiño.
 - **Rasgos propios:** de las referencias solo se toman principios (ritmo, sincronía, jerarquía), no personajes, planos ni textos.
 
+**La sucursal** (`Noche.sucursal` en `nocturno/comun/noche.js`, desde el 18 de diciembre de 2026): es la misma fachada en todos los videos donde sale la farmacia, así que cualquier cambio se ve en todos. Tiene:
+- letrero blanco con marco azul, franja roja y el logo;
+- toldo de gajos rojos y blancos con su sombra;
+- placas «FARMACIA» y «CONSULTORIO» y el neón «ABIERTO 24 H»;
+- aparadores de vidrio con reflejos: anaqueles de medicinas a la izquierda; camilla, cortina y cartel con cruz del consultorio a la derecha;
+- puerta de vidrio con jaladeras, dos lámparas, zócalo, macetas en las esquinas y banqueta con juntas.
+
+El piso gris de esa escena mide 4000 de ancho y 1400 de alto, para que en vertical llegue hasta abajo y en horizontal cubra el lado de Ania.
+
 ---
 
 ## 9. Normatividad mexicana que aplica
