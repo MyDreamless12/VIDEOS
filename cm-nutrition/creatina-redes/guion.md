@@ -2,7 +2,7 @@
 
 **Tema:** «¿Qué tienen en común un fisicoculturista y tu abuelita?»
 **Conector:** para qué le sirve la creatina a los adultos mayores y a quienes hacen ejercicio.
-**Formato:** solo 9:16 (Reels, TikTok, Shorts). v1: 62.5 s; **v2 (11 dic): 77.7 s**, con la escena del cerebro. La versión 16:9 queda para después.
+**Formato:** solo 9:16 (Reels, TikTok, Shorts). v1: 62.5 s; v2 (11 dic): 77.7 s, con la escena del cerebro; **v3 (18 dic): 62.8 s, sin la escena del cerebro** (reglas de ViralLab que aprobó el cliente: el video era el más largo de los 20 y esa escena era la menos ligada al gancho). La v3 también saca las dos etiquetas del gancho en el primer segundo, hace loop al final y tiene versión sin música (`video/creatina-redes-9x16-v3-sin-musica.mp4`) y portada 3:4 (`video/portada-abuelita.jpg`). La versión 16:9 queda para después.
 **Voz:** una voz pública popular de Fish Audio, en español latino neutro, **no** DULA PRO (esa voz es solo de Ania). Ver la sección «Voz».
 **Producto:** Creatina monohidratada CM Nutrition, 300 g, con la etiqueta **plata espejo** (`../marca/etiqueta-frente-plata-espejo.png`).
 
@@ -29,7 +29,7 @@
 | 6 | bateria | Y aquí entra la creatina: tu cuerpo la produce y la guarda en tus músculos, como una batería de energía rápida. | Corte del músculo en 3D con fibras; una batería verde lima se carga dentro. «≈95 % de la creatina está en el músculo». |
 | 7 | mayores | En adultos mayores que entrenan fuerza, sumarle creatina dio, en promedio, un poco más de fuerza y músculo que solo entrenar. | Abuelita con mancuernas chicas. Tarjeta: «22 estudios · 721 personas mayores · creatina + ejercicio de fuerza vs. solo ejercicio». Fuente: Chilibeck et al., 2017. |
 | 8 | entrenan | Y si tú entrenas, te ayuda a rendir más en esfuerzos cortos e intensos que se repiten. | Él haciendo series; contador «SERIE 1 · 2 · 3» y una barra de energía que se recarga entre series. |
-| 9 | cerebro (v2) | Y no solo es músculo: tu cerebro también usa creatina. Pesa apenas el 2 % de tu cuerpo, pero gasta como el 20 % de tu energía, y la creatina le ayuda a recargarla rápido. En adultos mayores, algunos estudios hasta encontraron mejor memoria. | Pantalla partida: él, con la mancuerna, mira al techo contando («¿IBAN 8 O 9?»); ella busca sus lentes y los encuentra en su cabeza (clip; «¿Y MIS LENTES?»). Placa «TU CEREBRO TAMBIÉN USA CREATINA». Corte con destello a un cerebro realista con energía verde lima: «2 % del peso de tu cuerpo» y «20 % de tu energía»; en «recargarla» el cerebro se enciende, saltan chispas y sale «RECARGA RÁPIDA». Cierra con la abuelita resolviendo un crucigrama: las letras de «MEMORIA» se llenan una por una. Fuentes en pantalla. |
+| 9 | cerebro (solo v2; se quitó en la v3) | Y no solo es músculo: tu cerebro también usa creatina. Pesa apenas el 2 % de tu cuerpo, pero gasta como el 20 % de tu energía, y la creatina le ayuda a recargarla rápido. En adultos mayores, algunos estudios hasta encontraron mejor memoria. | Pantalla partida: él, con la mancuerna, mira al techo contando («¿IBAN 8 O 9?»); ella busca sus lentes y los encuentra en su cabeza (clip; «¿Y MIS LENTES?»). Placa «TU CEREBRO TAMBIÉN USA CREATINA». Corte con destello a un cerebro realista con energía verde lima: «2 % del peso de tu cuerpo» y «20 % de tu energía»; en «recargarla» el cerebro se enciende, saltan chispas y sale «RECARGA RÁPIDA». Cierra con la abuelita resolviendo un crucigrama: las letras de «MEMORIA» se llenan una por una. Fuentes en pantalla. |
 | 10 | producto | Creatina monohidratada CM Nutrition: un solo ingrediente y 99.5 % de pureza. | **El frasco en 3D** igual al envase real (medidas y dos etiquetas plata espejo): gira sin parar, como en una tornamesa, para que se vean el frente y el reverso; refleja la luz, con un barrido de luz verde lima y partículas de polvo. «1 solo ingrediente · Pureza* 99.5 % · 60 porciones de 5 g». |
 | 11 | uso | 5 gramos en agua al día, siempre con ejercicio. Si tienes alguna enfermedad o tomas medicamentos, consulta a tu médico. | Cucharada en un vaso con agua. «5 g · 1 vez al día · con ejercicio». La advertencia en texto. |
 | 12 | remate | Fisicoculturista o abuelita: el músculo se entrena a cualquier edad. | Los dos en la cocina chocan el puño; ella le ofrece un plato («¿Ya comiste, mijo?»). El frasco al frente. Logotipo CM Nutrition y leyendas. |
@@ -68,6 +68,7 @@
 - **Pendiente:** confirmar de oído que no tiene acento, y revisar los derechos de uso comercial de una voz pública de Fish Audio.
 - **Pendiente:** cómo se pronuncia la marca («ce eme nútrishon» o «si em nútrishon»).
 - v2: la frase del cerebro se grabó aparte con la misma voz y el mismo modelo (`audio/locucion-cerebro-v2.mp3`, mismo volumen) y se insertó en la pausa entre «entrenan» y «producto», sin tocar la toma que el cliente ya aprobó → `audio/locucion-esqueleto-v2.mp3` (75.9 s).
+- v3: la misma toma sin la escena del cerebro, recortada con `../serie-creatina/comun/editar_voz.py` (`[('sin', 'cerebro')]`) → `audio/locucion-esqueleto-v3.mp3` y `tiempos-esqueleto-v3.json` (61.0 s). No se gastaron créditos.
 
 ## Producción
 

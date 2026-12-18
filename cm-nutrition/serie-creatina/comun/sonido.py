@@ -310,6 +310,9 @@ def mezclar(video):
     L = vz + fxL * dfx * .9 + mL * duck * mus; R = vz + fxR * dfx * .9 + mR * duck * mus
     pico = max(np.abs(L).max(), np.abs(R).max()); g = 1 / max(1.0, pico / .95)
     guardar(os.path.join(A, 'mezcla.wav'), L * g, R * g)
+    # versión sin música (voz + efectos) para poner encima un sonido en tendencia desde la app
+    L2 = vz + fxL * dfx * .9; R2 = vz + fxR * dfx * .9
+    p2 = max(np.abs(L2).max(), np.abs(R2).max()); guardar(os.path.join(A, 'mezcla-sin-musica.wav'), L2 / max(1.0, p2 / .95), R2 / max(1.0, p2 / .95))
     rms = lambda a: 20 * np.log10(np.sqrt(np.mean(a ** 2)) + 1e-9)
     print(f'{video}: {dur:.2f} s, {len(C["cues"])} efectos, voz {rms(vz):.1f} dB, música {rms(mL * duck * mus):.1f} dB, '
           f'efectos {rms(fxL * dfx * .9):.1f} dB, pico {pico:.2f}')

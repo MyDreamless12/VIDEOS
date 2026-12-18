@@ -5,7 +5,7 @@ import { estudio } from '../../comun/graficas.js';
 import { fuente, sello, chipAnim, final } from '../../comun/bloques.js';
 import { icono } from '../../comun/iconos.js';
 
-const M = new Motor();
+const M = new Motor({ etiqueta: 'MITO 2/3' });
 const P = (e, w, n) => M.P(e, w, n), P1 = (e, w, n) => M.P1(e, w, n);
 const verTag = (e, t, t0, op = {}) => { const a = entra(t, t0, { desde: 0.7, ...op }); ver(e, a.o, `translateX(-50%) scale(${a.s.toFixed(3)})`); };
 

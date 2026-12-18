@@ -161,7 +161,7 @@ final(M, {
     { w: 'cm', n: '60', t: 'PORCIONES', sub: 'frasco de 300 g' },
     { w: 'nutrition', n: '99.5%', t: 'PUREZA', sub: 'HPLC, por lote' },
   ],
-  cta: { icono: 'seguir', texto: 'SÍGUENOS', sub: 'PARA ENTRENAR CON CIENCIA' },
+  cta: { icono: 'compartir', texto: 'MÁNDASELO', sub: 'A QUIEN ESPERA EFECTO EN 5 MINUTOS' },
 });
 
 M.arrancar();

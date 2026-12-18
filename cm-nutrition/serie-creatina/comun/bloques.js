@@ -95,9 +95,14 @@ export function final(M, { titulo = ['CREATINA', 'MONOHIDRATADA'], chips = [], c
     el.insertBefore(fondo, cv);
     const esc = escenario(fondo, 540, 1150);
     const tit = nodo(el, `<div class="cen bc" style="top:150px;line-height:.9"><div style="font-size:118px;color:#fff">${titulo[0]}</div><div style="font-size:84px;color:#D4FF3F;letter-spacing:.06em;text-shadow:0 0 30px rgba(212,255,63,.5)">${titulo[1]}</div></div>`);
+    // los chips no pasan de x ≈ 960 (a la derecha van los botones de la app). Entran con la palabra de la voz; si esa
+    // palabra ya no se dice (cierre recortado), entran escalonados detrás del anterior.
+    let tPrev = t0 + 0.2;
     const C = chips.map((c, i) => {
-      const x = i % 2 ? 795 : 285, y = 1285 + Math.floor(i / 2) * 140;
-      return { e: chip(el, { ...c, x, y, ancho: 470 }), t: c.w ? M.P('producto', c.w) - 0.1 : t0 + 0.8 + i * 0.4 };
+      const x = i % 2 ? 755 : 285, y = 1290 + Math.floor(i / 2) * 132;
+      let tt = c.w && M.tiene('producto', c.w) ? M.P('producto', c.w) - 0.1 : tPrev + 0.26;
+      tt = Math.max(tt, tPrev + 0.2); tPrev = tt;
+      return { e: chip(el, { ...c, x, y, ancho: 470 }), t: tt };
     });
     C.forEach((c) => M.sfx(c.t, 'pop', -9));
     const logo = nodo(el, `<img class="abs" src="${MARCA}logo-cm-nutrition.svg" style="left:${540 - 330}px;top:170px;width:660px">`);
@@ -116,7 +121,7 @@ export function final(M, { titulo = ['CREATINA', 'MONOHIDRATADA'], chips = [], c
       M.frasco(ctx, t, { cx: 540, cy, alto, ry: -0.9 * t + 7 * (1 - eo(r(lt, 0, 1.6))), rx: 0.04 * Math.sin(t * 1.3) });
       esc(t, sube);
       { const a = r(lt, 0.25, 0.7) * (1 - r(t, tc - 0.2, tc + 0.1)); ver(tit, a, `translateY(${lerp(-40, 0, eo(r(lt, 0.25, 0.7))).toFixed(1)}px)`); }
-      C.forEach(({ e, t: tt }) => { const a = entra(t, tt, { desde: 0.6, sale: tc - 0.15 }); ver(e, a.o, `translate(-50%,-50%) scale(${a.s.toFixed(3)})`); });
+      C.forEach(({ e, t: tt }) => { const a = entra(t, tt, { desde: 0.6, sale: tc + 0.4 }); ver(e, a.o, `translate(-50%,-50%) scale(${(0.92 * a.s).toFixed(3)})`); });
       { const a = entra(t, tc + 0.1, { desde: 0.7, d: 0.4 }); ver(logo, a.o, `scale(${a.s.toFixed(3)})`); }
       { const a = entra(t, tc + 0.45, { desde: 1.2 }); ver(lema, a.o, `scale(${a.s.toFixed(3)})`); }
       { const a = entra(t, tc + 0.7, { desde: 0.5, d: 0.35 }); const lat = 1 + 0.035 * Math.max(0, Math.sin((t - tc) * 5)); ver(ctaEl, a.o, `scale(${(a.s * lat).toFixed(3)})`); }
