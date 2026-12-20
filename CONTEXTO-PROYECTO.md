@@ -971,7 +971,7 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
 
 - **No se usa la voz DULA PRO** (es exclusiva de Ania). Se usa una voz pública popular de Fish Audio en español latino neutro, sin acento marcado: **«Esqueleto voz»** (`a335d470fff248e8890dce6550a2874b`, modelo s3-pro). Se eligió entre Esqueleto, Verity y Adam por claridad, ritmo y variedad de tono (`escuchar_voz.py`); el cliente debe confirmarla de oído.
 - **Animación más realista y detallada que la de Ania.**
-- **Lo más importante es el gancho.** Por ahora solo la versión para redes (9:16).
+- **Lo más importante es el gancho.** Los videos de redes van solo en 9:16; la presentación del producto para juntas va en 16:9.
 - Las imágenes y los clips con IA se generan con Fish Audio (nano-banana-2-1 a 2K, 680 créditos por foto; minimax-sol-h3 a 1080P y 5 s, 1,900 por clip), **siempre con la aprobación del cliente del gasto antes de generar**.
 
 ### Video 1: «¿Qué tienen en común un fisicoculturista y tu abuelita?» (`cm-nutrition/creatina-redes/`)
@@ -1003,7 +1003,7 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
   2. `node herramientas/render_video.js cm-nutrition/lanzamiento-redes/animacion/index.html 9x16 video cm-nutrition/lanzamiento-redes/video/mudo-9x16-v3.mp4 0 59.55`;
   3. `python3 cm-nutrition/lanzamiento-redes/sonido.py v3` (beat original en Re menor a 112 por minuto que arranca cuando el frasco toca el piso → `audio/mezcla-v3.wav` y `mezcla-sin-musica-v3.wav`);
   4. `bash cm-nutrition/lanzamiento-redes/unir.sh video/mudo-9x16-v3.mp4 audio/mezcla-v3.wav video/lanzamiento-redes-9x16-v3.mp4 audio/mezcla-sin-musica-v3.wav`.
-- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio; confirmar que el QR de la etiqueta abre el certificado de análisis (el video no dice «escanéalo»); precio, liga de compra y usuario de redes (no se inventaron).
+- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio; ~~confirmar que el QR de la etiqueta abre el certificado de análisis~~ (comprobado el 20 dic: abre la ficha y el certificado; el video de lanzamiento sigue sin decir «escanéalo», pero ya se podría); precio, liga de compra y usuario de redes (no se inventaron).
 - **Créditos de Fish Audio (11 dic):** voz, 919 + 80 (gancho nuevo); imágenes y clips, 10,320 en la v1 (4 fotos y 4 clips) + 5,160 en la v2 (explanada descartada y gimnasio: 2 fotos y 2 clips), todo aprobado por el cliente.
 
 
@@ -1027,3 +1027,13 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
   - el calendario quedó en cinco publicaciones por semana: los cuatro de la serie (lunes, miércoles, viernes y domingo) y el POV el sábado;
   - los textos y tiempos van en el `video.js` de cada POV (`tiempos()` de `comun/pov.js`), con el mismo motor, el cierre con el frasco y la leyenda de suplemento. `comun/pov.js` tiene el encabezado «POV» fijo arriba, un chat genérico sin marca de ninguna app, globos de diálogo y tarjetas de dato; el motor ganó `M.fijo()` (capa encima de las escenas) y `sonido.py` mezcla solo música y efectos cuando no hay locución.
 - **Pendientes:** permiso de publicidad de COFEPRIS; precio, liga de compra y usuario de redes.
+
+### Video de presentación del producto (`cm-nutrition/presentacion-producto/`, 16:9)
+
+- **Pedido (20 dic):** video **horizontal** de presentación de la creatina para una junta o presentación presencial (no es para redes), con el frasco 3D, que explique **qué información sale al escanear el QR** y el proceso de envasado. La duración no importa: quedó en unos 2 min 35 s. Narra **«Esqueleto voz»** (2,325 créditos, 394 palabras); `pausas.py` agrega silencios entre escenas para que respire.
+- **Lo que dio el cliente** (detalle y fuentes en `guion.md`):
+  - proceso: la creatina llega en bolsa con el certificado de análisis del proveedor; frascos (PEAD), tapas (PP), sellos y scoops se lavan con detergente para trastes y escurren en rejillas de acero inoxidable; ya secos se sanitizan con **Citrus 21 Total** (igual que todo el equipo); cada frasco se llena y se pesa en báscula con bata, cofia, cubrebocas y guantes; adentro va un scoop de 5 g blanco translúcido; se pone el sello de inducción de aluminio liso y la tapa, y se sella con una selladora de inducción de mano; al final van las dos etiquetas;
+  - material: el video del llenado y pesado, el del sellado, la foto del equipo de inducción y la de las rejillas (en `apoyo/`, sin audio); las fichas del Citrus 21 Total y el COA y la ficha técnica del proveedor de la creatina (lote de origen 202603-15).
+- **El QR ya está comprobado:** abre en Google Drive un PDF de 6 páginas (ficha, etiqueta en grande, uso y precauciones, trazabilidad y el certificado de análisis en dos páginas); está en `apoyo/ficha-y-certificado-qr.pdf`. En el video la página 3 sale con el renglón de contacto tapado.
+- **No lleva** (pedido del cliente): correo, teléfono, precio, condiciones de venta, aviso de COFEPRIS ni el nombre del proveedor de la creatina («el proveedor de la materia prima»). Tampoco dice que el Citrus 21 Total esté certificado: su ficha trae logos, pero no vinieron los certificados. La leyenda «Suplemento alimenticio…» sí va en el producto, las etiquetas y el cierre.
+- **Cómo está hecho:** motor horizontal propio (`animacion/motor16.js`), piezas 3D nuevas sobre el frasco de siempre (`animacion/extras3d.js`: frasco abierto con el polvo, sello de aluminio que se calienta con la inducción, medidor, tapa que se enrosca y etiquetas que se van pegando), una línea fija de los 7 pasos del proceso y un teléfono genérico sin marca de ninguna app para el QR. Todo se rehace con `producir.sh`; el MP4 queda en `video/cm-nutrition-creatina-presentacion-16x9.mp4`.

@@ -1,0 +1,2285 @@
+{
+"duracion": 153.414,
+"palabras": [
+{
+"w": "Un",
+"escena": "apertura",
+"t0": 0.0,
+"t1": 0.36
+},
+{
+"w": "solo",
+"escena": "apertura",
+"t0": 0.36,
+"t1": 0.56
+},
+{
+"w": "ingrediente.",
+"escena": "apertura",
+"t0": 0.56,
+"t1": 1.26
+},
+{
+"w": "Un",
+"escena": "apertura",
+"t0": 1.58,
+"t1": 1.74
+},
+{
+"w": "proceso",
+"escena": "apertura",
+"t0": 1.74,
+"t1": 2.1
+},
+{
+"w": "cuidado,",
+"escena": "apertura",
+"t0": 2.1,
+"t1": 2.62
+},
+{
+"w": "paso",
+"escena": "apertura",
+"t0": 2.62,
+"t1": 3.06
+},
+{
+"w": "a",
+"escena": "apertura",
+"t0": 3.06,
+"t1": 3.26
+},
+{
+"w": "paso.",
+"escena": "apertura",
+"t0": 3.26,
+"t1": 3.6
+},
+{
+"w": "Y",
+"escena": "apertura",
+"t0": 4.04,
+"t1": 4.2
+},
+{
+"w": "toda",
+"escena": "apertura",
+"t0": 4.2,
+"t1": 4.36
+},
+{
+"w": "su",
+"escena": "apertura",
+"t0": 4.36,
+"t1": 4.54
+},
+{
+"w": "información,",
+"escena": "apertura",
+"t0": 4.54,
+"t1": 5.12
+},
+{
+"w": "a",
+"escena": "apertura",
+"t0": 5.12,
+"t1": 5.5
+},
+{
+"w": "un",
+"escena": "apertura",
+"t0": 5.5,
+"t1": 5.72
+},
+{
+"w": "escaneo",
+"escena": "apertura",
+"t0": 5.72,
+"t1": 6.18
+},
+{
+"w": "de",
+"escena": "apertura",
+"t0": 6.18,
+"t1": 6.44
+},
+{
+"w": "distancia.",
+"escena": "apertura",
+"t0": 6.44,
+"t1": 6.94
+},
+{
+"w": "Esta",
+"escena": "producto",
+"t0": 8.26,
+"t1": 8.46
+},
+{
+"w": "es",
+"escena": "producto",
+"t0": 8.46,
+"t1": 8.66
+},
+{
+"w": "la",
+"escena": "producto",
+"t0": 8.66,
+"t1": 8.86
+},
+{
+"w": "creatina",
+"escena": "producto",
+"t0": 8.86,
+"t1": 9.32
+},
+{
+"w": "monohidratada",
+"escena": "producto",
+"t0": 9.32,
+"t1": 10.24
+},
+{
+"w": "CM",
+"escena": "producto",
+"t0": 10.24,
+"t1": 10.62
+},
+{
+"w": "Nutrition:",
+"escena": "producto",
+"t0": 10.62,
+"t1": 11.32
+},
+{
+"w": "300",
+"escena": "producto",
+"t0": 11.72,
+"t1": 12.08
+},
+{
+"w": "gramos,",
+"escena": "producto",
+"t0": 12.08,
+"t1": 12.74
+},
+{
+"w": "60",
+"escena": "producto",
+"t0": 13.0,
+"t1": 13.3
+},
+{
+"w": "porciones",
+"escena": "producto",
+"t0": 13.3,
+"t1": 13.76
+},
+{
+"w": "de",
+"escena": "producto",
+"t0": 13.76,
+"t1": 14.02
+},
+{
+"w": "5",
+"escena": "producto",
+"t0": 14.02,
+"t1": 14.28
+},
+{
+"w": "gramos",
+"escena": "producto",
+"t0": 14.28,
+"t1": 14.72
+},
+{
+"w": "y",
+"escena": "producto",
+"t0": 14.72,
+"t1": 14.98
+},
+{
+"w": "un",
+"escena": "producto",
+"t0": 14.98,
+"t1": 15.3
+},
+{
+"w": "solo",
+"escena": "producto",
+"t0": 15.3,
+"t1": 15.48
+},
+{
+"w": "ingrediente,",
+"escena": "producto",
+"t0": 15.48,
+"t1": 16.22
+},
+{
+"w": "sin",
+"escena": "producto",
+"t0": 16.46,
+"t1": 16.7
+},
+{
+"w": "sabor,",
+"escena": "producto",
+"t0": 16.7,
+"t1": 17.1
+},
+{
+"w": "con",
+"escena": "producto",
+"t0": 17.48,
+"t1": 17.56
+},
+{
+"w": "una",
+"escena": "producto",
+"t0": 17.56,
+"t1": 17.78
+},
+{
+"w": "pureza",
+"escena": "producto",
+"t0": 17.78,
+"t1": 18.14
+},
+{
+"w": "mínima",
+"escena": "producto",
+"t0": 18.14,
+"t1": 18.52
+},
+{
+"w": "de",
+"escena": "producto",
+"t0": 18.52,
+"t1": 18.74
+},
+{
+"w": "99.5",
+"escena": "producto",
+"t0": 18.74,
+"t1": 19.9
+},
+{
+"w": "%,",
+"escena": "producto",
+"t0": 19.9,
+"t1": 21.06
+},
+{
+"w": "medida",
+"escena": "producto",
+"t0": 21.06,
+"t1": 21.48
+},
+{
+"w": "por",
+"escena": "producto",
+"t0": 21.48,
+"t1": 21.96
+},
+{
+"w": "HPLC.",
+"escena": "producto",
+"t0": 21.96,
+"t1": 23.0
+},
+{
+"w": "La",
+"escena": "recepcion",
+"t0": 24.44,
+"t1": 24.64
+},
+{
+"w": "creatina",
+"escena": "recepcion",
+"t0": 24.64,
+"t1": 25.08
+},
+{
+"w": "llega",
+"escena": "recepcion",
+"t0": 25.08,
+"t1": 25.32
+},
+{
+"w": "en",
+"escena": "recepcion",
+"t0": 25.32,
+"t1": 25.52
+},
+{
+"w": "bolsa,",
+"escena": "recepcion",
+"t0": 25.52,
+"t1": 25.96
+},
+{
+"w": "con",
+"escena": "recepcion",
+"t0": 25.96,
+"t1": 26.24
+},
+{
+"w": "el",
+"escena": "recepcion",
+"t0": 26.24,
+"t1": 26.46
+},
+{
+"w": "certificado",
+"escena": "recepcion",
+"t0": 26.46,
+"t1": 27.0
+},
+{
+"w": "de",
+"escena": "recepcion",
+"t0": 27.0,
+"t1": 27.18
+},
+{
+"w": "análisis",
+"escena": "recepcion",
+"t0": 27.18,
+"t1": 27.6
+},
+{
+"w": "del",
+"escena": "recepcion",
+"t0": 27.6,
+"t1": 27.84
+},
+{
+"w": "proveedor",
+"escena": "recepcion",
+"t0": 27.84,
+"t1": 28.22
+},
+{
+"w": "de",
+"escena": "recepcion",
+"t0": 28.22,
+"t1": 28.4
+},
+{
+"w": "la",
+"escena": "recepcion",
+"t0": 28.4,
+"t1": 28.58
+},
+{
+"w": "materia",
+"escena": "recepcion",
+"t0": 28.58,
+"t1": 28.88
+},
+{
+"w": "prima.",
+"escena": "recepcion",
+"t0": 28.88,
+"t1": 29.2
+},
+{
+"w": "Antes",
+"escena": "lavado",
+"t0": 30.07,
+"t1": 30.36
+},
+{
+"w": "de",
+"escena": "lavado",
+"t0": 30.36,
+"t1": 30.52
+},
+{
+"w": "envasar,",
+"escena": "lavado",
+"t0": 30.52,
+"t1": 31.1
+},
+{
+"w": "lavamos",
+"escena": "lavado",
+"t0": 31.2,
+"t1": 31.48
+},
+{
+"w": "con",
+"escena": "lavado",
+"t0": 31.48,
+"t1": 31.66
+},
+{
+"w": "detergente",
+"escena": "lavado",
+"t0": 31.66,
+"t1": 32.16
+},
+{
+"w": "los",
+"escena": "lavado",
+"t0": 32.16,
+"t1": 32.42
+},
+{
+"w": "frascos",
+"escena": "lavado",
+"t0": 32.42,
+"t1": 32.76
+},
+{
+"w": "de",
+"escena": "lavado",
+"t0": 32.76,
+"t1": 32.92
+},
+{
+"w": "polietileno",
+"escena": "lavado",
+"t0": 32.92,
+"t1": 33.5
+},
+{
+"w": "de",
+"escena": "lavado",
+"t0": 33.5,
+"t1": 33.74
+},
+{
+"w": "alta",
+"escena": "lavado",
+"t0": 33.74,
+"t1": 33.92
+},
+{
+"w": "densidad,",
+"escena": "lavado",
+"t0": 33.92,
+"t1": 34.5
+},
+{
+"w": "las",
+"escena": "lavado",
+"t0": 34.88,
+"t1": 35.12
+},
+{
+"w": "tapas",
+"escena": "lavado",
+"t0": 35.12,
+"t1": 35.34
+},
+{
+"w": "de",
+"escena": "lavado",
+"t0": 35.34,
+"t1": 35.54
+},
+{
+"w": "polipropileno,",
+"escena": "lavado",
+"t0": 35.54,
+"t1": 36.28
+},
+{
+"w": "los",
+"escena": "lavado",
+"t0": 36.62,
+"t1": 36.9
+},
+{
+"w": "sellos",
+"escena": "lavado",
+"t0": 36.9,
+"t1": 37.26
+},
+{
+"w": "y",
+"escena": "lavado",
+"t0": 37.26,
+"t1": 37.38
+},
+{
+"w": "los",
+"escena": "lavado",
+"t0": 37.38,
+"t1": 37.62
+},
+{
+"w": "medidores,",
+"escena": "lavado",
+"t0": 37.62,
+"t1": 38.12
+},
+{
+"w": "y",
+"escena": "lavado",
+"t0": 38.42,
+"t1": 38.52
+},
+{
+"w": "los",
+"escena": "lavado",
+"t0": 38.52,
+"t1": 38.7
+},
+{
+"w": "dejamos",
+"escena": "lavado",
+"t0": 38.7,
+"t1": 39.06
+},
+{
+"w": "escurrir",
+"escena": "lavado",
+"t0": 39.06,
+"t1": 39.46
+},
+{
+"w": "en",
+"escena": "lavado",
+"t0": 39.46,
+"t1": 39.64
+},
+{
+"w": "rejillas",
+"escena": "lavado",
+"t0": 39.64,
+"t1": 40.06
+},
+{
+"w": "de",
+"escena": "lavado",
+"t0": 40.06,
+"t1": 40.24
+},
+{
+"w": "acero",
+"escena": "lavado",
+"t0": 40.24,
+"t1": 40.48
+},
+{
+"w": "inoxidable.",
+"escena": "lavado",
+"t0": 40.48,
+"t1": 41.1
+},
+{
+"w": "Ya",
+"escena": "sanitizado",
+"t0": 42.28,
+"t1": 42.58
+},
+{
+"w": "secos,",
+"escena": "sanitizado",
+"t0": 42.58,
+"t1": 42.98
+},
+{
+"w": "los",
+"escena": "sanitizado",
+"t0": 43.06,
+"t1": 43.24
+},
+{
+"w": "desinfectamos",
+"escena": "sanitizado",
+"t0": 43.24,
+"t1": 43.86
+},
+{
+"w": "con",
+"escena": "sanitizado",
+"t0": 43.86,
+"t1": 44.16
+},
+{
+"w": "Citrus",
+"escena": "sanitizado",
+"t0": 44.16,
+"t1": 44.52
+},
+{
+"w": "21",
+"escena": "sanitizado",
+"t0": 44.52,
+"t1": 45.04
+},
+{
+"w": "Total:",
+"escena": "sanitizado",
+"t0": 45.04,
+"t1": 45.44
+},
+{
+"w": "un",
+"escena": "sanitizado",
+"t0": 45.94,
+"t1": 46.1
+},
+{
+"w": "desinfectante",
+"escena": "sanitizado",
+"t0": 46.1,
+"t1": 46.76
+},
+{
+"w": "de",
+"escena": "sanitizado",
+"t0": 46.76,
+"t1": 46.94
+},
+{
+"w": "origen",
+"escena": "sanitizado",
+"t0": 46.94,
+"t1": 47.24
+},
+{
+"w": "natural,",
+"escena": "sanitizado",
+"t0": 47.24,
+"t1": 47.6
+},
+{
+"w": "a",
+"escena": "sanitizado",
+"t0": 47.6,
+"t1": 47.9
+},
+{
+"w": "base",
+"escena": "sanitizado",
+"t0": 47.9,
+"t1": 48.08
+},
+{
+"w": "de",
+"escena": "sanitizado",
+"t0": 48.08,
+"t1": 48.42
+},
+{
+"w": "extracto",
+"escena": "sanitizado",
+"t0": 48.42,
+"t1": 48.76
+},
+{
+"w": "de",
+"escena": "sanitizado",
+"t0": 48.76,
+"t1": 48.9
+},
+{
+"w": "semillas",
+"escena": "sanitizado",
+"t0": 48.9,
+"t1": 49.26
+},
+{
+"w": "cítricas,",
+"escena": "sanitizado",
+"t0": 49.26,
+"t1": 49.96
+},
+{
+"w": "que",
+"escena": "sanitizado",
+"t0": 49.96,
+"t1": 50.24
+},
+{
+"w": "se",
+"escena": "sanitizado",
+"t0": 50.24,
+"t1": 50.44
+},
+{
+"w": "usa",
+"escena": "sanitizado",
+"t0": 50.44,
+"t1": 50.58
+},
+{
+"w": "en",
+"escena": "sanitizado",
+"t0": 50.58,
+"t1": 50.78
+},
+{
+"w": "alimentos,",
+"escena": "sanitizado",
+"t0": 50.78,
+"t1": 51.26
+},
+{
+"w": "envases",
+"escena": "sanitizado",
+"t0": 51.6,
+"t1": 52.02
+},
+{
+"w": "y",
+"escena": "sanitizado",
+"t0": 52.02,
+"t1": 52.3
+},
+{
+"w": "superficies.",
+"escena": "sanitizado",
+"t0": 52.3,
+"t1": 53.04
+},
+{
+"w": "Lo",
+"escena": "sanitizado",
+"t0": 53.42,
+"t1": 53.68
+},
+{
+"w": "preparamos",
+"escena": "sanitizado",
+"t0": 53.68,
+"t1": 54.08
+},
+{
+"w": "a",
+"escena": "sanitizado",
+"t0": 54.08,
+"t1": 54.28
+},
+{
+"w": "10",
+"escena": "sanitizado",
+"t0": 54.28,
+"t1": 54.56
+},
+{
+"w": "mililitros",
+"escena": "sanitizado",
+"t0": 54.56,
+"t1": 55.08
+},
+{
+"w": "por",
+"escena": "sanitizado",
+"t0": 55.08,
+"t1": 55.32
+},
+{
+"w": "litro",
+"escena": "sanitizado",
+"t0": 55.32,
+"t1": 55.58
+},
+{
+"w": "de",
+"escena": "sanitizado",
+"t0": 55.58,
+"t1": 55.88
+},
+{
+"w": "agua",
+"escena": "sanitizado",
+"t0": 55.88,
+"t1": 56.04
+},
+{
+"w": "y",
+"escena": "sanitizado",
+"t0": 56.04,
+"t1": 56.36
+},
+{
+"w": "lo",
+"escena": "sanitizado",
+"t0": 56.36,
+"t1": 56.56
+},
+{
+"w": "dejamos",
+"escena": "sanitizado",
+"t0": 56.56,
+"t1": 56.86
+},
+{
+"w": "actuar",
+"escena": "sanitizado",
+"t0": 56.86,
+"t1": 57.28
+},
+{
+"w": "5",
+"escena": "sanitizado",
+"t0": 57.28,
+"t1": 57.64
+},
+{
+"w": "minutos.",
+"escena": "sanitizado",
+"t0": 57.64,
+"t1": 58.2
+},
+{
+"w": "Con",
+"escena": "sanitizado",
+"t0": 58.64,
+"t1": 58.8
+},
+{
+"w": "él",
+"escena": "sanitizado",
+"t0": 58.8,
+"t1": 58.98
+},
+{
+"w": "desinfectamos",
+"escena": "sanitizado",
+"t0": 59.14,
+"t1": 59.68
+},
+{
+"w": "también",
+"escena": "sanitizado",
+"t0": 59.68,
+"t1": 60.2
+},
+{
+"w": "todo",
+"escena": "sanitizado",
+"t0": 60.2,
+"t1": 60.5
+},
+{
+"w": "el",
+"escena": "sanitizado",
+"t0": 60.5,
+"t1": 60.72
+},
+{
+"w": "equipo.",
+"escena": "sanitizado",
+"t0": 60.72,
+"t1": 60.96
+},
+{
+"w": "Con",
+"escena": "llenado",
+"t0": 61.9,
+"t1": 62.12
+},
+{
+"w": "bata,",
+"escena": "llenado",
+"t0": 62.12,
+"t1": 62.5
+},
+{
+"w": "cofia,",
+"escena": "llenado",
+"t0": 62.64,
+"t1": 63.0
+},
+{
+"w": "cubrebocas",
+"escena": "llenado",
+"t0": 63.16,
+"t1": 63.66
+},
+{
+"w": "y",
+"escena": "llenado",
+"t0": 63.66,
+"t1": 63.78
+},
+{
+"w": "guantes,",
+"escena": "llenado",
+"t0": 63.78,
+"t1": 64.32
+},
+{
+"w": "llenamos",
+"escena": "llenado",
+"t0": 64.6,
+"t1": 64.94
+},
+{
+"w": "cada",
+"escena": "llenado",
+"t0": 64.94,
+"t1": 65.24
+},
+{
+"w": "frasco",
+"escena": "llenado",
+"t0": 65.24,
+"t1": 65.6
+},
+{
+"w": "y",
+"escena": "llenado",
+"t0": 65.6,
+"t1": 65.68
+},
+{
+"w": "lo",
+"escena": "llenado",
+"t0": 65.68,
+"t1": 65.88
+},
+{
+"w": "pesamos",
+"escena": "llenado",
+"t0": 65.88,
+"t1": 66.22
+},
+{
+"w": "en",
+"escena": "llenado",
+"t0": 66.22,
+"t1": 66.44
+},
+{
+"w": "báscula,",
+"escena": "llenado",
+"t0": 66.44,
+"t1": 67.1
+},
+{
+"w": "hasta",
+"escena": "llenado",
+"t0": 67.26,
+"t1": 67.4
+},
+{
+"w": "los",
+"escena": "llenado",
+"t0": 67.4,
+"t1": 67.7
+},
+{
+"w": "300",
+"escena": "llenado",
+"t0": 67.7,
+"t1": 68.16
+},
+{
+"w": "gramos.",
+"escena": "llenado",
+"t0": 68.16,
+"t1": 69.36
+},
+{
+"w": "Adentro",
+"escena": "medidor",
+"t0": 69.58,
+"t1": 69.98
+},
+{
+"w": "va",
+"escena": "medidor",
+"t0": 69.98,
+"t1": 70.08
+},
+{
+"w": "su",
+"escena": "medidor",
+"t0": 70.08,
+"t1": 70.24
+},
+{
+"w": "medidor",
+"escena": "medidor",
+"t0": 70.24,
+"t1": 70.64
+},
+{
+"w": "de",
+"escena": "medidor",
+"t0": 70.64,
+"t1": 70.9
+},
+{
+"w": "5",
+"escena": "medidor",
+"t0": 70.9,
+"t1": 71.2
+},
+{
+"w": "gramos.",
+"escena": "medidor",
+"t0": 71.2,
+"t1": 72.36
+},
+{
+"w": "Luego",
+"escena": "sellado",
+"t0": 72.62,
+"t1": 72.86
+},
+{
+"w": "le",
+"escena": "sellado",
+"t0": 72.86,
+"t1": 73.06
+},
+{
+"w": "ponemos",
+"escena": "sellado",
+"t0": 73.06,
+"t1": 73.36
+},
+{
+"w": "el",
+"escena": "sellado",
+"t0": 73.36,
+"t1": 73.6
+},
+{
+"w": "sello",
+"escena": "sellado",
+"t0": 73.6,
+"t1": 73.78
+},
+{
+"w": "de",
+"escena": "sellado",
+"t0": 73.78,
+"t1": 74.0
+},
+{
+"w": "aluminio",
+"escena": "sellado",
+"t0": 74.0,
+"t1": 74.4
+},
+{
+"w": "y",
+"escena": "sellado",
+"t0": 74.4,
+"t1": 74.6
+},
+{
+"w": "la",
+"escena": "sellado",
+"t0": 74.6,
+"t1": 74.86
+},
+{
+"w": "tapa,",
+"escena": "sellado",
+"t0": 74.86,
+"t1": 75.04
+},
+{
+"w": "y",
+"escena": "sellado",
+"t0": 75.38,
+"t1": 75.48
+},
+{
+"w": "lo",
+"escena": "sellado",
+"t0": 75.48,
+"t1": 75.66
+},
+{
+"w": "sellamos",
+"escena": "sellado",
+"t0": 75.66,
+"t1": 75.98
+},
+{
+"w": "por",
+"escena": "sellado",
+"t0": 75.98,
+"t1": 76.2
+},
+{
+"w": "inducción:",
+"escena": "sellado",
+"t0": 76.2,
+"t1": 76.76
+},
+{
+"w": "la",
+"escena": "sellado",
+"t0": 77.12,
+"t1": 77.28
+},
+{
+"w": "selladora",
+"escena": "sellado",
+"t0": 77.28,
+"t1": 77.68
+},
+{
+"w": "calienta",
+"escena": "sellado",
+"t0": 77.68,
+"t1": 78.14
+},
+{
+"w": "el",
+"escena": "sellado",
+"t0": 78.14,
+"t1": 78.28
+},
+{
+"w": "aluminio",
+"escena": "sellado",
+"t0": 78.28,
+"t1": 78.68
+},
+{
+"w": "a",
+"escena": "sellado",
+"t0": 78.68,
+"t1": 78.84
+},
+{
+"w": "través",
+"escena": "sellado",
+"t0": 78.84,
+"t1": 79.0
+},
+{
+"w": "de",
+"escena": "sellado",
+"t0": 79.0,
+"t1": 79.2
+},
+{
+"w": "la",
+"escena": "sellado",
+"t0": 79.2,
+"t1": 79.38
+},
+{
+"w": "tapa",
+"escena": "sellado",
+"t0": 79.38,
+"t1": 79.54
+},
+{
+"w": "y",
+"escena": "sellado",
+"t0": 79.54,
+"t1": 79.8
+},
+{
+"w": "lo",
+"escena": "sellado",
+"t0": 79.8,
+"t1": 80.08
+},
+{
+"w": "pega",
+"escena": "sellado",
+"t0": 80.08,
+"t1": 80.24
+},
+{
+"w": "a",
+"escena": "sellado",
+"t0": 80.24,
+"t1": 80.42
+},
+{
+"w": "la",
+"escena": "sellado",
+"t0": 80.42,
+"t1": 80.54
+},
+{
+"w": "boca",
+"escena": "sellado",
+"t0": 80.54,
+"t1": 80.72
+},
+{
+"w": "del",
+"escena": "sellado",
+"t0": 80.72,
+"t1": 80.96
+},
+{
+"w": "frasco.",
+"escena": "sellado",
+"t0": 80.96,
+"t1": 81.62
+},
+{
+"w": "Así",
+"escena": "sellado",
+"t0": 81.78,
+"t1": 82.0
+},
+{
+"w": "queda",
+"escena": "sellado",
+"t0": 82.0,
+"t1": 82.22
+},
+{
+"w": "cerrado",
+"escena": "sellado",
+"t0": 82.22,
+"t1": 82.7
+},
+{
+"w": "y",
+"escena": "sellado",
+"t0": 82.7,
+"t1": 83.02
+},
+{
+"w": "protegido",
+"escena": "sellado",
+"t0": 83.02,
+"t1": 83.44
+},
+{
+"w": "del",
+"escena": "sellado",
+"t0": 83.44,
+"t1": 83.64
+},
+{
+"w": "aire",
+"escena": "sellado",
+"t0": 83.64,
+"t1": 83.9
+},
+{
+"w": "y",
+"escena": "sellado",
+"t0": 83.9,
+"t1": 84.1
+},
+{
+"w": "la",
+"escena": "sellado",
+"t0": 84.1,
+"t1": 84.24
+},
+{
+"w": "humedad,",
+"escena": "sellado",
+"t0": 84.24,
+"t1": 84.82
+},
+{
+"w": "y",
+"escena": "sellado",
+"t0": 84.82,
+"t1": 85.02
+},
+{
+"w": "se",
+"escena": "sellado",
+"t0": 85.02,
+"t1": 85.22
+},
+{
+"w": "nota",
+"escena": "sellado",
+"t0": 85.22,
+"t1": 85.42
+},
+{
+"w": "si",
+"escena": "sellado",
+"t0": 85.42,
+"t1": 85.66
+},
+{
+"w": "alguien",
+"escena": "sellado",
+"t0": 85.66,
+"t1": 86.0
+},
+{
+"w": "ya",
+"escena": "sellado",
+"t0": 86.0,
+"t1": 86.2
+},
+{
+"w": "lo",
+"escena": "sellado",
+"t0": 86.2,
+"t1": 86.42
+},
+{
+"w": "abrió.",
+"escena": "sellado",
+"t0": 86.42,
+"t1": 86.68
+},
+{
+"w": "Al",
+"escena": "etiquetas",
+"t0": 87.88,
+"t1": 88.08
+},
+{
+"w": "final",
+"escena": "etiquetas",
+"t0": 88.08,
+"t1": 88.28
+},
+{
+"w": "le",
+"escena": "etiquetas",
+"t0": 88.28,
+"t1": 88.52
+},
+{
+"w": "ponemos",
+"escena": "etiquetas",
+"t0": 88.52,
+"t1": 88.82
+},
+{
+"w": "sus",
+"escena": "etiquetas",
+"t0": 88.82,
+"t1": 89.06
+},
+{
+"w": "dos",
+"escena": "etiquetas",
+"t0": 89.06,
+"t1": 89.3
+},
+{
+"w": "etiquetas",
+"escena": "etiquetas",
+"t0": 89.3,
+"t1": 89.78
+},
+{
+"w": "plateadas.",
+"escena": "etiquetas",
+"t0": 89.78,
+"t1": 90.42
+},
+{
+"w": "Al",
+"escena": "etiquetas",
+"t0": 90.72,
+"t1": 90.98
+},
+{
+"w": "frente,",
+"escena": "etiquetas",
+"t0": 90.98,
+"t1": 91.28
+},
+{
+"w": "lo",
+"escena": "etiquetas",
+"t0": 91.5,
+"t1": 91.72
+},
+{
+"w": "esencial.",
+"escena": "etiquetas",
+"t0": 91.72,
+"t1": 92.34
+},
+{
+"w": "Atrás,",
+"escena": "etiquetas",
+"t0": 92.76,
+"t1": 93.16
+},
+{
+"w": "la",
+"escena": "etiquetas",
+"t0": 93.4,
+"t1": 93.52
+},
+{
+"w": "información",
+"escena": "etiquetas",
+"t0": 93.52,
+"t1": 93.94
+},
+{
+"w": "nutrimental,",
+"escena": "etiquetas",
+"t0": 93.94,
+"t1": 94.68
+},
+{
+"w": "el",
+"escena": "etiquetas",
+"t0": 94.84,
+"t1": 94.96
+},
+{
+"w": "modo",
+"escena": "etiquetas",
+"t0": 94.96,
+"t1": 95.16
+},
+{
+"w": "de",
+"escena": "etiquetas",
+"t0": 95.16,
+"t1": 95.44
+},
+{
+"w": "uso,",
+"escena": "etiquetas",
+"t0": 95.44,
+"t1": 95.64
+},
+{
+"w": "las",
+"escena": "etiquetas",
+"t0": 95.76,
+"t1": 95.98
+},
+{
+"w": "advertencias,",
+"escena": "etiquetas",
+"t0": 95.98,
+"t1": 96.7
+},
+{
+"w": "el",
+"escena": "etiquetas",
+"t0": 96.92,
+"t1": 97.1
+},
+{
+"w": "lote,",
+"escena": "etiquetas",
+"t0": 97.1,
+"t1": 97.38
+},
+{
+"w": "la",
+"escena": "etiquetas",
+"t0": 97.48,
+"t1": 97.6
+},
+{
+"w": "caducidad",
+"escena": "etiquetas",
+"t0": 97.6,
+"t1": 98.18
+},
+{
+"w": "y",
+"escena": "etiquetas",
+"t0": 98.18,
+"t1": 98.4
+},
+{
+"w": "un",
+"escena": "etiquetas",
+"t0": 98.4,
+"t1": 98.6
+},
+{
+"w": "código",
+"escena": "etiquetas",
+"t0": 98.6,
+"t1": 98.96
+},
+{
+"w": "QR.",
+"escena": "etiquetas",
+"t0": 98.96,
+"t1": 99.5
+},
+{
+"w": "Al",
+"escena": "qr",
+"t0": 100.86,
+"t1": 101.08
+},
+{
+"w": "escanearlo",
+"escena": "qr",
+"t0": 101.08,
+"t1": 101.58
+},
+{
+"w": "se",
+"escena": "qr",
+"t0": 101.58,
+"t1": 101.78
+},
+{
+"w": "abre",
+"escena": "qr",
+"t0": 101.78,
+"t1": 101.92
+},
+{
+"w": "la",
+"escena": "qr",
+"t0": 101.92,
+"t1": 102.2
+},
+{
+"w": "ficha",
+"escena": "qr",
+"t0": 102.2,
+"t1": 102.36
+},
+{
+"w": "del",
+"escena": "qr",
+"t0": 102.36,
+"t1": 102.6
+},
+{
+"w": "producto,",
+"escena": "qr",
+"t0": 102.6,
+"t1": 102.94
+},
+{
+"w": "con",
+"escena": "qr",
+"t0": 102.94,
+"t1": 103.4
+},
+{
+"w": "el",
+"escena": "qr",
+"t0": 103.4,
+"t1": 103.62
+},
+{
+"w": "certificado",
+"escena": "qr",
+"t0": 103.62,
+"t1": 104.16
+},
+{
+"w": "de",
+"escena": "qr",
+"t0": 104.16,
+"t1": 104.36
+},
+{
+"w": "análisis",
+"escena": "qr",
+"t0": 104.36,
+"t1": 104.76
+},
+{
+"w": "de",
+"escena": "qr",
+"t0": 104.76,
+"t1": 104.92
+},
+{
+"w": "su",
+"escena": "qr",
+"t0": 104.92,
+"t1": 105.04
+},
+{
+"w": "lote.",
+"escena": "qr",
+"t0": 105.04,
+"t1": 106.16
+},
+{
+"w": "Primero,",
+"escena": "ficha",
+"t0": 106.44,
+"t1": 106.82
+},
+{
+"w": "la",
+"escena": "ficha",
+"t0": 106.98,
+"t1": 107.14
+},
+{
+"w": "ficha:",
+"escena": "ficha",
+"t0": 107.14,
+"t1": 107.58
+},
+{
+"w": "contenido,",
+"escena": "ficha",
+"t0": 107.98,
+"t1": 108.4
+},
+{
+"w": "porciones,",
+"escena": "ficha",
+"t0": 108.66,
+"t1": 109.18
+},
+{
+"w": "pureza",
+"escena": "ficha",
+"t0": 109.42,
+"t1": 109.86
+},
+{
+"w": "y",
+"escena": "ficha",
+"t0": 109.86,
+"t1": 110.1
+},
+{
+"w": "cómo",
+"escena": "ficha",
+"t0": 110.1,
+"t1": 110.38
+},
+{
+"w": "es",
+"escena": "ficha",
+"t0": 110.38,
+"t1": 110.56
+},
+{
+"w": "el",
+"escena": "ficha",
+"t0": 110.56,
+"t1": 110.76
+},
+{
+"w": "polvo.",
+"escena": "ficha",
+"t0": 110.76,
+"t1": 111.74
+},
+{
+"w": "Después,",
+"escena": "grande",
+"t0": 111.92,
+"t1": 112.38
+},
+{
+"w": "la",
+"escena": "grande",
+"t0": 112.5,
+"t1": 112.7
+},
+{
+"w": "etiqueta",
+"escena": "grande",
+"t0": 112.7,
+"t1": 113.12
+},
+{
+"w": "en",
+"escena": "grande",
+"t0": 113.12,
+"t1": 113.38
+},
+{
+"w": "grande,",
+"escena": "grande",
+"t0": 113.38,
+"t1": 113.62
+},
+{
+"w": "para",
+"escena": "grande",
+"t0": 113.62,
+"t1": 114.08
+},
+{
+"w": "leerla",
+"escena": "grande",
+"t0": 114.08,
+"t1": 114.48
+},
+{
+"w": "con",
+"escena": "grande",
+"t0": 114.48,
+"t1": 114.74
+},
+{
+"w": "calma,",
+"escena": "grande",
+"t0": 114.74,
+"t1": 115.18
+},
+{
+"w": "con",
+"escena": "grande",
+"t0": 115.18,
+"t1": 115.44
+},
+{
+"w": "su",
+"escena": "grande",
+"t0": 115.44,
+"t1": 115.64
+},
+{
+"w": "modo",
+"escena": "grande",
+"t0": 115.64,
+"t1": 115.88
+},
+{
+"w": "de",
+"escena": "grande",
+"t0": 115.88,
+"t1": 116.14
+},
+{
+"w": "uso",
+"escena": "grande",
+"t0": 116.14,
+"t1": 116.32
+},
+{
+"w": "y",
+"escena": "grande",
+"t0": 116.32,
+"t1": 116.54
+},
+{
+"w": "sus",
+"escena": "grande",
+"t0": 116.54,
+"t1": 116.78
+},
+{
+"w": "advertencias.",
+"escena": "grande",
+"t0": 116.78,
+"t1": 117.58
+},
+{
+"w": "Luego,",
+"escena": "lote",
+"t0": 118.4,
+"t1": 118.74
+},
+{
+"w": "la",
+"escena": "lote",
+"t0": 118.98,
+"t1": 119.14
+},
+{
+"w": "trazabilidad:",
+"escena": "lote",
+"t0": 119.14,
+"t1": 119.88
+},
+{
+"w": "con",
+"escena": "lote",
+"t0": 120.2,
+"t1": 120.32
+},
+{
+"w": "el",
+"escena": "lote",
+"t0": 120.32,
+"t1": 120.54
+},
+{
+"w": "lote",
+"escena": "lote",
+"t0": 120.54,
+"t1": 120.82
+},
+{
+"w": "impreso",
+"escena": "lote",
+"t0": 120.82,
+"t1": 121.12
+},
+{
+"w": "en",
+"escena": "lote",
+"t0": 121.12,
+"t1": 121.22
+},
+{
+"w": "el",
+"escena": "lote",
+"t0": 121.22,
+"t1": 121.42
+},
+{
+"w": "frasco",
+"escena": "lote",
+"t0": 121.42,
+"t1": 121.7
+},
+{
+"w": "se",
+"escena": "lote",
+"t0": 121.82,
+"t1": 121.92
+},
+{
+"w": "ubica",
+"escena": "lote",
+"t0": 121.92,
+"t1": 122.16
+},
+{
+"w": "el",
+"escena": "lote",
+"t0": 122.16,
+"t1": 122.36
+},
+{
+"w": "lote",
+"escena": "lote",
+"t0": 122.36,
+"t1": 122.64
+},
+{
+"w": "de",
+"escena": "lote",
+"t0": 122.64,
+"t1": 122.78
+},
+{
+"w": "origen",
+"escena": "lote",
+"t0": 122.78,
+"t1": 123.06
+},
+{
+"w": "de",
+"escena": "lote",
+"t0": 123.06,
+"t1": 123.2
+},
+{
+"w": "la",
+"escena": "lote",
+"t0": 123.2,
+"t1": 123.38
+},
+{
+"w": "creatina",
+"escena": "lote",
+"t0": 123.38,
+"t1": 123.82
+},
+{
+"w": "y",
+"escena": "lote",
+"t0": 123.82,
+"t1": 124.06
+},
+{
+"w": "la",
+"escena": "lote",
+"t0": 124.06,
+"t1": 124.3
+},
+{
+"w": "fecha",
+"escena": "lote",
+"t0": 124.3,
+"t1": 124.5
+},
+{
+"w": "de",
+"escena": "lote",
+"t0": 124.5,
+"t1": 124.68
+},
+{
+"w": "su",
+"escena": "lote",
+"t0": 124.68,
+"t1": 124.8
+},
+{
+"w": "análisis.",
+"escena": "lote",
+"t0": 124.8,
+"t1": 125.42
+},
+{
+"w": "Y",
+"escena": "coa",
+"t0": 126.16,
+"t1": 126.32
+},
+{
+"w": "al",
+"escena": "coa",
+"t0": 126.32,
+"t1": 126.54
+},
+{
+"w": "final,",
+"escena": "coa",
+"t0": 126.54,
+"t1": 126.74
+},
+{
+"w": "el",
+"escena": "coa",
+"t0": 127.02,
+"t1": 127.16
+},
+{
+"w": "certificado",
+"escena": "coa",
+"t0": 127.16,
+"t1": 127.72
+},
+{
+"w": "de",
+"escena": "coa",
+"t0": 127.72,
+"t1": 127.9
+},
+{
+"w": "análisis",
+"escena": "coa",
+"t0": 127.9,
+"t1": 128.28
+},
+{
+"w": "del",
+"escena": "coa",
+"t0": 128.28,
+"t1": 128.52
+},
+{
+"w": "proveedor",
+"escena": "coa",
+"t0": 128.52,
+"t1": 128.9
+},
+{
+"w": "de",
+"escena": "coa",
+"t0": 128.9,
+"t1": 129.06
+},
+{
+"w": "la",
+"escena": "coa",
+"t0": 129.06,
+"t1": 129.22
+},
+{
+"w": "materia",
+"escena": "coa",
+"t0": 129.22,
+"t1": 129.52
+},
+{
+"w": "prima:",
+"escena": "coa",
+"t0": 129.52,
+"t1": 129.88
+},
+{
+"w": "pureza",
+"escena": "coa",
+"t0": 130.42,
+"t1": 130.74
+},
+{
+"w": "de",
+"escena": "coa",
+"t0": 130.74,
+"t1": 130.9
+},
+{
+"w": "99.6",
+"escena": "coa",
+"t0": 130.9,
+"t1": 132.05
+},
+{
+"w": "%,",
+"escena": "coa",
+"t0": 132.05,
+"t1": 133.2
+},
+{
+"w": "metales",
+"escena": "coa",
+"t0": 133.2,
+"t1": 133.74
+},
+{
+"w": "pesados",
+"escena": "coa",
+"t0": 133.74,
+"t1": 134.24
+},
+{
+"w": "por",
+"escena": "coa",
+"t0": 134.24,
+"t1": 134.46
+},
+{
+"w": "debajo",
+"escena": "coa",
+"t0": 134.46,
+"t1": 134.8
+},
+{
+"w": "del",
+"escena": "coa",
+"t0": 134.8,
+"t1": 135.0
+},
+{
+"w": "límite,",
+"escena": "coa",
+"t0": 135.0,
+"t1": 135.4
+},
+{
+"w": "y",
+"escena": "coa",
+"t0": 135.4,
+"t1": 135.78
+},
+{
+"w": "salmonela,",
+"escena": "coa",
+"t0": 135.78,
+"t1": 136.213
+},
+{
+"w": "E.",
+"escena": "coa",
+"t0": 136.213,
+"t1": 136.647
+},
+{
+"w": "coli",
+"escena": "coa",
+"t0": 136.647,
+"t1": 137.08
+},
+{
+"w": "y",
+"escena": "coa",
+"t0": 137.08,
+"t1": 137.32
+},
+{
+"w": "estafilococo,",
+"escena": "coa",
+"t0": 137.32,
+"t1": 138.08
+},
+{
+"w": "negativos,",
+"escena": "coa",
+"t0": 138.08,
+"t1": 139.08
+},
+{
+"w": "con",
+"escena": "coa",
+"t0": 139.08,
+"t1": 139.6
+},
+{
+"w": "métodos",
+"escena": "coa",
+"t0": 139.6,
+"t1": 140.0
+},
+{
+"w": "de",
+"escena": "coa",
+"t0": 140.0,
+"t1": 140.14
+},
+{
+"w": "la",
+"escena": "coa",
+"t0": 140.14,
+"t1": 140.28
+},
+{
+"w": "farmacopea",
+"escena": "coa",
+"t0": 140.28,
+"t1": 140.96
+},
+{
+"w": "de",
+"escena": "coa",
+"t0": 140.96,
+"t1": 141.22
+},
+{
+"w": "Estados",
+"escena": "coa",
+"t0": 141.22,
+"t1": 141.48
+},
+{
+"w": "Unidos.",
+"escena": "coa",
+"t0": 141.48,
+"t1": 142.1
+},
+{
+"w": "Creatina",
+"escena": "cierre",
+"t0": 143.29000000000002,
+"t1": 144.12
+},
+{
+"w": "monohidratada",
+"escena": "cierre",
+"t0": 144.12,
+"t1": 145.04
+},
+{
+"w": "CM",
+"escena": "cierre",
+"t0": 145.04,
+"t1": 145.52
+},
+{
+"w": "Nutrition:",
+"escena": "cierre",
+"t0": 145.52,
+"t1": 146.14
+},
+{
+"w": "un",
+"escena": "cierre",
+"t0": 146.62,
+"t1": 146.8
+},
+{
+"w": "solo",
+"escena": "cierre",
+"t0": 146.8,
+"t1": 147.02
+},
+{
+"w": "ingrediente,",
+"escena": "cierre",
+"t0": 147.02,
+"t1": 147.66
+},
+{
+"w": "un",
+"escena": "cierre",
+"t0": 148.02,
+"t1": 148.2
+},
+{
+"w": "proceso",
+"escena": "cierre",
+"t0": 148.2,
+"t1": 148.5
+},
+{
+"w": "cuidado",
+"escena": "cierre",
+"t0": 148.5,
+"t1": 148.92
+},
+{
+"w": "y",
+"escena": "cierre",
+"t0": 148.92,
+"t1": 149.2
+},
+{
+"w": "la",
+"escena": "cierre",
+"t0": 149.2,
+"t1": 149.36
+},
+{
+"w": "información",
+"escena": "cierre",
+"t0": 149.36,
+"t1": 149.82
+},
+{
+"w": "de",
+"escena": "cierre",
+"t0": 149.82,
+"t1": 150.14
+},
+{
+"w": "cada",
+"escena": "cierre",
+"t0": 150.14,
+"t1": 150.36
+},
+{
+"w": "lote,",
+"escena": "cierre",
+"t0": 150.36,
+"t1": 150.84
+},
+{
+"w": "a",
+"escena": "cierre",
+"t0": 150.84,
+"t1": 151.04
+},
+{
+"w": "un",
+"escena": "cierre",
+"t0": 151.04,
+"t1": 151.22
+},
+{
+"w": "escaneo.",
+"escena": "cierre",
+"t0": 151.22,
+"t1": 151.86
+},
+{
+"w": "Para",
+"escena": "cierre",
+"t0": 152.06,
+"t1": 152.24
+},
+{
+"w": "quienes",
+"escena": "cierre",
+"t0": 152.24,
+"t1": 152.48
+},
+{
+"w": "entrenan.",
+"escena": "cierre",
+"t0": 152.48,
+"t1": 153.16
+}
+]
+}

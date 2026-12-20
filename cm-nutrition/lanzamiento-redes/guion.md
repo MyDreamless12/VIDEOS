@@ -74,7 +74,7 @@ En la v1 el frasco caía en una plaza colonial y el gancho era «De todos los su
 ## Pendientes
 
 - Permiso de publicidad COFEPRIS y la leyenda que fije: pendiente.
-- El QR de la etiqueta lleva a un archivo de Google Drive; falta confirmar que abre el certificado de análisis. Por eso el video no dice «escanéalo».
+- El QR de la etiqueta lleva a un archivo de Google Drive. El 20 dic se comprobó que abre la ficha del producto y el certificado de análisis (ver `../presentacion-producto/guion.md`). Este video no dice «escanéalo», pero ya se podría agregar.
 - Precio, liga de compra y usuario de redes sociales: pendientes; el video no los menciona.
 - Revisión regulatoria de las frases de beneficio (escenas 3 y 6).
 - Confirmar de oído la pronunciación de «CM Nutrition» en la voz.
