@@ -153,3 +153,62 @@ svg{overflow:visible}
 .eslabon b{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:50px;color:var(--lima)}
 .eslabon em{position:absolute;left:50%;bottom:-30px;width:4px;height:28px;margin-left:-2px;background:var(--lima)}
 .eslabon em:after{content:'';position:absolute;left:-7px;bottom:-4px;border:9px solid transparent;border-top:10px solid var(--lima);border-bottom:0}
+
+/* ---------- el certificado, pregunta por pregunta ---------- */
+/* recorte real de la página del certificado (encabezado de la tabla + filas) */
+.evid{position:absolute;border-radius:16px;overflow:hidden;background:#fff;border:3px solid rgba(212,255,63,.85);
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 34px rgba(212,255,63,.18)}
+.evid .tira{position:relative;overflow:hidden}
+.evid .tira img{position:absolute;display:block}
+.evid .caja-r{position:absolute;border-radius:8px;border:3px solid #8DBA00;background:rgba(212,255,63,.2);box-shadow:0 0 14px rgba(141,186,0,.55)}
+/* veredicto de cada pregunta */
+.veredicto{position:absolute;display:inline-flex;align-items:center;gap:16px;padding:12px 28px 10px 14px;border-radius:16px;background:var(--lima);color:#0B0B0B;white-space:nowrap;
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:46px;line-height:1;text-transform:uppercase;letter-spacing:.01em;transform-origin:0 50%;
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 40px rgba(212,255,63,.35)}
+.veredicto i{flex:none;width:50px;height:50px;border-radius:50%;background:#0B0B0B;display:flex;align-items:center;justify-content:center}
+/* preguntas de la entrada */
+.chip-p{position:absolute;display:flex;align-items:center;gap:14px;width:400px;height:74px;padding:0 18px 0 12px;border-radius:16px;
+  background:rgba(18,19,22,.86);border:1.5px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.45);
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:31px;line-height:1;text-transform:uppercase;color:#fff;white-space:nowrap}
+.chip-p i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--lima);color:#0B0B0B;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:28px}
+.lente{position:absolute;border-radius:50%;overflow:hidden;background:#fff;border:5px solid var(--lima);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 30px rgba(212,255,63,.4)}
+.lente img{position:absolute;display:block}
+/* rótulos sobre paneles */
+.rot{position:absolute;font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
+.rot.l{color:var(--lima)}
+.cifra{position:absolute;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;line-height:.9;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cifra.l{color:var(--lima);text-shadow:0 0 30px rgba(212,255,63,.3)}
+.cifra small{font-size:.5em;margin-left:6px;color:rgba(255,255,255,.7)}
+/* barra resultado contra límite */
+.medida{position:absolute;width:800px}
+.medida .nom{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:40px;line-height:1;text-transform:uppercase;color:#fff}
+.medida .pista{position:relative;margin-top:14px;height:34px;border-radius:17px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.medida .lleno{position:absolute;left:0;top:0;bottom:0;border-radius:17px;background:linear-gradient(90deg,#9BCB00,var(--lima));box-shadow:0 0 22px rgba(212,255,63,.4)}
+.medida .val{position:absolute;top:-52px;transform:translateX(-50%);font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:40px;color:var(--lima);white-space:nowrap}
+.medida .lim{position:absolute;right:0;top:-40px;font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:20px;letter-spacing:.06em;color:rgba(255,255,255,.62);white-space:nowrap}
+.medida .conf{position:absolute;inset:0;border-radius:17px;border:2px dashed rgba(212,255,63,.8);display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:24px;letter-spacing:.12em;color:var(--lima)}
+/* elementos (metales) */
+.elem{position:absolute;width:196px;height:262px;border-radius:18px;padding:16px 18px;background:linear-gradient(180deg,rgba(28,30,34,.95),rgba(10,11,13,.95));
+  border:2px solid rgba(255,255,255,.16);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.elem .z{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:20px;color:rgba(255,255,255,.55)}
+.elem .s{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:96px;line-height:.9;color:#fff;margin-bottom:14px}
+.elem .n{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:21px;color:rgba(255,255,255,.75);margin-top:2px}
+.elem .v{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:34px;color:var(--lima);margin-top:12px;white-space:nowrap}
+.elem .m{font-family:'Inter',Arial,sans-serif;font-size:17px;color:rgba(255,255,255,.5);white-space:nowrap}
+.elem.ok{border-color:rgba(212,255,63,.75);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 28px rgba(212,255,63,.2)}
+/* negativos (microbiología) */
+.neg{position:absolute;width:272px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(28,30,34,.95),rgba(10,11,13,.95));border:2px solid rgba(255,255,255,.16);
+  box-shadow:0 20px 46px rgba(0,0,0,.5)}
+.neg b{display:block;font-family:'Inter',Arial,sans-serif;font-weight:700;font-style:italic;font-size:26px;color:#fff;white-space:nowrap}
+.neg span{display:block;font-family:'Inter',Arial,sans-serif;font-size:18px;color:rgba(255,255,255,.55);margin-top:4px}
+.neg em{display:inline-block;margin-top:12px;padding:6px 14px 4px;border-radius:8px;background:var(--lima);color:#0B0B0B;font-style:normal;
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:30px;letter-spacing:.08em}
+/* las 29 pruebas */
+.celda{position:absolute;width:278px;height:46px;display:flex;align-items:center;gap:10px;padding:0 12px 0 8px;border-radius:10px;
+  background:rgba(22,23,26,.9);border:1.5px solid rgba(255,255,255,.12);font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:18px;color:rgba(255,255,255,.72);white-space:nowrap}
+.celda i{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+.celda i svg{opacity:0}
+.celda em{margin-left:auto;font-style:normal;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.4)}
+.celda.met{border-color:rgba(212,255,63,.6)} .celda.met em{color:var(--lima)}
+.celda.ok{background:rgba(212,255,63,.14);color:#fff} .celda.ok i{background:var(--lima)} .celda.ok i svg{opacity:1}

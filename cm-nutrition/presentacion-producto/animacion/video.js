@@ -2,7 +2,7 @@
 //
 // Orden: apertura · producto · proceso de envasado en 7 pasos (recepción, lavado, sanitizado, llenado y pesado,
 // medidor, sellado por inducción, etiquetas) · qué trae el QR (ficha, etiqueta en grande, trazabilidad, certificado
-// de análisis) · cierre. Cada elemento entra cuando la voz lo dice (tiempos en datos.js, de pausas.py).
+// de análisis) · el certificado, pregunta por pregunta, como si alguien dudara de su calidad (8 preguntas) · cierre. Cada elemento entra cuando la voz lo dice (tiempos en datos.js, de pausas.py).
 // Material real del cliente: cuadros/llenado y cuadros/sellado (sus videos, sin audio; preparar.sh), fotos de
 // ../apoyo y las páginas del PDF que abre el QR (img/pag-N.jpg, con el contacto tapado).
 // Sin precio, sin condiciones de venta, sin correo ni teléfono y sin aviso de COFEPRIS (pedido del cliente).
@@ -11,6 +11,7 @@ import { icono } from '../../serie-creatina/comun/iconos.js';
 
 const M = new Motor({ cola: 1.4 });
 const P = (e, w, n) => M.P(e, w, n);
+const P1 = (e, w, n) => M.P1(e, w, n);       // fin de la palabra
 
 // ---------- utilidades de imagen ----------
 const CACHE = new Map();
@@ -440,7 +441,8 @@ M.escena('etiquetas', M.ini('etiquetas'), { tr: 'latigo', tema: 'plata', foco: [
   };
 });
 
-// 10–14. QUÉ TRAE EL QR: una sola escena con el teléfono (ficha, etiqueta en grande, trazabilidad y certificado)
+// 10–14. QUÉ TRAE EL QR: una sola escena con el teléfono (ficha, etiqueta en grande, trazabilidad y la entrada al certificado;
+// el certificado se revisa después, pregunta por pregunta)
 M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, async (el) => {
   const t0 = M.ini('qr');
   const etq = await cargarImg(MARCA + 'etiqueta-reverso-plata-espejo.png');
@@ -458,12 +460,11 @@ M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, asy
   const tAbre = P('qr', 'abre') - 0.1, tDet = tAbre - 0.45;
   // páginas: [desde, página, desplazamiento inicial → final (0 a 1 del máximo), duración del desplazamiento]
   const PAG = [[tAbre, 1, 0, 0.35], [M.ini('grande') + 0.25, 2, 0, 0.6], [P('grande', 'modo') - 0.35, 3, 0, 0.2],
-    [M.ini('lote') + 0.25, 4, 0, 0.4], [M.ini('coa') + 0.25, 5, 0, 0], [P('coa', 'metales') - 0.4, 6, 0.15, 0.15]];
-  const SCROLL = [[P('coa', 'pureza') - 0.6, 5, 1], [P('coa', 'salmonela') - 0.6, 6, 1]];       // desplazamientos extra
+    [M.ini('lote') + 0.25, 4, 0, 0.4], [M.ini('coa') + 0.25, 5, 0, 0]];
+  const SCROLL = [];       // desplazamientos extra: [desde, página, hasta]
   // resaltados sobre la página del teléfono (px de la página de 868 × 1972)
   const RS = [[P('ficha', 'contenido') - 0.2, 1, 30, 720, 838, 1225], [P('grande', 'etiqueta') - 0.1, 2, 30, 690, 838, 1560], [P('grande', 'modo') - 0.1, 3, 30, 262, 838, 838],
-    [P('lote', 'lote') - 0.1, 4, 30, 360, 838, 968], [P('coa', 'certificado') - 0.1, 5, 30, 262, 838, 618], [P('coa', 'pureza') - 0.1, 5, 30, 1605, 838, 1690],
-    [P('coa', 'metales') - 0.1, 6, 30, 860, 838, 1200], [P('coa', 'salmonela') - 0.1, 6, 30, 1222, 838, 1590], [P('coa', 'metodos') - 0.1, 6, 700, 280, 866, 1600]];
+    [P('lote', 'lote') - 0.1, 4, 30, 360, 838, 968], [P('coa', 'certificado') - 0.1, 5, 30, 262, 838, 618]];
   const rsEl = RS.map(() => nodo(RES, '<div class="marca-pag"></div>'));
 
   // titular de la entrada y el índice de 4 partes
@@ -481,7 +482,7 @@ M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, asy
     n.k = k; n.sx = sx; n.sy = sy; n.h = h; return n;
   }
   function cajaLupa(L, x0, y0, x1, y1) { return nodo(L, `<div class="caja" style="left:${Math.round((x0 - L.sx) * L.k)}px;top:${Math.round((y0 - L.sy) * L.k)}px;width:${Math.round((x1 - x0) * L.k)}px;height:${Math.round((y1 - y0) * L.k)}px"></div>`); }
-  const L1 = lupa(1, 20, 712, 828, 520), L2 = lupa(2, 36, 690, 796, 870), L3 = lupa(3, 36, 262, 796, 576), L4 = lupa(4, 36, 360, 796, 610), L5 = lupa(5, 36, 262, 796, 356);
+  const L1 = lupa(1, 20, 712, 828, 520), L2 = lupa(2, 36, 690, 796, 870), L3 = lupa(3, 36, 262, 796, 576), L4 = lupa(4, 36, 360, 796, 610), L5 = lupa(5, 36, 262, 796, 356);   // la caducidad de origen está tapada en img/pag-5.jpg (pedido del cliente)
   const C1 = [['contenido', 50, 735, 420, 885], ['porciones', 450, 735, 840, 885], ['pureza', 450, 905, 840, 1062], ['polvo', 44, 1128, 790, 1222]].map(([w, ...b]) => ({ el: cajaLupa(L1, ...b), t: P('ficha', w) - 0.1 }));
   const LUPAS = [[L1, P('ficha', 'ficha') - 0.2, M.ini('grande')], [L2, P('grande', 'etiqueta') - 0.2, P('grande', 'modo') - 0.45], [L3, P('grande', 'modo') - 0.2, M.ini('lote')],
     [L4, P('lote', 'trazabilidad') - 0.1, M.ini('coa')], [L5, P('coa', 'certificado') - 0.15, Infinity]];
@@ -489,13 +490,11 @@ M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, asy
   const CAD = [['lote', 1, 'Lote CM Nutrition', '20260807'], ['origen', 1, 'Lote de origen', '202603-15'], ['fecha', 1, 'Análisis', '15 MAR 2026']];
   const cad = CAD.map(([w, n, k, v], i) => ({ el: nodo(el, `<div class="eslabon" style="left:${LUX}px;top:${640 + i * 112}px;width:${LUW}px"><span>${k}</span><b>${v}</b>${i < 2 ? '<em></em>' : ''}</div>`), t: P('lote', w, w === 'lote' ? 2 : n) - 0.1 }));
   cad[0].t = P('lote', 'lote', 1) - 0.1;
-  const TAR = [['99.6', 'Pureza · 99.60 %', 'Ensayo por HPLC (mínimo 99.5 %)'], ['metales', 'Metales pesados', 'Por debajo del límite'], ['salmonela', 'Microbiología', '<i>Salmonella</i>, <i>E. coli</i> y <i>S. aureus</i>: negativo'], ['metodos', 'Métodos USP 43', 'Farmacopea de los Estados Unidos']];
-  const tar = TAR.map(([w, n, s], i) => ({ el: nodo(el, `<div class="ficha${i === 0 ? ' acento' : ''}" style="left:${LUX}px;top:${446 + i * 124}px;width:${LUW}px"><div class="ic">${ico('check', 52)}</div><div class="t">${n}<small>${s}</small></div></div>`), t: P('coa', w) - 0.1 }));
 
   M.sfx(t0 + 0.2, 'whoosh', -14); M.sfx(tDet, 'bip', -10, { f: 1500 }); M.sfx(tAbre, 'zoom', -14);
   for (const [tp, n] of PAG.slice(1)) M.sfx(tp, 'papel', -14);
   for (const [, ta] of LUPAS) M.sfx(ta, 'zoom', -20);
-  for (const x of [...ind.slice(1), ...cad, ...tar]) M.sfx(x.t, 'pop', -16);
+  for (const x of [...ind.slice(1), ...cad]) M.sfx(x.t, 'pop', -16);
   for (const x of C1) M.sfx(x.t, 'tic', -16);
   M.sfx(tInd, 'clic', -14);
 
@@ -554,11 +553,423 @@ M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, asy
     }
     C1.forEach((x, i) => { const a = r(t, x.t, x.t + 0.3), sig = C1[i + 1] ? r(t, C1[i + 1].t, C1[i + 1].t + 0.3) : 0; ver(x.el, cl(a * 3) * lerp(1, 0.4, sig), `scale(${lerp(1.15, 1, eo(a)).toFixed(3)})`); });
     for (const x of cad) aparece(x.el, t, x.t, { dx: -30, dy: 0, sale: M.ini('coa') - 0.35 });
-    for (const x of tar) aparece(x.el, t, x.t, { dx: -30, dy: 0 });
   };
 });
 
-// 15. CIERRE
+// =====================================================================================================
+// 15–23. EL CERTIFICADO, PREGUNTA POR PREGUNTA (como si alguien dudara de su calidad)
+// Cada pregunta: a la izquierda, la pregunta, el recorte REAL de la página del certificado (img/pag-5 y pag-6, las
+// mismas del PDF que abre el QR) y el veredicto; a la derecha, una infografía con los mismos números. Solo datos del
+// certificado y de la ficha técnica del proveedor; sin su nombre y sin la caducidad de origen (pedido del cliente).
+const PREG = [['identidad', 'Identidad'], ['pureza', 'Pureza'], ['agua', 'Agua'], ['impurezas', 'Impurezas'], ['metales', 'Metales'],
+  ['micro', 'Microbiología'], ['disuelve', 'Solubilidad'], ['respaldo', 'Respaldo']];
+const pregsEl = M.fijo(`<div class="pasos">${PREG.map(([, n], i) => `<div class="p"><i>${i + 1}</i>${n}</div>`).join('')}</div>`, (t) => {
+  const a = M.ini('identidad'), b = M.ini('cierre');
+  const o = r(t, a + 0.1, a + 0.6) * (1 - r(t, b - 0.3, b + 0.1));
+  ver(pregsEl, o, `translateY(${(-24 * (1 - eo(r(t, a + 0.1, a + 0.6)))).toFixed(1)}px)`);
+  let k = -1; PREG.forEach(([e], i) => { if (t >= M.ini(e) + 0.15) k = i; });
+  [...pregsEl.children].forEach((p, i) => { const cn = 'p' + (i < k ? ' hecho' : i === k ? ' ya' : ''); if (p.className !== cn) p.className = cn; });
+});
+for (const [e] of PREG.slice(1)) M.sfx(M.ini(e) + 0.15, 'clic', -18);
+
+// recorte real del certificado: encabezado de la tabla + las filas pedidas ([y0, y1] en px de la página de 868 × 1972)
+const ENC_TABLA = { 5: [636, 692], 6: [280, 332] };
+function evidencia(padre, pag, filas, { x = 110, y, w = 760, sx0 = 44, sx1 = 824, enc = true } = {}) {
+  const k = w / (sx1 - sx0), tiras = enc ? [ENC_TABLA[pag], ...filas] : filas, pos = [];
+  let yy = 0, html = '';
+  for (const [a, b] of tiras) {
+    const h = Math.round((b - a) * k);
+    html += `<div class="tira" style="height:${h}px"><img src="img/pag-${pag}.jpg" style="width:${Math.round(868 * k)}px;left:${Math.round(-sx0 * k)}px;top:${Math.round(-a * k)}px"></div>`;
+    pos.push([yy, h]); yy += h;
+  }
+  const n = nodo(padre, `<div class="evid" style="left:${x}px;top:${y}px;width:${w}px">${html}</div>`);
+  n.k = k; n.pos = enc ? pos.slice(1) : pos; n.alto = yy; n.sx0 = sx0;
+  return n;
+}
+// resalta la celda de la fila i (0 = primera fila pedida) entre las columnas x0 y x1 de la página
+function resaltaEv(E, i, x0, x1) {
+  const [yy, h] = E.pos[i];
+  return nodo(E, `<div class="caja-r" style="left:${Math.round((x0 - E.sx0) * E.k)}px;top:${yy + 3}px;width:${Math.round((x1 - x0) * E.k)}px;height:${h - 6}px"></div>`);
+}
+const CHECK_L = '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#D4FF3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RES_X = { 5: [538, 704], 6: [532, 718] };          // columna «resultado» de cada página
+
+// una pregunta: escena con la pregunta, el recorte del certificado, los resaltados y el veredicto; derecha(el) arma la
+// infografía y devuelve su función de cuadro
+function pregunta(id, n, { tit, tam = 100, pag, filas, enc = true, tEv, res = [], veredicto, tVer, tema = 'lima', foco = [1380, 520] }, derecha) {
+  M.escena(id, M.ini(id), { tr: 'latigo', tema, foco }, async (el) => {
+    const t0 = M.ini(id);
+    const kk = nodo(el, `<div class="kicker" style="left:110px;top:150px">Pregunta ${n} de 8</div>`);
+    const ti = M.titular(el, id, tit, { x: 110, y: 196, tam, ancho: 800, sonido: false });
+    const yEv = Math.round(196 + tit.length * tam * 0.94 + 78);
+    const ek = nodo(el, `<div class="kicker" style="left:110px;top:${yEv - 40}px;font-size:18px;letter-spacing:.24em">Así viene en el certificado · pág. ${pag}</div>`);
+    const E = evidencia(el, pag, filas, { y: yEv, enc, sx1: pag === 6 ? 838 : 824 });     // la pág. 6 llega más a la derecha («MÉTODO»)
+    const cajas = res.map(([i, t, x0, x1]) => ({ el: resaltaEv(E, i, x0 ?? RES_X[pag][0], x1 ?? RES_X[pag][1]), t }));
+    const ve = nodo(el, `<div class="veredicto" style="left:110px;top:${yEv + E.alto + 44}px"><i>${CHECK_L}</i>${veredicto}</div>`);
+    const der = await derecha(el, t0);
+    M.sfx(tEv, 'papel', -16); for (const x of cajas) M.sfx(x.t, 'tic', -14); M.sfx(tVer, 'check', -11);
+    return async (t) => {
+      aparece(kk, t, t0 + 0.12, { dx: -24, dy: 0 });
+      ti(t);
+      aparece(ek, t, tEv, { dx: -20, dy: 0 }); aparece(E, t, tEv, { dy: 34, desde: 0.96 });
+      for (const x of cajas) { const a = r(t, x.t, x.t + 0.3); ver(x.el, cl(a * 3), `scale(${lerp(1.25, 1, eo(a)).toFixed(3)})`); }
+      const v = r(t, tVer, tVer + 0.4); ver(ve, cl(v * 3), `translateX(${(-40 * (1 - eo(v))).toFixed(1)}px) scale(${lerp(1.3, 1, back(v)).toFixed(3)})`);
+      await der(t);
+    };
+  });
+}
+const marcar = (el, t, t0, { d = 0.45, dx = 0, dy = 26, sale } = {}) => aparece(el, t, t0, { dx, dy, d, sale });
+
+// ---------- 15. ENTRADA: ¿y si alguien duda? ----------
+M.escena('duda', P('coa', 'supongamos') - 0.35, { tr: 'barra', tema: 'plata', foco: [1450, 520], luz: 1.1 }, async (el) => {
+  const t0 = P('coa', 'supongamos') - 0.35;
+  // las dos páginas del certificado, con una lupa que las va leyendo
+  const DW = 400, DH = Math.round(1972 * DW / 868), ZL = 2.3, RL = 120;
+  const d5 = nodo(el, `<div class="doc" style="left:1050px;top:96px;width:${DW}px;height:${DH}px"><img src="img/pag-5.jpg" style="top:0;width:${DW}px"></div>`);
+  const d6 = nodo(el, `<div class="doc" style="left:1400px;top:130px;width:${DW}px;height:${DH}px"><img src="img/pag-6.jpg" style="top:0;width:${DW}px">
+    <div class="lente" style="width:${2 * RL}px;height:${2 * RL}px"><img src="img/pag-6.jpg" style="width:${Math.round(DW * ZL)}px"></div></div>`);
+  const len = $(d6, '.lente'), lenI = $(len, 'img');
+  const tit = M.titular(el, 'coa', ['¿Y SI ALGUIEN', '*DUDA* DE SU', '*CALIDAD*?'], { x: 110, y: 176, tam: 118, ancho: 900, sonido: false, desde: P('coa', 'supongamos') });
+  const QS = ['¿Es creatina?', '¿Está rebajada?', '¿Por qué trae agua?', '¿Y las impurezas?', '¿Metales pesados?', '¿Bacterias u hongos?', '¿No se disuelve?', '¿Quién lo respalda?'];
+  const tQ = P('coa', 'revisemos') - 0.1;
+  const qs = QS.map((q, i) => ({ el: nodo(el, `<div class="chip-p" style="left:${110 + (i % 2) * 420}px;top:${560 + Math.floor(i / 2) * 92}px"><i>${i + 1}</i>${q}</div>`), t: tQ + i * 0.22 }));
+  M.sfx(P('coa', 'duda'), 'golpe', -12); for (const q of qs) M.sfx(q.t, 'pop', -17); M.sfx(t0 + 0.5, 'zoom', -20);
+  return (t) => {
+    const a5 = r(t, t0 + 0.05, t0 + 0.6), a6 = r(t, t0 + 0.2, t0 + 0.75);
+    ver(d5, cl(a5 * 3), `translateY(${(80 * (1 - eo(a5))).toFixed(1)}px) rotate(${lerp(-12, -5, eo(a5)).toFixed(2)}deg)`);
+    ver(d6, cl(a6 * 3), `translateY(${(80 * (1 - eo(a6))).toFixed(1)}px) rotate(${lerp(10, 4, eo(a6)).toFixed(2)}deg)`);
+    // la lupa baja por las filas de la página 6 (coordenadas de la página a 400 px)
+    const u = cl((t - t0 - 0.6) / 6.2), lx = 200 + 110 * Math.sin(u * 7.5), ly = lerp(180, 760, eio(u));
+    const lo = r(t, t0 + 0.6, t0 + 1.0);
+    len.style.left = `${(lx - RL).toFixed(1)}px`; len.style.top = `${(ly - RL).toFixed(1)}px`;
+    lenI.style.left = `${(-(lx * ZL - RL)).toFixed(1)}px`; lenI.style.top = `${(-(ly * ZL - RL)).toFixed(1)}px`;
+    ver(len, cl(lo * 3), `scale(${lerp(0.6, 1, back(lo)).toFixed(3)})`);
+    tit(t);
+    for (const q of qs) aparece(q.el, t, q.t, { dx: -30, dy: 0, d: 0.35 });
+  };
+});
+
+// ---------- 16. ¿DE VERDAD ES CREATINA? (identificación) ----------
+pregunta('identidad', 1, {
+  tit: ['¿DE VERDAD ES', '*CREATINA*?'], pag: 5, filas: [[1055, 1172]], tEv: P('identidad', 'en') - 0.1,
+  res: [[0, P('identidad', 'mismo') - 0.1, 50, 816]], veredicto: 'Sí, es creatina', tVer: P('identidad', 'sí') - 0.05,
+}, async (el) => {
+  const X0 = 1010, X1 = 1770, YS = 430, YM = 720, AL = 200, PK = 0.56;
+  const pan = nodo(el, '<div class="panel" style="left:960px;top:170px;width:860px;height:700px"></div>');
+  const c = capa2D(el);
+  const r1 = nodo(el, `<div class="rot" style="left:1000px;top:200px">Estándar de referencia</div>`);
+  const r2 = nodo(el, `<div class="rot l" style="left:1000px;top:490px">Muestra del lote 202603-15</div>`);
+  const ej = nodo(el, `<div class="rot" style="left:1010px;top:${YM + 22}px;font-size:17px">Tiempo de retención →</div>`);
+  const xm = Math.round(lerp(X0, X1, PK));
+  const tg = nodo(el, `<div class="tag" style="left:${xm - 160}px;top:${YM + 70}px">Mismo tiempo</div>`);
+  const nt = nodo(el, '<div class="nota" style="left:990px;top:890px;width:820px">Esquema ilustrativo de la prueba por HPLC. En el certificado, la identificación sale <b>«Conforme»</b>.</div>');
+  const tA = P('identidad', 'prueba') - 0.2, tB = P('identidad', 'pico') - 0.2, tM = P('identidad', 'mismo') - 0.1;
+  M.sfx(tA, 'trazo', -18, { d: 1.6 }); M.sfx(tB, 'trazo', -18, { d: 1.6 }); M.sfx(tM, 'ding', -15);
+  const ruido = (x, s) => 3.2 * Math.sin(x * 91 + s) + 2.1 * Math.sin(x * 213 + 2 * s) + 1.4 * Math.sin(x * 37 + 3 * s);
+  const traza = (y0, k, s, col, glow) => {
+    const xe = lerp(X0, X1, k); if (k <= 0) return;
+    c.save(); c.strokeStyle = col; c.lineWidth = 4; c.lineJoin = 'round'; c.shadowColor = glow; c.shadowBlur = 14; c.beginPath();
+    for (let x = X0; x <= xe; x += 3) { const u = (x - X0) / (X1 - X0), y = y0 - AL * Math.exp(-(((u - PK) / 0.016) ** 2)) - ruido(u, s); x === X0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+    c.stroke(); c.restore();
+  };
+  return (t) => {
+    aparece(pan, t, M.ini('identidad') + 0.2, { dy: 30 });
+    c.clearRect(0, 0, W, H);
+    const a = r(t, M.ini('identidad') + 0.3, M.ini('identidad') + 0.7);
+    c.globalAlpha = cl(a * 2); c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2;
+    for (const y of [YS, YM]) { c.beginPath(); c.moveTo(X0, y + 6); c.lineTo(X1, y + 6); c.stroke(); }
+    c.globalAlpha = 1;
+    traza(YS, eio(r(t, tA, tA + 1.8)), 1.3, '#E6EAF0', 'rgba(230,234,240,.4)');
+    traza(YM, eio(r(t, tB, tB + 1.8)), 4.1, '#D4FF3F', 'rgba(212,255,63,.55)');
+    const m = r(t, tM, tM + 0.5);
+    if (m > 0) {
+      c.save(); c.setLineDash([12, 10]); c.strokeStyle = `rgba(212,255,63,${(0.9 * cl(m * 2)).toFixed(3)})`; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(xm, YS - AL - 30); c.lineTo(xm, lerp(YS - AL - 30, YM + 30, eo(m))); c.stroke(); c.restore();
+      for (const y of [YS - AL, YM - AL]) halo(c, xm, y, 60, 0.5 * cl(m * 2), '212,255,63');
+    }
+    marcar(r1, t, tA, { dx: -20, dy: 0 }); marcar(r2, t, tB, { dx: -20, dy: 0 }); marcar(ej, t, tA + 0.3, { dy: 0 });
+    marcar(tg, t, tM + 0.2); marcar(nt, t, tM + 0.6, { dy: 12 });
+  };
+});
+
+// ---------- 17. ¿ESTÁ REBAJADA CON OTRA COSA? (pureza y residuo de ignición) ----------
+pregunta('pureza', 2, {
+  tit: ['¿ESTÁ REBAJADA', 'CON *OTRA* *COSA*?'], pag: 5, filas: [[1612, 1698], [1312, 1366]], tEv: P('pureza', 'su') - 0.1,
+  res: [[0, P('pureza', '99.60') - 0.1], [1, P('pureza', '0.049') - 0.1]], veredicto: 'Cumple los dos límites', tVer: P1('pureza', 'máximo') + 0.6,
+}, async (el) => {
+  // regla de 99.0 a 100.0 %: mínimo 99.5 % y resultado 99.60 %
+  const p1 = nodo(el, '<div class="panel" style="left:960px;top:160px;width:860px;height:400px"></div>');
+  const k1 = nodo(el, '<div class="rot l" style="left:1000px;top:190px">Pureza · HPLC</div>');
+  const num = nodo(el, '<div class="cifra l" style="left:1000px;top:228px;font-size:120px">99.00<small>%</small></div>');
+  const RX0 = 1010, RX1 = 1770, RY = 470, px = (v) => lerp(RX0, RX1, (v - 99) / 1);
+  let marcas = '';
+  for (let i = 0; i <= 10; i++) marcas += `<div class="abs" style="left:${px(99 + i / 10) - 1}px;top:${RY - (i % 5 ? 10 : 18)}px;width:2px;height:${i % 5 ? 10 : 18}px;background:rgba(255,255,255,.35)"></div>`;
+  const regla = nodo(el, `<div class="abs" style="left:0;top:0">${marcas}<div class="abs" style="left:${RX0}px;top:${RY}px;width:${RX1 - RX0}px;height:3px;background:rgba(255,255,255,.35)"></div>
+    <div class="rot" style="left:${RX0 - 20}px;top:${RY + 18}px;font-size:16px">99.0 %</div><div class="rot" style="left:${RX1 - 50}px;top:${RY + 18}px;font-size:16px">100 %</div></div>`);
+  const zona = nodo(el, `<div class="abs" style="left:${px(99.5)}px;top:${RY - 46}px;width:${RX1 - px(99.5)}px;height:46px;background:linear-gradient(180deg,rgba(212,255,63,0),rgba(212,255,63,.18));border-left:3px solid #D4FF3F"></div>`);
+  const zmin = nodo(el, `<div class="rot l" style="left:${px(99.5) - 90}px;top:${RY + 18}px;font-size:18px">Mínimo 99.5 %</div>`);
+  const pin = nodo(el, `<div class="abs" style="left:${px(99.6) - 14}px;top:${RY - 64}px;width:28px;height:64px"><svg viewBox="0 0 28 64" width="28" height="64"><path d="M14 64 L2 22 A12 12 0 1 1 26 22 Z" fill="#D4FF3F"/></svg></div>`);
+  // residuo de ignición: 0.049 % contra un máximo de 0.1 %
+  const p2 = nodo(el, '<div class="panel" style="left:960px;top:600px;width:860px;height:300px"></div>');
+  const md = nodo(el, `<div class="medida" style="left:1000px;top:640px"><div class="nom">Residuo al quemarla</div><div class="pista" style="margin-top:62px">
+    <div class="lleno"></div><div class="val">0.049 %</div></div><div class="lim" style="top:6px">máximo 0.1 %</div></div>`);
+  const lleno = $(md, '.lleno'), val = $(md, '.val'), lim = $(md, '.lim');
+  const nr = nodo(el, '<div class="nota" style="left:1000px;top:820px;width:780px">Es lo que queda al quemar la muestra en el laboratorio: casi nada.</div>');
+  const t99 = P('pureza', '99.60') - 0.1, tMin = P('pureza', 'mínimo') - 0.1, tQ = P('pureza', 'quemarla') - 0.2, tR = P('pureza', '0.049') - 0.1, tMax = P('pureza', 'máximo') - 0.1;
+  M.sfx(t99, 'subida', -18, { d: 1.0 }); M.sfx(tMin, 'pop', -15); M.sfx(tQ, 'barrido', -20); M.sfx(tR, 'pop', -15);
+  return (t) => {
+    aparece(p1, t, M.ini('pureza') + 0.2, { dy: 30 }); marcar(k1, t, P('pureza', 'pureza') - 0.1, { dx: -20, dy: 0 });
+    marcar(regla, t, P('pureza', 'pureza'), { dy: 10 }); marcar(num, t, P('pureza', 'pureza'), { dy: 10 });
+    const u = eo(r(t, t99, t99 + 1.0));
+    num.firstChild.nodeValue = (99 + 0.6 * u).toFixed(2);
+    const pi = r(t, t99, t99 + 1.0); ver(pin, cl(pi * 3), `translateX(${(-(px(99.6) - RX0) * (1 - eo(pi))).toFixed(1)}px)`);
+    marcar(zona, t, tMin, { dy: 0 }); marcar(zmin, t, tMin, { dy: 10 });
+    aparece(p2, t, tQ, { dy: 30 }); marcar(md, t, tQ + 0.1, { dy: 20 });
+    const f = eo(r(t, tR, tR + 0.8)); lleno.style.width = `${(49 * f).toFixed(2)}%`; val.style.left = `${(49 * f).toFixed(2)}%`;
+    ver(val, cl(r(t, tR, tR + 0.3) * 3), null); ver(lim, cl(r(t, tMax, tMax + 0.3) * 3), null); marcar(nr, t, tMax + 0.4, { dy: 12 });
+  };
+});
+
+// ---------- 18. ¿POR QUÉ TRAE 11.66 % DE AGUA? (pérdida por secado) ----------
+pregunta('agua', 3, {
+  tit: ['¿Y POR QUÉ TRAE', '*11.66* *%* DE AGUA?'], pag: 5, filas: [[1258, 1312]], tEv: P('agua', 'porque') - 0.1,
+  res: [[0, P('agua', 'porque') + 0.3]], veredicto: 'Es parte de su cristal', tVer: P('agua', 'cristal') + 0.2,
+}, async (el) => {
+  const p1 = nodo(el, '<div class="panel" style="left:960px;top:160px;width:860px;height:420px"></div>');
+  const c = capa2D(el);
+  const lc = nodo(el, '<div class="rot" style="left:1150px;top:470px">Creatina</div>'), lw = nodo(el, '<div class="rot l" style="left:1580px;top:470px">Agua</div>');
+  const fo = nodo(el, '<div class="cifra" style="left:0;top:512px;width:860px;margin-left:960px;text-align:center;font-size:44px;letter-spacing:.04em">C₄H₉N₃O₂ · H₂O</div>');
+  // átomos de la creatina (sin hidrógenos) y del agua, en px de pantalla
+  const AT = [[1120, 325, 'N'], [1190, 275, 'C'], [1190, 200, 'N'], [1260, 325, 'N'], [1260, 400, 'C'], [1330, 275, 'C'], [1400, 325, 'C'], [1400, 400, 'O'], [1470, 275, 'O']];
+  const EN = [[0, 1], [1, 2, 2], [1, 3], [3, 4], [3, 5], [5, 6], [6, 7, 2], [6, 8]];
+  const AG = [[1640, 345, 'O'], [1590, 400, 'H'], [1690, 400, 'H']];
+  const COL = { C: ['#C9CFD7', '#0B0B0B'], N: ['#5C8DFF', '#fff'], O: ['#FF5A4E', '#fff'], H: ['#F4F6F8', '#0B0B0B'] };
+  // rango de la ficha técnica 10.5–12.0 % y resultado 11.66 %
+  const p2 = nodo(el, '<div class="panel" style="left:960px;top:610px;width:860px;height:260px"></div>');
+  const RX0 = 1010, RX1 = 1770, RY = 770, px = (v) => lerp(RX0, RX1, (v - 9) / 4);
+  const k2 = nodo(el, '<div class="rot" style="left:1000px;top:640px">Agua · pérdida por secado</div>');
+  const eje = nodo(el, `<div class="abs" style="left:0;top:0"><div class="abs" style="left:${RX0}px;top:${RY}px;width:${RX1 - RX0}px;height:3px;background:rgba(255,255,255,.35)"></div>
+    ${[9, 10, 11, 12, 13].map((v) => `<div class="rot" style="left:${px(v) - 16}px;top:${RY + 16}px;font-size:16px">${v} %</div>`).join('')}</div>`);
+  const banda = nodo(el, `<div class="abs" style="left:${px(10.5)}px;top:${RY - 44}px;width:${px(12) - px(10.5)}px;height:44px;border-radius:8px 8px 0 0;background:rgba(212,255,63,.2);border:2px solid #D4FF3F;border-bottom:0"></div>`);
+  const kb = nodo(el, `<div class="rot l" style="left:${px(10.5)}px;top:${RY - 80}px;font-size:17px">Ficha técnica: 10.5 – 12.0 %</div>`);
+  const pin = nodo(el, `<div class="abs" style="left:${px(11.66) - 14}px;top:${RY - 64}px;width:28px;height:64px"><svg viewBox="0 0 28 64" width="28" height="64"><path d="M14 64 L2 22 A12 12 0 1 1 26 22 Z" fill="#fff"/></svg></div>`);
+  const kp = nodo(el, `<div class="cifra" style="left:${px(11.66) + 22}px;top:${RY - 142}px;font-size:56px">11.66 %</div>`);
+  const nt = nodo(el, '<div class="ficha acento" style="left:960px;top:902px;width:860px;padding:14px 22px"><div class="ic">' + ico('check', 44) + '</div><div class="t" style="font-size:31px">La pureza se calcula sin esa agua<small>Ensayo en base seca, según su ficha técnica</small></div></div>');
+  const tMol = P('agua', 'molécula') - 0.2, tH2O = P('agua', 'agua', 2) - 0.1, tCr = P('agua', 'cristal') - 0.1, tFi = P('agua', 'ficha') - 0.1, tEn = P('agua', 'entre') - 0.1;
+  M.sfx(tMol, 'burbujas', -20, { d: 0.8 }); M.sfx(tH2O, 'agua', -16); M.sfx(tFi, 'pop', -15); M.sfx(P('agua', 'pureza') - 0.1, 'pop', -14);
+  const bola = (x, y, e, k) => {
+    if (k <= 0) return; const rr = (e === 'H' ? 20 : 30) * back(cl(k));
+    const g = c.createRadialGradient(x - rr * 0.35, y - rr * 0.35, 1, x, y, rr); g.addColorStop(0, '#fff'); g.addColorStop(0.25, COL[e][0]); g.addColorStop(1, 'rgba(0,0,0,.6)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, rr, 0, 6.283); c.fill();
+    c.fillStyle = COL[e][1]; c.globalAlpha = cl(k * 2); c.font = `800 ${e === 'H' ? 22 : 30}px "Barlow Condensed"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, x, y + 1); c.globalAlpha = 1;
+  };
+  return (t) => {
+    aparece(p1, t, M.ini('agua') + 0.2, { dy: 30 });
+    c.clearRect(0, 0, W, H);
+    const km = (i) => r(t, tMol + i * 0.07, tMol + i * 0.07 + 0.35), kw = (i) => r(t, tH2O + i * 0.08, tH2O + i * 0.08 + 0.35);
+    c.lineCap = 'round';
+    for (const [a, b, o = 1] of EN) {
+      const k = Math.min(km(a), km(b)); if (k <= 0) continue;
+      const [x1, y1] = AT[a], [x2, y2] = AT[b], nx = -(y2 - y1), ny = x2 - x1, L = Math.hypot(nx, ny);
+      c.strokeStyle = `rgba(230,234,240,${(0.8 * k).toFixed(3)})`; c.lineWidth = 7;
+      for (let j = 0; j < o; j++) { const s = o === 2 ? (j ? 6 : -6) : 0; c.beginPath(); c.moveTo(x1 + nx / L * s, y1 + ny / L * s); c.lineTo(x2 + nx / L * s, y2 + ny / L * s); c.stroke(); }
+    }
+    for (const j of [1, 2]) { const k = Math.min(kw(0), kw(j)); if (k > 0) { c.strokeStyle = `rgba(230,234,240,${(0.8 * k).toFixed(3)})`; c.lineWidth = 7; c.beginPath(); c.moveTo(AG[0][0], AG[0][1]); c.lineTo(AG[j][0], AG[j][1]); c.stroke(); } }
+    const kc = r(t, tCr, tCr + 0.5);
+    if (kc > 0) { c.save(); c.setLineDash([10, 10]); c.strokeStyle = `rgba(212,255,63,${(0.9 * kc).toFixed(3)})`; c.lineWidth = 4; c.beginPath(); c.moveTo(1500, 293); c.lineTo(lerp(1500, 1612, eo(kc)), lerp(293, 335, eo(kc))); c.stroke(); c.restore(); halo(c, 1560, 325, 220, 0.12 * kc, '212,255,63'); }
+    AT.forEach(([x, y, e], i) => bola(x, y, e, km(i))); AG.forEach(([x, y, e], i) => bola(x, y, e, kw(i)));
+    marcar(lc, t, tMol + 0.3, { dy: 10 }); marcar(lw, t, tH2O + 0.2, { dy: 10 }); marcar(fo, t, tCr, { dy: 14 });
+    aparece(p2, t, M.ini('agua') + 0.5, { dy: 30 }); marcar(k2, t, M.ini('agua') + 0.6, { dx: -20, dy: 0 }); marcar(eje, t, M.ini('agua') + 0.6, { dy: 10 });
+    const pi = r(t, P('agua', '11.66'), P('agua', '11.66') + 0.9); ver(pin, cl(pi * 3), `translateX(${(-(px(11.66) - RX0) * (1 - eo(pi))).toFixed(1)}px)`); marcar(kp, t, P('agua', '11.66') + 0.6, { dy: 12 });
+    marcar(banda, t, tEn, { dy: 0 }); marcar(kb, t, tFi, { dy: 10 });
+    marcar(nt, t, P('agua', 'pureza') - 0.1, { dy: 20 });
+  };
+});
+
+// ---------- 19. ¿Y LAS IMPUREZAS? ----------
+pregunta('impurezas', 4, {
+  tit: ['¿Y LAS', '*IMPUREZAS*?'], pag: 6, filas: [[383, 435], [490, 544], [544, 599]], tEv: P('impurezas', 'el') - 0.1,
+  res: [[0, P('impurezas', 'creatinina') - 0.1], [1, P('impurezas', 'diciandiamida') - 0.1], [2, P('impurezas', 'dihidrotriazina') - 0.1]],
+  veredicto: 'Las tres, dentro del límite', tVer: P1('impurezas', '5') + 0.25,
+}, async (el) => {
+  const p1 = nodo(el, '<div class="panel" style="left:960px;top:160px;width:860px;height:560px"></div>');
+  const FI = [['creatinina', 'Creatinina', 40.56, 60, '40.56 ppm', 'límite 60 ppm'], ['diciandiamida', 'Diciandiamida', 14.68, 30, '14.68 ppm', 'límite 30 ppm'], ['dihidrotriazina', 'Dihidrotriazina', null, 5, '', 'límite 5 ppm']];
+  const fs = FI.map(([w, n, v, l, tv, tl], i) => {
+    const e = nodo(el, `<div class="medida" style="left:1000px;top:${210 + i * 150}px"><div class="nom">${n}</div><div class="pista" style="margin-top:58px">
+      ${v === null ? '<div class="conf">Conforme</div>' : `<div class="lleno"></div><div class="val">${tv}</div>`}</div><div class="lim" style="top:6px">${tl}</div></div>`);
+    return { e, v, l, t: P('impurezas', w) - 0.1, lleno: $(e, '.lleno'), val: $(e, '.val'), conf: $(e, '.conf') };
+  });
+  const nf = nodo(el, '<div class="nota" style="left:1000px;top:660px;width:790px">Su ficha técnica permite hasta 100 ppm de creatinina y 50 ppm de diciandiamida.</div>');
+  // una parte por millón: 1 g en 1 tonelada
+  const p2 = nodo(el, '<div class="panel" style="left:960px;top:750px;width:860px;height:200px"></div>');
+  const c = capa2D(el);
+  const tx = nodo(el, '<div class="cifra" style="left:1300px;top:790px;font-size:58px">1 ppm = <span class="lima">1 g</span><br><small style="margin:0;font-size:30px">en una tonelada (1 000 000 g)</small></div>');
+  const tP = P('impurezas', 'una') - 0.1;
+  M.sfx(tP, 'pesa', -16);
+  const cubo = (x, y, s, k, col) => {
+    if (k <= 0) return; s *= back(cl(k)); const d = s * 0.42;
+    c.save(); c.globalAlpha = cl(k * 2); c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,.55)';
+    c.fillStyle = col[0]; c.beginPath(); c.rect(x, y - s, s, s); c.fill(); c.stroke();
+    c.fillStyle = col[1]; c.beginPath(); c.moveTo(x, y - s); c.lineTo(x + d, y - s - d); c.lineTo(x + s + d, y - s - d); c.lineTo(x + s, y - s); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = col[2]; c.beginPath(); c.moveTo(x + s, y); c.lineTo(x + s + d, y - d); c.lineTo(x + s + d, y - s - d); c.lineTo(x + s, y - s); c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  };
+  return (t) => {
+    aparece(p1, t, M.ini('impurezas') + 0.2, { dy: 30 });
+    for (const f of fs) {
+      marcar(f.e, t, f.t, { dx: -30, dy: 0 });
+      if (f.lleno) { const k = eo(r(t, f.t + 0.4, f.t + 1.4)), pc = 100 * f.v / f.l * k; f.lleno.style.width = `${pc.toFixed(2)}%`; f.val.style.left = `${pc.toFixed(2)}%`; ver(f.val, cl(r(t, f.t + 0.4, f.t + 0.7) * 3), null); }
+      if (f.conf) ver(f.conf, cl(r(t, f.t + 0.5, f.t + 0.8) * 3), `scale(${lerp(1.2, 1, back(r(t, f.t + 0.5, f.t + 0.9))).toFixed(3)})`);
+    }
+    marcar(nf, t, P('impurezas', 'dihidrotriazina') + 1.2, { dy: 10 });
+    aparece(p2, t, tP, { dy: 30 });
+    c.clearRect(0, 0, W, H);
+    cubo(1010, 900, 14, r(t, tP + 0.2, tP + 0.6), ['#D4FF3F', '#EFFFB0', '#9BCB00']);
+    cubo(1080, 920, 110, r(t, tP + 0.6, tP + 1.1), ['rgba(200,210,220,.22)', 'rgba(220,230,240,.32)', 'rgba(160,170,180,.18)']);
+    marcar(tx, t, tP + 0.3, { dx: 20, dy: 0 });
+  };
+});
+
+// ---------- 20. ¿METALES PESADOS? ----------
+pregunta('metales', 5, {
+  tit: ['¿METALES', '*PESADOS*?'], pag: 6, filas: [[915, 1215]], tEv: P('metales', 'plomo') - 0.3,
+  res: [[0, P('metales', 'plomo') + 0.2, 532, 718]], veredicto: 'Todos bajo su límite', tVer: P1('metales', '0.5') + 0.25,
+}, async (el) => {
+  // la fila resaltada abarca las cinco determinaciones (total, As, Pb, Hg, Cd)
+  const EL = [['plomo', 82, 'Pb', 'Plomo', '< 0.1 ppm'], ['mercurio', 80, 'Hg', 'Mercurio', '< 0.1 ppm'], ['cadmio', 48, 'Cd', 'Cadmio', '< 0.1 ppm'], ['arsénico', 33, 'As', 'Arsénico', '< 0.049 ppm']];
+  const es = EL.map(([w, z, s, n, v], i) => ({ el: nodo(el, `<div class="elem" style="left:${966 + i * 216}px;top:180px"><div class="z">${z}</div><div class="s">${s}</div><div class="n">${n}</div><div class="v">${v}</div><div class="m">límite 0.1 ppm</div></div>`), t: P('metales', w) - 0.1 }));
+  const tot = nodo(el, `<div class="ficha" style="left:966px;top:470px;width:850px;padding:22px 26px"><div class="ic">${ico('check', 56)}</div><div class="t" style="font-size:40px">Metales pesados en total: menos de 0.5 ppm<small>Límite: 0.5 ppm · 0.1 ppm es 0.1 mg por kilo</small></div></div>`);
+  const nt = nodo(el, '<div class="nota" style="left:966px;top:640px;width:850px">«&lt;» quiere decir «menor que»: así lo explica el propio certificado. El resultado queda por debajo de ese valor.</div>');
+  for (const e of es) M.sfx(e.t, 'moneda', -18); M.sfx(P('metales', 'total') - 0.1, 'pop', -14);
+  return (t) => {
+    for (const e of es) { marcar(e.el, t, e.t, { dy: 40 }); e.el.classList.toggle('ok', t > e.t + 0.9); }
+    marcar(tot, t, P('metales', 'total') - 0.1, { dy: 24 }); marcar(nt, t, P('metales', 'total') + 0.8, { dy: 10 });
+  };
+});
+
+// ---------- 21. ¿BACTERIAS U HONGOS? ----------
+pregunta('micro', 6, {
+  tit: ['¿BACTERIAS', 'U *HONGOS*?'], pag: 6, filas: [[1268, 1600]], tEv: P('micro', 'la') - 0.1,
+  res: [[0, P('micro', '50') - 0.1, 532, 718]], veredicto: 'Negativos y bajo el límite', tVer: P1('micro', 'negativos') + 0.2,
+}, async (el) => {
+  const c = capa2D(el);
+  const PL = [[1180, 330, 'cuenta', 'Bacterias · cuenta total'], [1610, 330, 'levaduras', 'Levaduras y mohos']];
+  const ps = PL.map(([x, y, w, n]) => ({ x, y, t: P('micro', w) - 0.15,
+    el: nodo(el, `<div class="abs" style="left:${x - 200}px;top:${y + 165}px;width:400px;text-align:center"><div class="rot" style="position:relative;font-size:18px">${n}</div>
+      <div class="cifra l" style="position:relative;font-size:64px;margin-top:6px">&lt; 50 <small>UFC/g</small></div><div class="nota" style="position:relative;margin-top:2px">máximo 100 UFC/g</div></div>`) }));
+  const NG = [['salmonela', 'Salmonella', 'en una muestra de 25 g'], ['e.', 'E. coli', 'en una muestra de 10 g'], ['estafilococo', 'S. aureus', 'estafilococo dorado · 10 g']];
+  const ns = NG.map(([w, n, s], i) => ({ el: nodo(el, `<div class="neg" style="left:${966 + i * 290}px;top:745px"><b>${n}</b><span>${s}</span><em>Negativo</em></div>`), t: P('micro', w) - 0.1 }));
+  const nt = nodo(el, '<div class="nota" style="left:966px;top:925px;width:850px">UFC: unidades formadoras de colonias, por gramo de creatina.</div>');
+  for (const p of ps) M.sfx(p.t, 'pop', -16); for (const n of ns) M.sfx(n.t, 'sello', -14);
+  const placa = (x, y, k) => {
+    if (k <= 0) return; const R = 150 * lerp(0.8, 1, back(cl(k)));
+    c.save(); c.globalAlpha = cl(k * 2.5);
+    const g = c.createRadialGradient(x - 40, y - 50, 10, x, y, R); g.addColorStop(0, 'rgba(245,232,190,.55)'); g.addColorStop(0.8, 'rgba(210,190,140,.32)'); g.addColorStop(1, 'rgba(180,160,110,.2)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, R, 0, 6.283); c.fill();
+    c.lineWidth = 5; c.strokeStyle = 'rgba(235,240,245,.7)'; c.stroke();
+    c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(x, y, R - 12, 0, 6.283); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.ellipse(x - R * 0.35, y - R * 0.45, R * 0.35, R * 0.12, -0.6, 0, 6.283); c.fill();
+    c.restore();
+  };
+  return (t) => {
+    c.clearRect(0, 0, W, H);
+    for (const p of ps) { placa(p.x, p.y, r(t, p.t, p.t + 0.5)); marcar(p.el, t, p.t + 0.3, { dy: 14 }); }
+    for (const n of ns) { marcar(n.el, t, n.t, { dy: 30 }); const k = r(t, n.t + 0.25, n.t + 0.55); ver($(n.el, 'em'), cl(k * 3), `scale(${lerp(1.6, 1, back(k)).toFixed(3)}) rotate(${lerp(-12, -3, eo(k)).toFixed(1)}deg)`); }
+    marcar(nt, t, P('micro', 'negativos') + 0.2, { dy: 10 });
+  };
+});
+
+// ---------- 22. ¿POR QUÉ NO SE DISUELVE TODA? (solubilidad, apariencia y olor) ----------
+pregunta('disuelve', 7, {
+  tit: ['¿Y POR QUÉ NO SE', 'DISUELVE *TODA*?'], tam: 96, pag: 5, filas: [[742, 824], [824, 910], [997, 1052]], tEv: P('disuelve', 'porque') - 0.1,
+  res: [[1, P('disuelve', 'poco') - 0.1, 300, 704], [0, P('disuelve', 'blanco') - 0.1, 300, 704], [2, P('disuelve', 'sin') - 0.1, 300, 704]],
+  veredicto: 'Es normal: es poco soluble', tVer: P('disuelve', 'normal') - 0.1,
+}, async (el) => {
+  const c = capa2D(el);
+  const GX = 1300, GT = 230, GB = 900, GW0 = 300, GW1 = 240, NIV = 330;      // vaso: centro, arriba, abajo, ancho arriba y abajo, nivel del agua
+  const q = azar(5), PO = Array.from({ length: 170 }, () => ({ x: (q() - 0.5) * 70, t: q() * 0.9, v: 0.6 + q() * 0.8, f: q() * 6.28, fondo: q() < 0.16, xf: (q() - 0.5) * 0.85, r: 2 + q() * 3.5 }));
+  const sp = nodo(el, `<div class="ficha" style="left:${GX + 200}px;top:300px;width:330px;padding:14px 20px;white-space:normal"><div class="t" style="font-size:32px">Ligeramente soluble en agua<small>Así lo marca su especificación</small></div></div>`);
+  const fo = nodo(el, `<div class="tag" style="left:${GX + 170}px;top:${GB - 70}px">Un poco en el fondo</div>`);
+  const CH = [['blanco', 'Blanco'], ['cristalino', 'Cristalino'], ['sin', 'Sin olor']];
+  const ch = CH.map(([w, n], i) => ({ el: nodo(el, `<div class="item" style="left:${GX + 210}px;top:${470 + i * 86}px"><i>${CHECK}</i><b>${n}</b></div>`), t: P('disuelve', w) - 0.1 }));
+  const tD = P('disuelve', 'disuelve') - 0.2, tF = P('disuelve', 'fondo') - 0.2;
+  M.sfx(tD, 'agua', -15); M.sfx(tD + 0.3, 'burbujas', -20, { d: 1.2 }); M.sfx(P('disuelve', 'poco') - 0.1, 'pop', -15); M.sfx(tF, 'pop', -15);
+  for (const x of ch) M.sfx(x.t, 'tic', -14);
+  const anchoEn = (y) => lerp(GW0, GW1, (y - GT) / (GB - GT));
+  return (t) => {
+    c.clearRect(0, 0, W, H);
+    const a = r(t, M.ini('disuelve') + 0.2, M.ini('disuelve') + 0.7); if (a <= 0) return;
+    c.save(); c.globalAlpha = cl(a * 2); c.translate(0, 40 * (1 - eo(a)));
+    // agua
+    const g = c.createLinearGradient(0, NIV, 0, GB); g.addColorStop(0, 'rgba(150,200,255,.22)'); g.addColorStop(1, 'rgba(90,150,230,.32)');
+    c.fillStyle = g; c.beginPath(); c.moveTo(GX - anchoEn(NIV) / 2, NIV); c.lineTo(GX + anchoEn(NIV) / 2, NIV); c.lineTo(GX + GW1 / 2, GB); c.lineTo(GX - GW1 / 2, GB); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(200,230,255,.6)'; c.lineWidth = 3; c.beginPath(); c.ellipse(GX, NIV, anchoEn(NIV) / 2, 14, 0, 0, 6.283); c.stroke();
+    // polvo: cae, se arremolina y casi todo se disuelve; un poco se asienta en el fondo
+    for (const p of PO) {
+      const u = t - tD - p.t; if (u < 0) continue;
+      let x, y, al;
+      if (u < 0.5) { x = GX + p.x * 0.4; y = lerp(GT - 120, NIV, (u / 0.5) ** 2); al = 0.95; }
+      else {
+        const w = u - 0.5, dis = p.fondo ? 0 : cl(w / (1.6 + p.v * 1.4));
+        const yy = p.fondo ? Math.min(GB - 10 - p.r, NIV + w * 260 * p.v) : NIV + 40 + (GB - NIV - 120) * cl(w * 0.35 * p.v) * 0.8;
+        x = GX + p.x * 0.4 * (1 - cl(w)) + (p.fondo ? p.xf * GW1 * cl(w * 0.8) : 0.7 * anchoEn(yy) / 2 * Math.sin(p.f + w * 2.4) * cl(w * 1.5));
+        y = yy; al = (1 - dis) * 0.95;
+      }
+      if (al <= 0.02) continue;
+      c.fillStyle = `rgba(250,250,250,${al.toFixed(3)})`; c.beginPath(); c.arc(x, y, p.r, 0, 6.283); c.fill();
+    }
+    const kf = r(t, tF - 0.6, tF + 0.6);
+    if (kf > 0) { c.fillStyle = `rgba(245,245,245,${(0.55 * kf).toFixed(3)})`; c.beginPath(); c.ellipse(GX, GB - 8, GW1 / 2 - 14, 9 * kf, 0, 0, 6.283); c.fill(); }
+    // vaso de vidrio
+    c.strokeStyle = 'rgba(235,242,250,.8)'; c.lineWidth = 5; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(GX - GW0 / 2, GT); c.lineTo(GX - GW1 / 2, GB); c.lineTo(GX + GW1 / 2, GB); c.lineTo(GX + GW0 / 2, GT); c.stroke();
+    c.beginPath(); c.ellipse(GX, GT, GW0 / 2, 18, 0, 0, 6.283); c.stroke();
+    c.beginPath(); c.ellipse(GX, GB, GW1 / 2, 14, 0, 0, Math.PI); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.moveTo(GX - GW0 / 2 + 24, GT + 30); c.lineTo(GX - GW1 / 2 + 22, GB - 40); c.lineTo(GX - GW1 / 2 + 48, GB - 40); c.lineTo(GX - GW0 / 2 + 54, GT + 30); c.closePath(); c.fill();
+    c.restore();
+    marcar(sp, t, P('disuelve', 'poco') - 0.1, { dx: 30, dy: 0 });
+    marcar(fo, t, tF, { dx: 30, dy: 0 });
+    for (const x of ch) marcar(x.el, t, x.t, { dx: 30, dy: 0 });
+  };
+});
+
+// ---------- 23. ¿Y QUIÉN LO RESPALDA? (29 pruebas, métodos y lote) ----------
+const PRUEBAS = [['Apariencia', 'USP'], ['Solubilidad', 'USP'], ['Claridad y color', 'USP'], ['Olor', ''], ['Identificación', 'USP'], ['Ácido sulfúrico', 'USP'],
+  ['Pérdida por secado', 'USP'], ['Residuo de ignición', 'USP'], ['Hierro', 'USP'], ['Densidad aparente', ''], ['Densidad compactada', ''], ['Pureza (ensayo)', 'HPLC'],
+  ['Creatinina', 'USP'], ['Sulfato', 'USP'], ['Diciandiamida', 'USP'], ['Dihidrotriazina', 'USP'], ['Impureza no especif.', 'USP'], ['No especif. totales', 'USP'],
+  ['Impurezas totales', 'USP'], ['Metales (total)', 'USP'], ['Arsénico', 'USP'], ['Plomo', 'USP'], ['Mercurio', 'USP'], ['Cadmio', 'USP'],
+  ['Bacterias (total)', 'USP'], ['Levaduras y mohos', 'USP'], ['E. coli', 'USP'], ['Salmonella', 'USP'], ['S. aureus', 'USP']];
+pregunta('respaldo', 8, {
+  tit: ['¿Y QUIÉN LO', '*RESPALDA*?'], pag: 6, filas: [[1612, 1836]], enc: false, tEv: P('respaldo', 'casi') - 0.2,
+  veredicto: '29 de 29 pruebas cumplen', tVer: P('respaldo', 'cumplen') - 0.05,
+}, async (el) => {
+  const CW = 286, CH = 52;
+  const cs = PRUEBAS.map(([n, m], i) => nodo(el, `<div class="celda" style="left:${962 + (i % 3) * CW}px;top:${150 + Math.floor(i / 3) * CH}px"><i>${CHECK.replace('width="26" height="26"', 'width="20" height="20"')}</i>${n}${m === 'HPLC' ? '<em>HPLC</em>' : ''}</div>`));
+  const ku = nodo(el, `<div class="tag" style="left:962px;top:690px;font-size:27px">USP 43 · Farmacopea de EE. UU. · 25 pruebas</div>`);
+  const kh = nodo(el, `<div class="tag oscuro" style="left:1600px;top:690px;font-size:27px">HPLC · pureza</div>`);
+  const ks = nodo(el, '<div class="nota" style="left:962px;top:756px;width:850px">Sin método indicado en el certificado: olor y las dos densidades.</div>');
+  const CAD = [['Lote CM Nutrition', '20260807'], ['Lote de origen', '202603-15'], ['Analizado el', '15 MAR 2026']];
+  const ca = CAD.map(([k, v], i) => nodo(el, `<div class="dato" style="left:${962 + i * 290}px;top:812px;width:268px;height:126px;padding:16px 20px"><div class="l" style="margin:0 0 10px;font-size:17px">${k}</div><div class="v" style="font-size:50px">${v}</div></div>`));
+  const fl = [0, 1].map((i) => nodo(el, `<div class="abs" style="left:${962 + 268 + i * 290 + 2}px;top:862px;width:18px;height:28px"><svg viewBox="0 0 18 28" width="18" height="28"><path d="M2 2 L15 14 L2 26" fill="none" stroke="#D4FF3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`));
+  const tG = P('respaldo', 'casi') - 0.1, tU = P('respaldo', 'farmacopea') - 0.1, tH = P('respaldo', 'hplc') - 0.1, tS = P('respaldo', 'son') - 0.05, tC = P1('respaldo', 'cumplen');
+  const tL = P('respaldo', 'lote') - 0.1, tO = P('respaldo', 'origen') - 0.05, tI = P('respaldo', 'impreso') - 0.1;
+  const tOk = (i) => lerp(tS, tC - 0.1, i / (PRUEBAS.length - 1));
+  M.sfx(tG, 'barrido', -20); M.sfx(tU, 'pop', -15); M.sfx(tH, 'pop', -15);
+  for (let i = 0; i < PRUEBAS.length; i += 2) M.sfx(tOk(i), 'tic', -20);
+  M.sfx(tL, 'pop', -15); M.sfx(tO, 'pop', -15); M.sfx(tI, 'pop', -15);
+  return (t) => {
+    cs.forEach((e, i) => {
+      aparece(e, t, tG + i * 0.025, { dy: 14, d: 0.3 });
+      const m = PRUEBAS[i][1], cn = 'celda' + ((m === 'USP' && t >= tU + 0.2) || (m === 'HPLC' && t >= tH) ? ' met' : '') + (t >= tOk(i) ? ' ok' : '');
+      if (e.className !== cn) e.className = cn;
+    });
+    marcar(ku, t, tU, { dy: 16 }); marcar(kh, t, tH, { dy: 16 }); marcar(ks, t, tH + 0.6, { dy: 10 });
+    [tL, tO, tI].forEach((x, i) => marcar(ca[i], t, x, { dy: 24 }));
+    fl.forEach((e, i) => marcar(e, t, [tO, tI][i] - 0.1, { dx: -10, dy: 0 }));
+  };
+});
+
+// 24. CIERRE
 M.escena('cierre', M.ini('cierre'), { tr: 'destello', tema: 'lima', foco: [1400, 500], luz: 1.25, leyenda: true, marca: false }, async (el) => {
   const c = capa2D(el), t0 = M.ini('cierre');
   const logo = nodo(el, `<img src="${MARCA}logo-cm-nutrition.svg" class="abs" style="left:110px;top:150px;width:430px">`);

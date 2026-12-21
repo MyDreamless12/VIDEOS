@@ -1,8 +1,10 @@
 # Presentación del producto: Creatina monohidratada CM Nutrition 300 g
 
-Video **horizontal (16:9, 1920 × 1080)** para mostrar el producto en una junta o presentación presencial. Narra **«Esqueleto voz»** (Fish Audio, s3-pro), la voz de CM Nutrition. Dura unos 2 min 30 s.
+Video **horizontal (16:9, 1920 × 1080)** para mostrar el producto en una junta o presentación presencial. Narra **«Esqueleto voz»** (Fish Audio, s3-pro), la voz de CM Nutrition. Dura unos 4 min 36 s.
 
 **Lo que no lleva** (indicación del cliente, 20 dic 2026): correo, teléfono, precio, condiciones de venta ni aviso de COFEPRIS. Tampoco el nombre del proveedor de la creatina: se dice «el proveedor de la materia prima». La leyenda «Suplemento alimenticio…» sí va, porque viene en la etiqueta.
+
+**Certificado ampliado** (pedido del cliente, 21 dic 2026: «que indague más en el certificado de análisis del proveedor de la creatina, como si hubiera dudas de su calidad»): la parte del certificado se volvió una sección de 8 preguntas (escenas 14 a 22) con su propia voz. La caducidad del lote de origen (14 MAR 2028) no sale en el video: el cliente eligió no mostrarla, porque es anterior a la caducidad de la etiqueta (ver pendientes). En el PDF real del QR sigue igual.
 
 **Material del cliente** (sin el audio original):
 - el video del llenado y pesado (bata, cofia, cubrebocas y guantes);
@@ -29,8 +31,16 @@ Los frascos y las tapas se lavan igual, pero de eso no hay foto; en esa parte sa
 | 11 | ficha | Primero, la ficha: contenido, porciones, pureza y cómo es el polvo. | Desde aquí hasta la escena 14 es una sola toma: el índice de 4 partes a la izquierda (se marca la parte que se explica), un acercamiento de la página al centro y el teléfono a la derecha con la página resaltada. Ficha: página 1, con recuadros en 300 g, 60 porciones, 99.5 % y el polvo. |
 | 12 | grande | Después, la etiqueta en grande, para leerla con calma, con su modo de uso y sus advertencias. | Páginas 2 (tabla nutrimental) y 3 (modo de uso y advertencias). En la página 3 está tapado el renglón de contacto (correo y teléfono). |
 | 13 | lote | Luego, la trazabilidad: con el lote impreso en el frasco se ubica el lote de origen de la creatina y la fecha de su análisis. | Página 4 y la cadena: lote CM Nutrition 20260807 → lote de origen 202603-15 → análisis 15 MAR 2026. |
-| 14 | coa | Y al final, el certificado de análisis del proveedor de la materia prima: pureza de 99.6 %, metales pesados por debajo del límite, y salmonela, E. coli y estafilococo, negativos, con métodos de la farmacopea de Estados Unidos. | Páginas 5 y 6: acercamiento al lote de origen y sus fechas, y fichas que entran con la voz: «Pureza · 99.60 %» (ensayo por HPLC, mínimo 99.5 %), «Metales pesados: por debajo del límite», «Microbiología: Salmonella, E. coli y S. aureus, negativo», «Métodos USP 43 · Farmacopea de los Estados Unidos». |
-| 15 | cierre | Creatina monohidratada CM Nutrition: un solo ingrediente, un proceso cuidado y la información de cada lote, a un escaneo. Para quienes entrenan. | El frasco girando con el frente a la cámara en «CM Nutrition», el logotipo grande, «CREATINA MONOHIDRATADA», tres fichas (un solo ingrediente · un proceso cuidado · la información de cada lote) y «PARA QUIENES ENTRENAN.». Leyenda de suplemento. |
+| 14 | coa | Y al final, el certificado de análisis del proveedor de la materia prima. Supongamos que alguien duda de la calidad de esta creatina. Revisemos el certificado, pregunta por pregunta. | Página 5 en el teléfono y un acercamiento al producto, el lote de origen, su fabricación y su análisis (la caducidad de origen está tapada). En «Supongamos» cambia a la escena de la duda: las dos páginas del certificado flotan a la derecha y una lupa recorre la página 6; «¿Y SI ALGUIEN DUDA DE SU CALIDAD?» y las 8 preguntas en fichas. |
+| 15 | identidad | ¿De verdad es creatina? En la prueba de identificación, el pico principal de la muestra sale al mismo tiempo que el del estándar de referencia. Sí, es creatina. | Desde aquí hasta el cierre, arriba va una barra con las 8 preguntas que marca la actual. Cada pregunta tiene el mismo orden: «Pregunta n de 8», el titular, el recorte real del certificado con el renglón resaltado («Así viene en el certificado · pág. N»), el veredicto en una ficha verde y una infografía a la derecha. Aquí: un cromatograma esquemático (estándar contra la muestra del lote 202603-15) con «Mismo tiempo» y la nota «Esquema ilustrativo». Veredicto: «Sí, es creatina». |
+| 16 | pureza | ¿Está rebajada con otra cosa? Su pureza, medida por HPLC, es de 99.60 %, y el mínimo es 99.5 %. Y al quemarla en el laboratorio casi no deja residuo: 0.049 %, cuando el máximo es 0.1 %. | Una regla de 99.0 a 100 % con la zona del mínimo y un contador que llega a 99.60 %; una barra del residuo de ignición contra su máximo. Veredicto: «Cumple los dos límites». |
+| 17 | agua | ¿Y por qué trae 11.66 % de agua? Porque es monohidratada: cada molécula de creatina lleva una de agua dentro de su cristal. Su ficha técnica pide entre 10.5 y 12 %. Por eso la pureza se calcula sin esa agua. | La molécula de creatina con su molécula de agua (C₄H₉N₃O₂ · H₂O), el rango de 10.5 a 12.0 % con la marca en 11.66 % y la ficha «La pureza se calcula sin esa agua · ensayo en base seca, según su ficha técnica». Veredicto: «Es parte de su cristal». |
+| 18 | impurezas | ¿Y las impurezas? El certificado revisa tres por nombre: creatinina, 40.56 partes por millón, con un límite de 60; diciandiamida, 14.68, con un límite de 30; y dihidrotriazina, dentro de su límite de 5. Una parte por millón es un gramo en una tonelada. | Barras de cada impureza contra su límite, la nota «Su ficha técnica permite hasta 100 ppm de creatinina y 50 ppm de diciandiamida» y dos cubos: 1 g contra una tonelada. Veredicto: «Las tres, dentro del límite». |
+| 19 | metales | ¿Metales pesados? Plomo, mercurio y cadmio salen por debajo de 0.1 partes por millón, que es su límite; el arsénico, por debajo de 0.049, y el total, por debajo de 0.5. | Cuatro fichas como de tabla periódica (Pb, Hg, Cd, As) con su resultado y su límite, la ficha del total («0.1 ppm es 0.1 mg por kilo») y una nota sobre el signo «<». Veredicto: «Todos bajo su límite». |
+| 20 | micro | ¿Bacterias u hongos? La cuenta total de bacterias y la de levaduras y mohos salen por debajo de 50 por gramo, con un máximo de 100. Y salmonela, E. coli y estafilococo dorado, negativos. | Dos cajas de Petri («< 50 UFC/g, máximo 100») y tres sellos de «Negativo»: Salmonella, E. coli y S. aureus, con el tamaño de muestra. Veredicto: «Negativos y bajo el límite». |
+| 21 | disuelve | ¿Y por qué no se disuelve toda en el agua? Porque la creatina monohidratada es poco soluble, y así lo marca su especificación: si queda un poco en el fondo del vaso, es normal. El polvo es blanco, cristalino y sin olor, como debe ser. | Un vaso donde el polvo se disuelve casi todo y un poco se asienta («Un poco en el fondo»), la ficha «Ligeramente soluble en agua» y tres datos: blanco, cristalino, sin olor. Veredicto: «Es normal: es poco soluble». |
+| 22 | respaldo | ¿Y quién lo respalda? Casi todas las pruebas siguen la Farmacopea de los Estados Unidos, edición 43, y la pureza se mide por HPLC. Son 29 pruebas, y las 29 cumplen. Y es el certificado del lote de origen de la creatina que se envasó: se ubica con el lote impreso en el frasco. | Las 29 pruebas en una cuadrícula que se va palomeando, «USP 43 · Farmacopea de EE. UU. · 25 pruebas», «HPLC · pureza», la nota de las tres sin método (olor y las dos densidades) y la cadena lote CM Nutrition 20260807 → lote de origen 202603-15 → analizado el 15 MAR 2026. Veredicto: «29 de 29 pruebas cumplen». |
+| 23 | cierre | Creatina monohidratada CM Nutrition: un solo ingrediente, un proceso cuidado y la información de cada lote, a un escaneo. Para quienes entrenan. | El frasco girando con el frente a la cámara en «CM Nutrition», el logotipo grande, «CREATINA MONOHIDRATADA», tres fichas (un solo ingrediente · un proceso cuidado · la información de cada lote) y «PARA QUIENES ENTRENAN.». Leyenda de suplemento. |
 
 La locución dice los números con letra («trescientos gramos», «noventa y nueve punto cinco por ciento»), las siglas deletreadas («hache pe ele ce», «cu erre», «e coli») y «Citrus veintiuno Total». En la voz se dice «medidor» en vez de «scoop» para que la pronuncie bien, y en pantalla también dice «MEDIDOR» para que coincida con lo que se oye (la etiqueta dice «1 scoop (5 g)»).
 
@@ -53,7 +63,14 @@ La locución dice los números con letra («trescientos gramos», «noventa y nu
   - E. coli, Salmonella y S. aureus negativos;
   - métodos USP 43.
 
-  Los valores coinciden con las páginas 5 y 6 del PDF del QR.
+  Los valores coinciden con las páginas 5 y 6 del PDF del QR. Las 29 pruebas del certificado, que salen en las escenas 15 a 22:
+  - físicas y químicas: apariencia, solubilidad, claridad y color, olor, identificación (HPLC), ácido sulfúrico, pérdida por secado 11.66 % (≤ 12.0 %), residuo de ignición 0.049 % (≤ 0.1 %), hierro < 10 ppm, densidad aparente 483 g/L (≥ 430) y compactada 800 g/L (≥ 550);
+  - ensayo: 99.60 % por HPLC (≥ 99.5 %);
+  - impurezas: creatinina 40.56 ppm (≤ 60), sulfato, diciandiamida 14.68 ppm (≤ 30), dihidrotriazina (≤ 5 ppm), impurezas no especificadas y totales, todas conformes;
+  - metales pesados: total < 0.5 ppm, arsénico < 0.049 ppm, plomo, mercurio y cadmio < 0.1 ppm (límite 0.1 cada uno);
+  - microbiología: bacterias < 50 UFC/g y levaduras y mohos < 50 UFC/g (máximo 100), E. coli, Salmonella y S. aureus negativos.
+
+  Todas cumplen. 25 siguen la USP 43, el ensayo es por HPLC y tres no traen método (olor y las dos densidades). La ficha técnica pide además ensayo de 99.5 a 102 % en base seca, pérdida por secado de 10.5 a 12.0 %, creatinina ≤ 100 ppm, diciandiamida ≤ 50 ppm, cianuro ≤ 1 ppm y coliformes totales ≤ 100. El certificado es del propio proveedor: el video no dice que sea de un laboratorio independiente.
 - **Citrus 21 Total** (ficha técnica FT-PR-08 y hoja de datos de seguridad HDS-PR-08 del fabricante, revisión 2, mayo 2026; las mandó el cliente):
   - desinfectante líquido de origen natural, de extracto de semillas cítricas y agua desmineralizada;
   - para alimentos, utensilios y equipo, envases y superficies;
@@ -73,22 +90,30 @@ La locución dice los números con letra («trescientos gramos», «noventa y nu
 
 ## Cómo se produce
 
-Todo se rehace con `bash cm-nutrition/presentacion-producto/producir.sh` (desde la raíz del repo, unos 25 min):
+Todo se rehace con `bash cm-nutrition/presentacion-producto/producir.sh` (desde la raíz del repo, unos 45 min):
 
-1. `guion.py` escribe `guion.json` y `locucion.txt`; la voz está en `audio/locucion-esqueleto.mp3` (2,325 créditos de Fish Audio) y sus tiempos por palabra en `audio/tiempos-esqueleto.json` (Whisper + `herramientas/alinear_locucion.py`).
-2. `pausas.py` agrega silencios entre escenas, porque en una junta conviene que respire: `audio/locucion-pausas.wav` (153.4 s) y `animacion/datos.js`.
+1. `guion.py` escribe `guion.json`, `locucion.txt` y `locucion-coa.txt`. La voz va en dos tomas:
+   - `audio/locucion-esqueleto.mp3`, la primera versión completa (2,325 créditos de Fish Audio);
+   - `audio/locucion-coa.mp3`, las escenas 14 a 22 del certificado ampliado (2,217 créditos).
+
+   Sus tiempos por palabra están en `audio/tiempos-esqueleto.json` y `audio/tiempos-coa.json` (Whisper + `herramientas/alinear_locucion.py`).
+2. `pausas.py` une las dos tomas: de la primera usa hasta el lote y el cierre, y de la segunda todo el certificado; los cortes caen en silencio y las dos tomas tienen el mismo volumen. También agrega silencios entre escenas, porque en una junta conviene que respire. Escribe `audio/locucion-pausas.wav` (274.4 s) y `animacion/datos.js`.
 3. `preparar.sh` saca los cuadros de los dos videos del cliente (`animacion/cuadros/`, no se suben a git).
 4. La animación es `animacion/index.html`:
    - `motor16.js`: motor horizontal (1920 × 1080), derivado del de la serie;
    - `extras3d.js`: las piezas 3D nuevas (frasco abierto, polvo, sello de aluminio con el calor de la inducción, medidor, tapa que se enrosca, etiquetas que se van pegando);
-   - `video.js`: las 15 escenas;
-   - `estilo16.css`.
+   - `video.js`: las escenas (las 23 del guion más la de la duda, que entra a media escena 14);
+   - `estilo16.css`;
+   - `img/pag-*.jpg`: las 6 páginas del PDF del QR. En `img/pag-5.jpg` está tapada la caducidad de origen; el PDF original en `apoyo/` no se tocó.
 
    Para revisar cuadros sueltos: `node herramientas/render_video.js cm-nutrition/presentacion-producto/animacion/index.html 16x9 fijas <carpeta> 3 15 50 …`.
 5. El render va en tres partes en paralelo y se une en `video/mudo.mp4`.
-6. `cues.js` guarda los efectos que anota la animación, `sonido.py` arma la mezcla (voz, música original más tranquila que la de redes y efectos) y `unir.sh` deja `video/cm-nutrition-creatina-presentacion-16x9.mp4` a −14 LUFS.
+6. `cues.js` guarda los efectos que anota la animación, `sonido.py` arma la mezcla (voz, música original más tranquila que la de redes y efectos; en las 8 preguntas la música baja a una base de bombo, platillos suaves y una melodía tenue) y `unir.sh` deja `video/cm-nutrition-creatina-presentacion-16x9.mp4` a −14 LUFS.
 
 ## Pendientes
 
 - El código de barras de la etiqueta parece de ejemplo (2 001234 567893). En este video no se acerca la cámara a él.
+- **Caducidad que no cuadra:** la etiqueta dice «CAD: 06 AGO 2028», pero la creatina del lote de origen caduca el 14 MAR 2028, casi 5 meses antes. Por eso el video no muestra la caducidad de origen. Pendiente que el cliente corrija la etiqueta o lo justifique con un estudio de estabilidad.
+- **Pruebas que faltan en el certificado:** la ficha técnica del proveedor pide cianuro (≤ 1 ppm) y coliformes totales (≤ 100), pero el certificado del lote 202603-15 no los reporta. El video no los menciona. Pendiente pedirlos al proveedor.
+- **Sugerencia:** el certificado es del propio proveedor. Si alguien de verdad duda de la calidad, lo más fuerte sería un análisis de un laboratorio independiente de un lote de CM Nutrition (pureza por HPLC, metales y microbiología). Queda a decisión del cliente.
 - El permiso de publicidad de COFEPRIS sigue pendiente. Este video es para juntas, no es un anuncio, y el cliente pidió que no lleve el aviso.

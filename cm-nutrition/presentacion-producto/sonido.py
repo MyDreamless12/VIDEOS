@@ -6,8 +6,9 @@ con los efectos que anota la animación) y escribe audio/mezcla.wav (estéreo).
 
 La música es original y se sintetiza aquí con los instrumentos de la serie (serie-creatina/comun/sonido.py), pero más
 tranquila y corporativa que la de redes: 96 BPM, bombo suave, sin palmas fuertes, colchón y arpegio abiertos. Cambia por
-partes: la apertura entra filtrada, el producto y el proceso llevan un pulso ligero, el QR suma un contracanto y el
-cierre lleva el motivo completo. Baja sola cuando habla la voz. La presentación no se repite en bucle: termina con un final.
+partes: la apertura entra filtrada, el producto y el proceso llevan un pulso ligero, el QR suma un contracanto, las 8
+preguntas del certificado van más sobrias (bombo a medio tiempo, pulso de reloj, sin palmas) y el cierre lleva el
+motivo completo. Baja sola cuando habla la voz. La presentación no se repite en bucle: termina con un final.
 """
 import importlib.util, json, os
 import numpy as np
@@ -28,11 +29,12 @@ def musica(dur, escenas):
     L, R = np.zeros(n), np.zeros(n); PL, PR = np.zeros(n), np.zeros(n); A = np.zeros(n); M = np.zeros(n)
     tiempo = 60 / BPM; compas = 4 * tiempo; paso = tiempo / 4
     t0 = {e['id']: e['t0'] for e in escenas}
-    t_prod, t_qr, t_cierre = t0['producto'], t0['qr'], t0['cierre']
+    t_prod, t_qr, t_duda, t_cierre = t0['producto'], t0['qr'], t0['duda'], t0['cierre']
 
     def seccion(t):
         if t < t_prod: return 'intro'
         if t >= t_cierre: return 'final'
+        if t >= t_duda: return 'dudas'
         if t >= t_qr: return 'qr'
         return 'proceso'
 
@@ -50,7 +52,7 @@ def musica(dur, escenas):
         ac, bajo = acordes[c % 4], bajos[c % 4]
         cl, cr = Z.colchon(ac, compas + .4)
         s0 = seccion(tb + .01)
-        vp = {'intro': .7, 'proceso': .8, 'qr': .85, 'final': 1.0}[s0]
+        vp = {'intro': .7, 'proceso': .8, 'qr': .85, 'dudas': .8, 'final': 1.0}[s0]
         pon(PL, cl * vp, tb); pon(PR, cr * vp, tb)
         for k in range(16):
             t = tb + k * paso
@@ -63,6 +65,14 @@ def musica(dur, escenas):
                 if k % 4 == 2: ambos(Z.hat(.3), t, pan=.3)
                 pon(A, Z.pluck(nota, .26, .45), t)
                 continue
+            if s == 'dudas':                                            # revisión del certificado: sobrio, como un reloj
+                if k == 0: ambos(Z.bombo(.5), t)
+                if k == 0 and c % 2 == 0: ambos(Z.ocho(bajo, .9, .45), t)
+                if k % 4 == 0: ambos(Z.hat(.32, .02), t, pan=.25)
+                if k == 14 and c % 4 == 3: ambos(Z.abierto(.35), t, pan=-.2)
+                pon(A, Z.pluck(nota, .22, .5), t)
+                if c % 2 == 1 and contra[16 + k] is not None: pon(M, Z.lead(TONICA + contra[16 + k], paso * 3, .3), t)
+                continue
             if k in (0, 8): ambos(Z.bombo(.62 if s != 'final' else .8), t)
             if s == 'final' and k in (6, 10) and c % 2: ambos(Z.bombo(.5), t)
             if k in (0, 10): ambos(Z.ocho(bajo, .9, .55), t)
@@ -74,7 +84,7 @@ def musica(dur, escenas):
             if s == 'qr' and contra[(c % 2) * 16 + k] is not None: pon(M, Z.lead(TONICA + 12 + contra[(c % 2) * 16 + k], paso * 3, .45), t)
             if s == 'final' and motivo[(c % 2) * 16 + k] is not None: pon(M, Z.lead(TONICA + 12 + motivo[(c % 2) * 16 + k], paso * 2.4, .8), t)
         tb += compas; c += 1
-    for tc in (t_prod, t_qr, t_cierre):
+    for tc in (t_prod, t_qr, t_duda, t_cierre):
         ambos(Z.platillo(.6), tc)
     sube = 1.4; ambos(Z.ascenso(sube), t_cierre - sube, -6)
     # colchón oscuro; arpegio filtrado en la apertura y abierto desde el producto (barrido de 1 s)

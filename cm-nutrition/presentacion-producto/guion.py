@@ -5,6 +5,10 @@ Escribe guion.json (texto como se ve, por escenas; lo usan alinear_locucion.py y
 como se dice: números con letra y siglas deletreadas). Cada escena es (clave, texto como se ve, texto dicho); si el
 dicho es None, se dice igual que se ve. Imprime cuántos bytes tiene la locución: Fish Audio cobra 1 crédito por byte.
 
+La voz se grabó en dos tomas: la primera (audio/locucion-esqueleto.mp3) trae todo menos el certificado ampliado;
+la segunda (audio/locucion-coa.mp3) trae las escenas de TOMA2, del «coa» al «respaldo», y se escribe en locucion-coa.txt.
+pausas.py empalma las dos.
+
 Fuentes de cada dato: guion.md.
 """
 import json, os
@@ -29,14 +33,33 @@ ESCENAS = [
  ('ficha', 'Primero, la ficha: contenido, porciones, pureza y cómo es el polvo.', None),
  ('grande', 'Después, la etiqueta en grande, para leerla con calma, con su modo de uso y sus advertencias.', None),
  ('lote', 'Luego, la trazabilidad: con el lote impreso en el frasco se ubica el lote de origen de la creatina y la fecha de su análisis.', None),
- ('coa', 'Y al final, el certificado de análisis del proveedor de la materia prima: pureza de 99.6 %, metales pesados por debajo del límite, y salmonela, E. coli y estafilococo, negativos, con métodos de la farmacopea de Estados Unidos.',
-  'Y al final, el certificado de análisis del proveedor de la materia prima: pureza de noventa y nueve punto seis por ciento, metales pesados por debajo del límite, y salmonela, e coli y estafilococo, negativos, con métodos de la farmacopea de Estados Unidos.'),
+ ('coa', 'Y al final, el certificado de análisis del proveedor de la materia prima. Supongamos que alguien duda de la calidad de esta creatina. Revisemos el certificado, pregunta por pregunta.', None),
+ ('identidad', '¿De verdad es creatina? En la prueba de identificación, el pico principal de la muestra sale al mismo tiempo que el del estándar de referencia. Sí, es creatina.', None),
+ ('pureza', '¿Está rebajada con otra cosa? Su pureza, medida por HPLC, es de 99.60 %, y el mínimo es 99.5 %. Y al quemarla en el laboratorio casi no deja residuo: 0.049 %, cuando el máximo es 0.1 %.',
+  '¿Está rebajada con otra cosa? Su pureza, medida por hache pe ele ce, es de noventa y nueve punto sesenta por ciento, y el mínimo es noventa y nueve punto cinco. Y al quemarla en el laboratorio casi no deja residuo: cero punto cero cuarenta y nueve por ciento, cuando el máximo es cero punto uno.'),
+ ('agua', '¿Y por qué trae 11.66 % de agua? Porque es monohidratada: cada molécula de creatina lleva una de agua dentro de su cristal. Su ficha técnica pide entre 10.5 y 12 %. Por eso la pureza se calcula sin esa agua.',
+  '¿Y por qué trae once punto sesenta y seis por ciento de agua? Porque es monohidratada: cada molécula de creatina lleva una de agua dentro de su cristal. Su ficha técnica pide entre diez punto cinco y doce por ciento. Por eso la pureza se calcula sin esa agua.'),
+ ('impurezas', '¿Y las impurezas? El certificado revisa tres por nombre: creatinina, 40.56 partes por millón, con un límite de 60; diciandiamida, 14.68, con un límite de 30; y dihidrotriazina, dentro de su límite de 5. Una parte por millón es un gramo en una tonelada.',
+  '¿Y las impurezas? El certificado revisa tres por nombre: creatinina, cuarenta punto cincuenta y seis partes por millón, con un límite de sesenta; diciandiamida, catorce punto sesenta y ocho, con un límite de treinta; y dihidrotriazina, dentro de su límite de cinco. Una parte por millón es un gramo en una tonelada.'),
+ ('metales', '¿Metales pesados? Plomo, mercurio y cadmio salen por debajo de 0.1 partes por millón, que es su límite; el arsénico, por debajo de 0.049, y el total, por debajo de 0.5.',
+  '¿Metales pesados? Plomo, mercurio y cadmio salen por debajo de cero punto uno partes por millón, que es su límite; el arsénico, por debajo de cero punto cero cuarenta y nueve, y el total, por debajo de cero punto cinco.'),
+ ('micro', '¿Bacterias u hongos? La cuenta total de bacterias y la de levaduras y mohos salen por debajo de 50 por gramo, con un máximo de 100. Y salmonela, E. coli y estafilococo dorado, negativos.',
+  '¿Bacterias u hongos? La cuenta total de bacterias y la de levaduras y mohos salen por debajo de cincuenta por gramo, con un máximo de cien. Y salmonela, e coli y estafilococo dorado, negativos.'),
+ ('disuelve', '¿Y por qué no se disuelve toda en el agua? Porque la creatina monohidratada es poco soluble, y así lo marca su especificación: si queda un poco en el fondo del vaso, es normal. El polvo es blanco, cristalino y sin olor, como debe ser.', None),
+ ('respaldo', '¿Y quién lo respalda? Casi todas las pruebas siguen la Farmacopea de los Estados Unidos, edición 43, y la pureza se mide por HPLC. Son 29 pruebas, y las 29 cumplen. Y es el certificado del lote de origen de la creatina que se envasó: se ubica con el lote impreso en el frasco.',
+  '¿Y quién lo respalda? Casi todas las pruebas siguen la Farmacopea de los Estados Unidos, edición cuarenta y tres, y la pureza se mide por hache pe ele ce. Son veintinueve pruebas, y las veintinueve cumplen. Y es el certificado del lote de origen de la creatina que se envasó: se ubica con el lote impreso en el frasco.'),
  ('cierre', 'Creatina monohidratada CM Nutrition: un solo ingrediente, un proceso cuidado y la información de cada lote, a un escaneo. Para quienes entrenan.', None),
 ]
+
+# escenas de la segunda toma: el certificado de análisis, pregunta por pregunta, como si hubiera dudas de su calidad
+TOMA2 = ('coa', 'identidad', 'pureza', 'agua', 'impurezas', 'metales', 'micro', 'disuelve', 'respaldo')
 
 if __name__ == '__main__':
     json.dump({'escenas': [[k, v] for k, v, _ in ESCENAS]}, open(os.path.join(AQUI, 'guion.json'), 'w'), ensure_ascii=False, indent=1)
     texto = '\n'.join(d or v for _, v, d in ESCENAS) + '\n'
     open(os.path.join(AQUI, 'locucion.txt'), 'w').write(texto)
     n = len(texto.encode('utf-8')); p = len(texto.split())
-    print(f'{len(ESCENAS)} escenas, {p} palabras, {n} bytes (= créditos de voz), unos {p / 2.55:.0f} s de voz')
+    print(f'{len(ESCENAS)} escenas, {p} palabras, {n} bytes, unos {p / 2.55:.0f} s de voz')
+    t2 = '\n'.join(d or v for k, v, d in ESCENAS if k in TOMA2) + '\n'
+    open(os.path.join(AQUI, 'locucion-coa.txt'), 'w').write(t2)
+    print(f'segunda toma (locucion-coa.txt): {len(t2.split())} palabras, {len(t2.encode("utf-8"))} bytes (= créditos de voz)')
