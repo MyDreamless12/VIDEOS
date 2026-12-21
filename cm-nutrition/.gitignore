@@ -12,3 +12,7 @@ presentacion-producto/animacion/cuadros/
 presentacion-producto/video/mudo*.mp4
 presentacion-producto/audio/cues.json
 presentacion-producto/audio/mezcla*.wav
+# intermedios de la colaboración con Farmacias 24 Horas: se rehacen con farmacias-24h/producir.sh
+farmacias-24h/animacion/cuadros/
+farmacias-24h/video/mudo-*.mp4
+farmacias-24h/audio/mezcla-*.wav

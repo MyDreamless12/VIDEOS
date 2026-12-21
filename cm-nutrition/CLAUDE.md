@@ -24,7 +24,7 @@ Las redes de la marca son Instagram (Reels), TikTok, YouTube (Shorts) y Facebook
 ## La marca
 
 - **Nombre:** CM Nutrition.
-- **Producto actual:** creatina monohidratada en bote de 300 g: 60 porciones de 5 g, un solo ingrediente, pureza 99.5 % por HPLC según el certificado de análisis de cada lote, sin sabor. Lema de la etiqueta: «Para quienes entrenan». Bote negro mate, tapa negra brillante y dos etiquetas **plata espejo** de BOPP metalizado brillante. Precio de venta **planeado**: $250 MXN. Se vende en México.
+- **Producto actual:** creatina monohidratada en bote de 300 g: 60 porciones de 5 g, un solo ingrediente, pureza 99.5 % por HPLC según el certificado de análisis de cada lote, sin sabor. Lema de la etiqueta: «Para quienes entrenan». Bote negro mate, tapa negra brillante y dos etiquetas **plata espejo** de BOPP metalizado brillante. Precio de venta **planeado**: $250 MXN; **en Farmacias 24 Horas: $225** (cliente, 21 dic 2026). Se vende en México.
 - **Próximos productos:** proteínas, preentrenos y más. Los textos no deben dar a entender que la marca solo vende creatina.
 - **Venta en línea:** tienda de Shopify (en preparación).
 - **Identidad visual:** logo verde, plata y blanco sobre fondo negro. Los videos hechos hasta ahora usan el lima `#D4FF3F` (el logo vectorizado usa `#d1fb38`), negro `#0B0B0B` y plata. **Por confirmar:** el borrador de este archivo decía acento `#78E813`; mientras el cliente no diga cuál es el bueno, se sigue con el lima de los videos.
@@ -42,6 +42,7 @@ Las redes de la marca son Instagram (Reels), TikTok, YouTube (Shorts) y Facebook
 ## Producción de los videos
 
 - Formato vertical 9:16 (1080 × 1920, 30 fps, sonido a −14 LUFS), pensado para Reels, Shorts y TikTok.
+- **Excepción: la colaboración con Farmacias 24 Horas** (`farmacias-24h/`, 21 dic 2026) va solo en horizontal 16:9 (1920 × 1080), para las pantallas de las sucursales: el video de redes tal cual al centro, el logo de Farmacias 24 Horas y un cierre con el precio en Farmacias 24 Horas ($225). Sigue sin Ania y con «Esqueleto voz». Ver `farmacias-24h/LEEME.md`.
 - **Sin personaje.** Motion graphics con los colores de la marca y el frasco 3D (`marca/frasco3d.js`); el motor de la serie está en `serie-creatina/comun/`.
 - **Voz:** «Esqueleto voz» de Fish Audio, generada con el conector de Fish Audio.
 - Las imágenes y los clips con IA solo se generan después de que el cliente apruebe el gasto de créditos. La serie de creatina no los usa.

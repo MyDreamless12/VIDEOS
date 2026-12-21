@@ -1,0 +1,65 @@
+{
+  "_nota": "Colaboración CM Nutrition × Farmacias 24 Horas (pantallas de las sucursales, 16:9). Cada video toma el MP4 vertical ya terminado tal cual hasta «corte» (segundos; justo antes de la invitación de redes, que en una pantalla de farmacia no aplica) y sigue con el cierre horizontal nuevo. «voz_hasta»: hasta dónde se usa la locución original. «frase»: la toma de voz del cierre (ver «frases»). Tiempos de palabra de las frases: los que dio Fish Audio (timestamps) al generarlas.",
+  "orden": ["presentacion", "abuelita", "v15", "v05", "v02"],
+  "videos": {
+    "presentacion": {
+      "titulo": "Presentación (lanzamiento)",
+      "fuente": "cm-nutrition/lanzamiento-redes/video/lanzamiento-redes-9x16-v3.mp4",
+      "familia": "lanzamiento",
+      "locucion": "cm-nutrition/lanzamiento-redes/audio/locucion-esqueleto-v2.mp3",
+      "corte": 55.33, "voz_hasta": 55.42, "frase": "encuentrala",
+      "salida": "cm-f24h-1-presentacion-16x9.mp4"
+    },
+    "abuelita": {
+      "titulo": "Abuelita",
+      "fuente": "cm-nutrition/creatina-redes/video/creatina-redes-9x16-v3.mp4",
+      "familia": "abuelita",
+      "locucion": "cm-nutrition/creatina-redes/audio/locucion-esqueleto-v3.mp3",
+      "corte": 62.23, "voz_hasta": 62.23, "frase": "creatina",
+      "salida": "cm-f24h-2-abuelita-16x9.mp4"
+    },
+    "v15": {
+      "titulo": "V15 Mujeres: ¿te hincha?",
+      "fuente": "cm-nutrition/serie-creatina/v15-mujeres/video/creatina-v15-mujeres-9x16.mp4",
+      "familia": "serie", "serie": "v15-mujeres",
+      "locucion": "cm-nutrition/serie-creatina/v15-mujeres/audio/locucion-esqueleto.mp3",
+      "corte": 37.2, "voz_hasta": 37.3, "frase": "encuentrala",
+      "salida": "cm-f24h-3-v15-mujeres-te-hincha-16x9.mp4"
+    },
+    "v05": {
+      "titulo": "V05 El viaje",
+      "fuente": "cm-nutrition/serie-creatina/v05-el-viaje/video/creatina-v05-el-viaje-9x16.mp4",
+      "familia": "serie", "serie": "v05-el-viaje",
+      "locucion": "cm-nutrition/serie-creatina/v05-el-viaje/audio/locucion-esqueleto.mp3",
+      "corte": 44.9, "voz_hasta": 45.16, "frase": "encuentrala",
+      "salida": "cm-f24h-4-v05-el-viaje-16x9.mp4"
+    },
+    "v02": {
+      "titulo": "V02 Cerebro semana a semana",
+      "fuente": "cm-nutrition/serie-creatina/v02-cerebro-semana-a-semana/video/creatina-v02-cerebro-semana-a-semana-9x16.mp4",
+      "familia": "serie", "serie": "v02-cerebro-semana-a-semana",
+      "locucion": "cm-nutrition/serie-creatina/v02-cerebro-semana-a-semana/audio/locucion-esqueleto.mp3",
+      "corte": 41.97, "voz_hasta": 42.0, "frase": "encuentrala",
+      "salida": "cm-f24h-5-v02-cerebro-semana-a-semana-16x9.mp4"
+    }
+  },
+  "frases": {
+    "encuentrala": {
+      "audio": "audio/cierre-encuentrala.mp3",
+      "texto": "Encuéntrala en Farmacias veinticuatro Horas: sesenta porciones, por solo doscientos veinticinco pesos.",
+      "fish_task": "84c91db5e2ba429da0fdacea82659b6a",
+      "palabras": [["Encuéntrala", 0.0, 0.56], ["en", 0.56, 0.64], ["Farmacias", 0.64, 1.12], ["veinticuatro", 1.12, 1.76], ["Horas", 1.76, 2.24],
+                   ["sesenta", 2.24, 2.72], ["porciones", 2.8, 3.36], ["por", 3.44, 3.6], ["solo", 3.6, 3.92], ["doscientos", 3.92, 4.48],
+                   ["veinticinco", 4.48, 5.2], ["pesos", 5.2, 5.76]]
+    },
+    "creatina": {
+      "audio": "audio/cierre-encuentra-la-creatina.mp3",
+      "texto": "Encuentra la creatina CM Nutrition en Farmacias veinticuatro Horas: sesenta porciones, por solo doscientos veinticinco pesos.",
+      "fish_task": "1e281c4b51764a4ca8cff10d5d856bee",
+      "palabras": [["Encuentra", 0.0, 0.48], ["la", 0.48, 0.56], ["creatina", 0.56, 1.12], ["CM", 1.12, 1.76], ["Nutrition", 1.76, 2.32], ["en", 2.32, 2.48],
+                   ["Farmacias", 2.48, 3.04], ["veinticuatro", 3.04, 3.6], ["Horas", 3.6, 4.0], ["sesenta", 4.08, 4.64], ["porciones", 4.64, 5.28],
+                   ["por", 5.44, 5.6], ["solo", 5.6, 5.84], ["doscientos", 5.84, 6.56], ["veinticinco", 6.56, 7.2], ["pesos", 7.2, 7.76]]
+    }
+  },
+  "cierre": { "entra_voz": 0.6, "cola": 2.4 }
+}
