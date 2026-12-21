@@ -16,7 +16,7 @@ En `video/` (1920 × 1080, 30 fps, H.264 + AAC, sonido a −14 LUFS):
 | 4 | V05 El viaje | `cm-f24h-4-v05-el-viaje-16x9.mp4` | `serie-creatina/v05-el-viaje/…-9x16.mp4` | 44.90 s, antes de «Guárdalo y compártelo…» | 53.7 s |
 | 5 | V02 Cerebro semana a semana | `cm-f24h-5-v02-cerebro-semana-a-semana-16x9.mp4` | `serie-creatina/v02-cerebro-semana-a-semana/…-9x16.mp4` | 41.97 s, antes de «Mándaselo a quien siempre anda desvelado» | 50.7 s |
 
-**Por qué se corta la invitación de redes:** «etiqueta», «guárdalo» y «mándaselo» no tienen sentido en una pantalla de sala de espera. Todo lo anterior queda igual, cuadro por cuadro y con su misma música, efectos y voz; en su lugar entra el cierre de Farmacias 24 Horas. La abuelita no tenía invitación: su remate se queda completo.
+**Por qué se corta la invitación de redes:** «etiqueta», «guárdalo» y «mándaselo» no tienen sentido en una pantalla de sala de espera. Todo lo anterior queda igual, cuadro por cuadro y con su misma música, efectos y voz; en su lugar entra el cierre de Farmacias 24 Horas. La abuelita no tenía invitación: su remate se queda completo. **El cliente aprobó dejarlo así** (21 dic 2026).
 
 ## Cómo se ve
 
