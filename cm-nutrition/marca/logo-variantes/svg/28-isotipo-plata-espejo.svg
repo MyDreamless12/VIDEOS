@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-110.0 -110.0 4903.4 1242.5" width="4000" height="1014"><title>CM Nutrition — Isotipo CM en plata espejo.</title><defs><path id="C" d="M823.14,0C760.93,0 700.22,19.15 649.26,54.85L62.23,466.14C24.71,492.43 1.71,534.79 0.09,580.56C-1.53,626.34 18.43,670.22 53.99,699.09L348.87,938.42C397.96,978.26 459.26,1000 522.48,1000L1886.46,1000C1887.67,1000 1888.85,999.6 1889.81,998.87L2287.13,695.59C2239.38,712.12 2186.12,720.39 2127.35,720.39L642.42,720.39C605.68,720.39 570.11,707.51 541.89,683.99L439.59,598.73C427.83,588.92 421.25,574.24 421.78,558.93C422.3,543.63 429.87,529.43 442.28,520.45L731.23,311.49C773.51,280.92 824.35,264.46 876.52,264.46L2080.57,264.46L2427.05,0Z"/>
+<path id="M" d="M2551.58,0L2328.78,1022.48L2781.49,683.67L2841.1,359.33L3587.26,846.28L4337.68,340.23L4337.68,1000L4683.41,1000L4683.41,0L4395.37,0L3593.36,484.13L2829.51,0Z"/>
+<clipPath id="kC"><use href="#C" xlink:href="#C"/></clipPath>
+<clipPath id="kM"><use href="#M" xlink:href="#M"/></clipPath>
+<filter id="cepillado" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.0006 0.16" numOctaves="3" seed="11" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.36 0 0 0 -0.18" result="claro"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.36 0 0 0 0.18" result="oscuro"/>
+<feMerge result="vetas"><feMergeNode in="oscuro"/><feMergeNode in="claro"/></feMerge>
+<feComposite in="vetas" in2="SourceAlpha" operator="in" result="v2"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="v2"/></feMerge>
+</filter>
+<filter id="suave12" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+<linearGradient id="fC" gradientUnits="userSpaceOnUse" x1="0.0" y1="0.0" x2="0.0" y2="1000.0"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.180" stop-color="#eef3f8"/><stop offset="0.360" stop-color="#c7d0da"/><stop offset="0.470" stop-color="#7d8793"/><stop offset="0.495" stop-color="#262b33"/><stop offset="0.520" stop-color="#3c434d"/><stop offset="0.600" stop-color="#8d97a2"/><stop offset="0.740" stop-color="#d9e0e7"/><stop offset="0.880" stop-color="#fbfdff"/><stop offset="1.000" stop-color="#aab3bd"/></linearGradient>
+<linearGradient id="fM" gradientUnits="userSpaceOnUse" x1="0.0" y1="0.0" x2="0.0" y2="1000.0"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.180" stop-color="#eef3f8"/><stop offset="0.360" stop-color="#c7d0da"/><stop offset="0.470" stop-color="#7d8793"/><stop offset="0.495" stop-color="#262b33"/><stop offset="0.520" stop-color="#3c434d"/><stop offset="0.600" stop-color="#8d97a2"/><stop offset="0.740" stop-color="#d9e0e7"/><stop offset="0.880" stop-color="#fbfdff"/><stop offset="1.000" stop-color="#aab3bd"/></linearGradient>
+<linearGradient id="rC" gradientUnits="userSpaceOnUse" x1="0.0" y1="0.0" x2="0.0" y2="1000.0"><stop offset="0.000" stop-color="#ffffff" stop-opacity="1.000"/><stop offset="0.500" stop-color="#ffffff" stop-opacity="0.550"/><stop offset="1.000" stop-color="#8d9096" stop-opacity="0.900"/></linearGradient>
+<linearGradient id="rM" gradientUnits="userSpaceOnUse" x1="0.0" y1="0.0" x2="0.0" y2="1000.0"><stop offset="0.000" stop-color="#ffffff" stop-opacity="1.000"/><stop offset="0.500" stop-color="#ffffff" stop-opacity="0.550"/><stop offset="1.000" stop-color="#8d9096" stop-opacity="0.900"/></linearGradient>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="0.0" y1="0.0" x2="4700.0" y2="1000.0"><stop offset="0.000" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.300" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.400" stop-color="#ffffff" stop-opacity="0.400"/><stop offset="0.470" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.620" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.700" stop-color="#ffffff" stop-opacity="0.280"/><stop offset="0.760" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="1.000" stop-color="#ffffff" stop-opacity="0.000"/></linearGradient>
+<linearGradient id="shM" gradientUnits="userSpaceOnUse" x1="0.0" y1="0.0" x2="4700.0" y2="1000.0"><stop offset="0.000" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.300" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.400" stop-color="#ffffff" stop-opacity="0.400"/><stop offset="0.470" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.620" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="0.700" stop-color="#ffffff" stop-opacity="0.280"/><stop offset="0.760" stop-color="#ffffff" stop-opacity="0.000"/><stop offset="1.000" stop-color="#ffffff" stop-opacity="0.000"/></linearGradient></defs>
+<use href="#C" xlink:href="#C" fill="url(#fC)"/>
+<g clip-path="url(#kC)"><use href="#C" xlink:href="#C" fill="url(#sh)"/></g>
+<g clip-path="url(#kC)"><use href="#C" xlink:href="#C" fill="none" stroke="#000" stroke-opacity="0.30" stroke-width="46" filter="url(#suave12)"/></g>
+<g clip-path="url(#kC)"><use href="#C" xlink:href="#C" fill="none" stroke="url(#rC)" stroke-width="12" stroke-linejoin="round"/></g>
+<use href="#M" xlink:href="#M" fill="url(#fM)"/>
+<g clip-path="url(#kM)"><use href="#M" xlink:href="#M" fill="url(#shM)"/></g>
+<g clip-path="url(#kM)"><use href="#M" xlink:href="#M" fill="none" stroke="#000" stroke-opacity="0.21" stroke-width="46" filter="url(#suave12)"/></g>
+<g clip-path="url(#kM)"><use href="#M" xlink:href="#M" fill="none" stroke="url(#rM)" stroke-width="12" stroke-linejoin="round"/></g>
+</svg>
