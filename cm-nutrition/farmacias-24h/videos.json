@@ -1,5 +1,5 @@
 {
-  "_nota": "Colaboración CM Nutrition × Farmacias 24 Horas (pantallas de las sucursales, 16:9). Cada video toma el MP4 vertical ya terminado tal cual hasta «corte» (segundos; justo antes de la invitación de redes, que en una pantalla de farmacia no aplica) y sigue con el cierre horizontal nuevo. «voz_hasta»: hasta dónde se usa la locución original. «frase»: la toma de voz del cierre (ver «frases»). Tiempos de palabra de las frases: los que dio Fish Audio (timestamps) al generarlas.",
+  "_nota": "Colaboración CM Nutrition × Farmacias 24 Horas (pantallas de las sucursales, 16:9). Cada video toma el MP4 vertical ya terminado tal cual hasta «corte» (segundos; después de la invitación de redes y antes del medio segundo final que se funde con el primer cuadro (loop de redes)) y sigue con el cierre horizontal nuevo. «voz_hasta»: hasta dónde se usa la locución original. «frase»: la toma de voz del cierre (ver «frases»). Tiempos de palabra de las frases: los que dio Fish Audio (timestamps) al generarlas.",
   "orden": ["presentacion", "abuelita", "v15", "v05", "v02"],
   "videos": {
     "presentacion": {
@@ -7,7 +7,7 @@
       "fuente": "cm-nutrition/lanzamiento-redes/video/lanzamiento-redes-9x16-v3.mp4",
       "familia": "lanzamiento",
       "locucion": "cm-nutrition/lanzamiento-redes/audio/locucion-esqueleto-v2.mp3",
-      "corte": 55.33, "voz_hasta": 55.42, "frase": "encuentrala",
+      "corte": 59.0, "voz_hasta": 59.0, "frase": "creatina",
       "salida": "cm-f24h-1-presentacion-16x9.mp4"
     },
     "abuelita": {
@@ -23,7 +23,7 @@
       "fuente": "cm-nutrition/serie-creatina/v15-mujeres/video/creatina-v15-mujeres-9x16.mp4",
       "familia": "serie", "serie": "v15-mujeres",
       "locucion": "cm-nutrition/serie-creatina/v15-mujeres/audio/locucion-esqueleto.mp3",
-      "corte": 37.2, "voz_hasta": 37.3, "frase": "encuentrala",
+      "corte": 40.6, "voz_hasta": 40.6, "frase": "creatina",
       "salida": "cm-f24h-3-v15-mujeres-te-hincha-16x9.mp4"
     },
     "v05": {
@@ -31,7 +31,7 @@
       "fuente": "cm-nutrition/serie-creatina/v05-el-viaje/video/creatina-v05-el-viaje-9x16.mp4",
       "familia": "serie", "serie": "v05-el-viaje",
       "locucion": "cm-nutrition/serie-creatina/v05-el-viaje/audio/locucion-esqueleto.mp3",
-      "corte": 44.9, "voz_hasta": 45.16, "frase": "encuentrala",
+      "corte": 48.5, "voz_hasta": 48.5, "frase": "creatina",
       "salida": "cm-f24h-4-v05-el-viaje-16x9.mp4"
     },
     "v02": {
@@ -39,7 +39,7 @@
       "fuente": "cm-nutrition/serie-creatina/v02-cerebro-semana-a-semana/video/creatina-v02-cerebro-semana-a-semana-9x16.mp4",
       "familia": "serie", "serie": "v02-cerebro-semana-a-semana",
       "locucion": "cm-nutrition/serie-creatina/v02-cerebro-semana-a-semana/audio/locucion-esqueleto.mp3",
-      "corte": 41.97, "voz_hasta": 42.0, "frase": "encuentrala",
+      "corte": 45.2667, "voz_hasta": 45.2667, "frase": "creatina",
       "salida": "cm-f24h-5-v02-cerebro-semana-a-semana-16x9.mp4"
     }
   },

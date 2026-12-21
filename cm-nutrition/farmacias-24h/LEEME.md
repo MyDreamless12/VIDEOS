@@ -10,13 +10,13 @@ En `video/` (1920 × 1080, 30 fps, H.264 + AAC, sonido a −14 LUFS):
 
 | # | Video | Archivo | Base (sin cambios hasta el corte) | Corte | Dura |
 |---|---|---|---|---|---|
-| 1 | Presentación (lanzamiento) | `cm-f24h-1-presentacion-16x9.mp4` | `lanzamiento-redes/video/lanzamiento-redes-9x16-v3.mp4` | 55.33 s, antes de «Etiqueta a quien entrena contigo» | 64.1 s |
+| 1 | Presentación (lanzamiento) | `cm-f24h-1-presentacion-16x9.mp4` | `lanzamiento-redes/video/lanzamiento-redes-9x16-v3.mp4` | 59.00 s, después de «Etiqueta a quien entrena contigo» | 69.8 s |
 | 2 | Abuelita | `cm-f24h-2-abuelita-16x9.mp4` | `creatina-redes/video/creatina-redes-9x16-v3.mp4` | 62.23 s, después de «el músculo se entrena a cualquier edad» y la tarjeta del frasco | 73.0 s |
-| 3 | V15 Mujeres: ¿te hincha? | `cm-f24h-3-v15-mujeres-te-hincha-16x9.mp4` | `serie-creatina/v15-mujeres/…-9x16.mp4` | 37.20 s, antes de «Etiqueta a la amiga…» | 46.0 s |
-| 4 | V05 El viaje | `cm-f24h-4-v05-el-viaje-16x9.mp4` | `serie-creatina/v05-el-viaje/…-9x16.mp4` | 44.90 s, antes de «Guárdalo y compártelo…» | 53.7 s |
-| 5 | V02 Cerebro semana a semana | `cm-f24h-5-v02-cerebro-semana-a-semana-16x9.mp4` | `serie-creatina/v02-cerebro-semana-a-semana/…-9x16.mp4` | 41.97 s, antes de «Mándaselo a quien siempre anda desvelado» | 50.7 s |
+| 3 | V15 Mujeres: ¿te hincha? | `cm-f24h-3-v15-mujeres-te-hincha-16x9.mp4` | `serie-creatina/v15-mujeres/…-9x16.mp4` | 40.60 s, después de «Etiqueta a la amiga que todavía le tiene miedo» | 51.4 s |
+| 4 | V05 El viaje | `cm-f24h-4-v05-el-viaje-16x9.mp4` | `serie-creatina/v05-el-viaje/…-9x16.mp4` | 48.50 s, después de «Guárdalo y compártelo con tu compa de rutina» | 59.3 s |
+| 5 | V02 Cerebro semana a semana | `cm-f24h-5-v02-cerebro-semana-a-semana-16x9.mp4` | `serie-creatina/v02-cerebro-semana-a-semana/…-9x16.mp4` | 45.27 s, después de «Mándaselo a quien siempre anda desvelado» | 56.0 s |
 
-**Por qué se corta la invitación de redes:** «etiqueta», «guárdalo» y «mándaselo» no tienen sentido en una pantalla de sala de espera. Todo lo anterior queda igual, cuadro por cuadro y con su misma música, efectos y voz; en su lugar entra el cierre de Farmacias 24 Horas. La abuelita no tenía invitación: su remate se queda completo. **El cliente aprobó dejarlo así** (21 dic 2026).
+**La invitación de redes se queda** («Etiqueta…», «Guárdalo…», «Mándaselo…»): primero se propuso quitarla, porque en una pantalla de sala de espera no aplica, pero el cliente pidió regresarla (21 dic 2026). Cada video sigue igual, cuadro por cuadro y con su misma música, efectos y voz, hasta después de la invitación; el corte cae medio segundo antes del final, donde el video de redes se funde con su primer cuadro para el loop. La abuelita no tenía invitación: su remate se queda completo.
 
 ## Cómo se ve
 
@@ -32,8 +32,8 @@ En `video/` (1920 × 1080, 30 fps, H.264 + AAC, sonido a −14 LUFS):
 
 «Esqueleto voz» (`a335d470fff248e8890dce6550a2874b`, s3-pro), con los números escritos con letra:
 
-- «Encuéntrala en Farmacias veinticuatro Horas: sesenta porciones, por solo doscientos veinticinco pesos.» (`audio/cierre-encuentrala.mp3`, 5.8 s). Va en la presentación, V15, V05 y V02, donde la frase anterior nombra el producto o la marca.
-- «Encuentra la creatina CM Nutrition en Farmacias veinticuatro Horas: sesenta porciones, por solo doscientos veinticinco pesos.» (`audio/cierre-encuentra-la-creatina.mp3`, 7.8 s). Va en la abuelita, que termina con «el músculo se entrena a cualquier edad» y ahí «encuéntrala» no se entendería.
+- **La que va en los cinco:** «Encuentra la creatina CM Nutrition en Farmacias veinticuatro Horas: sesenta porciones, por solo doscientos veinticinco pesos.» (`audio/cierre-encuentra-la-creatina.mp3`, 7.8 s). Nombra el producto porque la frase anterior es la invitación de redes («Etiqueta a la amiga…», «Mándaselo a quien…») o el remate de la abuelita, y ahí «encuéntrala» parecería hablar de la amiga o de otra persona.
+- La toma corta, «Encuéntrala en Farmacias veinticuatro Horas: …» (`audio/cierre-encuentrala.mp3`, 5.8 s), se usó mientras los cortes iban antes de la invitación; ya no la usa ningún video, pero se queda por si se vuelve a cortar.
 
 Costo: 228 créditos de voz (21 dic 2026). Los tiempos de cada palabra son los que dio Fish Audio al generarlas (`videos.json`).
 
