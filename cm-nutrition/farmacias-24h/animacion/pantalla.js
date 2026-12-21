@@ -144,7 +144,7 @@ function renderFrame(t) {
   aro.style.opacity = (pulso > 0 ? Math.max(pulso, 0) : 0) * 0.95 + (t > tFar + 0.45 ? 0.35 * cl((t - tFar - 0.45) / 0.4) : 0);
 
   // el último cuadro del video se aleja y se apaga
-  if (t >= T0) {
+  if (t >= T0 - 1e-3) {                              // tolerancia: el corte es un cuadro exacto (n / 30)
     const u = r(t, T0, T0 + 0.6);
     ver(cong, 1 - eo(u), `scale(${lerp(1, 0.84, eo(u))})`);
     cong.style.filter = `blur(${(8 * eo(u)).toFixed(2)}px) brightness(${(1 - 0.35 * u).toFixed(3)})`;

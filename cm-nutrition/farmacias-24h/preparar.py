@@ -21,7 +21,7 @@ def tiempos(vid):
     a0 = round(corte + CFG['cierre']['entra_voz'], 3)
     fin_voz = f['palabras'][-1][2]
     dur = round(round((a0 + fin_voz + CFG['cierre']['cola']) * FPS) / FPS, 3)
-    return {'n': n, 'corte': round(corte, 4), 'a0': a0, 'dur': dur,
+    return {'n': n, 'corte': corte, 'a0': a0, 'dur': dur,
             'palabras': [{'w': w, 't0': round(a0 + t0, 3), 't1': round(a0 + t1, 3)} for w, t0, t1 in f['palabras']],
             'frase': v['frase']}
 
