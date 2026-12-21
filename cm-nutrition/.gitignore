@@ -1,0 +1,6 @@
+# videos de referencia que mandó el cliente (contenido de terceros; solo para analizar)
+referencias/
+# intermedios de la serie de creatina: se rehacen con comun/producir.sh
+serie-creatina/*/video/mudo.mp4
+serie-creatina/*/audio/mezcla.wav
+serie-creatina/*/audio/cues.json

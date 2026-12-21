@@ -22,6 +22,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 10. [Pendientes y mejoras abiertas](#10-pendientes-y-mejoras-abiertas)
 11. [Historial de la conversación](#11-historial-de-la-conversación)
 12. [Cuentas, costos y enlaces](#12-cuentas-costos-y-enlaces)
+13. [CM Nutrition: otra marca del cliente](#13-cm-nutrition-otra-marca-del-cliente)
 
 ---
 
@@ -35,6 +36,7 @@ Este archivo reúne todo lo que se decidió, se investigó y se produjo en la co
 - **La animación se hace con código:** cada anuncio es una página HTML/SVG que se captura cuadro por cuadro con Chromium (Playwright) y se convierte en MP4 con ffmpeg. No se usa After Effects.
 - **Hay nueve videos de prueba:** Bronkitose, consulta médica 24 h, consulta INAPAM a mitad de precio, la chilena de don Rodrigo (servicio a domicilio), las cápsulas de gel Progela, el servicio nocturno (los borreguitos de don Rodrigo), «¿genérico o de patente?» el video para redes «¿tronarte los dedos da artritis?» y la presentación de Ania para la cuenta nueva de redes. Hay además dos demostraciones de Ania. Todos tienen datos legales pendientes antes de publicarse (sección 10).
 - **Ania ya es un personaje articulado en 2D** (`marca/annia/ania.js`) que camina, gesticula, habla, mueve las orejas y brinca con movimientos naturales. Es la versión que se usa de aquí en adelante.
+- **Otra marca del cliente: CM Nutrition** (creatina). Va separada de Ania: no usa a Ania ni ningún personaje, ni la voz DULA PRO (solo es de Ania); usa «Esqueleto voz». Sus reglas y el flujo para publicar con Metricool están en `cm-nutrition/CLAUDE.md`. Ver la sección 13.
 
 ---
 
@@ -1081,6 +1083,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Lección:** en una cola de renders hecha con `while read`, `ffmpeg` necesita `-nostdin` (y `node`, `< /dev/null`); si no, se come la siguiente línea de la lista y la mitad de los trabajos falla.
 64. **Descripción para TikTok del video del sello** (18 dic): pidió descripción y hashtags «del video del seguro» (se entendió el del sellito de seguridad). Se le dio el texto con el gancho («¿Te desespera el sellito…? Existe por 7 muertes»), el caso de Chicago 1982 sin marcas, «si el sello está roto, no te la lleves», «no compres medicinas en el tianguis», la frase aprobada de medicinas selladas y con registro sanitario, una pregunta para comentarios, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #SelloDeSeguridad #DatoCurioso #Ecatepec #Edomex).
 65. **Portada para redes del video del sello** (18 dic): pidió la imagen de portada. **Entregado:** `sello/redes/portada/portada-sello-9x16.png` (1080 × 1920), hecha con `sello/redes/portada/index.html`: título «ESE SELLITO EXISTE POR 7 MUERTES», el frasco con el sello resaltado, la etiqueta «Historia real · Chicago, 1982», el logo y Ania sorprendida señalando hacia arriba. Lo importante queda dentro del recorte 3:4 de la cuadrícula del perfil (y de 240 a 1680) y lejos de los botones de la derecha. Para otro video se copia esa página y se cambian el título y el dibujo.
+66. **CM Nutrition separada de Ania y publicación en redes** (17 dic): mandó un CLAUDE.md para CM Nutrition (marca, reglas de contenido, flujo con Metricool, datos por completar). Aclaró que la voz DULA solo es para Ania y que CM Nutrition usa «Esqueleto voz»; Ania solo sale en sus videos. Se guardó corregido en `cm-nutrition/CLAUDE.md` y se unieron las ramas de las dos marcas. Preguntó cómo subir y programar los videos en las cuatro redes a la vez sin conectores de paga (ver sección 13).
 
 ---
 
@@ -1114,3 +1117,77 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
 - **Fuera del repositorio** (los tiene el cliente):
   - los 4 videos de referencia;
   - la foto original de la caja de Bronkitose.
+
+---
+
+## 13. CM Nutrition: otra marca del cliente
+
+Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutrition**, su marca de suplementos. Todo está en `cm-nutrition/`. Las reglas de la marca, el flujo para publicar con Metricool y los datos por completar están en **`cm-nutrition/CLAUDE.md`** (lo mandó el cliente el 17 dic 2026, corregido con sus respuestas).
+
+**Ania y CM Nutrition van separadas** (cliente, 17 dic 2026): «La voz de DULA solo es para los videos de Ania, los de CM Nutrition es con la voz de "Esqueleto voz"». Ania solo sale en sus videos (Farmacias 24 Horas); CM Nutrition no lleva personaje.
+
+Hasta el 17 dic, CM Nutrition vivía en la rama `claude/happy-cray-o899od` y lo de Farmacias posterior al 9 dic (presión, antibióticos, banqueta) en `claude/laughing-thompson-bkp0ww`; las dos se unieron en `claude/eager-thompson-8ss62p`.
+
+### Producto y marca
+
+- **Creatina monohidratada CM Nutrition, 300 g:** 60 porciones de 5 g, un solo ingrediente, pureza 99.5 % por HPLC según el certificado de análisis (COA) de cada lote, sin sabor. Lema de la etiqueta: «Para quienes entrenan».
+- Los diseños salieron de un chat del cliente en claude.ai («CM nutrition»), que no se puede leer desde Claude Code. Sus páginas sí: «Etiqueta creatina 300 g (v2)» (https://claude.ai/artifact/MZ5uHhQd7fwf9KWpxa3jQs) y la hoja de costos.
+- `cm-nutrition/marca/`:
+  - `etiqueta-plata-espejo.html`: copia fiel de la etiqueta **plata espejo**, la que eligió el cliente para la animación (`?lado=frente|reverso`; con `&textura=1` solo la tinta, para el 3D);
+  - `etiqueta-frente/reverso-plata-espejo.png` (2080 × 1510) y `tinta-frente/reverso-plata-espejo.png`;
+  - `logo-cm-nutrition.svg`, `qr-coa.svg` y `fuentes/` (Barlow Condensed e Inter);
+  - `frasco3d.js`: el frasco 3D (Three.js) igual al envase real, con plata metálico real que refleja un estudio fotográfico, piso brillante y sombra. Se usa como módulo ES; `herramientas/render_video.js` ya abre Chromium con `--allow-file-access-from-files` para eso. Three.js r187 está en `herramientas/vendor/three/`.
+- **Envase real** (foto y medidas del cliente, 11 dic 2026): bote **negro mate** de 10 cm de alto sin la tapa, tapa de rosca **negra brillante y lisa** de 1.5 cm, circunferencia de 29.5 cm en los dos (9.39 cm de diámetro). **Dos etiquetas** de 8 × 11 cm, frente y reverso, centradas en el alto; entre ellas se ve el bote negro (dos franjas de 3.75 cm). Las etiquetas son de **BOPP metalizado con acabado brillante** (dato del cliente): en el 3D el plata es metal casi espejo (rugosidad 0.10) con una capa brillante encima.
+- **Cuando sale el frasco en un video, debe verse girando** para que se aprecie la etiqueta (pedido del cliente).
+- **No decir que CM Nutrition vende un solo producto:** la creatina es el primero, pero la marca venderá más suplementos (pedido del cliente, 11 dic 2026).
+
+### Reglas del cliente para CM Nutrition
+
+- **No se usa la voz DULA PRO** (es exclusiva de Ania). Se usa una voz pública popular de Fish Audio en español latino neutro, sin acento marcado: **«Esqueleto voz»** (`a335d470fff248e8890dce6550a2874b`, modelo s3-pro). Se eligió entre Esqueleto, Verity y Adam por claridad, ritmo y variedad de tono (`escuchar_voz.py`); **el cliente la confirmó el 17 dic 2026**.
+- **Animación más realista y detallada que la de Ania.**
+- **Lo más importante es el gancho.** Por ahora solo la versión para redes (9:16).
+- **Sin personaje:** Ania es solo de Farmacias 24 Horas.
+- **Precio de venta planeado:** $250 MXN (dato del cliente, 17 dic 2026). Ningún video lo menciona todavía.
+- **Afirmaciones de salud:** el cliente pide evitar claims de salud o médicos (curar, quemar grasa, aumentar un porcentaje de fuerza) porque las plataformas los restringen en suplementos. Antes de publicar los 20 videos conviene revisar las frases de beneficio contra esta regla, sobre todo memoria y cerebro (abuelita, V02, V04), fuerza y repeticiones (lanzamiento) y después de los 40 (V18).
+- **Color de acento por confirmar:** los videos usan lima `#D4FF3F`; el archivo del cliente dice `#78E813`.
+- Las imágenes y los clips con IA se generan con Fish Audio (nano-banana-2-1 a 2K, 680 créditos por foto; minimax-sol-h3 a 1080P y 5 s, 1,900 por clip), **siempre con la aprobación del cliente del gasto antes de generar**.
+
+### Video 1: «¿Qué tienen en común un fisicoculturista y tu abuelita?» (`cm-nutrition/creatina-redes/`)
+
+- **Guion, normatividad, fuentes y pendientes:** `guion.md`. Locución: `locucion.txt` y `audio/locucion-esqueleto-v2.mp3` (75.9 s).
+- **Versiones:** v1 (10 dic, 62.5 s). **v2 (11 dic, 77.7 s):** frasco con las medidas reales y girando; escena nueva del cerebro (por qué la creatina le sirve: gasta ~20 % de la energía y usa creatina para recargarla; memoria en adultos mayores); sin el aviso «Permiso de publicidad COFEPRIS: pendiente» en pantalla, a petición del cliente (la leyenda de suplemento sí se queda).
+- **Gancho:** pantalla partida desde el primer cuadro: el fisicoculturista flexionando en el escenario y la abuelita flexionando en su cocina (clips de IA), con «¿QUÉ TIENEN EN COMÚN?». Broma falsa: «No, no es que los dos coman cada tres horas» (sello «NO ES ESO»). Respuesta: el enemigo es perder músculo.
+- **Fotos y clips de IA:** `ia/` (lista y object_key de Fish en `ia/generaciones.md`). Los personajes son consistentes porque las fotos se hicieron con la foto base como referencia.
+- **Cómo se renderiza:**
+  1. `bash cm-nutrition/creatina-redes/preparar.sh` (extrae los cuadros de los clips a `animacion/cuadros/`, que no va en git);
+  2. `node herramientas/render_video.js cm-nutrition/creatina-redes/animacion/index.html 9x16 video cm-nutrition/creatina-redes/video/mudo-9x16-v2.mp4 0 77.68` (unos 17 min);
+  3. `.venv/bin/python cm-nutrition/creatina-redes/sonido.py` (música original de gimnasio sintetizada + efectos → `audio/mezcla-v2.wav`);
+  4. `bash cm-nutrition/creatina-redes/unir.sh video/mudo-9x16-v2.mp4 audio/mezcla-v2.wav video/creatina-redes-9x16-v2.mp4` (normalizado a −14 LUFS).
+- **Normatividad (RLGSMP):** la publicidad de suplementos necesita permiso de COFEPRIS (art. 79 fr. II) y la leyenda que fije el permiso (art. 28): **pendientes**. Mientras, el video lleva la leyenda de la etiqueta desde el producto hasta el final (más de ¼ del anuncio). Desde la v2, por indicación del cliente, ya no se muestra «Permiso de publicidad COFEPRIS: pendiente» en pantalla; el permiso sigue pendiente. Sin afirmaciones de curar o prevenir; los datos llevan fuente y palabras modestas; el fisicoculturista nunca aparece tomando el producto.
+- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio (adultos mayores, rendimiento y, la más delicada, la memoria); código de barras real (el de la etiqueta parece de ejemplo); pronunciación de la marca; derechos de uso comercial de la voz pública; precio y liga de compra (el video no los menciona).
+- **Créditos de Fish Audio:** 10 dic: voz, 1,434 (3 pruebas de 143 y la locución de 1,005); imágenes y clips, 12,500 (10 fotos y 3 clips, aprobados por el cliente). 11 dic (v2): voz, 268 (la frase del cerebro); imágenes y clip, 4,620 (4 fotos y 1 clip, aprobados por el cliente).
+
+### Video 2: lanzamiento «Si vas a tomar un suplemento… empieza por este» (`cm-nutrition/lanzamiento-redes/`)
+
+- **Para qué:** presentar la creatina como producto nuevo de una marca nueva. **No decir que es el único producto**: la marca venderá más suplementos (pedido del cliente; la v1 decía «solo vendemos uno» y se quitó en la v2). Misma voz («Esqueleto voz»), mismo frasco 3D (`marca/frasco3d.js`; en la v2 solo se hizo más brillante el plata, porque la etiqueta es BOPP metalizado brillante) y sin el aviso de COFEPRIS en pantalla, a petición del cliente (la leyenda de suplemento sí va).
+- **Guion, investigación del estilo, normatividad, fuentes y pendientes:** `guion.md`. Locución: `locucion.txt` y `audio/locucion-esqueleto-v2.mp3` (57.8 s: el gancho nuevo grabado aparte y pegado a la locución de la v1). Video: 59.6 s, solo 9:16 (`video/lanzamiento-redes-9x16-v2.mp4`; la v1 con la plaza queda como referencia).
+- **Estilo (investigado):** CGI realista sobre video real («FOOH»), el formato de lanzamiento más viral: un frasco gigante de CM Nutrition cae en un **gimnasio industrial minimalista** (nave clara de concreto con vigas de acero negro y ventanales; clip de IA con cámara fija + frasco 3D con la luz de la nave, sombra suave, reflejo en el concreto pulido, polvo y desenfoque de movimiento). El frasco se ve desde el cuadro 1 y aterriza a los 0.4 s; texto «SI VAS A TOMAR UN SUPLEMENTO PARA ENTRENAR… EMPIEZA POR ↑ESTE↑». En la v1 el fondo era una plaza colonial; el cliente lo quiso más moderno y minimalista (se probó una explanada de concreto y se descartó por el gimnasio).
+- **Contenido:** más de 500 publicaciones (Antonio 2021); la ISSN la llama el suplemento más efectivo para el ejercicio de alta intensidad (cita de Kreider 2017, resaltada); segura y bien tolerada en personas sanas en estudios de hasta 5 años; no es un esteroide, el cuerpo la produce; beneficios para quien entrena (más repeticiones, fuerza, potencia y, con el entrenamiento, músculo); producto (1 ingrediente, 99.5 % de pureza, certificado de análisis por lote); modo de uso y advertencia; cierre en el gimnasio con «Etiqueta a quien entrena contigo».
+- **No se dice «el más seguro» ni «el más estudiado»** como superlativos: no hay fuente que los respalde. Se usan los datos verificados de arriba.
+- **Cómo se renderiza:**
+  1. `bash cm-nutrition/lanzamiento-redes/preparar.sh` (unos 6 min: interpola el gimnasio y el polvo a 30 cuadros/s);
+  2. `node herramientas/render_video.js cm-nutrition/lanzamiento-redes/animacion/index.html 9x16 video cm-nutrition/lanzamiento-redes/video/mudo-9x16-v2.mp4 0 59.55`;
+  3. `python3 cm-nutrition/lanzamiento-redes/sonido.py` (beat original en Re menor a 112 por minuto que arranca cuando el frasco toca el piso → `audio/mezcla-v2.wav`);
+  4. `bash cm-nutrition/lanzamiento-redes/unir.sh video/mudo-9x16-v2.mp4 audio/mezcla-v2.wav video/lanzamiento-redes-9x16-v2.mp4`.
+- **Pendientes:** permiso y leyenda de COFEPRIS; revisión regulatoria de las frases de beneficio; confirmar que el QR de la etiqueta abre el certificado de análisis (el video no dice «escanéalo»); precio, liga de compra y usuario de redes (no se inventaron).
+- **Créditos de Fish Audio (11 dic):** voz, 919 + 80 (gancho nuevo); imágenes y clips, 10,320 en la v1 (4 fotos y 4 clips) + 5,160 en la v2 (explanada descartada y gimnasio: 2 fotos y 2 clips), todo aprobado por el cliente.
+
+
+### Serie de videos de creatina (`cm-nutrition/serie-creatina/`, 18 videos)
+
+- **Pedido (14 dic):** 14 videos que promocionan la creatina CM Nutrition, cada uno basado en una de las 14 referencias que mandó el cliente (`cm-nutrition/referencias/`, no se suben al repositorio). Animación «más detallada y profesional», **sin el estilo realista del video de la abuelita** (sin fotos ni clips de IA, así que no gastan créditos de imagen o video), con los colores de la marca, el frasco 3D y los datos del producto; se permiten datos extra con fuente. Solo 9:16 y **sin el aviso de COFEPRIS** (la leyenda de suplemento sí va en la escena del producto).
+- **Todo está en** `cm-nutrition/serie-creatina/README.md`: lista de videos, cómo se producen (`comun/producir.sh`) y el **orden de publicación recomendado** de los 20 videos (la serie, la presentación y el de la abuelita). Cada video tiene su `guion.md` con la locución y las fuentes.
+- **Motor propio** en `comun/`: escenas con transiciones, titulares que salen palabra por palabra con la voz, subtítulos, ilustraciones de neón (cuerpo, cerebro, músculo, riñones, atleta, carro, cabeza), gráficas, tarjetas de estudios, el frasco 3D y una música original por video con efectos sincronizados.
+- **Voz:** «Esqueleto voz», unos 10,600 créditos de Fish Audio para las 14 primeras locuciones.
+- **Segunda tanda (16 dic): V15–V18**, temas que eligió el cliente entre los propuestos, con las mismas reglas: mujeres («¿te hace ver más grande o te hincha?», revisión de Smith-Ryan 2021 y Vandenberghe 1997), vegetarianos (Burke 2003 y Benton 2011), otros deportes con sprints repetidos (fut, básquet, crossfit; Mujika 2000, y dice claro que no mejora la resistencia) y después de los 40 (Devries y Phillips 2014; **no dice que prevenga ni trate nada** y manda al médico a quien toma medicamentos o tiene algo de riñón). Unos 3,050 créditos de voz. Se agregaron la silueta de mujer y de hombre (`silueta` en `comun/ilustra.js`) y los íconos de balón, básquet, kettlebell, bolsa, escalera, silla, corredor, mujer y hombre.
+- **Pendientes:** permiso de publicidad de COFEPRIS; precio, liga de compra y usuario de redes.
