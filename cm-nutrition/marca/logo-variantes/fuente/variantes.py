@@ -485,8 +485,16 @@ def main():
         else:
             # para el negativo, la presentación 16:9 es útil igual
             jobs.append({'svg': p_svg, 'png': os.path.join(OUT, base + '-16x9.png'), 'w': W_, 'h': H_, 'transparente': False})
+        # 3) El mismo encuadre (4K 16:9 o cuadrado) pero sin fondo, para montarlo directo en video
+        png_e = None
+        if not fondo_fijo:
+            e_svg = os.path.join(OUT, '_pres', base + '-encuadre.svg')
+            open(e_svg, 'w').write(svg_doc(defs2, body, vb2, W_, H_, bg=None, title='CM Nutrition — ' + desc))
+            png_e = base + ('-transparente-cuadrado.png' if iso else '-transparente-4k.png')
+            jobs.append({'svg': e_svg, 'png': os.path.join(OUT, png_e), 'w': W_, 'h': H_, 'transparente': True})
         fichas.append({'num': num, 'nombre': name, 'descripcion': desc, 'fondo': fondo[0], 'svg': base + '.svg',
                        'png_principal': png_t, 'png_presentacion': (png_p if not fondo_fijo else base + '-16x9.png'),
+                       'png_encuadre_transparente': png_e,
                        'tam_principal': [w_px, h_px], 'tam_presentacion': [W_, H_]})
     json.dump(jobs, open(os.path.join(OUT, '_trabajos.json'), 'w'), indent=1)
     json.dump(fichas, open(os.path.join(OUT, '_fichas.json'), 'w'), indent=1, ensure_ascii=False)

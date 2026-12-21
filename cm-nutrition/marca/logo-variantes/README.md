@@ -2,14 +2,15 @@
 
 29 variantes del logotipo, cada una en archivos separados. Todas salen de un **vector maestro** que redibujé con líneas exactas a partir del logo original verde y plata. Las rectas se midieron sobre la imagen original y, encimadas, coinciden casi al píxel. No es un trazo automático.
 
-`muestrario.png` muestra todas juntas.
+`muestrario.png` muestra todas juntas con su fondo y `muestrario-transparente.png`, las versiones sin fondo sobre una cuadrícula (la cuadrícula solo indica la transparencia, no viene en los archivos).
 
 ## Qué archivo usar
 
 | Carpeta | Qué es | Tamaño |
 |---|---|---|
 | `svg/` | Vector. Se escala a cualquier tamaño sin perder calidad (imprenta, lonas, bordado, corte). | infinito |
-| `png-transparente/` | PNG sin fondo, listo para poner encima de video, foto o diseño. | 6000 px de ancho (isotipos: 4000 px) |
+| `png-transparente/` | PNG **sin fondo**, recortado al logo: para poner encima de video, foto o diseño. | 6000 px de ancho (isotipos: 4000 px) |
+| `png-transparente-encuadre/` | PNG **sin fondo** con el mismo encuadre que las de fondo: el logo centrado en un lienzo 4K 16:9 (isotipos en cuadrado). Se arrastra directo a la línea de tiempo del video y queda centrado. | 3840 × 2160; isotipos 3000 × 3000 |
 | `png-con-fondo/` | PNG con su fondo (negro, blanco o verde lima), listo para publicar o para una pantalla. | 3840 × 2160 (4K, 16:9); isotipos 3000 × 3000 |
 
 Las variantes planas (20 a 25) son SVG limpios, sin efectos: son las que hay que mandar a imprenta, serigrafía, bordado o grabado. Las metálicas, el neón y el holográfico usan degradados y filtros SVG: en navegador y en el PNG se ven igual, pero algunos programas de diseño (Illustrator, Canva) pueden simplificar los filtros. Para esas, usa el PNG.
@@ -48,7 +49,7 @@ Las variantes planas (20 a 25) son SVG limpios, sin efectos: son las que hay que
 | 28 | isotipo-plata-espejo | Monograma CM en plata espejo | negro |
 | 29 | isotipo-neon-verde | Monograma CM en neón verde | negro |
 
-La 25 no tiene PNG transparente porque su fondo verde es parte del diseño. Si hace falta el logo negro sin fondo, usa la 22.
+Las 28 variantes restantes tienen versión sin fondo. La 25 no, porque su fondo verde es parte del diseño: si hace falta el logo negro sin fondo, usa la 22. Las variantes claras (blanco, plata espejo, contorno) son para fondos oscuros; sobre fondo blanco casi no se ven, y para eso están la 02, la 21 y la 22.
 
 ## Notas y pendientes
 
