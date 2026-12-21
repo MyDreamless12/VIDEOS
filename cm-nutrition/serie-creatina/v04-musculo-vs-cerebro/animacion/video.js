@@ -9,8 +9,31 @@ const M = new Motor();
 const P = (e, w, n) => M.P(e, w, n), P1 = (e, w, n) => M.P1(e, w, n);
 const verTag = (e, t, t0, op = {}) => { const a = entra(t, t0, { desde: 0.7, ...op }); ver(e, a.o, `translateX(-50%) scale(${a.s.toFixed(3)})`); };
 
-// 1. Gancho: el cerebro en el escáner; le llega creatina, pero muy poquita.
-M.escena('gancho', 0, { subs: false, luz: 1.2 }, (el) => {
+// 1. Gancho (dic 2026): el cerebro pesa el 2 % del cuerpo y gasta el 20 % de la energía. El titular sale completo en 1.2 s.
+M.escena('energia', 0, { subs: false, luz: 1.2 }, (el) => {
+  const t2 = P('energia', '2'), t20 = P('energia', '20');
+  const A = anillo(el, { x: 290, y: 850, r: 165, grosor: 36, color: '#C9CFD7' }), B = anillo(el, { x: 790, y: 850, r: 165, grosor: 36 });
+  const nA = nodo(el, '<div class="abs num" style="left:140px;width:300px;top:790px;text-align:center;font-size:120px;color:#fff"></div>');
+  const nB = nodo(el, '<div class="abs num" style="left:640px;width:300px;top:790px;text-align:center;font-size:120px;color:#D4FF3F"></div>');
+  const eA = nodo(el, '<div class="abs bc" style="left:90px;width:400px;top:1110px;text-align:center;font-size:56px;color:#fff">DE TU PESO</div>');
+  const eB = nodo(el, '<div class="abs bc" style="left:590px;width:400px;top:1110px;text-align:center;font-size:56px;color:#D4FF3F">DE TU ENERGÍA</div>');
+  const tit = M.titular(el, 'energia', [{ txt: 'TU *CEREBRO*', tam: 150 }, { txt: 'GASTA EL *20* *%*', tam: 130 }, { txt: 'DE TU ENERGÍA', tam: 96 }], { top: 150 });
+  const tg = nodo(el, '<div class="tag" style="left:540px;top:1250px;font-size:50px">PESA POCO, GASTA MUCHO</div>');
+  const fu = fuente(el, 'Raichle y Gusnard, 2002 · <b>PNAS</b>', { y: 1370, t0: t2 });
+  M.sfx(t2, 'trazo', -12, { d: 0.6 }); M.sfx(t20, 'trazo', -10, { d: 1.0 }); M.sfx(t20 + 1, 'golpe', -9);
+  return (t) => {
+    fu(t); tit(t);
+    const kA = 0.02 * eo(r(t, t2 - 0.1, t2 + 0.5)), kB = 0.2 * eo(r(t, t20 - 0.1, t20 + 0.9));
+    A.upd(kA, t); B.upd(kB, t);
+    nA.textContent = `${Math.round(kA * 100)}%`; nB.textContent = `${Math.round(kB * 100)}%`;
+    ver(A.el, r(t, t2 - 0.4, t2), null); ver(nA, r(t, t2 - 0.2, t2), null); ver(eA, r(t, t2, t2 + 0.3), null);
+    ver(B.el, r(t, t20 - 0.6, t20 - 0.2), null); ver(nB, r(t, t20 - 0.2, t20), null); ver(eB, r(t, t20 + 0.3, t20 + 0.6), null);
+    verTag(tg, t, P('energia', 'energía') + 0.2);
+  };
+});
+
+// 2. El cerebro en el escáner: le llega creatina, pero muy poquita.
+M.escena('gancho', M.ini('gancho'), { tr: 'zoom', subs: false, luz: 1.2 }, (el) => {
   const h = hud(el, { x: 540, y: 1020, r: 400 });
   const ce = cerebro(el, { x: 540, y: 1020, ancho: 660, semilla: 12 });
   const tit = M.titular(el, 'gancho', [{ txt: 'LA *CREATINA* SÍ LLEGA', tam: 108 }, { txt: 'A TU *CEREBRO…*', tam: 150 }, { txt: '!PERO! MUY !POQUITA!', tam: 120 }], { top: 190 });
@@ -20,33 +43,10 @@ M.escena('gancho', 0, { subs: false, luz: 1.2 }, (el) => {
       <div style="height:34px;border-radius:17px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);overflow:hidden"><div class="b" style="height:100%;width:0;background:#FFB020;box-shadow:0 0 24px #FFB020"></div></div></div>`);
   M.sfx(tP, 'error', -14);
   return (t) => {
-    h(t, eo(r(t, 0, 0.6)));
+    h(t, eo(r(t, M.ini('gancho'), M.ini('gancho') + 0.6)));
     ce.energia(0.25 + 0.15 * Math.sin(t * 4)); ce.chispas(t, 0.3);
     tit(t);
     ver(med, r(t, tP - 0.3, tP), null); med.querySelector('.b').style.width = `${(9 * eo(r(t, tP, tP + 0.5))).toFixed(1)}%`;
-  };
-});
-
-// 2. El cerebro pesa el 2 % del cuerpo y gasta el 20 % de la energía.
-M.escena('energia', M.ini('energia'), { tr: 'latigo' }, (el) => {
-  const t2 = P('energia', '2'), t20 = P('energia', '20');
-  const A = anillo(el, { x: 290, y: 700, r: 165, grosor: 36, color: '#C9CFD7' }), B = anillo(el, { x: 790, y: 700, r: 165, grosor: 36 });
-  const nA = nodo(el, '<div class="abs num" style="left:140px;width:300px;top:640px;text-align:center;font-size:120px;color:#fff"></div>');
-  const nB = nodo(el, '<div class="abs num" style="left:640px;width:300px;top:640px;text-align:center;font-size:120px;color:#D4FF3F"></div>');
-  const eA = nodo(el, '<div class="abs bc" style="left:90px;width:400px;top:960px;text-align:center;font-size:56px;color:#fff">DE TU PESO</div>');
-  const eB = nodo(el, '<div class="abs bc" style="left:590px;width:400px;top:960px;text-align:center;font-size:56px;color:#D4FF3F">DE TU ENERGÍA</div>');
-  const ic = nodo(el, `<div class="abs" style="left:465px;top:330px">${icono('cerebro', { tam: 150 })}</div>`);
-  const tg = nodo(el, '<div class="tag" style="left:540px;top:1090px;font-size:50px">PESA POCO, GASTA MUCHO</div>');
-  const fu = fuente(el, 'Raichle y Gusnard, 2002 · <b>PNAS</b>', { y: 1200, t0: t2 });
-  M.sfx(t2, 'trazo', -12, { d: 0.6 }); M.sfx(t20, 'trazo', -10, { d: 1.0 }); M.sfx(t20 + 1, 'golpe', -9);
-  return (t) => {
-    fu(t); ver(ic, r(t, M.ini('energia'), M.ini('energia') + 0.4), null);
-    const kA = 0.02 * eo(r(t, t2 - 0.1, t2 + 0.5)), kB = 0.2 * eo(r(t, t20 - 0.1, t20 + 0.9));
-    A.upd(kA, t); B.upd(kB, t);
-    nA.textContent = `${Math.round(kA * 100)}%`; nB.textContent = `${Math.round(kB * 100)}%`;
-    ver(A.el, r(t, t2 - 0.4, t2), null); ver(nA, r(t, t2 - 0.2, t2), null); ver(eA, r(t, t2, t2 + 0.3), null);
-    ver(B.el, r(t, t20 - 0.6, t20 - 0.2), null); ver(nB, r(t, t20 - 0.2, t20), null); ver(eB, r(t, t20 + 0.3, t20 + 0.6), null);
-    verTag(tg, t, P('energia', 'energía') + 0.2);
   };
 });
 
@@ -137,7 +137,7 @@ final(M, {
     { w: 'cuerpo', n: '', t: 'EL CUERPO', sub: 'fuerza en tus series', icon: 'musculo' },
     { w: 'cabeza', n: '', t: 'Y LA CABEZA', sub: 'energía de reserva', icon: 'cerebro' },
   ],
-  cta: { icono: 'seguir', texto: 'SÍGUENOS', sub: 'PARA MÁS CIENCIA SIN ROLLO' },
+  cta: { icono: 'comentar', texto: 'CUÉNTANOS', sub: '¿RINDES IGUAL SI DORMISTE MAL?' },
 });
 
 M.arrancar();

@@ -159,7 +159,7 @@ final(M, {
     { w: 'hombres', n: '', t: 'ÉL Y ELLA', sub: 'hombres y mujeres', icon: 'persona' },
     { w: '5', n: '5 g', t: 'AL DÍA', sub: 'con tus pesas', icon: 'cuchara' },
   ],
-  cta: { icono: 'seguir', texto: 'SÍGUENOS', sub: 'CIENCIA A CUALQUIER EDAD' },
+  cta: { icono: 'compartir', texto: 'MÁNDASELO', sub: 'A TU MAMÁ O A TU PAPÁ' },
 });
 
 M.arrancar();

@@ -2,23 +2,23 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 01: cuatro datos en fichas numeradas.
-**Duración:** locución 43.1 s; video 45.3 s.
+**Duración:** locución 41.2 s; video 42.4 s.
 **Video final:** `video/creatina-v01-mira-esto-primero-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
-**Cierre:** GUÁRDALO · Y SÍGUENOS PARA MÁS (ícono «guardar»).
+**Cierre:** GUÁRDALO · ANTES DE TU PRIMERA CUCHARADA (ícono «guardar»).
 
 ## Guion (locución = subtítulos)
 
 | # | Escena | Locución |
 |---|---|---|
-| 1 | gancho | Si vas a tomar creatina, primero mira esto. |
+| 1 | gancho | 4 cosas que tienes que saber antes de tu primera cucharada de creatina. |
 | 2 | uno | Uno: no necesitas fase de carga. Con 3 a 5 gramos al día, tus músculos se llenan en unas 4 semanas; la carga solo lo hace más rápido. |
 | 3 | dos | Dos: la hora casi no importa. Antes o después de entrenar, lo que cuenta es tomarla todos los días. |
 | 4 | tres | Tres: en personas sanas no se ha visto daño en los riñones, pero tu creatinina en sangre puede subir. Avísale a tu médico antes de un análisis. |
 | 5 | cuatro | Cuatro: si la báscula sube un poco al inicio, es agua dentro del músculo, no grasa. |
-| 6 | producto | Y que sea monohidratada, como la de CM Nutrition: un solo ingrediente y 99.5 % de pureza. |
-| 7 | cierre | Guárdalo y síguenos para más. |
+| 6 | producto | Y que sea monohidratada, como la de CM Nutrition. |
+| 7 | cierre | Guárdalo antes de tu primera cucharada. |
 
 ## Fuentes en pantalla
 

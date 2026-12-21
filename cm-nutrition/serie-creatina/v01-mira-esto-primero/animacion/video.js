@@ -8,17 +8,17 @@ import { icono } from '../../comun/iconos.js';
 const M = new Motor();
 const P = (e, w, n) => M.P(e, w, n), P1 = (e, w, n) => M.P1(e, w, n);
 
-// 1. Gancho: la molécula de creatina gira detrás del titular.
+// 1. Gancho: «4 cosas que tienes que saber antes de tu primera cucharada»; la molécula gira detrás del titular.
 M.escena('gancho', 0, { subs: false, luz: 1.25 }, (el) => {
   const ctx = capa2D(el);
-  const tit = M.titular(el, 'gancho', ['SI VAS A TOMAR', '*CREATINA*,', 'PRIMERO', '*MIRA* *ESTO*'], { top: 210, tam: 156 });
-  const tE = P('gancho', 'esto');
-  const tag = nodo(el, `<div class="tag rojo" style="left:540px;top:1400px;font-size:56px;padding:14px 30px 10px">${icono('alerta', { tam: 60, color: '#fff', grosor: 8, brillo: false })} 4 DATOS ANTES DE EMPEZAR</div>`);
-  M.golpe(tE, 18); M.chispas(tE, 540, 760, { n: 40 }); M.sfx(P1('gancho', 'esto') + 0.05, 'alerta', -10);
+  const tit = M.titular(el, 'gancho', [{ txt: '*4* COSAS', tam: 210 }, { txt: 'QUE TIENES QUE SABER', tam: 100 }, { txt: 'ANTES DE TU PRIMERA', tam: 100 }, { txt: '*CUCHARADA*', tam: 170 }], { top: 190 });
+  const tE = 1.25, tTag = P1('gancho', 'creatina') + 0.05;   // el titular completo ya está a los 1.2 s (gancho rápido)
+  const tag = nodo(el, `<div class="tag rojo" style="left:540px;top:1400px;font-size:56px;padding:14px 30px 10px">${icono('alerta', { tam: 60, color: '#fff', grosor: 8, brillo: false })} GUÍA RÁPIDA PARA EMPEZAR</div>`);
+  M.golpe(tE, 18); M.chispas(tE, 540, 760, { n: 40 }); M.sfx(tTag, 'alerta', -10);
   return (t, lt) => {
     M.molecula(ctx, t, { cx: 540, cy: 1010, escala: 0.82 + 0.05 * lt, giro: 0.9, brillo: 1 + 1.5 * Math.exp(-Math.max(0, t - tE) * 4) * (t > tE) });
     tit(t);
-    const a = entra(t, P1('gancho', 'esto') + 0.05, { desde: 0.4 }); ver(tag, a.o, `translateX(-50%) scale(${a.s.toFixed(3)})`);
+    const a = entra(t, tTag, { desde: 0.4 }); ver(tag, a.o, `translateX(-50%) scale(${a.s.toFixed(3)})`);
   };
 });
 
@@ -121,7 +121,7 @@ final(M, {
     { w: '99.5', n: '99.5%', t: 'PUREZA', sub: 'HPLC, por lote' },
     { w: 'pureza', n: '60', t: 'PORCIONES', sub: 'de 5 g' },
   ],
-  cta: { icono: 'guardar', texto: 'GUÁRDALO', sub: 'Y SÍGUENOS PARA MÁS' },
+  cta: { icono: 'guardar', texto: 'GUÁRDALO', sub: 'ANTES DE TU PRIMERA CUCHARADA' },
 });
 
 M.arrancar();

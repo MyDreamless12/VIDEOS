@@ -2,7 +2,7 @@
 
 **Objetivo:** presentar la creatina como producto nuevo de una marca nueva. Es su primer producto, pero la marca venderá más suplementos después: por eso el video **no** dice que es el único.
 **Ángulo:** «Si vas a tomar un suplemento para entrenar… empieza por este. ¿Por qué este?»: es el suplemento con más respaldo científico, el lugar lógico para empezar.
-**Formato:** solo 9:16 (Reels, TikTok, Shorts), **59.6 s** (v2; la v1 duraba 59.1 s). La versión 16:9 queda para después.
+**Formato:** solo 9:16 (Reels, TikTok, Shorts), **59.6 s** (v2 y v3; la v1 duraba 59.1 s). La **v3 (18 dic)** usa la misma voz y cambia lo que pidieron las reglas de ViralLab: los tres renglones del gancho están completos a los 0.8 s, loop al final, versión sin música (`video/lanzamiento-redes-9x16-v3-sin-musica.mp4`) y portada 3:4 (`video/portada-presentacion.jpg`). La versión 16:9 queda para después.
 **Voz:** la misma del video 1, «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro), **no** DULA PRO.
 **Envase:** el mismo modelo 3D del video 1 v2 (`../marca/frasco3d.js`, sin cambios): bote negro mate, tapa negra brillante y dos etiquetas plata espejo de 8 × 11 cm. Gira siempre que aparece.
 
@@ -69,12 +69,12 @@ En la v1 el frasco caía en una plaza colonial y el gancho era «De todos los su
 - Animación: `animacion/` (antes de renderizar: `bash preparar.sh`, que extrae los cuadros de los clips; P y R se alargan con interpolación de movimiento).
 - Locución: `audio/locucion-esqueleto-v2.mp3` (57.8 s): la frase nueva del gancho, «Si vas a tomar un suplemento para entrenar… empieza por este.» (80 créditos; se le alargó la pausa de «…»), pegada a la locución de la v1 (919 créditos) desde «¿Por qué este?». Tiempos por palabra en `audio/tiempos-esqueleto-v2.json` → `animacion/datos.js`: el gancho se ajustó a mano con la forma de onda y el resto son los de la v1 recorridos 0.46 s.
 - Sonido: `sonido.py` (beat original de gimnasio en Re menor a 112 por minuto que arranca cuando el frasco toca el piso; silbido de caída, impacto, hojas, contador, resaltador, sello, kettlebell; la música baja bajo la voz).
-- Render: `node herramientas/render_video.js cm-nutrition/lanzamiento-redes/animacion/index.html 9x16 video <mudo.mp4> 0 59.55`, luego `python3 cm-nutrition/lanzamiento-redes/sonido.py` y `bash cm-nutrition/lanzamiento-redes/unir.sh video/mudo-9x16-v2.mp4 audio/mezcla-v2.wav video/lanzamiento-redes-9x16-v2.mp4`.
+- Render: `node herramientas/render_video.js cm-nutrition/lanzamiento-redes/animacion/index.html 9x16 video <mudo.mp4> 0 59.55`, luego `python3 cm-nutrition/lanzamiento-redes/sonido.py v3` y `bash cm-nutrition/lanzamiento-redes/unir.sh video/mudo-9x16-v3.mp4 audio/mezcla-v3.wav video/lanzamiento-redes-9x16-v3.mp4 audio/mezcla-sin-musica-v3.wav`.
 
 ## Pendientes
 
 - Permiso de publicidad COFEPRIS y la leyenda que fije: pendiente.
-- El QR de la etiqueta lleva a un archivo de Google Drive; falta confirmar que abre el certificado de análisis. Por eso el video no dice «escanéalo».
+- El QR de la etiqueta lleva a un archivo de Google Drive. El 20 dic se comprobó que abre la ficha del producto y el certificado de análisis (ver `../presentacion-producto/guion.md`). Este video no dice «escanéalo», pero ya se podría agregar.
 - Precio, liga de compra y usuario de redes sociales: pendientes; el video no los menciona.
 - Revisión regulatoria de las frases de beneficio (escenas 3 y 6).
 - Confirmar de oído la pronunciación de «CM Nutrition» en la voz.

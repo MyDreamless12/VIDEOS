@@ -2,7 +2,7 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** referencia 07: con y sin entrenar.
-**Duración:** locución 49.2 s; video 51.4 s.
+**Duración:** locución 42.7 s; video 43.9 s.
 **Video final:** `video/creatina-v07-sin-gym-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
@@ -17,14 +17,12 @@
 | 3 | serie | Con creatina, la batería está más llena y rindes un poco más en cada serie. Serie tras serie, eso se suma. |
 | 4 | sin | Pero si no entrenas, ese extra no se vuelve músculo. La creatina sola no construye nada. |
 | 5 | cerebro | Entonces, ¿para qué te sirve? Para el otro órgano que gasta energía sin parar: tu cerebro. Al juntar 16 estudios, la memoria mejoró un poco, sobre todo en adultos mayores. |
-| 6 | rinones | ¿Y los riñones? En personas sanas, los estudios no han encontrado daño. |
-| 7 | resumen | El músculo la aprovecha si entrenas. El cerebro, entrenes o no. |
-| 8 | producto | Creatina CM Nutrition: un solo ingrediente, 5 gramos al día. |
-| 9 | cierre | Mándaselo a quien cree que es solo para el gym. |
+| 6 | resumen | El músculo la aprovecha si entrenas. El cerebro, entrenes o no. |
+| 7 | producto | Creatina CM Nutrition. |
+| 8 | cierre | Mándaselo a quien cree que es solo para el gym. |
 
 ## Fuentes en pantalla
 
-- Antonio y cols., 2021 · Journal of the International Society of Sports Nutrition
 - Tarjeta en pantalla: Xu y cols. · el efecto fue mayor en adultos mayores · FRONTIERS IN NUTRITION 2024
 
 ## Leyendas

@@ -61,15 +61,17 @@ const TEMAS = { lima: [212, 255, 63], rojo: [255, 59, 48], azul: [80, 150, 255],
 const TR_SONIDO = { latigo: 'whoosh', zoom: 'zoom', sube: 'whoosh', barra: 'barrido', destello: 'impacto', glitch: 'glitch' };
 
 export class Motor {
-  constructor({ cola = 2.2 } = {}) {
+  // cola: segundos de imagen después de la última palabra. etiqueta: texto fijo junto al logo (p. ej. «MITO 1/3»).
+  constructor({ cola = 1.2, etiqueta = null } = {}) {
     const TI = window.TIEMPOS;
+    this.etiqueta = etiqueta;
     this.PAL = TI.palabras;
     this.DUR = +(TI.duracion + cola).toFixed(2);
     window.DURACION = this.DUR;
     this.ESC = {}; this.ORDEN = [];
     for (const p of this.PAL) { if (!this.ESC[p.escena]) { this.ESC[p.escena] = { pal: [] }; this.ORDEN.push(p.escena); } this.ESC[p.escena].pal.push(p); }
     for (const e of this.ORDEN) { const s = this.ESC[e]; s.t0 = s.pal[0].t0; s.t1 = s.pal.at(-1).t1; }
-    this.escenas = []; this.cues = []; this.golpes = []; this.chispazos = []; this.destellos = [];
+    this.escenas = []; this.cues = []; this.golpes = []; this.chispazos = []; this.destellos = []; this.fijos = [];
     this.montarDOM();
   }
 
@@ -81,6 +83,7 @@ export class Motor {
     for (const p of this.ESC[e].pal) if (norm(p.w) === norm(w) && ++k === n) return p;
     console.error('no está la palabra', e, w, n); return this.ESC[e].pal[0];
   }
+  tiene(e, w) { return !!this.ESC[e] && this.ESC[e].pal.some((p) => norm(p.w) === norm(w)); }   // ¿la voz dice esa palabra en esa escena?
   P(e, w, n) { return this.palabra(e, w, n).t0; }     // cuándo empieza la palabra
   P1(e, w, n) { return this.palabra(e, w, n).t1; }    // cuándo termina
 
@@ -106,6 +109,7 @@ export class Motor {
     nodo(E, '<div id="vineta" class="capa"></div>');
     this.subsEl = nodo(E, '<div id="subs"></div>');
     this.marcaEl = nodo(E, `<img id="marca" src="${MARCA}logo-cm-nutrition.svg">`);
+    if (this.etiqueta) this.etqEl = nodo(E, `<div id="etiqueta">${this.etiqueta}</div>`);
     this.leyEl = nodo(E, '<div id="leyenda"><b>SUPLEMENTO ALIMENTICIO.</b> Este producto no es un medicamento. El consumo de este producto es responsabilidad de quien lo recomienda y de quien lo usa.</div>');
     ver(this.leyEl, 0);
     this.barridoEl = nodo(E, '<div id="barrido"></div>');
@@ -190,9 +194,15 @@ export class Motor {
         tPrev = tw;
         const w = nodo(L, `<span class="w ${cls}">${m[2]}</span>`);
         ws.push({ w, tw, cls });
-        if (sonido) this.sfx(tw - 0.02, cls ? 'golpe' : 'tic', cls ? -9 : -17);
       }
     }
+    // titular del gancho (primera escena, desde el arranque): todo el texto queda en pantalla en ≤ 1.2 s aunque la voz
+    // siga hablando; quien ve sin sonido entiende el gancho de inmediato.
+    if (esc === this.ORDEN[0] && ws.length > 1 && ws[0].tw < 1) {
+      const a = ws[0].tw, span = ws.at(-1).tw - a, f = span > 1.2 ? 1.2 / span : 1;
+      for (const x of ws) x.tw = a + (x.tw - a) * f;
+    }
+    if (sonido) for (const { tw, cls } of ws) this.sfx(tw - 0.02, cls ? 'golpe' : 'tic', cls ? -9 : -17);
     return (t) => {
       const y = sale === Infinity ? 0 : r(t, sale, sale + 0.3);
       for (const { w, tw, cls } of ws) {
@@ -323,11 +333,16 @@ export class Motor {
     for (const [tg, kg] of this.golpes) { const v = t - tg; if (v >= 0 && v < 0.5) { const a = kg * Math.exp(-v * 9); sx += a * Math.sin(v * 95); sy += a * Math.cos(v * 77); } }
     this.capas.style.transform = sx || sy ? `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)` : '';
     this.subtitulos(t, s);
+    for (const f of this.fijos) f(t, s);
     ver(this.leyEl, this.leyDesde !== undefined ? r(t, this.leyDesde, this.leyDesde + 0.3) : 0, null);
     ver(this.marcaEl, s.op.marca === false ? 0 : 0.92, null);
+    if (this.etqEl) ver(this.etqEl, s.op.marca === false ? 0 : 1, null);
     this.granoC.putImageData(this.RUIDO[Math.floor(t * 30) % 4], 0, 0);
   }
   leyenda(desde) { this.leyDesde = desde; }
+  // Capa fija encima de las escenas (debajo de subtítulos y logo): no cambia con los cortes ni con la sacudida de cámara.
+  // upd(t, escena) se llama en cada cuadro. Los videos POV la usan para el encabezado «POV: …».
+  fijo(html, upd) { const n = nodo(this.escenaEl, html); this.escenaEl.insertBefore(n, this.subsEl); if (upd) this.fijos.push(upd); return n; }
 
   async arrancar() {
     try {

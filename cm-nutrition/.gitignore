@@ -3,4 +3,12 @@ referencias/
 # intermedios de la serie de creatina: se rehacen con comun/producir.sh
 serie-creatina/*/video/mudo.mp4
 serie-creatina/*/audio/mezcla.wav
+serie-creatina/*/audio/mezcla-sin-musica.wav
 serie-creatina/*/audio/cues.json
+# mezclas sin música de los anuncios: se rehacen con sonido.py; el MP4 «-sin-musica» ya las lleva
+*/audio/mezcla-sin-musica-v*.wav
+# cuadros de los videos de apoyo de la presentación: se rehacen con presentacion-producto/preparar.sh
+presentacion-producto/animacion/cuadros/
+presentacion-producto/video/mudo*.mp4
+presentacion-producto/audio/cues.json
+presentacion-producto/audio/mezcla*.wav

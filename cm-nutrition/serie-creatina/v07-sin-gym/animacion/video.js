@@ -1,6 +1,6 @@
 // V07 «¿La creatina sirve si no vas al gym? Sí… pero no para lo que crees» (referencia 07: con y sin entrenar).
 import { Motor, nodo, ver, entra, r, cl, lerp, eo, eio, back } from '../../comun/motor.js';
-import { bateria, atleta, musculo, cerebro, rinones } from '../../comun/ilustra.js';
+import { bateria, atleta, musculo, cerebro } from '../../comun/ilustra.js';
 import { estudio } from '../../comun/graficas.js';
 import { fuente, sello, chipAnim, final, hud } from '../../comun/bloques.js';
 import { icono } from '../../comun/iconos.js';
@@ -108,16 +108,7 @@ M.escena('cerebro', M.ini('cerebro'), { tr: 'zoom' }, (el) => {
   };
 });
 
-// 6. ¿Y los riñones? En personas sanas, los estudios no han encontrado daño.
-M.escena('rinones', M.ini('rinones'), { tr: 'latigo' }, (el) => {
-  const tS = P('rinones', 'sanas'), tD = P('rinones', 'daño');
-  const tit = M.titular(el, 'rinones', ['¿Y LOS *RIÑONES?*'], { top: 200, tam: 140 });
-  const ri = rinones(el, { x: 540, y: 720, ancho: 680 });
-  const ok = chipAnim(el, M, { t: 'SIN DAÑO', sub: 'en personas sanas', icon: 'check', x: 540, y: 1080 }, tD);
-  const fu = fuente(el, 'Antonio y cols., 2021 · <b>Journal of the International Society of Sports Nutrition</b>', { y: 1180, t0: tS });
-  M.sfx(tD + 0.1, 'check', -10);
-  return (t, lt) => { tit(t); ok(t); fu(t); ri.filtrar(t, eo(r(lt, 0.3, 1.2))); ri.aura(0.2 + 0.4 * r(t, tD, tD + 0.4), false); };
-});
+// (La escena de los riñones se quitó en dic 2026 para acortar el video; el tema tiene su propio video, V13.)
 
 // 7. Resumen: el músculo la aprovecha si entrenas; el cerebro, entrenes o no.
 M.escena('resumen', M.ini('resumen'), { tr: 'barra' }, (el) => {

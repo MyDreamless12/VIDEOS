@@ -2,7 +2,7 @@
 
 **Formato:** 9:16 (Reels, TikTok, Shorts), 1080 × 1920, 30 fps.
 **Base:** tema nuevo: vegetarianos.
-**Duración:** locución 44.6 s; video 46.8 s.
+**Duración:** locución 40.3 s; video 41.5 s.
 **Video final:** `video/creatina-v16-vegetarianos-9x16.mp4`.
 **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 **Animación:** motion graphics 2D de la serie (`../comun/`) y el frasco 3D con la etiqueta plata espejo. Sin fotos ni clips de IA.
@@ -18,7 +18,7 @@
 | 4 | responden | Y al tomarla con pesas por 8 semanas, subieron más su creatina, su músculo y su rendimiento que quienes comen carne. |
 | 5 | memoria | Hasta en la memoria: en otro estudio, la creatina la mejoró en vegetarianas… pero no en las que comen carne. |
 | 6 | origen | ¿Y viene de animales? No: la creatina de suplemento se fabrica por síntesis, no se saca de la carne. |
-| 7 | producto | Creatina monohidratada CM Nutrition: un solo ingrediente y 99.5 % de pureza. |
+| 7 | producto | Creatina monohidratada CM Nutrition. |
 | 8 | cierre | Mándaselo a tu amigo que no come carne. |
 
 ## Fuentes en pantalla

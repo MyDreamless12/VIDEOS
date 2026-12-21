@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Creatina CM Nutrition · Presentación del producto (16:9)</title>
+<!--
+  Video de presentación del producto para juntas (16:9, 1920 × 1080). Motor en motor16.js, piezas 3D en extras3d.js,
+  escenas en video.js. Antes de renderizar: bash cm-nutrition/presentacion-producto/preparar.sh (cuadros de los videos de apoyo).
+  Render: node herramientas/render_video.js cm-nutrition/presentacion-producto/animacion/index.html 16x9 video <salida.mp4> 0 <duración>
+-->
+<link rel="stylesheet" href="estilo16.css">
+</head>
+<body>
+<div id="escena"></div>
+<script src="datos.js"></script>
+<script type="importmap">{"imports":{"three":"../../../herramientas/vendor/three/three.module.js"}}</script>
+<script type="module" src="video.js"></script>
+</body>
+</html>

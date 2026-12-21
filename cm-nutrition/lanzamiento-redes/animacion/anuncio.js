@@ -535,7 +535,8 @@ function textos(t, p) {
   // gancho: «Si vas a tomar un suplemento para entrenar…» entra renglón por renglón; luego «empieza por ESTE» (flechas al frasco)
   { const a = entra(t, -0.12, { desde: 1.15, d: 0.24, sale: P('gancho', 'empieza') - 0.14, ds: 0.1 }); ver(G.de, a.o, tx(a.s, 'rotate(-2deg)'));   // ya se ve en el primer cuadro
     // la placa crece hacia abajo con cada renglón
-    [-0.14, P('gancho', 'un') - 0.04, P('gancho', 'para') - 0.04].forEach((t0, i) => { const x = r(t, t0, t0 + 0.14); G_L[i].style.opacity = x.toFixed(2); G_L[i].style.display = t >= t0 ? '' : 'none'; }); }
+    // v3: los tres renglones están completos a los 0.8 s (gancho rápido para quien ve sin sonido)
+    [-0.14, Math.min(P('gancho', 'un') - 0.04, 0.35), Math.min(P('gancho', 'para') - 0.04, 0.7)].forEach((t0, i) => { const x = r(t, t0, t0 + 0.14); G_L[i].style.opacity = x.toFixed(2); G_L[i].style.display = t >= t0 ? '' : 'none'; }); }
   { const a = entra(t, P('gancho', 'empieza') - 0.06, { desde: 1.3, sale: c1 - 0.14, ds: 0.12 }); ver(G.solo, a.o, tx(a.s, 'rotate(-2deg)')); }
   { const a = entra(t, P('gancho', 'este') - 0.05, { desde: 2.2, d: 0.2, sale: c1 - 0.14, ds: 0.12 }); ver(G.uno, a.o, `translateY(${(-10 * Math.abs(Math.sin((t - P('gancho', 'este')) * 7))).toFixed(1)}px) scale(${a.s.toFixed(3)}) rotate(-3deg)`); }
   { const a = entra(t, P('porque', '¿por') - 0.08, { desde: 1.4, sale: c1 - 0.14, ds: 0.12 }); ver(G.porque, a.o, tx(a.s, 'rotate(2deg)')); }

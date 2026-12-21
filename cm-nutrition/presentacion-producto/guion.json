@@ -1,0 +1,96 @@
+{
+ "escenas": [
+  [
+   "apertura",
+   "Un solo ingrediente. Un proceso cuidado, paso a paso. Y toda su información, a un escaneo de distancia."
+  ],
+  [
+   "producto",
+   "Esta es la creatina monohidratada CM Nutrition: 300 gramos, 60 porciones de 5 gramos y un solo ingrediente, sin sabor, con una pureza mínima de 99.5 %, medida por HPLC."
+  ],
+  [
+   "recepcion",
+   "La creatina llega en bolsa, con el certificado de análisis del proveedor de la materia prima."
+  ],
+  [
+   "lavado",
+   "Antes de envasar, lavamos con detergente los frascos de polietileno de alta densidad, las tapas de polipropileno, los sellos y los medidores, y los dejamos escurrir en rejillas de acero inoxidable."
+  ],
+  [
+   "sanitizado",
+   "Ya secos, los desinfectamos con Citrus 21 Total: un desinfectante de origen natural, a base de extracto de semillas cítricas, que se usa en alimentos, envases y superficies. Lo preparamos a 10 mililitros por litro de agua y lo dejamos actuar 5 minutos. Con él desinfectamos también todo el equipo."
+  ],
+  [
+   "llenado",
+   "Con bata, cofia, cubrebocas y guantes, llenamos cada frasco y lo pesamos en báscula, hasta los 300 gramos."
+  ],
+  [
+   "medidor",
+   "Adentro va su medidor de 5 gramos."
+  ],
+  [
+   "sellado",
+   "Luego le ponemos el sello de aluminio y la tapa, y lo sellamos por inducción: la selladora calienta el aluminio a través de la tapa y lo pega a la boca del frasco. Así queda cerrado y protegido del aire y la humedad, y se nota si alguien ya lo abrió."
+  ],
+  [
+   "etiquetas",
+   "Al final le ponemos sus dos etiquetas plateadas. Al frente, lo esencial. Atrás, la información nutrimental, el modo de uso, las advertencias, el lote, la caducidad y un código QR."
+  ],
+  [
+   "qr",
+   "Al escanearlo se abre la ficha del producto, con el certificado de análisis de su lote."
+  ],
+  [
+   "ficha",
+   "Primero, la ficha: contenido, porciones, pureza y cómo es el polvo."
+  ],
+  [
+   "grande",
+   "Después, la etiqueta en grande, para leerla con calma, con su modo de uso y sus advertencias."
+  ],
+  [
+   "lote",
+   "Luego, la trazabilidad: con el lote impreso en el frasco se ubica el lote de origen de la creatina y la fecha de su análisis."
+  ],
+  [
+   "coa",
+   "Y al final, el certificado de análisis del proveedor de la materia prima. Supongamos que alguien duda de la calidad de esta creatina. Revisemos el certificado, pregunta por pregunta."
+  ],
+  [
+   "identidad",
+   "¿De verdad es creatina? En la prueba de identificación, el pico principal de la muestra sale al mismo tiempo que el del estándar de referencia. Sí, es creatina."
+  ],
+  [
+   "pureza",
+   "¿Está rebajada con otra cosa? Su pureza, medida por HPLC, es de 99.60 %, y el mínimo es 99.5 %. Y al quemarla en el laboratorio casi no deja residuo: 0.049 %, cuando el máximo es 0.1 %."
+  ],
+  [
+   "agua",
+   "¿Y por qué trae 11.66 % de agua? Porque es monohidratada: cada molécula de creatina lleva una de agua dentro de su cristal. Su ficha técnica pide entre 10.5 y 12 %. Por eso la pureza se calcula sin esa agua."
+  ],
+  [
+   "impurezas",
+   "¿Y las impurezas? El certificado revisa tres por nombre: creatinina, 40.56 partes por millón, con un límite de 60; diciandiamida, 14.68, con un límite de 30; y dihidrotriazina, dentro de su límite de 5. Una parte por millón es un gramo en una tonelada."
+  ],
+  [
+   "metales",
+   "¿Metales pesados? Plomo, mercurio y cadmio salen por debajo de 0.1 partes por millón, que es su límite; el arsénico, por debajo de 0.049, y el total, por debajo de 0.5."
+  ],
+  [
+   "micro",
+   "¿Bacterias u hongos? La cuenta total de bacterias y la de levaduras y mohos salen por debajo de 50 por gramo, con un máximo de 100. Y salmonela, E. coli y estafilococo dorado, negativos."
+  ],
+  [
+   "disuelve",
+   "¿Y por qué no se disuelve toda en el agua? Porque la creatina monohidratada es poco soluble, y así lo marca su especificación: si queda un poco en el fondo del vaso, es normal. El polvo es blanco, cristalino y sin olor, como debe ser."
+  ],
+  [
+   "respaldo",
+   "¿Y quién lo respalda? Casi todas las pruebas siguen la Farmacopea de los Estados Unidos, edición 43, y la pureza se mide por HPLC. Son 29 pruebas, y las 29 cumplen. Y es el certificado del lote de origen de la creatina que se envasó: se ubica con el lote impreso en el frasco."
+  ],
+  [
+   "cierre",
+   "Creatina monohidratada CM Nutrition: un solo ingrediente, un proceso cuidado y la información de cada lote, a un escaneo. Para quienes entrenan."
+  ]
+ ]
+}

@@ -1,14 +1,16 @@
 """Sonido del video de lanzamiento de Creatina CM Nutrition (redes, 9:16): locución + música original + efectos.
 
-Uso: python3 cm-nutrition/lanzamiento-redes/sonido.py
+Uso: python3 cm-nutrition/lanzamiento-redes/sonido.py [v3]
 Lee audio/locucion-esqueleto-v2.mp3 y audio/tiempos-esqueleto-v2.json (los mismos tiempos que usa la animación,
-animacion/anuncio.js) y escribe audio/efectos-v2.wav (música + efectos) y audio/mezcla-v2.wav (todo), en estéreo.
+animacion/anuncio.js) y escribe audio/efectos-vN.wav (música + efectos), audio/mezcla-vN.wav (todo) y
+audio/mezcla-sin-musica-vN.wav (voz + efectos, para un sonido en tendencia), en estéreo. La v3 (dic 2026) usa la
+misma voz que la v2; cambia el gancho (los renglones salen más rápido) y el video hace loop.
 La música es original y se sintetiza aquí: un beat de gimnasio en Re menor a 112 por minuto (bombo, 808, palmas,
 hi-hats, un colchón de sintetizador y un motivo pulsado) que arranca de golpe cuando el frasco cae en el gimnasio,
 cambia por secciones y baja sola cuando habla la voz. Los efectos (silbido de caída, impacto, piedritas, hojas,
 contador, marcador, sello, pesas, brillos) también son sintéticos; algunos vienen de genericos/comun/sonido.py.
 """
-import importlib.util, json, os, re, unicodedata, wave
+import importlib.util, json, os, re, sys, unicodedata, wave
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -157,7 +159,7 @@ def efectos(fx):
     pon(fx, caida(T_CAE), 0.0, -9)
     pon(fx, impacto(1.3), T_CAE, -6); pon(fx, golpe_grave(), T_CAE, -7); pon(fx, escombros(), T_CAE + .03, -10)
     pon(fx, whoosh(1.4, sube=False), T_CAE + .02, -13)
-    pon(fx, pop(820), P('gancho', 'un') - .04, -9); pon(fx, pop(980), P('gancho', 'para') - .04, -10)
+    pon(fx, pop(820), min(P('gancho', 'un') - .04, .35), -9); pon(fx, pop(980), min(P('gancho', 'para') - .04, .7), -10)   # gancho rápido (v3)
     pon(fx, whoosh(.25), P('gancho', 'empieza') - .2, -9); pon(fx, pop(900), P('gancho', 'empieza') - .06, -8)
     pon(fx, sello(), P('gancho', 'este') - .03, -4); pon(fx, golpe(70, .4), P('gancho', 'este') - .03, -7)
     pon(fx, pop(1100), P('porque', '¿por') - .08, -8)
@@ -224,8 +226,10 @@ def main():
     for nombre, a in (('voz', vz), ('resto', (fx * dfx * .9 + (mL + mR) / 2 * duck * mus))):
         print(f'{nombre:6s}', ' '.join(f'{e[:4]}{20 * np.log10(np.sqrt(np.mean(a[int(INI[e] * SR):int(FIN[e] * SR)] ** 2)) + 1e-9):6.1f}' for e in ORDEN))
     pico = max(np.abs(L).max(), np.abs(R).max()); g = 1 / max(1.0, pico / .95)
-    guardar(os.path.join(A, 'efectos-v2.wav'), (fx * .9 + mL * mus) * g, (fx * .9 + mR * mus) * g)
-    guardar(os.path.join(A, 'mezcla-v2.wav'), L * g, R * g)
+    V = sys.argv[1] if len(sys.argv) > 1 else 'v3'
+    guardar(os.path.join(A, f'efectos-{V}.wav'), (fx * .9 + mL * mus) * g, (fx * .9 + mR * mus) * g)
+    guardar(os.path.join(A, f'mezcla-{V}.wav'), L * g, R * g)
+    L2 = vz + fx * dfx * .9; p2 = np.abs(L2).max(); guardar(os.path.join(A, f'mezcla-sin-musica-{V}.wav'), L2 / max(1.0, p2 / .95), L2 / max(1.0, p2 / .95))
     print('listo', round(n / SR, 2), 's; pico', round(pico, 2))
 
 if __name__ == '__main__':

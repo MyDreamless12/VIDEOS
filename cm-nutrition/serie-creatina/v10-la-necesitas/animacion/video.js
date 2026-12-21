@@ -152,7 +152,7 @@ final(M, {
     { w: 'nutrition', n: '60', t: 'PORCIONES', sub: 'de 5 g' },
     { w: '99.5', n: '99.5%', t: 'PUREZA', sub: 'HPLC, por lote' },
   ],
-  cta: { icono: 'seguir', texto: 'SÍGUENOS', sub: 'PARA MÁS' },
+  cta: { icono: 'comentar', texto: 'COMENTA', sub: '¿LA TOMAS? SÍ O NO, Y POR QUÉ' },
 });
 
 M.arrancar();

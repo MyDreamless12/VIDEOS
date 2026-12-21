@@ -8,11 +8,14 @@ const W = 1080, H = 1920, ACENTO = '#D4FF3F';
 const TI = window.TIEMPOS, PAL = TI.palabras;
 const DUR = +(TI.duracion + 1.75).toFixed(2);          // cola de la tarjeta final
 window.DURACION = DUR;
-const ORDEN = ['gancho', 'broma', 'enemigo', 'dato', 'fuerza', 'bateria', 'mayores', 'entrenan', 'cerebro', 'producto', 'uso', 'remate'];
-
-// ---------- tiempos ----------
+// v3 (dic 2026): sin la escena del cerebro (se quitó de la voz para acortar el video; el código se queda por si vuelve).
+// Solo cuentan las escenas que están en la voz.
 const ESC = {};
 for (const p of PAL) (ESC[p.escena] ||= { pal: [] }).pal.push(p);
+const ORDEN = ['gancho', 'broma', 'enemigo', 'dato', 'fuerza', 'bateria', 'mayores', 'entrenan', 'cerebro', 'producto', 'uso', 'remate'].filter((e) => ESC[e]);
+const HAY_CEREBRO = !!ESC.cerebro;
+
+// ---------- tiempos ----------
 for (const e of ORDEN) { const s = ESC[e]; s.t0 = s.pal[0].t0; s.t1 = s.pal.at(-1).t1; }
 const INI = {}, FIN = {};
 ORDEN.forEach((e, i) => { INI[e] = i ? ESC[e].t0 - 0.2 : 0; });
@@ -30,6 +33,8 @@ const FINAL = ESC.remate.t1 + 0.3;                    // empieza la tarjeta fina
 // cerebro: tres partes (el chiste en pantalla partida, el cerebro con sus datos y la memoria)
 const CER1 = () => P('cerebro', 'pesa') - 0.15, CER2 = () => P('cerebro', 'en') - 0.15;
 const RECARGA = () => P('cerebro', 'creatina', 2) - 0.1;
+// gancho rápido: las dos etiquetas salen en el primer segundo (antes de que la voz diga las palabras)
+const TAG_FIS = () => Math.min(P('gancho', 'fisicoculturista…'), 0.35), TAG_ABU = () => Math.min(P('gancho', 'abuelita?'), 0.75);
 
 // ---------- utilidades ----------
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -458,7 +463,7 @@ async function renderFrame(t) {
   // destellos en los cortes
   let fl = 0;
   for (const k of ORDEN) if (TRANS[k] === 'destello') fl = Math.max(fl, 1 - Math.abs(t - INI[k]) / 0.14);
-  fl = Math.max(fl, 0.8 * (1 - Math.abs(t - P('enemigo', 'enemigo:')) / 0.12), 0.7 * (1 - Math.abs(t - CER1()) / 0.12));
+  fl = Math.max(fl, 0.8 * (1 - Math.abs(t - P('enemigo', 'enemigo:')) / 0.12), HAY_CEREBRO ? 0.7 * (1 - Math.abs(t - CER1()) / 0.12) : 0);
   ver(destello, cl(fl) * 0.85, null);
   destello.style.background = Math.abs(t - P('enemigo', 'enemigo:')) < 0.15 ? '#FF3B30' : '#fff';
 
@@ -477,8 +482,8 @@ function textos(t, e) {
   const tx = (o, s, extra = '') => `translateX(-50%) ${extra} scale(${s.toFixed(3)})`;
   // gancho
   { const a = entra(t, -0.12, { desde: 1.22, d: 0.3, sale: INI.broma - 0.14, ds: 0.12 }); ver(G.titulo, a.o, tx(a.o, a.s, 'rotate(-2deg)')); }
-  { const a = entra(t, P('gancho', 'fisicoculturista…'), { sale: INI.broma - 0.14, ds: 0.12 }); ver(G.fisico, a.o, `scale(${a.s}) rotate(-3deg)`); }
-  { const a = entra(t, P('gancho', 'abuelita?'), { sale: INI.broma - 0.14, ds: 0.12 }); ver(G.abue, a.o, `scale(${a.s}) rotate(2deg)`); }
+  { const a = entra(t, TAG_FIS(), { sale: INI.broma - 0.14, ds: 0.12 }); ver(G.fisico, a.o, `scale(${a.s}) rotate(-3deg)`); }
+  { const a = entra(t, TAG_ABU(), { sale: INI.broma - 0.14, ds: 0.12 }); ver(G.abue, a.o, `scale(${a.s}) rotate(2deg)`); }
   // broma
   { const a = entra(t, P('broma', 'coman') - 0.1, { sale: FIN.broma - 0.05, ds: 0.1 }); ver(B.titulo, a.o, tx(a.o, a.s)); }
   { const a = entra(t, P1('broma', 'horas.') + 0.05, { desde: 2.4, d: 0.2, sale: FIN.broma - 0.05, ds: 0.1 }); ver(B.sello, a.o, `rotate(-9deg) scale(${a.s})`); }
@@ -528,6 +533,7 @@ function textos(t, e) {
     ENER.style.width = (100 * nivel).toFixed(1) + '%'; }
   ver(ET.fuente, r(t, INI.entrenan + 0.3, INI.entrenan + 0.6) * (1 - r(t, FIN.entrenan - 0.2, FIN.entrenan)), null);
   // cerebro
+  if (HAY_CEREBRO) {
   const c1 = CER1(), c2 = CER2(), rec = RECARGA();
   { const a = entra(t, INI.cerebro + 0.2, { sale: c1 - 0.12, ds: 0.12 }); ver(CE.cuenta, a.o, `scale(${a.s}) rotate(-3deg)`); }
   { const a = entra(t, INI.cerebro + 0.55, { sale: c1 - 0.12, ds: 0.12 }); ver(CE.lentes, a.o, `scale(${a.s}) rotate(2deg)`); }
@@ -543,6 +549,7 @@ function textos(t, e) {
       el.style.background = lista ? ACENTO : '#F4F1E8'; }); }
   { const a = entra(t, P('cerebro', 'adultos') - 0.1, { desde: 0.9, sale: FIN.cerebro - 0.05, ds: 0.1 }); ver(CE.mayores, a.o, `scale(${a.s})`); }
   ver(CE.fuente2, r(t, c2 + 0.3, c2 + 0.6) * (1 - r(t, FIN.cerebro - 0.2, FIN.cerebro)), null);
+  }
   // producto
   { const a = entra(t, P('producto', 'creatina') - 0.05, { desde: 1.2, sale: INI.uso - 0.15, ds: 0.2 }); ver(PR.nombre, a.o, `scale(${a.s})`); }
   { const a = entra(t, P('producto', 'solo') - 0.1, { desde: 0.8, sale: INI.uso - 0.15, ds: 0.2 }); ver(PR.c1, a.o, `translateX(${(-60 * (1 - eo(a.x))).toFixed(1)}px) scale(${a.s})`); }
@@ -574,7 +581,8 @@ function textos(t, e) {
     try { const c = (await import('./cuadros/cuenta.js')).default; for (const k in c) CLIPS[k].n = c[k]; } catch { CLIPS.I.n = 0; console.warn('faltan los cuadros de los clips: correr preparar.sh'); }
     F1 = await crearFrasco3D(THREE, { canvas: glCanvas, base: '../../marca/', fondo: true });
     F2 = await crearFrasco3D(THREE, { canvas: gl2Canvas, base: '../../marca/', fondo: false });
-    GOLPES.push([P('enemigo', 'enemigo:'), 16], [P1('broma', 'horas.') + 0.1, 12], [P('fuerza', 'ejercicios'), 8], [P('enemigo', 'perder'), 10], [P('dato', '3'), 6], [RECARGA(), 7]);
+    GOLPES.push([P('enemigo', 'enemigo:'), 16], [P1('broma', 'horas.') + 0.1, 12], [P('fuerza', 'ejercicios'), 8], [P('enemigo', 'perder'), 10], [P('dato', '3'), 6]);
+    if (HAY_CEREBRO) GOLPES.push([RECARGA(), 7]);
     window.renderFrame = renderFrame;
     await renderFrame(0);
     window.READY = true;
