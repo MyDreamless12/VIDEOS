@@ -32,7 +32,7 @@ class Clip {
     return img;
   }
 }
-const LLENADO = new Clip('llenado', 1625), SELLADO = new Clip('sellado', 364);
+const LLENADO = new Clip('llenado', 1625), SELLADO = new Clip('sellado', 477);
 // dibuja img cubriendo w × h; fx, fy: punto de enfoque (0 a 1); zoom > 1 acerca
 function cubrir(ctx, img, w, h, { fx = 0.5, fy = 0.5, zoom = 1 } = {}) {
   if (!img) return;
@@ -349,6 +349,18 @@ M.escena('sellado', M.ini('sellado'), { tr: 'latigo', tema: 'ambar', foco: [1400
   const tS = P('sellado', 'sello') - 0.1, tT = P('sellado', 'tapa', 1) - 0.1, tI = P('sellado', 'sellamos') + 0.1;
   const tSel = P('sellado', 'selladora') - 0.1, tCal = P('sellado', 'calienta') - 0.1, tPega = P('sellado', 'pega'), tFin = P('sellado', 'asi') - 0.2;
   const m = marco(el, { x: 760, y: 140, w: 450, h: 800, rotulo: 'Proceso real' });
+  // segundo del video del sellado (15.9 s) para cada momento de la voz: se pone la selladora en «inducción»,
+  // el sellado va un poco acelerado mientras se explica, se levanta en «protegido» y las manos revisan el frasco en «se nota»
+  const TRAMOS = [[tI, 1.9], [P('sellado', 'induccion') + 0.4, 2.8], [P('sellado', 'protegido') + 0.1, 11.45],
+    [P('sellado', 'protegido') + 1.1, 12.45], [M.ini('etiquetas'), 15.05]];
+  const segVideo = (t) => {
+    if (t <= TRAMOS[0][0]) return TRAMOS[0][1];
+    for (let i = 1; i < TRAMOS.length; i++) {
+      const [a, va] = TRAMOS[i - 1], [b, vb] = TRAMOS[i];
+      if (t <= b) return lerp(va, vb, (t - a) / (b - a));
+    }
+    return TRAMOS[TRAMOS.length - 1][1];
+  };
   const eq = await cargarImg('../apoyo/foto-equipo-induccion.jpg');
   const mi = marco(el, { x: 1060, y: 96, w: 280, h: 280, rotulo: 'Selladora', vivo: false });
   const call = nodo(el, '<div class="llamada" style="left:1270px;top:860px;width:560px">La selladora calienta el aluminio <b>a través de la tapa</b> y lo pega a la boca del frasco.</div>');
@@ -388,7 +400,7 @@ M.escena('sellado', M.ini('sellado'), { tr: 'latigo', tema: 'ambar', foco: [1400
     }
     const xm = r(t, tI - 0.1, tI + 0.5);
     ver(m.el, cl(xm * 2.5), `translateY(${(70 * (1 - eo(xm))).toFixed(1)}px)`);
-    if (xm > 0) cubrir(m.ctx, await SELLADO.cuadro(cl(t - tI, 0, 12)), m.w, m.h, { fy: 0.78, zoom: 1.08 });
+    if (xm > 0) cubrir(m.ctx, await SELLADO.cuadro(segVideo(t)), m.w, m.h, { fy: 0.7, zoom: 1.04 });
     const xi = r(t, tSel, tSel + 0.45) * (1 - r(t, tFin + 0.2, tFin + 0.6));
     ver(mi.el, cl(xi * 2.5), `scale(${lerp(0.7, 1, back(r(t, tSel, tSel + 0.45))).toFixed(3)}) rotate(4deg)`);
     if (xi > 0) cubrir(mi.ctx, eq, mi.w, mi.h, { fx: 0.85, fy: 0.42, zoom: 2.3 });

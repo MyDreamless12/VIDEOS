@@ -8,11 +8,11 @@ Video **horizontal (16:9, 1920 × 1080)** para mostrar el producto en una junta 
 
 **Material del cliente** (sin el audio original):
 - el video del llenado y pesado (bata, cofia, cubrebocas y guantes);
-- el video del sellado con la selladora de inducción de mano;
+- el video del sellado con la selladora de inducción de mano (el 22 dic 2026 mandó uno nuevo, que reemplazó al primero);
 - la foto del equipo de inducción;
 - la foto de los sellos y los medidores escurriendo en rejillas de acero inoxidable.
 
-Los frascos y las tapas se lavan igual, pero de eso no hay foto; en esa parte salen en 3D. El cliente dijo que no importa que en el video del sellado la persona no traiga cofia ni guantes, porque el frasco ya está cerrado.
+Los frascos y las tapas se lavan igual, pero de eso no hay foto; en esa parte salen en 3D. En el video nuevo del sellado la persona trae bata, cofia, cubrebocas y guantes (en el primero no traía cofia ni guantes). Dura 15.9 s y se acomoda a la voz: la selladora baja sobre el frasco en «inducción», el sellado va un poco acelerado mientras se explica, se levanta en «protegido» y las manos revisan el frasco en «se nota si alguien ya lo abrió».
 
 ## Guion
 
