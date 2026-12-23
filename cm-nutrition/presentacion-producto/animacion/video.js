@@ -2,7 +2,7 @@
 //
 // Orden: apertura · producto · proceso de envasado en 7 pasos (recepción, lavado, sanitizado, llenado y pesado,
 // medidor, sellado por inducción, etiquetas) · qué trae el QR (ficha, etiqueta en grande, trazabilidad, certificado
-// de análisis) · el certificado, pregunta por pregunta, como si alguien dudara de su calidad (8 preguntas) · cierre. Cada elemento entra cuando la voz lo dice (tiempos en datos.js, de pausas.py).
+// de análisis) · cierre. En la versión larga, antes del cierre, el certificado pregunta por pregunta (8 preguntas). Cada elemento entra cuando la voz lo dice (tiempos en datos.js, de pausas.py).
 // Material real del cliente: cuadros/llenado y cuadros/sellado (sus videos, sin audio; preparar.sh), fotos de
 // ../apoyo y las páginas del PDF que abre el QR (img/pag-N.jpg, con el contacto tapado).
 // Sin precio, sin condiciones de venta, sin correo ni teléfono y sin aviso de COFEPRIS (pedido del cliente).
@@ -12,6 +12,7 @@ import { icono } from '../../serie-creatina/comun/iconos.js';
 const M = new Motor({ cola: 1.4 });
 const P = (e, w, n) => M.P(e, w, n);
 const P1 = (e, w, n) => M.P1(e, w, n);       // fin de la palabra
+const LARGA = !!M.ESC.identidad;              // versión larga (pausas.py larga): el certificado, pregunta por pregunta
 
 // ---------- utilidades de imagen ----------
 const CACHE = new Map();
@@ -87,6 +88,13 @@ const ICO = {
   cubrebocas: '<path d="M22,32 C36,26 64,26 78,32 V62 C64,76 36,76 22,62Z"/><path d="M22,38 C12,36 6,46 8,52 C10,60 18,60 22,56 M78,38 C88,36 94,46 92,52 C90,60 82,60 78,56"/><path d="M32,44 H68 M32,54 H68" opacity=".55"/>',
   guantes: '<path d="M34,92 V56 L20,42 C16,37 21,30 28,34 L36,41 V18 C36,11 45,11 45,18 V38 V11 C45,4 54,4 54,11 V38 V15 C54,8 63,8 63,15 V40 V24 C63,17 72,17 72,24 V62 C72,74 66,82 66,92Z"/>',
   qr: '<rect x="12" y="12" width="30" height="30" rx="4"/><rect x="58" y="12" width="30" height="30" rx="4"/><rect x="12" y="58" width="30" height="30" rx="4"/><path d="M58,58 H72 V72 M88,58 V88 H70 M58,80 V88"/><rect x="22" y="22" width="10" height="10" fill="currentColor" stroke="none"/><rect x="68" y="22" width="10" height="10" fill="currentColor" stroke="none"/><rect x="22" y="68" width="10" height="10" fill="currentColor" stroke="none"/>',
+  fruta: '<path d="M50,32 C36,20 14,28 14,54 C14,76 30,92 42,90 C47,89 53,89 58,90 C70,92 86,76 86,54 C86,28 64,20 50,32Z"/><path d="M50,32 C49,22 53,12 62,8"/><path d="M26,50 C26,44 29,40 34,38" opacity=".55"/>',
+  verdura: '<path d="M18,84 C28,58 40,40 54,32 C64,34 70,42 70,48 C60,62 42,76 18,84Z"/><path d="M60,38 C62,24 70,14 82,12 M62,40 C74,32 84,30 92,34 M60,38 C54,26 56,16 60,10"/><path d="M42,50 L50,56 M34,62 L40,68 M52,42 L58,47" opacity=".55"/>',
+  camaron: '<path d="M80,24 C52,12 20,24 18,52 C16,78 40,92 62,84 C52,80 46,74 46,66 C46,54 58,52 70,52 C82,52 90,40 80,24Z"/><path d="M80,24 C88,18 92,14 94,8 M76,22 C80,14 84,10 88,6"/><circle cx="70" cy="34" r="3" fill="currentColor"/><path d="M28,34 L44,50 M18,54 L40,60 M24,74 L44,68" opacity=".55"/><path d="M62,84 L76,80 M62,84 L74,92"/>',
+  olla: '<path d="M18,42 H82 V74 C82,82 76,88 68,88 H32 C24,88 18,82 18,74Z"/><path d="M12,42 H88 M8,54 H18 M82,54 H92"/><path d="M24,42 C28,28 72,28 76,42 M50,30 V22"/>',
+  frasco: '<rect x="22" y="12" width="56" height="16" rx="4"/><path d="M26,28 C20,32 18,36 18,42 V80 C18,86 22,90 28,90 H72 C78,90 82,86 82,80 V42 C82,36 80,32 74,28"/><path d="M18,48 H82 M18,76 H82" opacity=".55"/>',
+  spray: '<path d="M38,40 H66 V32 C66,20 58,14 48,14 H24 V26 H36 C36,32 38,36 38,40Z"/><path d="M34,52 C34,44 38,40 42,40 H62 C66,40 70,44 70,52 V84 C70,88 67,90 64,90 H40 C37,90 34,88 34,84Z"/><path d="M14,12 L8,8 M14,20 H6 M14,28 L8,32" opacity=".7"/>',
+  escurre: '<path d="M50,10 C62,28 68,36 68,46 C68,56 60,62 50,62 C40,62 32,56 32,46 C32,36 38,28 50,10Z"/><path d="M22,74 H78 M32,86 H68"/>',
   uno: '<circle cx="50" cy="50" r="40"/><path d="M42,34 L54,26 V74 M42,74 H66" stroke-width="7"/>',
 };
 const ico = (k, tam = 80, color = '#D4FF3F', grosor = 6) => ICO[k]
@@ -94,19 +102,20 @@ const ico = (k, tam = 80, color = '#D4FF3F', grosor = 6) => ICO[k]
   : icono(k, { tam, color, grosor, brillo: false });
 
 // ---------- 3D: frasco abierto y sus piezas por separado (lavado y sanitizado) ----------
-// ap: cuánto ha entrado cada pieza [frasco, tapa, sello, medidor] (0 a 1)
-function despiece(F, X, t, { x = 1130, y = 560, alto = 500, ap = [1, 1, 1, 1], rx = 0.2 } = {}) {
-  M.colocar(F.frasco, { x, y, alto });
-  F.frasco.rotation.set(rx, 0, 0);
+// Cada pieza tiene su propio lugar en pantalla y todas van a la misma escala, sin encimarse: frasco a la izquierda y, en
+// una columna a la derecha, tapa, sello (se le lee la impresión) y medidor. jarra: [x, y, alto]; col: x de la columna;
+// ys: altura de cada pieza; ap: cuánto ha entrado cada una [frasco, tapa, sello, medidor] (0 a 1)
+const LAVADO = { jarra: [1115, 590, 520], col: 1610, ys: [236, 530, 812] }, SPRAY = { jarra: [985, 590, 430], col: 1362, ys: [300, 545, 782] };
+function despiece(F, X, t, { jarra, col, ys, ap = [1, 1, 1, 1] }) {
+  M.colocar(F.frasco, { x: jarra[0], y: jarra[1], alto: jarra[2] });
+  F.frasco.rotation.set(0.2, 0, 0);
   X.abrir(); X.polvo.visible = false;
   const e = ap.map((v) => Math.max(1e-3, back(cl(v))));
   X.abierto.visible = ap[0] > 0; X.abierto.scale.setScalar(e[0]); X.abierto.rotation.y = -0.6 * t;
-  F.tapa.visible = ap[1] > 0; F.tapa.scale.setScalar(e[1]); F.tapa.position.set(10.6, 9.5 - e[1] * 10.77, 0); F.tapa.rotation.set(0, 0.8 * t, 0);
-  X.sello.visible = ap[2] > 0; X.sello.scale.setScalar(e[2]); X.sello.position.set(10.6, 5.0, 0); X.sello.rotation.set(0.55, 0.4 * t, 0.1 * Math.sin(t * 0.9));
-  X.scoop.visible = ap[3] > 0; X.scoop.scale.setScalar(e[3]); X.scoop.position.set(8.2, -0.7, 0); X.scoop.rotation.set(0.12, 0.45 * Math.sin(t * 0.8), 0.04);
+  F.tapa.visible = ap[1] > 0; M.poner(F.tapa, col, ys[0], { rot: [0.12, 0.8 * t, 0], centro: [0, 10.77, 0], esc: e[1] });
+  X.sello.visible = ap[2] > 0; M.poner(X.sello, col, ys[1], { rot: [0.62, 0.35 * Math.sin(t * 0.7), 0.05 * Math.sin(t * 0.9)], esc: e[2] });
+  X.scoop.visible = ap[3] > 0; M.poner(X.scoop, col, ys[2], { rot: [0.34, 0.28 * Math.sin(t * 0.8) + 0.25, 0.03], centro: [1.75, 0.8, 0], esc: e[3] });
 }
-// posición en pantalla de un punto del frasco (cm, con el origen en su base) cuando está en (x, y) con alto px
-const aPantalla = (lx, ly, { x = 1130, y = 560, alto = 500 } = {}) => [x + lx * alto / 11.5, y - (ly - 5.75) * alto / 11.5];
 
 // burbujas de jabón y rocío del desinfectante (2D, sobre el 3D)
 const qB = azar(41), BURBUJAS = Array.from({ length: 46 }, () => ({ x: 880 + qB() * 980, t0: qB() * 7.5, v: 70 + qB() * 90, r: 8 + qB() * 30, f: qB() * 6.28 }));
@@ -125,21 +134,62 @@ function burbujas(c, t, t0, t1) {
   }
   c.restore();
 }
-const qR = azar(77), ROCIO = Array.from({ length: 240 }, () => ({ a: -0.35 + qR() * 0.7, v: 420 + qR() * 700, t0: qR() * 9, r: 1 + qR() * 3.2, s: qR() }));
-function rocio(c, t, t0, t1, ox = 1900, oy = 180) {
+// rocío del desinfectante: disparos del gatillo desde la boquilla (ox, oy), hacia la izquierda; niebla fina que se frena y se dispersa
+const DISPARO = 0.62, qR = azar(77), GOTAS = Array.from({ length: 260 }, () => ({ t0: qR() * 0.2, a: (qR() + qR() + qR()) / 1.5 - 1, v: 0.35 + 0.65 * qR(), r: 0.9 + 2.6 * qR() ** 3, s: qR() }));
+function rociar(c, t, t0, t1, ox, oy, { largo = 860, baja = 0.3 } = {}) {
+  if (t < t0 || t > t1 + 1.4) return;
   c.save(); c.globalCompositeOperation = 'lighter';
-  for (const p of ROCIO) {
-    const u = ((t - t0 - p.t0 * 0.15) % 1.6 + 1.6) % 1.6; if (t < t0 + p.t0 * 0.15 || t > t1) continue;
-    const d = p.v * u * (1 - 0.25 * u), ang = Math.PI + 0.42 + p.a;
-    const x = ox + Math.cos(ang) * d, y = oy - Math.sin(ang) * d + 120 * u * u, a = (1 - u / 1.6) * 0.55 * cl((t1 - t) * 2);
-    c.fillStyle = p.s < 0.25 ? `rgba(212,255,63,${a})` : `rgba(230,245,255,${a * 0.8})`;
-    c.beginPath(); c.arc(x, y, p.r, 0, 6.283); c.fill();
+  for (let n = Math.max(0, Math.floor((t - t0) / DISPARO) - 2); t0 + n * DISPARO <= Math.min(t, t1 - 0.2); n++) {
+    const u0 = t - t0 - n * DISPARO;
+    // nube
+    const kn = 1 - Math.exp(-u0 * 3.4), dn = largo * 0.62 * kn, an = 0.17 * cl(u0 * 9) * (1 - r(u0, 0.35, 1.3));
+    if (an > 0.002) for (let j = 0; j < 4; j++) {
+      const q = 0.35 + 0.28 * j, x = ox - dn * q, y = oy + dn * q * baja + 26 * u0 * u0, rad = 30 + dn * q * 0.42;
+      const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(225,242,255,${an.toFixed(3)})`); g.addColorStop(1, 'rgba(225,242,255,0)');
+      c.fillStyle = g; c.fillRect(x - rad, y - rad, 2 * rad, 2 * rad);
+    }
+    // gotas
+    for (const p of GOTAS) {
+      const u = u0 - p.t0; if (u < 0 || u > 1.25) continue;
+      const d = largo * p.v * (1 - Math.exp(-u * 3.6)), ang = baja + p.a * 0.42, a = 0.95 * cl(u * 14) * (1 - u / 1.25);
+      const x = ox - Math.cos(ang) * d, y = oy + Math.sin(ang) * d + 90 * u * u;
+      c.fillStyle = p.s < 0.14 ? `rgba(212,255,63,${a.toFixed(3)})` : `rgba(232,246,255,${a.toFixed(3)})`;
+      c.beginPath(); c.arc(x, y, p.r, 0, 6.283); c.fill();
+    }
   }
-  const g = c.createRadialGradient(ox - 380, oy + 160, 0, ox - 380, oy + 160, 520), k = 0.08 * cl((t - t0) * 2) * cl((t1 - t) * 2);
-  g.addColorStop(0, `rgba(220,240,255,${k})`); g.addColorStop(1, 'rgba(220,240,255,0)');
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
   c.restore();
 }
+// gotitas que quedan sobre las piezas y luego escurren (te) hacia abajo
+const qE = azar(19), ESCURRE = Array.from({ length: 70 }, () => ({ x: qE(), y: qE(), t0: qE() * 1.6, r: 2 + 3.4 * qE(), v: 220 + 260 * qE() }));
+function escurrir(c, t, te, zonas) {
+  if (t < te) return;
+  c.save();
+  ESCURRE.forEach((p, i) => {
+    const [x0, x1, y0] = zonas[i % zonas.length], u = (t - te - p.t0) % 1.7; if (t - te < p.t0) return;
+    const x = lerp(x0, x1, p.x), y = y0 + p.v * u * u * 1.4 + 14 * u, a = 0.8 * cl(u * 5) * (1 - r(u, 0.7, 1.1)); if (a <= 0) return;
+    const g = c.createLinearGradient(x, y - p.r * 5, x, y + p.r); g.addColorStop(0, 'rgba(220,242,255,0)'); g.addColorStop(1, `rgba(232,246,255,${a.toFixed(3)})`);
+    c.fillStyle = g; c.beginPath(); c.ellipse(x, y - p.r * 1.6, p.r * 0.75, p.r * 2.6, 0, 0, 6.283); c.fill();
+  });
+  c.restore();
+}
+// rodaja de cítrico con semillas (dibujada una vez): el desinfectante se hace a base de extracto de semillas cítricas
+function rodaja(R, [cascara, blanco, gajo, gajo2], semilla) {
+  const k = document.createElement('canvas'); k.width = k.height = 2 * R + 8; const g = k.getContext('2d'), q = azar(semilla); g.translate(R + 4, R + 4);
+  const disco = (rad, f) => { g.fillStyle = f; g.beginPath(); g.arc(0, 0, rad, 0, 6.283); g.fill(); };
+  disco(R, cascara); disco(R * 0.94, blanco);
+  const N = 10;
+  for (let i = 0; i < N; i++) {
+    g.save(); g.rotate(i / N * 6.283);
+    const a = 3.1416 / N * 0.88, r0 = R * 0.1, r1 = R * 0.86;
+    g.beginPath(); g.moveTo(r0, 0); g.quadraticCurveTo(r1 * 0.6, -r1 * Math.sin(a) * 0.78, r1 * Math.cos(a), -r1 * Math.sin(a) * 0.96); g.arc(0, 0, r1, -a * 0.96, a * 0.96); g.quadraticCurveTo(r1 * 0.6, r1 * Math.sin(a) * 0.78, r0, 0); g.closePath();
+    const gr = g.createRadialGradient(0, 0, r0, 0, 0, r1); gr.addColorStop(0, gajo2); gr.addColorStop(1, gajo); g.fillStyle = gr; g.fill(); g.clip();
+    for (let j = 0; j < 46; j++) { const rr = lerp(r0, r1, q()), aa = (q() - 0.5) * 2 * a; g.strokeStyle = `rgba(255,255,255,${(0.08 + 0.2 * q()).toFixed(2)})`; g.lineWidth = 1 + q() * 2; g.beginPath(); g.moveTo(rr * Math.cos(aa), rr * Math.sin(aa)); g.lineTo((rr + R * 0.1) * Math.cos(aa), (rr + R * 0.1) * Math.sin(aa)); g.stroke(); }
+    if (i % 2 === 0) { g.translate(R * (0.3 + 0.12 * q()), R * 0.02); g.rotate(0.15); semillaCit(g, 0, 0, R * 0.075); }
+    g.restore();
+  }
+  return k;
+}
+function semillaCit(g, x, y, s) { const gr = g.createLinearGradient(x, y - s, x, y + s); gr.addColorStop(0, '#FFF6D8'); gr.addColorStop(1, '#C9A86A'); g.fillStyle = gr; g.beginPath(); g.moveTo(x - s * 1.7, y); g.bezierCurveTo(x - s, y - s * 1.1, x + s, y - s, x + s * 1.5, y); g.bezierCurveTo(x + s, y + s, x - s, y + s * 1.1, x - s * 1.7, y); g.fill(); }
 
 // ---------- línea de los 7 pasos (fija arriba a la derecha) ----------
 const PASOS = [['recepcion', 'Recepción'], ['lavado', 'Lavado'], ['sanitizado', 'Sanitizado'], ['llenado', 'Llenado'], ['medidor', 'Medidor'], ['sellado', 'Sellado'], ['etiquetas', 'Etiquetas']];
@@ -247,7 +297,7 @@ M.escena('lavado', M.ini('lavado'), { tr: 'latigo', tema: 'azul', foco: [1300, 5
     const sale = r(t, tE, tE + 0.5);
     if (sale < 1) {
       c.clearRect(0, 0, W, H); halo(c, 1330, 560, 620, 0.09, '170,200,255');
-      M.pinta3D(c, (F, X) => despiece(F, X, t, { ap: its.map((s) => r(t, s.t, s.t + 0.55)) }), { limpiar: false });
+      M.pinta3D(c, (F, X) => despiece(F, X, t, { ...LAVADO, ap: its.map((s) => r(t, s.t, s.t + 0.55)) }), { limpiar: false });
       burbujas(c, t, P('lavado', 'lavamos') - 0.3, tE + 0.2);
       atenuar(c, 1 - sale);
     } else c.clearRect(0, 0, W, H);
@@ -258,42 +308,100 @@ M.escena('lavado', M.ini('lavado'), { tr: 'latigo', tema: 'azul', foco: [1300, 5
   };
 });
 
-// 5. SANITIZADO
+// 5. SANITIZADO: Citrus 21 Total en spray, listo para usar (no se prepara ni se diluye). Botella real de la foto del cliente
+// (recorte_spray.py). Lo que dice del producto es lo que declara su etiqueta y su fabricante; Kosher y Metrocert, igual.
 M.escena('sanitizado', M.ini('sanitizado'), { tr: 'latigo', tema: 'lima', foco: [1350, 480] }, async (el) => {
-  const c = capa2D(el), t0 = M.ini('sanitizado');
+  const c = capa2D(el), t0 = M.ini('sanitizado'), S = (w, n) => P('sanitizado', w, n);
   const enc = encabezado(el, { n: '03', kicker: 'Ya secos, se desinfectan', tit: 'Citrus<br>21 Total', t0: t0 + 0.1 });
-  const tB = P('sanitizado', 'lo', 1) - 0.25;                    // «Lo preparamos…»: cambia el bloque de la izquierda
-  const txt = nodo(el, '<div class="texto" style="left:110px;top:500px;width:690px">Desinfectante de <b>origen natural</b>, a base de <b>extracto de semillas cítricas</b>.</div>');
-  const usa = nodo(el, '<div class="kicker" style="left:110px;top:668px">Se usa en</div>');
-  const tags = [['alimentos', 'Alimentos'], ['envases', 'Envases'], ['superficies', 'Superficies']].map(([w, n], i) =>
-    ({ el: nodo(el, `<div class="tag oscuro" style="left:${110 + [0, 222, 418][i]}px;top:712px">${n}</div>`), t: P('sanitizado', w) - 0.1 }));
-  const d1 = dato(el, { x: 110, y: 500, w: 330, h: 170, v: '10 <small>mL</small>', l: 'por litro de agua', tv: 96 });
-  const d2 = dato(el, { x: 465, y: 500, w: 330, h: 170, v: '5 <small>min</small>', l: 'de contacto', tv: 96 });
-  const todo = nodo(el, `<div class="ficha acento" style="left:110px;top:706px"><div class="ic">${ico('check', 64)}</div><div class="t">También todo el equipo<small>que se usa para envasar</small></div></div>`);
-  const t10 = P('sanitizado', '10') - 0.1, t5 = P('sanitizado', '5') - 0.1, tT = P('sanitizado', 'todo') - 0.15, tTd = P('sanitizado', 'desinfectante') - 0.2;
+  const bot = await cargarImg('img/citrus21-spray.png');
+  // momentos: A lo rociamos · B la botella en grande (qué es, para qué sirve, su etiqueta) · C rociar, 3 minutos, escurrir · D equipo
+  const tBot = S('desinfectamos') - 0.75, tR1 = S('desinfectamos') + 0.05, tB = S('desinfectante') - 0.35, tUsos = S('sirve') - 0.2, t99 = S('99.99') - 0.1;
+  const tEtq = S('etiqueta') - 0.3, tC = S('rociamos') - 0.45, tR2 = S('rociamos') - 0.05, t3 = S('3') - 0.1, tEsc = S('escurra') - 0.1, tFoto = S('con', 2) - 0.2;
+  const tarj = (y, ic, tit, sub, { acento = false, color } = {}) => nodo(el, `<div class="ficha${acento ? ' acento' : ''}" style="left:110px;top:${y}px;width:640px;height:112px;padding:0 26px;box-sizing:border-box"><div class="ic">${ico(ic, 58, color)}</div><div class="t">${tit}${sub ? `<small>${sub}</small>` : ''}</div></div>`);
+  // A
+  const A = [[tarj(500, 'spray', 'Listo para usar', 'Spray de 470 mL · uso directo', { acento: true }), S('listo')], [tarj(630, 'cruz', 'No se prepara', '', { color: '#FF5A4F' }), S('prepara')], [tarj(760, 'cruz', 'No se diluye', '', { color: '#FF5A4F' }), S('diluye')]];
+  // B: qué es
+  const B1 = [['natural', 'De origen natural', ''], ['organico', 'Orgánico', ''], ['biodegradable', 'Biodegradable', ''], ['mexico', 'Hecho en México', ''], ['extracto', 'Extracto de semillas cítricas', '']]
+    .map(([w, tit, sub], i) => [item(el, { x: 110, y: 506 + i * 80, tit, sub }), S(w)]);
+  // B: para qué sirve
+  const kU = nodo(el, '<div class="kicker" style="left:110px;top:492px">Sirve para</div>');
+  const U = [['frutas', 'fruta', 'Frutas'], ['verduras', 'verdura', 'Verduras'], ['carnes', 'carne', 'Carnes'], ['mariscos', 'camaron', 'Mariscos'], ['utensilios', 'olla', 'Utensilios'], ['envases', 'frasco', 'Envases']]
+    .map(([w, ic, n], i) => [nodo(el, `<div class="epp" style="left:${110 + (i % 3) * 222}px;top:${542 + Math.floor(i / 3) * 196}px;width:204px;height:178px">${ico(ic, 88)}<span>${n}</span></div>`), S(w)]);
+  // B: su etiqueta
+  const d99 = dato(el, { x: 110, y: 506, w: 660, h: 300, v: '99.99 <small>%</small>', l: 'de los gérmenes', tv: 210 });
+  const seg = nodo(el, '<div class="tag oscuro" style="left:110px;top:836px">Según la etiqueta del producto</div>');
+  const nota = nodo(el, '<div class="texto" style="left:110px;top:968px;width:1200px;white-space:nowrap;font-size:21px;color:rgba(255,255,255,.62)">Información de la etiqueta y del fabricante, que declara certificación Kosher (KMD México) y Metrocert.</div>');
+  const len = nodo(el, '<canvas class="abs" width="500" height="500" style="left:870px;top:420px;border-radius:50%;border:5px solid #D4FF3F;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 40px rgba(212,255,63,.25)"></canvas>'), lc = len.getContext('2d');
+  // C
+  const Cc = [[tarj(500, 'spray', 'Se rocía', 'cada pieza', { acento: true }), S('rociamos')], [tarj(630, 'reloj', 'Actúa 3 minutos', ''), S('actuar')], [tarj(760, 'escurre', 'Escurre', 'sin enjuagar'), S('escurra')]];
+  // D
   const foto = await cargarImg('../apoyo/foto-equipo-induccion.jpg');
   const m = marco(el, { x: 1000, y: 150, w: 640, h: 800, rotulo: 'Equipo' });
-  const tM = P('sanitizado', 'con', 2) - 0.2;
-  M.sfx(P('sanitizado', 'desinfectamos') - 0.1, 'agua', -15, { d: 1.4 }); M.sfx(P('sanitizado', 'citrus') - 0.05, 'golpe', -14);
-  for (const g of tags) M.sfx(g.t, 'pop', -16);
-  M.sfx(t10, 'pop', -14); M.sfx(t5, 'pop', -14); M.sfx(tM, 'whoosh', -14); M.sfx(tT, 'check', -12);
+  const todo = tarj(890, 'check', 'También todo el equipo', '', { acento: true }), tTodo = S('todo') - 0.15;
+  const citr = [[rodaja(190, ['#E88A12', '#FFF0D2', '#F59A1E', '#FFC766'], 5), 1770, 760, 1, 0.10], [rodaja(150, ['#6FA21B', '#F4FAD9', '#A9CF3A', '#DDEE93'], 8), 1770, 330, 1, -0.13], [rodaja(120, ['#D9B70A', '#FFFADB', '#F3DB3E', '#FFF2A0'], 11), 1215, 270, 1, 0.16]];
+  const qS = azar(3), SEM = Array.from({ length: 16 }, () => ({ x: 1120 + 760 * qS(), y: 180 + 760 * qS(), s: 7 + 8 * qS(), f: 6.28 * qS(), v: 0.3 + 0.5 * qS() }));
+
+  M.sfx(tBot, 'whoosh', -15); M.sfx(S('citrus') - 0.05, 'golpe', -14);
+  const DISP = [[tR1, tB - 1.2], [tR2, t3 - 0.1]];
+  for (const [a, b] of DISP) for (let u = a; u <= b - 0.2; u += DISPARO) M.sfx(u, 'spray', -15);
+  for (const [, x] of A) M.sfx(x - 0.1, 'pop', -14); for (const [, x] of B1) M.sfx(x - 0.1, 'clic', -15); for (const [, x] of U) M.sfx(x - 0.1, 'pop', -16);
+  M.sfx(tB, 'zoom', -15); M.sfx(tEtq, 'zoom', -18); M.sfx(t99, 'golpe', -11); M.sfx(tC, 'whoosh', -15);
+  for (const [, x] of Cc) M.sfx(x - 0.1, 'pop', -14);
+  for (let i = 0; i < 6; i++) M.sfx(t3 + 0.1 + i * 0.22, 'tic', -18); M.sfx(tEsc + 0.1, 'agua', -18, { d: 1.2 }); M.sfx(tFoto, 'whoosh', -14); M.sfx(tTodo, 'check', -12);
+
+  // botella: centro (x, y), alto; el gatillo la mece un poco con cada disparo. Regresa dónde queda la boquilla
+  const botella = (x, y, alto, { a = 1, giro = 0 } = {}) => {
+    const w = alto * bot.width / bot.height; c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(giro);
+    c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 40; c.shadowOffsetY = 18; c.drawImage(bot, -w / 2, -alto / 2, w, alto); c.restore();
+    const nx = -w / 2 + 0.235 * w, ny = -alto / 2 + 0.041 * alto; return [x + nx * Math.cos(giro) - ny * Math.sin(giro), y + nx * Math.sin(giro) + ny * Math.cos(giro)];
+  };
+  const golpe = (t, a, b) => { if (t < a || t > b) return 0; const u = (t - a) % DISPARO; return Math.exp(-u * 9) * cl(u * 30); };
   return (t) => {
     enc(t);
-    const s = r(t, tB, tB + 0.4);
-    aparece(txt, t, tTd, { sale: tB }); aparece(usa, t, tags[0].t - 0.2, { sale: tB });
-    for (const g of tags) aparece(g.el, t, g.t, { dy: 16, sale: tB });
-    aparece(d1, t, t10, { dy: 30 }); aparece(d2, t, t5, { dy: 30 });
-    aparece(todo, t, tT, { dx: -30, dy: 0 });
-    const sm = r(t, tM, tM + 0.5);
-    if (sm < 1) {
-      c.clearRect(0, 0, W, H); halo(c, 1330, 560, 620, 0.08, '220,255,170');
-      M.pinta3D(c, (F, X) => despiece(F, X, t + 6, { ap: [0, 1, 2, 3].map((i) => r(t, t0 + 0.1 + i * 0.12, t0 + 0.6 + i * 0.12)) }), { limpiar: false });
-      rocio(c, t, P('sanitizado', 'desinfectamos') - 0.2, tB + 1.5);
-      atenuar(c, 1 - sm);
-    } else c.clearRect(0, 0, W, H);
+    for (const [e, x] of A) aparece(e, t, x - 0.1, { dx: -30, dy: 0, sale: tB });
+    for (const [e, x] of B1) aparece(e, t, x - 0.1, { dx: -30, dy: 0, sale: tUsos - 0.15 });
+    aparece(kU, t, tUsos, { sale: tEtq }); for (const [e, x] of U) aparece(e, t, x - 0.1, { dy: 24, sale: tEtq });
+    aparece(seg, t, tEtq + 0.25, { dy: 16, sale: tC }); aparece(d99, t, t99, { dy: 30, sale: tC }); aparece(nota, t, tB + 0.9, { dy: 10, sale: tC });
+    for (const [e, x] of Cc) aparece(e, t, x - 0.1, { dx: -30, dy: 0 });
+    aparece(todo, t, tTodo, { dx: -30, dy: 0 });
+
+    c.clearRect(0, 0, W, H); halo(c, 1330, 560, 660, 0.08, '220,255,170');
+    const b = eio(r(t, tB, tB + 0.7)) * (1 - eio(r(t, tC, tC + 0.6))), sm = r(t, tFoto, tFoto + 0.5);
+    // piezas sueltas (A y C)
+    if (b < 1 && sm < 1) {
+      const u = t < tC ? 0 : 1;
+      M.pinta3D(c, (F, X) => despiece(F, X, t + 6, { ...SPRAY, ap: [0, 1, 2, 3].map((i) => u ? 1 : r(t, t0 + 0.1 + i * 0.12, t0 + 0.6 + i * 0.12)) }), { limpiar: false });
+      atenuar(c, (1 - b) * (1 - sm));
+    }
+    // cítricos con sus semillas, detrás de la botella (B)
+    if (b > 0) {
+      const ks = r(t, S('extracto') - 0.3, S('extracto') + 0.6);
+      citr.forEach(([img, x, y, s, v], i) => { const e = eo(r(t, tB + 0.35 + i * 0.12, tB + 1.1 + i * 0.12)) * b; if (e <= 0) return; c.save(); c.globalAlpha = 0.92 * cl(e * 1.4); c.translate(x + 10 * Math.sin(t * 0.7 + i), y + 12 * Math.cos(t * 0.6 + 2 * i)); c.rotate(v * t + i); c.scale(s * e, s * e); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.drawImage(img, -img.width / 2, -img.height / 2); c.restore(); });
+      if (ks > 0) for (const p of SEM) { c.save(); c.globalAlpha = ks * b; c.translate(p.x + 16 * Math.sin(t * p.v + p.f), p.y + 14 * Math.cos(t * p.v + p.f)); c.rotate(p.f + t * p.v * 0.5); semillaCit(c, 0, 0, p.s * eo(ks)); c.restore(); }
+    }
+    // botella: entra por la derecha (A), pasa al centro en grande (B), regresa a rociar (C) y se va cuando empieza a actuar
+    const en = eo(r(t, tBot, tBot + 0.6)), va = ei(r(t, t3 - 0.05, t3 + 0.45)), g = golpe(t, ...DISP[0]) + golpe(t, ...DISP[1]);
+    if (en > 0 && va < 1) {
+      const [nx, ny] = botella(lerp(lerp(2120, 1765, en), 1490, b) + 420 * va + 7 * g, lerp(600, 572, b) + (b > 0 ? 6 * Math.sin(t * 1.1) * b : 0), lerp(660, 850, b), { giro: 0.012 * Math.sin(t * 0.9) + 0.025 * g });
+      if (b < 0.02) rociar(c, t, ...DISP[t < tC ? 0 : 1], nx, ny);
+    }
+    if (b < 0.02 && t > tC) escurrir(c, t, tEsc, [[840, 1130, 795], [1220, 1500, 345], [1225, 1495, 640], [1250, 1470, 822]]);
+    // reloj de los 3 minutos, donde estaba la botella
+    const kr = r(t, t3 + 0.1, t3 + 0.5) * (1 - sm);
+    if (kr > 0) {
+      const u = eio(r(t, t3 + 0.1, tEsc)), s = Math.round(180 * u), rr = 128 * back(cl(kr)), [x, y] = [1745, 545];
+      c.save(); c.globalAlpha = cl(kr * 2); c.lineWidth = 16; c.strokeStyle = 'rgba(255,255,255,.14)'; c.beginPath(); c.arc(x, y, rr, 0, 6.283); c.stroke();
+      c.lineCap = 'round'; c.strokeStyle = '#D4FF3F'; c.shadowColor = 'rgba(212,255,63,.5)'; c.shadowBlur = 24; c.beginPath(); c.arc(x, y, rr, -1.5708, -1.5708 + 6.2832 * Math.max(0.001, u)); c.stroke(); c.shadowBlur = 0;
+      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = '800 96px "Barlow Condensed", Impact, sans-serif'; c.fillText(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, x, y + 26);
+      c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '600 22px Inter, Arial, sans-serif'; c.fillText('minutos', x, y + 62); c.restore();
+    }
+    if (sm > 0) atenuar(c, 1 - sm);
+    // lupa sobre la franja de la etiqueta
+    const kl = r(t, tEtq, tEtq + 0.5) * (1 - r(t, tC, tC + 0.3));
+    ver(len, cl(kl * 2.5), `scale(${lerp(0.5, 1, back(cl(kl))).toFixed(3)})`);
+    if (kl > 0) { lc.fillStyle = '#E9ECF3'; lc.fillRect(0, 0, 500, 500); const z = lerp(1.0, 1.1, r(t, tEtq, tC)); lc.drawImage(bot, 372 - 250 / z, 1378 - 250 / z, 500 / z, 500 / z, 0, 0, 500, 500); }
     ver(m.el, cl(sm * 2.5), `translateX(${(140 * (1 - eo(sm))).toFixed(1)}px)`);
-    if (sm > 0) cubrir(m.ctx, foto, m.w, m.h, { fx: 0.6, fy: 0.42, zoom: lerp(1.05, 1.15, r(t, tM, tM + 3.5)) });
-    void s;
+    if (sm > 0) cubrir(m.ctx, foto, m.w, m.h, { fx: 0.6, fy: 0.42, zoom: lerp(1.05, 1.15, r(t, tFoto, tFoto + 3.5)) });
   };
 });
 
@@ -325,20 +433,39 @@ M.escena('medidor', M.ini('medidor'), { tr: 'zoom', tema: 'lima', foco: [1250, 5
   const c = capa2D(el), t0 = M.ini('medidor'), tM = P('medidor', 'medidor') - 0.1;
   const enc = encabezado(el, { n: '05', kicker: 'Dentro de cada frasco', tit: 'Medidor<br>de 5 g', t0: t0 + 0.05,
     texto: 'Un <b>medidor de 5 g</b> en cada frasco: una porción.', tTexto: P('medidor', '5') - 0.1 });
-  const caeA = tM, caeB = tM + 0.55;
-  M.sfx(caeA, 'caida', -12, { d: 0.6 }); M.sfx(caeB, 'pop', -10, { f: 620 });
-  M.chispas(caeB, 1235, 250, { n: 30, color: '255,255,255', v: 420, vida: 0.7 });
+  // aparece flotando sobre la boca (sin cruzarse con la línea de pasos); se endereza, cae sin tocar la pared y se hunde un poco en el polvo;
+  // luego la cámara se acerca
+  const entraA = t0 + 0.15, caeA = tM + 0.25, caeB = tM + 0.7, sig = M.ini('sellado');
+  M.sfx(entraA + 0.05, 'pop', -15); M.sfx(caeA, 'caida', -13, { d: 0.45 }); M.sfx(caeB, 'pop', -12, { f: 420 }); M.sfx(caeB + 0.9, 'zoom', -20);
+  const qP = azar(63), NUBE = Array.from({ length: 46 }, () => ({ a: qP() * 6.283, v: 0.35 + 0.65 * qP(), r: 26 + 60 * qP(), d: 0.7 + 0.9 * qP(), s: 1 + 2.4 * qP() }));
   return (t) => {
     enc(t);
-    c.clearRect(0, 0, W, H); halo(c, 1260, 360, 520, 0.1);
+    c.clearRect(0, 0, W, H); halo(c, 1290, 420, 640, 0.1);
+    const z = eio(r(t, caeB + 0.5, sig)), centro = [0, 0];
     M.pinta3D(c, (F, X) => {
-      M.colocar(F.frasco, { x: 1260, y: 430, alto: 500 });
-      F.frasco.rotation.set(0.78, 0.25 * t, 0);
+      M.colocar(F.frasco, { x: 1290, y: 540, alto: lerp(720, 880, z) });
+      F.frasco.rotation.set(lerp(0.82, 0.98, z), 0.34 + 0.13 * (t - caeB), 0);
+      M.apuntar(1310, lerp(640, 575, z), [0, X.BOCA - 1.2, 0]); centro[0] = 1190; centro[1] = lerp(640, 575, z) + 40;
       X.abrir();
-      const u = r(t, caeA, caeB), y = u < 1 ? lerp(26, 8.85, ei(u)) : 8.85 + 0.35 * Math.exp(-(t - caeB) * 9) * Math.sin((t - caeB) * 30);
-      X.scoop.visible = t > caeA - 0.05; X.scoop.position.set(-2.4, y, 0);
-      X.scoop.rotation.set(lerp(0.9, 0, eo(u)), -0.25 * t, lerp(-0.6, 0, eo(u)));
+      const R0 = X.REPOSO, u = r(t, caeA, caeB), k = eo(r(t, caeB - 0.05, caeB + 0.16));
+      X.asentar(k, k);
+      if (t > entraA) {
+        const f = 1 - eio(r(t, caeA - 0.35, caeA + 0.12)), h = 15.7 + 0.12 * Math.sin(t * 5) * f;
+        X.scoop.visible = true; X.scoop.scale.setScalar(Math.max(0.01, back(r(t, entraA, entraA + 0.4))));
+        X.scoop.position.set(R0.x + 0.2 * f, lerp(h, R0.y, ei(u)), R0.z); X.scoop.rotation.set(0.22 * f, (-0.55 + 0.7 * (caeA - t)) * f, R0.rz + 0.12 * f);
+      }
     }, { limpiar: false });
+    // polvito que levanta al caer
+    const v = t - caeB;
+    if (v > 0 && v < 1.7) {
+      c.save();
+      for (const p of NUBE) {
+        const w = v / p.d; if (w >= 1) continue; const e = 1 - Math.exp(-v * 3), x = centro[0] + Math.cos(p.a) * (110 + 150 * p.v * e), y = centro[1] + Math.sin(p.a) * (52 + 70 * p.v * e) - 90 * p.v * e;
+        const rad = p.r * (0.6 + 0.9 * w), a = 0.07 * cl(v * 12) * (1 - w), g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(x - rad, y - rad, 2 * rad, 2 * rad);
+        c.fillStyle = `rgba(255,255,255,${(0.7 * (1 - w)).toFixed(3)})`; c.beginPath(); c.arc(centro[0] + Math.cos(p.a) * (112 + 130 * p.v * e), centro[1] + Math.sin(p.a) * (58 + 60 * p.v * e) - 230 * p.v * v + 330 * v * v, p.s, 0, 6.283); c.fill();
+      }
+      c.restore();
+    }
   };
 });
 
@@ -377,9 +504,9 @@ M.escena('sellado', M.ini('sellado'), { tr: 'latigo', tema: 'ambar', foco: [1400
     c.clearRect(0, 0, W, H); halo(c, pos.x, pos.y - 60, 560, 0.08, '255,190,120');
     M.pinta3D(c, (F, X) => {
       M.colocar(F.frasco, pos);
-      F.frasco.rotation.set(lerp(0.55, 0.36, b), 0.5 * t, 0);
+      F.frasco.rotation.set(lerp(lerp(0.8, 0.5, eio(r(t, tT - 0.3, tT + 0.6))), 0.36, b), 0.12 + 0.3 * (t - tT) * (t < tT ? 0.35 : 1), 0);
       X.abrir(); F.tapa.visible = true;
-      X.scoop.visible = true; X.scoop.position.set(-2.4, 8.85, 0);
+      if (t < tT + 1.2) X.reposar(); else { X.polvo.visible = false; }       // ya con sello y tapa no se ve lo de adentro
       const us = r(t, tS, tS + 0.5); X.sello.visible = t > tS - 0.05; X.sello.position.y = X.Y_SELLO + 9 * (1 - eo(us));
       X.sello.rotation.set(0.5 * (1 - eo(us)), 0, 0);
       const ut = r(t, tT, tT + 0.8); F.tapa.visible = t > tT - 0.05; X.tapa(7 * (1 - eo(ut)), 1.5 * (1 - eo(ut)));
@@ -472,11 +599,12 @@ M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, asy
   const tAbre = P('qr', 'abre') - 0.1, tDet = tAbre - 0.45;
   // páginas: [desde, página, desplazamiento inicial → final (0 a 1 del máximo), duración del desplazamiento]
   const PAG = [[tAbre, 1, 0, 0.35], [M.ini('grande') + 0.25, 2, 0, 0.6], [P('grande', 'modo') - 0.35, 3, 0, 0.2],
-    [M.ini('lote') + 0.25, 4, 0, 0.4], [M.ini('coa') + 0.25, 5, 0, 0]];
-  const SCROLL = [];       // desplazamientos extra: [desde, página, hasta]
+    [M.ini('lote') + 0.25, 4, 0, 0.4], [M.ini('coa') + 0.25, 5, 0, 0], ...(LARGA ? [] : [[P('coa', 'metales') - 0.4, 6, 0.15, 0.15]])];
+  const SCROLL = LARGA ? [] : [[P('coa', 'pureza') - 0.6, 5, 1], [P('coa', 'salmonela') - 0.6, 6, 1]];       // desplazamientos extra: [desde, página, hasta]
   // resaltados sobre la página del teléfono (px de la página de 868 × 1972)
   const RS = [[P('ficha', 'contenido') - 0.2, 1, 30, 720, 838, 1225], [P('grande', 'etiqueta') - 0.1, 2, 30, 690, 838, 1560], [P('grande', 'modo') - 0.1, 3, 30, 262, 838, 838],
-    [P('lote', 'lote') - 0.1, 4, 30, 360, 838, 968], [P('coa', 'certificado') - 0.1, 5, 30, 262, 838, 618]];
+    [P('lote', 'lote') - 0.1, 4, 30, 360, 838, 968], [P('coa', 'certificado') - 0.1, 5, 30, 262, 838, 618],
+    ...(LARGA ? [] : [[P('coa', 'pureza') - 0.1, 5, 30, 1605, 838, 1690], [P('coa', 'metales') - 0.1, 6, 30, 860, 838, 1200], [P('coa', 'salmonela') - 0.1, 6, 30, 1222, 838, 1590], [P('coa', 'metodos') - 0.1, 6, 700, 280, 866, 1600]])];
   const rsEl = RS.map(() => nodo(RES, '<div class="marca-pag"></div>'));
 
   // titular de la entrada y el índice de 4 partes
@@ -502,11 +630,13 @@ M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, asy
   const CAD = [['lote', 1, 'Lote CM Nutrition', '20260807'], ['origen', 1, 'Lote de origen', '202603-15'], ['fecha', 1, 'Análisis', '15 MAR 2026']];
   const cad = CAD.map(([w, n, k, v], i) => ({ el: nodo(el, `<div class="eslabon" style="left:${LUX}px;top:${640 + i * 112}px;width:${LUW}px"><span>${k}</span><b>${v}</b>${i < 2 ? '<em></em>' : ''}</div>`), t: P('lote', w, w === 'lote' ? 2 : n) - 0.1 }));
   cad[0].t = P('lote', 'lote', 1) - 0.1;
+  const TAR = LARGA ? [] : [['99.6', 'Pureza · 99.60 %', 'Ensayo por HPLC (mínimo 99.5 %)'], ['metales', 'Metales pesados', 'Por debajo del límite'], ['salmonela', 'Microbiología', '<i>Salmonella</i>, <i>E. coli</i> y <i>S. aureus</i>: negativo'], ['metodos', 'Métodos USP 43', 'Farmacopea de los Estados Unidos']];
+  const tar = TAR.map(([w, n, s], i) => ({ el: nodo(el, `<div class="ficha${i === 0 ? ' acento' : ''}" style="left:${LUX}px;top:${446 + i * 124}px;width:${LUW}px"><div class="ic">${ico('check', 52)}</div><div class="t">${n}<small>${s}</small></div></div>`), t: P('coa', w) - 0.1 }));
 
   M.sfx(t0 + 0.2, 'whoosh', -14); M.sfx(tDet, 'bip', -10, { f: 1500 }); M.sfx(tAbre, 'zoom', -14);
   for (const [tp, n] of PAG.slice(1)) M.sfx(tp, 'papel', -14);
   for (const [, ta] of LUPAS) M.sfx(ta, 'zoom', -20);
-  for (const x of [...ind.slice(1), ...cad]) M.sfx(x.t, 'pop', -16);
+  for (const x of [...ind.slice(1), ...cad, ...tar]) M.sfx(x.t, 'pop', -16);
   for (const x of C1) M.sfx(x.t, 'tic', -16);
   M.sfx(tInd, 'clic', -14);
 
@@ -565,14 +695,16 @@ M.escena('qr', M.ini('qr'), { tr: 'zoom', tema: 'lima', foco: [1560, 540] }, asy
     }
     C1.forEach((x, i) => { const a = r(t, x.t, x.t + 0.3), sig = C1[i + 1] ? r(t, C1[i + 1].t, C1[i + 1].t + 0.3) : 0; ver(x.el, cl(a * 3) * lerp(1, 0.4, sig), `scale(${lerp(1.15, 1, eo(a)).toFixed(3)})`); });
     for (const x of cad) aparece(x.el, t, x.t, { dx: -30, dy: 0, sale: M.ini('coa') - 0.35 });
+    for (const x of tar) aparece(x.el, t, x.t, { dx: -30, dy: 0 });
   };
 });
 
 // =====================================================================================================
-// 15–23. EL CERTIFICADO, PREGUNTA POR PREGUNTA (como si alguien dudara de su calidad)
+// 15–23. EL CERTIFICADO, PREGUNTA POR PREGUNTA (como si alguien dudara de su calidad): solo en la versión larga
 // Cada pregunta: a la izquierda, la pregunta, el recorte REAL de la página del certificado (img/pag-5 y pag-6, las
 // mismas del PDF que abre el QR) y el veredicto; a la derecha, una infografía con los mismos números. Solo datos del
 // certificado y de la ficha técnica del proveedor; sin su nombre y sin la caducidad de origen (pedido del cliente).
+if (LARGA) {
 const PREG = [['identidad', 'Identidad'], ['pureza', 'Pureza'], ['agua', 'Agua'], ['impurezas', 'Impurezas'], ['metales', 'Metales'],
   ['micro', 'Microbiología'], ['disuelve', 'Solubilidad'], ['respaldo', 'Respaldo']];
 const pregsEl = M.fijo(`<div class="pasos">${PREG.map(([, n], i) => `<div class="p"><i>${i + 1}</i>${n}</div>`).join('')}</div>`, (t) => {
@@ -980,6 +1112,8 @@ pregunta('respaldo', 8, {
     fl.forEach((e, i) => marcar(e, t, [tO, tI][i] - 0.1, { dx: -10, dy: 0 }));
   };
 });
+
+}  // fin de la versión larga
 
 // 24. CIERRE
 M.escena('cierre', M.ini('cierre'), { tr: 'destello', tema: 'lima', foco: [1400, 500], luz: 1.25, leyenda: true, marca: false }, async (el) => {

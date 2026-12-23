@@ -1,27 +1,28 @@
 """Agrega silencios entre las escenas de la locución para que la presentación respire, y escribe los tiempos y datos.js.
 
-Uso (desde la raíz del repo): python3 cm-nutrition/presentacion-producto/pausas.py
-Lee las dos tomas de Fish Audio con sus tiempos por palabra (Whisper + alinear_locucion.py):
-  audio/locucion-esqueleto.mp3 + tiempos-esqueleto.json: todo el guion, con el párrafo corto del certificado;
-  audio/locucion-coa.mp3 + tiempos-coa.json: el certificado ampliado, pregunta por pregunta (escenas coa … respaldo).
-Empalma la primera toma hasta la trazabilidad («lote»), la segunda completa y el cierre de la primera (el párrafo
-corto del certificado de la primera toma se quita). Las dos tomas tienen el mismo nivel (−17.9 dB de promedio).
+Uso (desde la raíz del repo): python3 cm-nutrition/presentacion-producto/pausas.py [larga]
+Empalma las tomas de Fish Audio con sus tiempos por palabra (Whisper + alinear_locucion.py); todas tienen el mismo
+nivel (−17.7 a −17.9 dB de promedio):
+  audio/locucion-esqueleto.mp3 + tiempos-esqueleto.json: todo el guion;
+  audio/locucion-spray.mp3 + tiempos-spray.json: reemplaza a «sanitizado» (el desinfectante en spray, 3 minutos);
+  audio/locucion-coa.mp3 + tiempos-coa.json: solo con «larga», reemplaza al párrafo corto del certificado («coa»).
 Escribe audio/locucion-pausas.wav, audio/tiempos-pausas.json y animacion/datos.js (window.TIEMPOS).
 
 La voz se lee de corrido; en una junta conviene un respiro entre secciones. Cada corte se hace en el punto más callado
 entre la última palabra de una escena y la primera de la siguiente (no se corta ninguna palabra), y ahí se mete silencio.
 """
-import json, os, subprocess
+import json, os, subprocess, sys
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(AQUI, 'audio')
 SR = 44100
 # segundos de silencio que se agregan ANTES de cada escena
-PAUSAS = {'producto': 0.7, 'recepcion': 0.9, 'lavado': 0.6, 'sanitizado': 0.6, 'llenado': 0.6, 'medidor': 0.4, 'sellado': 0.5,
+PAUSAS = {'producto': 0.7, 'recepcion': 0.9, 'lavado': 0.6, 'sanitizado': 0.6, 'llenado': 0.7, 'medidor': 0.5, 'sellado': 2.6,   # antes del sello: el medidor cae y se acomoda en el polvo
+         
           'etiquetas': 0.7, 'qr': 0.9, 'ficha': 0.5, 'grande': 0.4, 'lote': 0.4, 'coa': 0.6,
           'identidad': 0.9, 'pureza': 0.8, 'agua': 0.8, 'impurezas': 0.8, 'metales': 0.8, 'micro': 0.8, 'disuelve': 0.8,
           'respaldo': 0.9, 'cierre': 1.2}
-TOMA2 = ('coa', 'identidad', 'pureza', 'agua', 'impurezas', 'metales', 'micro', 'disuelve', 'respaldo')
+LARGA = 'larga' in sys.argv[1:]
 
 
 def leer(nombre):
@@ -40,22 +41,34 @@ def callado(ener, a, b):        # segundo más callado entre a y b (media móvil
     return (ia + int(np.argmin(np.convolve(ener[ia:ib], np.ones(5) / 5, mode='same')))) * 0.01
 
 
-# empalme: toma 1 hasta «lote» · toma 2 completa · «cierre» de la toma 1
-v1, v2 = leer('locucion-esqueleto.mp3'), leer('locucion-coa.mp3')
-P1 = json.load(open(os.path.join(A, 'tiempos-esqueleto.json')))['palabras']
-P2 = json.load(open(os.path.join(A, 'tiempos-coa.json')))['palabras']
+def tiempos(nombre): return json.load(open(os.path.join(A, nombre)))['palabras']
+
+
+# empalme: la toma 1 completa, con las escenas de «cambios» reemplazadas por su toma nueva
+v1, P1 = leer('locucion-esqueleto.mp3'), tiempos('tiempos-esqueleto.json')
+cambios = {'sanitizado': ('locucion-spray.mp3', 'tiempos-spray.json')}
+if LARGA: cambios['coa'] = ('locucion-coa.mp3', 'tiempos-coa.json')
 e1 = energia(v1)
-ult = max(i for i, p in enumerate(P1) if p['escena'] == 'lote'); pri = min(i for i, p in enumerate(P1) if p['escena'] == 'cierre')
-c1 = callado(e1, P1[ult]['t1'] - 0.12, P1[ult + 1]['t0'] + 0.35)          # fin de la trazabilidad
-c2 = callado(e1, P1[pri - 1]['t1'] - 0.12, P1[pri]['t0'] + 0.35)          # inicio del cierre
-n1, n2 = int(c1 * SR), len(v2)
-voz = np.concatenate([v1[:n1], v2, v1[int(c2 * SR):]])
-d2, d3 = c1, c1 + n2 / SR - c2                                              # desplazamiento de la toma 2 y del cierre
-P = ([p for p in P1 if p['t1'] <= c1 + 0.05 and p['escena'] not in TOMA2 + ('cierre',)] +
-     [dict(p, t0=round(p['t0'] + d2, 3), t1=round(p['t1'] + d2, 3)) for p in P2] +
-     [dict(p, t0=round(max(p['t0'], c2) + d3, 3), t1=round(p['t1'] + d3, 3)) for p in P1 if p['escena'] == 'cierre'])
+trozos, P, ini, k_sig, largo = [], [], 0.0, 0, 0.0       # ini y k_sig: desde qué segundo y palabra sigue la toma 1; largo: segundos ya empalmados
+
+
+def agrega(v, pal, a, b):                       # agrega v[a:b] con sus palabras
+    global largo
+    trozos.append(v[int(a * SR):int(b * SR)])
+    P.extend(dict(p, t0=round(max(p['t0'], a) - a + largo, 3), t1=round(min(p['t1'], b) - a + largo, 3)) for p in pal)
+    largo += len(trozos[-1]) / SR
+
+
+for esc, (mp3, js) in cambios.items():
+    k0 = min(i for i, p in enumerate(P1) if p['escena'] == esc); k1 = max(i for i, p in enumerate(P1) if p['escena'] == esc)
+    c0 = callado(e1, P1[k0 - 1]['t1'] - 0.12, P1[k0]['t0'] + 0.35); c1 = callado(e1, P1[k1]['t1'] - 0.12, P1[k1 + 1]['t0'] + 0.35)
+    agrega(v1, P1[k_sig:k0], ini, c0)
+    v2 = leer(mp3); agrega(v2, tiempos(js), 0.0, len(v2) / SR)
+    print(f'empalme: «{esc}» de la toma 1 ({c0:.2f}–{c1:.2f} s) por {mp3} ({len(v2) / SR:.2f} s)')
+    ini, k_sig = c1, k1 + 1
+agrega(v1, P1[k_sig:], ini, len(v1) / SR)
+voz = np.concatenate(trozos)
 T = {'duracion': round(len(voz) / SR, 3)}
-print(f'empalme: toma 1 hasta {c1:.2f} s, toma 2 ({n2 / SR:.2f} s), cierre de la toma 1 desde {c2:.2f} s')
 
 ener = energia(voz)
 

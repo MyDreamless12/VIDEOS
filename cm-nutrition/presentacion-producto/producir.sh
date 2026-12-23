@@ -9,7 +9,7 @@ P="$(cd "$(dirname "$0")" && pwd)"; R="$(cd "$P/../.." && pwd)"; cd "$R"
 # duración: la de la voz con pausas (datos.js) más 1.4 s de cola, como en motor16.js
 DUR=$(python3 -c "import json,re; t=open('$P/animacion/datos.js').read(); print(round(json.loads(re.search(r'=\s*(\{.*\})', t, re.S).group(1))['duracion'] + 1.4, 2))")
 mkdir -p "$P/video"
-CORTES=(0 92 184 "$DUR")
+CORTES=(0 $(python3 -c "print(round($DUR / 3), round(2 * $DUR / 3))") "$DUR")     # tres partes casi iguales
 for k in 0 1 2; do
   node herramientas/render_video.js "$P/animacion/index.html" 16x9 video "$P/video/mudo-$k.mp4" "${CORTES[$k]}" "${CORTES[$((k + 1))]}" &
 done

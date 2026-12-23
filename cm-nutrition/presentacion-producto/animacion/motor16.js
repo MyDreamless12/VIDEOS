@@ -148,6 +148,21 @@ export class Motor {
     obj.position.set((x - W / 2) / k, -(y - H / 2) / k - (altoMundo * s) / 2, z);
     return s;
   }
+  // coloca una pieza suelta que cuelga de F.frasco para que su centro (en sus propias coordenadas) quede en el píxel (x, y)
+  poner(obj, x, y, { rot = [0, 0, 0], centro = [0, 0, 0], esc = 1 } = {}) {
+    const G = this.F.frasco; G.updateMatrixWorld(true);
+    obj.rotation.set(...rot); obj.scale.setScalar(esc);
+    const v = G.worldToLocal(new THREE.Vector3((x - W / 2) / K, -(y - H / 2) / K, 0));
+    obj.position.copy(v).sub(new THREE.Vector3(...centro).multiplyScalar(esc).applyEuler(obj.rotation));
+  }
+  // mueve el frasco (ya girado y escalado) para que el punto local (lx, ly, lz) caiga en el píxel (x, y)
+  apuntar(x, y, [lx, ly, lz] = [0, 0, 0]) {
+    const G = this.F.frasco;
+    for (let i = 0; i < 3; i++) {
+      G.updateMatrixWorld(true); const p = G.localToWorld(new THREE.Vector3(lx, ly, lz)), k = K * DIST / (DIST - p.z);
+      G.position.x += (x - W / 2) / k - p.x; G.position.y += -(y - H / 2) / k - p.y;
+    }
+  }
   // pinta el 3D a pantalla completa en el canvas 2D ctx. preparar(F, X) acomoda objetos y cámara antes de pintar.
   // reflejo: { y: línea del piso en px, k: opacidad } dibuja el reflejo del frasco con un degradado.
   pinta3D(ctx, preparar, { limpiar = true, reflejo = null, camara = null } = {}) {

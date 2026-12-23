@@ -5,9 +5,11 @@ Escribe guion.json (texto como se ve, por escenas; lo usan alinear_locucion.py y
 como se dice: números con letra y siglas deletreadas). Cada escena es (clave, texto como se ve, texto dicho); si el
 dicho es None, se dice igual que se ve. Imprime cuántos bytes tiene la locución: Fish Audio cobra 1 crédito por byte.
 
-La voz se grabó en dos tomas: la primera (audio/locucion-esqueleto.mp3) trae todo menos el certificado ampliado;
-la segunda (audio/locucion-coa.mp3) trae las escenas de TOMA2, del «coa» al «respaldo», y se escribe en locucion-coa.txt.
-pausas.py empalma las dos.
+La voz se grabó en tres tomas y pausas.py las empalma:
+  1. audio/locucion-esqueleto.mp3: el guion completo (su «sanitizado» ya no se usa: hablaba del producto diluido);
+  2. audio/locucion-coa.mp3: el certificado pregunta por pregunta (PREGUNTAS), solo para la versión larga;
+  3. audio/locucion-spray.mp3: «sanitizado» con el Citrus 21 Total en spray.
+La versión final es la corta (elección del cliente, 23 dic 2026). La larga: python3 …/guion.py larga.
 
 Fuentes de cada dato: guion.md.
 """
@@ -21,8 +23,8 @@ ESCENAS = [
   'Esta es la creatina monohidratada CM Nutrition: trescientos gramos, sesenta porciones de cinco gramos y un solo ingrediente, sin sabor, con una pureza mínima de noventa y nueve punto cinco por ciento, medida por hache pe ele ce.'),
  ('recepcion', 'La creatina llega en bolsa, con el certificado de análisis del proveedor de la materia prima.', None),
  ('lavado', 'Antes de envasar, lavamos con detergente los frascos de polietileno de alta densidad, las tapas de polipropileno, los sellos y los medidores, y los dejamos escurrir en rejillas de acero inoxidable.', None),
- ('sanitizado', 'Ya secos, los desinfectamos con Citrus 21 Total: un desinfectante de origen natural, a base de extracto de semillas cítricas, que se usa en alimentos, envases y superficies. Lo preparamos a 10 mililitros por litro de agua y lo dejamos actuar 5 minutos. Con él desinfectamos también todo el equipo.',
-  'Ya secos, los desinfectamos con Citrus veintiuno Total: un desinfectante de origen natural, a base de extracto de semillas cítricas, que se usa en alimentos, envases y superficies. Lo preparamos a diez mililitros por litro de agua y lo dejamos actuar cinco minutos. Con él desinfectamos también todo el equipo.'),
+ ('sanitizado', 'Ya secos, los desinfectamos con Citrus 21 Total en spray: ya viene listo para usar, no se prepara ni se diluye. Es un desinfectante de origen natural, orgánico y biodegradable, hecho en México a base de extracto de semillas cítricas. Sirve para frutas, verduras, carnes, mariscos, utensilios y envases, y según su etiqueta elimina el 99.99 % de los gérmenes. Lo rociamos, lo dejamos actuar 3 minutos y dejamos que escurra, sin enjuagar. Con él desinfectamos también todo el equipo.',
+  'Ya secos, los desinfectamos con Citrus veintiuno Total en spray: ya viene listo para usar, no se prepara ni se diluye. Es un desinfectante de origen natural, orgánico y biodegradable, hecho en México a base de extracto de semillas cítricas. Sirve para frutas, verduras, carnes, mariscos, utensilios y envases, y según su etiqueta elimina el noventa y nueve punto noventa y nueve por ciento de los gérmenes. Lo rociamos, lo dejamos actuar tres minutos y dejamos que escurra, sin enjuagar. Con él desinfectamos también todo el equipo.'),
  ('llenado', 'Con bata, cofia, cubrebocas y guantes, llenamos cada frasco y lo pesamos en báscula, hasta los 300 gramos.',
   'Con bata, cofia, cubrebocas y guantes, llenamos cada frasco y lo pesamos en báscula, hasta los trescientos gramos.'),
  ('medidor', 'Adentro va su medidor de 5 gramos.', 'Adentro va su medidor de cinco gramos.'),
@@ -33,6 +35,13 @@ ESCENAS = [
  ('ficha', 'Primero, la ficha: contenido, porciones, pureza y cómo es el polvo.', None),
  ('grande', 'Después, la etiqueta en grande, para leerla con calma, con su modo de uso y sus advertencias.', None),
  ('lote', 'Luego, la trazabilidad: con el lote impreso en el frasco se ubica el lote de origen de la creatina y la fecha de su análisis.', None),
+ ('coa', 'Y al final, el certificado de análisis del proveedor de la materia prima: pureza de 99.6 %, metales pesados por debajo del límite, y salmonela, E. coli y estafilococo, negativos, con métodos de la farmacopea de Estados Unidos.',
+  'Y al final, el certificado de análisis del proveedor de la materia prima: pureza de noventa y nueve punto seis por ciento, metales pesados por debajo del límite, y salmonela, e coli y estafilococo, negativos, con métodos de la farmacopea de Estados Unidos.'),
+ ('cierre', 'Creatina monohidratada CM Nutrition: un solo ingrediente, un proceso cuidado y la información de cada lote, a un escaneo. Para quienes entrenan.', None),
+]
+
+# versión larga (4:50): en lugar del párrafo corto, el certificado pregunta por pregunta, como si hubiera dudas de su calidad
+PREGUNTAS = [
  ('coa', 'Y al final, el certificado de análisis del proveedor de la materia prima. Supongamos que alguien duda de la calidad de esta creatina. Revisemos el certificado, pregunta por pregunta.', None),
  ('identidad', '¿De verdad es creatina? En la prueba de identificación, el pico principal de la muestra sale al mismo tiempo que el del estándar de referencia. Sí, es creatina.', None),
  ('pureza', '¿Está rebajada con otra cosa? Su pureza, medida por HPLC, es de 99.60 %, y el mínimo es 99.5 %. Y al quemarla en el laboratorio casi no deja residuo: 0.049 %, cuando el máximo es 0.1 %.',
@@ -48,18 +57,17 @@ ESCENAS = [
  ('disuelve', '¿Y por qué no se disuelve toda en el agua? Porque la creatina monohidratada es poco soluble, y así lo marca su especificación: si queda un poco en el fondo del vaso, es normal. El polvo es blanco, cristalino y sin olor, como debe ser.', None),
  ('respaldo', '¿Y quién lo respalda? Casi todas las pruebas siguen la Farmacopea de los Estados Unidos, edición 43, y la pureza se mide por HPLC. Son 29 pruebas, y las 29 cumplen. Y es el certificado del lote de origen de la creatina que se envasó: se ubica con el lote impreso en el frasco.',
   '¿Y quién lo respalda? Casi todas las pruebas siguen la Farmacopea de los Estados Unidos, edición cuarenta y tres, y la pureza se mide por hache pe ele ce. Son veintinueve pruebas, y las veintinueve cumplen. Y es el certificado del lote de origen de la creatina que se envasó: se ubica con el lote impreso en el frasco.'),
- ('cierre', 'Creatina monohidratada CM Nutrition: un solo ingrediente, un proceso cuidado y la información de cada lote, a un escaneo. Para quienes entrenan.', None),
 ]
 
-# escenas de la segunda toma: el certificado de análisis, pregunta por pregunta, como si hubiera dudas de su calidad
-TOMA2 = ('coa', 'identidad', 'pureza', 'agua', 'impurezas', 'metales', 'micro', 'disuelve', 'respaldo')
-
 if __name__ == '__main__':
-    json.dump({'escenas': [[k, v] for k, v, _ in ESCENAS]}, open(os.path.join(AQUI, 'guion.json'), 'w'), ensure_ascii=False, indent=1)
-    texto = '\n'.join(d or v for _, v, d in ESCENAS) + '\n'
-    open(os.path.join(AQUI, 'locucion.txt'), 'w').write(texto)
-    n = len(texto.encode('utf-8')); p = len(texto.split())
-    print(f'{len(ESCENAS)} escenas, {p} palabras, {n} bytes, unos {p / 2.55:.0f} s de voz')
-    t2 = '\n'.join(d or v for k, v, d in ESCENAS if k in TOMA2) + '\n'
-    open(os.path.join(AQUI, 'locucion-coa.txt'), 'w').write(t2)
-    print(f'segunda toma (locucion-coa.txt): {len(t2.split())} palabras, {len(t2.encode("utf-8"))} bytes (= créditos de voz)')
+    import sys
+    larga = 'larga' in sys.argv[1:]
+    esc = [x for e in ESCENAS for x in (PREGUNTAS if larga and e[0] == 'coa' else [e])]
+    json.dump({'escenas': [[k, v] for k, v, _ in esc]}, open(os.path.join(AQUI, 'guion.json'), 'w'), ensure_ascii=False, indent=1)
+    def escribe(nombre, lista):
+        texto = '\n'.join(d or v for _, v, d in lista) + '\n'
+        open(os.path.join(AQUI, nombre), 'w').write(texto)
+        print(f'{nombre}: {len(lista)} escenas, {len(texto.split())} palabras, {len(texto.encode("utf-8"))} bytes (= créditos de voz)')
+    escribe('locucion.txt', esc)
+    escribe('locucion-spray.txt', [e for e in ESCENAS if e[0] == 'sanitizado'])      # toma 3
+    escribe('locucion-coa.txt', PREGUNTAS)                                            # toma 2

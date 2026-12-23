@@ -7,7 +7,7 @@ con los efectos que anota la animación) y escribe audio/mezcla.wav (estéreo).
 La música es original y se sintetiza aquí con los instrumentos de la serie (serie-creatina/comun/sonido.py), pero más
 tranquila y corporativa que la de redes: 96 BPM, bombo suave, sin palmas fuertes, colchón y arpegio abiertos. Cambia por
 partes: la apertura entra filtrada, el producto y el proceso llevan un pulso ligero, el QR suma un contracanto, las 8
-preguntas del certificado van más sobrias (bombo a medio tiempo, pulso de reloj, sin palmas) y el cierre lleva el
+preguntas del certificado (solo en la versión larga) van más sobrias (bombo a medio tiempo, pulso de reloj, sin palmas) y el cierre lleva el
 motivo completo. Baja sola cuando habla la voz. La presentación no se repite en bucle: termina con un final.
 """
 import importlib.util, json, os
@@ -29,7 +29,8 @@ def musica(dur, escenas):
     L, R = np.zeros(n), np.zeros(n); PL, PR = np.zeros(n), np.zeros(n); A = np.zeros(n); M = np.zeros(n)
     tiempo = 60 / BPM; compas = 4 * tiempo; paso = tiempo / 4
     t0 = {e['id']: e['t0'] for e in escenas}
-    t_prod, t_qr, t_duda, t_cierre = t0['producto'], t0['qr'], t0['duda'], t0['cierre']
+    t_prod, t_qr, t_cierre = t0['producto'], t0['qr'], t0['cierre']
+    t_duda = t0.get('duda', t_cierre)                                   # las preguntas del certificado: solo en la versión larga
 
     def seccion(t):
         if t < t_prod: return 'intro'
@@ -84,7 +85,7 @@ def musica(dur, escenas):
             if s == 'qr' and contra[(c % 2) * 16 + k] is not None: pon(M, Z.lead(TONICA + 12 + contra[(c % 2) * 16 + k], paso * 3, .45), t)
             if s == 'final' and motivo[(c % 2) * 16 + k] is not None: pon(M, Z.lead(TONICA + 12 + motivo[(c % 2) * 16 + k], paso * 2.4, .8), t)
         tb += compas; c += 1
-    for tc in (t_prod, t_qr, t_duda, t_cierre):
+    for tc in sorted({t_prod, t_qr, t_duda, t_cierre}):
         ambos(Z.platillo(.6), tc)
     sube = 1.4; ambos(Z.ascenso(sube), t_cierre - sube, -6)
     # colchón oscuro; arpegio filtrado en la apertura y abierto desde el producto (barrido de 1 s)
@@ -100,6 +101,16 @@ def musica(dur, escenas):
     return L[:fin], R[:fin]
 
 
+def spray(semilla):
+    """Un disparo del atomizador: soplido corto y agudo, con el golpecito del gatillo."""
+    r = np.random.default_rng(semilla); n = int(.34 * SR); t = np.arange(n) / SR
+    x = r.normal(0, 1, n); x = x - Z.lp(x, 2600)
+    env = np.minimum(t / .012, 1) * np.exp(-np.maximum(t - .10, 0) * 17)
+    x = x * env; x /= np.abs(x).max() + 1e-9
+    g = np.sin(2 * np.pi * 240 * t) * np.exp(-t * 90) * .25
+    return (x * .8 + g).astype(np.float32)
+
+
 def main():
     A = os.path.join(AQUI, 'audio')
     C = json.load(open(os.path.join(A, 'cues.json')))
@@ -108,7 +119,7 @@ def main():
     vz = np.pad(voz, (0, max(0, n - len(voz))))[:n]
     fxL, fxR = np.zeros(n, np.float32), np.zeros(n, np.float32)
     for c in C['cues']:
-        clip = Z.efecto(c); pan = c.get('pan', 0.0)
+        clip = spray(int(c['t'] * 100)) if c['tipo'] == 'spray' else Z.efecto(c); pan = c.get('pan', 0.0)
         pon(fxL, clip * (1 - max(0, pan)), c['t'], c['db']); pon(fxR, clip * (1 + min(0, pan)), c['t'], c['db'])
     mL, mR = musica(dur, C['escenas'])
     # la música baja 10 dB cuando habla la voz; los efectos, 3 dB
