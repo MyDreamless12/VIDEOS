@@ -1,0 +1,44 @@
+{
+ "escenas": [
+  [
+   "rodrigo",
+   "¡Ay, ay, ay! ¡Me quemé con el ponche!"
+  ],
+  [
+   "lupita",
+   "¡Aguanta, Rodrigo! Ahorita te pongo pasta de dientes."
+  ],
+  [
+   "gancho",
+   "¡Alto, doña Lupita! La pasta de dientes es para los dientes… no para las quemaduras."
+  ],
+  [
+   "mito",
+   "Se siente fresquecita, pero no enfría la quemadura: irrita la piel y puede infectarla. El IMSS advierte que estos remedios caseros agravan la lesión y hacen más profunda la quemadura."
+  ],
+  [
+   "otros",
+   "Tampoco mantequilla, aceite, clara de huevo… ni hielo."
+  ],
+  [
+   "agua",
+   "Lo que sí: agua fresca de la llave, corriendo, 20 minutos. Quita anillos o pulseras cerca, y tápala con plástico de cocina limpio."
+  ],
+  [
+   "rodrigo2",
+   "¿Entonces la pasta de dientes para qué?"
+  ],
+  [
+   "lupita2",
+   "¡Pues para tus dientes, Rodrigo!"
+  ],
+  [
+   "farmacia",
+   "Y si la quemadura es grande o profunda, ven: en Farmacias 24 Horas el médico te hace la curación. En sucursales con médico, las 24 horas."
+  ],
+  [
+   "cierre",
+   "¡Estamos contigo!"
+  ]
+ ]
+}

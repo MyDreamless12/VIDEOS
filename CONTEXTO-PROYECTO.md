@@ -170,6 +170,7 @@ nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 cor
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
+pasta/                        ← video 18: ¿pasta de dientes en una quemadura? (mito, con el ponche y la cocina de fin de año; curación de quemaduras con el médico); redes/, sala/ y comun/
 curita/                       ← video 17: la curita se inventó por amor (historia + primeros auxilios de cortes y quemaduras; curaciones con el médico); redes/, sala/ y comun/
 ulcera/                       ← video 16: el doctor que se tomó un vaso de bacterias (¿el chile da úlcera?); redes/, sala/ y comun/
 sello/                        ← video 15: ese sellito existe por 7 muertes (Chicago, 1982); redes/, sala/ y comun/
@@ -219,6 +220,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 15 | `sello/` | «Ese sellito existe por 7 muertes»: el envenenamiento de cápsulas para el dolor en Chicago (1982), el culpable que nunca se encontró y por qué desde entonces las medicinas traen sellos de seguridad. Gancho: el señor Rodrigo pelea con el sellito. Cierre: medicinas selladas y con registro sanitario (sala: y médico para revisarte). Sin marcas ni texto legal | 52.8 s (9:16) y 111.5 s (16:9) | `pruebas/sello-redes-9x16-v2.mp4` y `pruebas/sello-sala-16x9-v2.mp4` (farmacia nueva) | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 16 | `ulcera/` | «El doctor que se tomó un vaso de bacterias»: ¿el chile da úlcera? Warren y Marshall, la *H. pylori* y el Nobel de 2005; hoy las causas más comunes son esa bacteria y los antiinflamatorios. Gancho: doña Lupita regaña al señor Rodrigo por el chile. Cierre: «que te revise un médico» y «tenemos médico para revisarte». Sin texto legal | 62.2 s (9:16) y 138.7 s (16:9) | `pruebas/ulcera-redes-9x16-v2.mp4` y `pruebas/ulcera-sala-16x9-v2.mp4` (farmacia nueva) | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 17 | `curita/` | «La curita se inventó por amor»: Earle Dickson y su esposa Josephine (hace más de cien años), y primeros auxilios de cortes y quemaduras (NHS). Gancho: doña Lupita se corta y el señor Rodrigo promete «inventarle algo». Cierre: el médico hace la curación de cortes, heridas y quemaduras, 24 h en sucursales con médico. Sin marcas ni texto legal | 67.2 s (9:16) y 126.5 s (16:9) | `pruebas/curita-redes-9x16-v2.mp4` y `pruebas/curita-sala-16x9-v2.mp4` (farmacia nueva) | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 18 | `pasta/` | ¿Pasta de dientes en una quemadura? Mito: no enfría, irrita y puede infectar; el IMSS (2026) advierte que remedios caseros como la pasta dental, la clara de huevo o la mostaza agravan la lesión. Lo que sí: agua fresca corriendo 20 minutos, quitar anillos, plástico de cocina (NHS). Larga: 9 de cada 10 quemaduras en menores de 5 años pasan en casa (IMSS) y cuándo ir al médico. Gancho: el señor Rodrigo se quema con el ponche y doña Lupita trae la pasta; remate «¡Pues para tus dientes, Rodrigo!». Cierre: el médico hace la curación de quemaduras, 24 h en sucursales con médico. Sin texto legal | 58.1 s (9:16) y 123.3 s (16:9) | `pruebas/pasta-redes-9x16-v1.mp4` y `pruebas/pasta-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -465,6 +467,15 @@ El texto exacto que se envió a DULA va abajo de cada anuncio. Los números se e
 - **Historia:** Earle Dickson armó la primera curita para su esposa Josephine (la empresa dice 1920; otras fuentes, 1921; el guion dice «hace más de cien años»). Las primeras tiras medían casi medio metro.
 - **Primeros auxilios** (NHS): cortes (presionar, lavar, tapar; cuándo ir al médico; tétanos) y quemaduras (agua corriendo 20 minutos; nada de hielo, mantequilla ni cremas).
 - **Detalle y fuentes:** `curita/guion.md`.
+
+### 5.18 ¿Pasta de dientes en una quemadura? (`pasta/`)
+
+- **Pedido del cliente:** «Dame el video de la pasta de dientes en quemaduras» (24 dic). Era una idea de la primera tanda con la skill ViralLab.
+- **Mito:** la pasta se siente fresca, pero no enfría, irrita y puede infectar. El IMSS (boletín 281/2026) advierte que la pasta dental, la clara de huevo, la mostaza o la cal agravan la lesión. Tampoco mantequilla, aceite ni hielo.
+- **Lo que sí** (NHS 2026): agua fresca, no helada, corriendo 20 minutos; quitar anillos o ropa cerca sin jalar lo pegado; plástico de cocina limpio; no reventar ampollas.
+- **Larga:** 9 de cada 10 quemaduras en menores de 5 años pasan en casa, sobre todo en la cocina y el baño, y la causa más común son los líquidos calientes (IMSS 2026). También cuándo ir al médico.
+- **Liga:** el médico hace la curación de quemaduras, 24 h en sucursales con médico.
+- **Detalle y fuentes:** `pasta/guion.md`.
 
 ---
 
@@ -1081,6 +1092,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - **Lección:** en una cola de renders hecha con `while read`, `ffmpeg` necesita `-nostdin` (y `node`, `< /dev/null`); si no, se come la siguiente línea de la lista y la mitad de los trabajos falla.
 64. **Descripción para TikTok del video del sello** (18 dic): pidió descripción y hashtags «del video del seguro» (se entendió el del sellito de seguridad). Se le dio el texto con el gancho («¿Te desespera el sellito…? Existe por 7 muertes»), el caso de Chicago 1982 sin marcas, «si el sello está roto, no te la lleves», «no compres medicinas en el tianguis», la frase aprobada de medicinas selladas y con registro sanitario, una pregunta para comentarios, «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #SelloDeSeguridad #DatoCurioso #Ecatepec #Edomex).
 65. **Portada para redes del video del sello** (18 dic): pidió la imagen de portada. **Entregado:** `sello/redes/portada/portada-sello-9x16.png` (1080 × 1920), hecha con `sello/redes/portada/index.html`: título «ESE SELLITO EXISTE POR 7 MUERTES», el frasco con el sello resaltado, la etiqueta «Historia real · Chicago, 1982», el logo y Ania sorprendida señalando hacia arriba. Lo importante queda dentro del recorte 3:4 de la cuadrícula del perfil (y de 240 a 1680) y lejos de los botones de la derecha. Para otro video se copia esa página y se cambian el título y el dibujo.
+66. **Video «¿Pasta de dientes en una quemadura?»** (24 dic): pidió el video de la pasta de dientes en quemaduras. Se verificaron los datos con el IMSS (boletín 281/2026, que nombra la pasta dental entre los remedios que agravan la lesión) y el NHS. Se hizo con el kit común y los dibujos de la curita, más dibujos nuevos: tubo de pasta, cepillo, piel quemada, ponche, olla, huevo, mostaza, aceite y cohete. **Entregado:** `pasta/pruebas/pasta-redes-9x16-v1.mp4` (58.1 s) y `pasta-sala-16x9-v1.mp4` (123.3 s). Unos 2,630 créditos de voz.
 
 ---
 
