@@ -30,6 +30,8 @@ ESTILOS = {
     'v15': (114, 60, 1, 25), 'v16': (120, 62, 3, 26), 'v17': (126, 57, 2, 27), 'v18': (108, 65, 0, 28),
     # videos POV (sin voz)
     'p01': (124, 62, 1, 31), 'p02': (118, 59, 3, 32), 'p03': (126, 64, 0, 33), 'p04': (120, 57, 2, 34), 'p05': (114, 60, 1, 35),
+    # teaser «Próximamente en Farmacias 24 Horas»
+    't01': (124, 62, 2, 41),
 }
 # grados (semitonos sobre la tónica) y calidad del acorde: 0 = menor, 1 = mayor
 PROGRESIONES = [

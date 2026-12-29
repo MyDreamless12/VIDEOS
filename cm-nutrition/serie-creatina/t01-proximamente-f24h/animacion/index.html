@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Creatina CM Nutrition · Próximamente en Farmacias 24 Horas (teaser 9:16)</title>
+<!--
+  Teaser para redes (9:16, 1080 × 1920): el hueco apartado en un anaquel de Farmacias 24 Horas. Motor y estilo de la serie en ../../comun/.
+  Render: node herramientas/render_video.js cm-nutrition/serie-creatina/t01-proximamente-f24h/animacion/index.html 9x16 video <salida.mp4> 0 <duración>
+-->
+<link rel="stylesheet" href="../../comun/estilo.css">
+<style>
+  #t01 *{box-sizing:border-box}
+  #placa{position:absolute;left:360px;top:438px;width:360px;height:160px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 -3px 0 rgba(0,0,0,.08)}
+  #placa img{height:134px;display:block}
+  #placa .aro{position:absolute;inset:-10px;border-radius:26px;border:4px solid #D4FF3F;box-shadow:0 0 30px rgba(212,255,63,.6);opacity:0}
+  #apartado{position:absolute;left:400px;top:1012px;width:280px;height:138px;border-radius:14px;background:linear-gradient(180deg,#16181c,#0b0c0e);
+    border:4px solid #D4FF3F;display:flex;align-items:center;justify-content:center;transform-origin:50% 100%;
+    box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px rgba(212,255,63,.28)}
+  #apartado span{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:70px;line-height:1;color:#D4FF3F;letter-spacing:.04em;margin-top:6px;
+    text-shadow:0 0 24px rgba(212,255,63,.45)}
+  #precio{position:absolute;left:200px;top:1206px;width:680px;transform-origin:50% 0;filter:drop-shadow(0 22px 40px rgba(0,0,0,.65))}
+  #precio .gancho{position:absolute;left:310px;top:-14px;width:60px;height:20px;border-radius:5px;background:#2b2f35;border:2px solid #4a4f57}
+  #precio .tira{height:52px;border-radius:12px 12px 0 0;background:#F4F6F8;color:#0B0B0B;display:flex;align-items:center;justify-content:center;
+    font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:25px;letter-spacing:.06em;white-space:nowrap}
+  #precio .cuerpo{display:flex;height:150px}
+  #precio .porc{flex:0 0 330px;background:linear-gradient(180deg,#1b1e23,#0e1013);border:2px solid rgba(255,255,255,.12);border-top:0;border-radius:0 0 0 16px;
+    display:flex;align-items:center;gap:16px;padding:0 24px}
+  #precio .porc .n{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:124px;line-height:.85;color:#D4FF3F;text-shadow:0 0 26px rgba(212,255,63,.4)}
+  #precio .porc .t{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:46px;line-height:.92;color:#fff;text-transform:uppercase}
+  #precio .porc .t small{display:block;font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:24px;color:rgba(255,255,255,.62);text-transform:none;margin-top:6px}
+  #precio .pre{flex:1;position:relative;overflow:hidden;background:#D4FF3F;border-radius:0 0 16px 0;display:flex;align-items:center;justify-content:center;
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.08),0 0 50px rgba(212,255,63,.35)}
+  #precio .pre b{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:138px;line-height:.85;color:#0B0B0B;letter-spacing:-.01em;margin-top:8px}
+  #precio .pre .brillo{position:absolute;top:-20px;bottom:-20px;width:90px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg)}
+  #proximo{position:absolute;left:44px;top:1030px;width:288px;height:108px;border-radius:16px;background:#D4FF3F;display:flex;align-items:center;justify-content:center;
+    transform-origin:50% 100%;box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 46px rgba(212,255,63,.45)}
+  #proximo span{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:50px;line-height:1;color:#0B0B0B;letter-spacing:.03em;margin-top:5px}
+  #proximo:after{content:'';position:absolute;left:136px;top:108px;width:16px;height:22px;background:rgba(220,230,240,.35)}
+  #cta{position:absolute;left:140px;top:1396px;width:800px;height:140px;border-radius:70px;background:#D4FF3F;display:flex;align-items:center;gap:26px;padding:0 50px;
+    box-shadow:0 0 0 10px rgba(212,255,63,.18),0 0 70px rgba(212,255,63,.5);transform-origin:50% 50%}
+  #cta .bc{font-size:70px;line-height:.92;color:#0B0B0B}
+  #cta .bc div{font-size:38px;letter-spacing:.02em;opacity:.75}
+</style>
+</head>
+<body>
+<div id="escena"></div>
+<script src="datos.js"></script>
+<script type="importmap">{"imports":{"three":"../../../../herramientas/vendor/three/three.module.js"}}</script>
+<script type="module" src="video.js"></script>
+</body>
+</html>

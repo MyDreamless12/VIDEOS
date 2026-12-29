@@ -24,7 +24,7 @@ Las redes de la marca son Instagram (Reels), TikTok, YouTube (Shorts) y Facebook
 ## La marca
 
 - **Nombre:** CM Nutrition.
-- **Producto actual:** creatina monohidratada en bote de 300 g: 60 porciones de 5 g, un solo ingrediente, pureza 99.5 % por HPLC según el certificado de análisis de cada lote, sin sabor. Lema de la etiqueta: «Para quienes entrenan». Bote negro mate, tapa negra brillante y dos etiquetas **plata espejo** de BOPP metalizado brillante. Precio de venta **planeado**: $250 MXN; **en Farmacias 24 Horas: $225** (cliente, 21 dic 2026). Se vende en México.
+- **Producto actual:** creatina monohidratada en bote de 300 g: 60 porciones de 5 g, un solo ingrediente, pureza 99.5 % por HPLC según el certificado de análisis de cada lote, sin sabor. Lema de la etiqueta: «Para quienes entrenan». Bote negro mate, tapa negra brillante y dos etiquetas **plata espejo** de BOPP metalizado brillante. Precio de venta **planeado**: $250 MXN; **en Farmacias 24 Horas: $225** (cliente, 21 dic 2026). Para el teaser «Próximamente en Farmacias 24 Horas» (29 dic 2026) el cliente dijo que el precio será **$250**: falta confirmar si cambia también el de los videos para pantallas. Se vende en México.
 - **Próximos productos:** proteínas, preentrenos y más. Los textos no deben dar a entender que la marca solo vende creatina.
 - **Venta en línea:** tienda de Shopify (en preparación).
 - **Identidad visual:** logo verde, plata y blanco sobre fondo negro. Los videos hechos hasta ahora usan el lima `#D4FF3F` (el logo vectorizado usa `#d1fb38`), negro `#0B0B0B` y plata. **Por confirmar:** el borrador de este archivo decía acento `#78E813`; mientras el cliente no diga cuál es el bueno, se sigue con el lima de los videos.

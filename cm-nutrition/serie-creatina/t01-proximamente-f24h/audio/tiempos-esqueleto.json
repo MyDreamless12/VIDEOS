@@ -1,0 +1,173 @@
+{
+"duracion": 14.524,
+"palabras": [
+{
+"w": "Este",
+"escena": "gancho",
+"t0": 0.0,
+"t1": 0.24
+},
+{
+"w": "lugar",
+"escena": "gancho",
+"t0": 0.24,
+"t1": 0.48
+},
+{
+"w": "en",
+"escena": "gancho",
+"t0": 0.48,
+"t1": 0.56
+},
+{
+"w": "Farmacias",
+"escena": "gancho",
+"t0": 0.64,
+"t1": 1.04
+},
+{
+"w": "24",
+"escena": "gancho",
+"t0": 1.04,
+"t1": 1.68
+},
+{
+"w": "Horas…",
+"escena": "gancho",
+"t0": 1.68,
+"t1": 2.08
+},
+{
+"w": "ya",
+"escena": "gancho",
+"t0": 2.16,
+"t1": 2.48
+},
+{
+"w": "tiene",
+"escena": "gancho",
+"t0": 2.48,
+"t1": 2.8
+},
+{
+"w": "dueño.",
+"escena": "gancho",
+"t0": 2.8,
+"t1": 3.28
+},
+{
+"w": "Creatina",
+"escena": "producto",
+"t0": 3.6,
+"t1": 4.16
+},
+{
+"w": "monohidratada",
+"escena": "producto",
+"t0": 4.16,
+"t1": 5.04
+},
+{
+"w": "CM",
+"escena": "producto",
+"t0": 5.04,
+"t1": 5.6
+},
+{
+"w": "Nutrition:",
+"escena": "producto",
+"t0": 5.6,
+"t1": 6.32
+},
+{
+"w": "60",
+"escena": "producto",
+"t0": 6.48,
+"t1": 7.04
+},
+{
+"w": "porciones,",
+"escena": "producto",
+"t0": 7.04,
+"t1": 7.68
+},
+{
+"w": "por",
+"escena": "producto",
+"t0": 7.84,
+"t1": 8.0
+},
+{
+"w": "$250.",
+"escena": "producto",
+"t0": 8.0,
+"t1": 9.6
+},
+{
+"w": "Espérala",
+"escena": "pronto",
+"t0": 9.92,
+"t1": 10.4
+},
+{
+"w": "muy",
+"escena": "pronto",
+"t0": 10.4,
+"t1": 10.56
+},
+{
+"w": "pronto",
+"escena": "pronto",
+"t0": 10.56,
+"t1": 10.96
+},
+{
+"w": "en",
+"escena": "pronto",
+"t0": 10.96,
+"t1": 11.04
+},
+{
+"w": "Farmacias",
+"escena": "pronto",
+"t0": 11.04,
+"t1": 11.6
+},
+{
+"w": "24",
+"escena": "pronto",
+"t0": 11.6,
+"t1": 12.24
+},
+{
+"w": "Horas.",
+"escena": "pronto",
+"t0": 12.24,
+"t1": 12.64
+},
+{
+"w": "Guárdalo",
+"escena": "cierre",
+"t0": 12.88,
+"t1": 13.44
+},
+{
+"w": "para",
+"escena": "cierre",
+"t0": 13.44,
+"t1": 13.6
+},
+{
+"w": "cuando",
+"escena": "cierre",
+"t0": 13.6,
+"t1": 13.84
+},
+{
+"w": "llegue.",
+"escena": "cierre",
+"t0": 13.84,
+"t1": 14.32
+}
+]
+}
