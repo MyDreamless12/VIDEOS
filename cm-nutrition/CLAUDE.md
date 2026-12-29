@@ -76,7 +76,7 @@ Notas técnicas:
 ## Datos por completar
 
 - Carpeta de salida sincronizada: `COMPLETAR`
-- Usuarios de las cuentas en cada red: `COMPLETAR`
+- Usuarios de las cuentas en cada red: Instagram `@cm_nutrition__`; Facebook, YouTube y TikTok conectados en Metricool (marca «CM Nutrition», zona horaria America/Mexico_City, 29 dic 2026), usuarios: `COMPLETAR`
 - Horarios preferidos para publicar: `COMPLETAR`
 - Hashtags fijos de la marca: `COMPLETAR`
 - Llamada a la acción y enlace (tienda Shopify, WhatsApp, etc.): `COMPLETAR`
