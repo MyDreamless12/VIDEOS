@@ -1103,6 +1103,15 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - «Si mi farmacia fuera un anime»: opening con la presentación de Ania, doña Lupita y el señor Rodrigo, para arrancar una serie;
     - «El muñeco de la rosca»: drama de Reyes; glucosa con el médico y cuidado con el muñeco en los niños (datos por verificar).
     - Prioridades: las 12 uvas (Año Nuevo está encima), el opening (abre la serie) y el monóxido (riesgo real de enero, muy compartible).
+69. **Ideas para un video solo de Ania deseando feliz Año Nuevo** (31 dic): se propusieron 6, todas con Ania sola, de 12 a 30 s, en 9:16 y 16:9, con confeti y serpentinas en lugar de cohetes:
+    - cuenta regresiva con las patitas (del 10 al 1 con los dedos);
+    - «mis 12 deseos para ti» (una uva por deseo);
+    - «de guardia en Año Nuevo» (la sucursal de noche con su neón; qué sucursales abren esa noche, pendiente de confirmar con el cliente);
+    - «los propósitos de una gata doctora» (humor de gata y cierre sincero);
+    - «gracias por este año» (repaso de los videos del año);
+    - «¡Feliz 2027!» estilo anime (transformación con brillos).
+    - Prioridades: la cuenta regresiva, los 12 deseos y los propósitos.
+    - **Herramientas:** el contenedor se renovó y ya no están el entorno de Whisper (faster-whisper y librosa) ni su modelo, que se usan para los subtítulos y la boca. Hay que reinstalarlos, con permiso del cliente, antes de producir.
 
 ---
 
