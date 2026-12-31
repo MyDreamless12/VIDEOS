@@ -175,6 +175,15 @@
       <rect x="556" y="302" width="214" height="178" rx="26" fill="none" stroke="#FD4C56" stroke-width="26"/><rect x="842" y="288" width="226" height="184" rx="26" fill="none" stroke="#FD4C56" stroke-width="26"/>
       <path d="M770,398 C792,390 820,388 842,392" fill="none" stroke="#FD4C56" stroke-width="22" stroke-linecap="round"/>
       <path d="M572,312 L752,312 M858,298 L1050,298" stroke="#FF7A82" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>`);
+    // Gorrito de fiesta (opcional, Ania({ gorro: true })), para Año Nuevo y celebraciones: cono rojo de la marca con franjas amarillas,
+    // puntitos, borde esponjado y pompón; va entre las orejas y se inclina con la cabeza.
+    if (opts.gorro) head.insertAdjacentHTML('beforeend', `<g class="gorro" transform="translate(835 178) rotate(9)">
+      <path d="M-150,40 L0,-330 L150,40Z" fill="#FD4E57" stroke="#4E4E4E" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M-89,-110 L89,-110 L109,-60 L-109,-60Z M-45,-220 L45,-220 L61,-180 L-61,-180Z" fill="#FFD43B"/>
+      ${[[-60, -10], [40, 0], [-10, -150], [20, -260], [70, -90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff"/>`).join('')}
+      <path d="M-150,40 L0,-330 L150,40Z" fill="none" stroke="#4E4E4E" stroke-width="12" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="44" rx="170" ry="34" fill="#fff" stroke="#4E4E4E" stroke-width="10"/>${[-120, -60, 0, 60, 120].map(x => `<circle cx="${x}" cy="44" r="26" fill="#fff"/>`).join('')}
+      <circle cx="0" cy="-338" r="46" fill="#FFD43B" stroke="#4E4E4E" stroke-width="10"/><circle cx="-14" cy="-352" r="13" fill="#fff" opacity=".7"/></g>`);
     for (const o of OJOS) for (let m = 0; m < 1; m++) { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', `${SPR}pose3-cabeza-${o}-${m}.png`); i.setAttribute('width', 1720); i.setAttribute('height', 682); i.style.visibility = 'hidden'; cara.appendChild(i); imgs[o + '-' + m] = i; }
     // Bocas sacadas de los videos originales de Ania (colmillos y lengua): se ponen sobre la cara con la boca cerrada original.
     const bocas = {};

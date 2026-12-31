@@ -170,6 +170,7 @@ nocturno/                     ← anuncio 6: servicio nocturno; redes/ (9:16 cor
 genericos/                    ← anuncio 7: ¿genérico o de patente?; redes/ (9:16 corta) y sala/ (16:9 larga); comun/ con dibujos, escenas y sonido
 campana-tiktok/plan.md        ← plan de la campaña de TikTok «La doctora gata de Ecatepec» (pilares, calendario, ganchos, métricas, pendientes)
 presentacion/                 ← video 9: presentación de Ania para la cuenta nueva de redes (solo 9:16, 25 s)
+anonuevo/                     ← video 19: «¡Feliz Año Nuevo!», cuenta regresiva solo con Ania (con gorrito); redes/, sala/ y comun/
 pasta/                        ← video 18: ¿pasta de dientes en una quemadura? (mito, con el ponche y la cocina de fin de año; curación de quemaduras con el médico); redes/, sala/ y comun/
 curita/                       ← video 17: la curita se inventó por amor (historia + primeros auxilios de cortes y quemaduras; curaciones con el médico); redes/, sala/ y comun/
 ulcera/                       ← video 16: el doctor que se tomó un vaso de bacterias (¿el chile da úlcera?); redes/, sala/ y comun/
@@ -221,6 +222,7 @@ Cada carpeta de anuncio tiene la misma estructura:
 | 16 | `ulcera/` | «El doctor que se tomó un vaso de bacterias»: ¿el chile da úlcera? Warren y Marshall, la *H. pylori* y el Nobel de 2005; hoy las causas más comunes son esa bacteria y los antiinflamatorios. Gancho: doña Lupita regaña al señor Rodrigo por el chile. Cierre: «que te revise un médico» y «tenemos médico para revisarte». Sin texto legal | 62.2 s (9:16) y 138.7 s (16:9) | `pruebas/ulcera-redes-9x16-v2.mp4` y `pruebas/ulcera-sala-16x9-v2.mp4` (farmacia nueva) | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 17 | `curita/` | «La curita se inventó por amor»: Earle Dickson y su esposa Josephine (hace más de cien años), y primeros auxilios de cortes y quemaduras (NHS). Gancho: doña Lupita se corta y el señor Rodrigo promete «inventarle algo». Cierre: el médico hace la curación de cortes, heridas y quemaduras, 24 h en sucursales con médico. Sin marcas ni texto legal | 67.2 s (9:16) y 126.5 s (16:9) | `pruebas/curita-redes-9x16-v2.mp4` y `pruebas/curita-sala-16x9-v2.mp4` (farmacia nueva) | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
 | 18 | `pasta/` | ¿Pasta de dientes en una quemadura? Mito: no enfría, irrita y puede infectar; el IMSS (2026) advierte que remedios caseros como la pasta dental, la clara de huevo o la mostaza agravan la lesión. Lo que sí: agua fresca corriendo 20 minutos, quitar anillos, plástico de cocina (NHS). Larga: 9 de cada 10 quemaduras en menores de 5 años pasan en casa (IMSS) y cuándo ir al médico. Gancho: el señor Rodrigo se quema con el ponche y doña Lupita trae la pasta; remate «¡Pues para tus dientes, Rodrigo!». Cierre: el médico hace la curación de quemaduras, 24 h en sucursales con médico. Sin texto legal | 58.1 s (9:16) y 123.3 s (16:9) | `pruebas/pasta-redes-9x16-v1.mp4` y `pruebas/pasta-sala-16x9-v1.mp4` | articulada, DULA PRO + «Señora then» + «Rick» (`drama-3`) |
+| 19 | `anonuevo/` | «¡Feliz Año Nuevo!»: solo Ania, con gorrito de fiesta, pregunta «¿Ya tienes tus uvas?», cuenta del 10 al 1 con los dedos y desea un 2027 con mucha salud, con confeti y globos (sin cohetes). Mismo texto en las dos versiones. Sin texto legal | 28.4 s (9:16 y 16:9) | `pruebas/anonuevo-redes-9x16-v1.mp4` y `pruebas/anonuevo-sala-16x9-v1.mp4` | articulada con gorrito, DULA PRO (`drama-3`) |
 | — | `ania-demo/` | Demostración: Ania camina, saluda, explica, señala, celebra | 14 s | `pruebas/ania-articulada-demo-*-v2.mp4` | articulada |
 | — | `ania-prueba/` | Prueba: orejas, brinco, nuevo cuerpo | 13 s | `pruebas/ania-mejorada-prueba-*-v2.mp4` | articulada (vigente) |
 
@@ -1112,6 +1114,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - «¡Feliz 2027!» estilo anime (transformación con brillos).
     - Prioridades: la cuenta regresiva, los 12 deseos y los propósitos.
     - **Herramientas:** el contenedor se renovó y ya no están el entorno de Whisper (faster-whisper y librosa) ni su modelo, que se usan para los subtítulos y la boca. Hay que reinstalarlos, con permiso del cliente, antes de producir.
+70. **Video de Año Nuevo con la cuenta regresiva** (31 dic): el cliente autorizó instalar lo necesario; se reinstalaron en la carpeta temporal faster-whisper, librosa, torch, transformers y sus modelos (Whisper «medium» y wav2vec2 en español). Eligió la idea 1. Se agregó a Ania la opción de gorrito de fiesta (`gorro: true`). **Entregado:** `anonuevo/pruebas/anonuevo-redes-9x16-v1.mp4` y `anonuevo-sala-16x9-v1.mp4` (28.4 s). 373 créditos de voz.
 
 ---
 

@@ -56,7 +56,7 @@
     };
 
     // ---------- Ania y armado ----------
-    K.armado = ({ E, poseAnia, salas, ganchoI, cierreI }) => {
+    K.armado = ({ E, poseAnia, salas, ganchoI, cierreI, aniaOpts }) => {
       let PASOS = [], A, SA;
       const SL = () => (typeof salas === 'function' ? salas() : salas) || [];
       const fueraSala = t => { const w = SL()[1]; if (!w) return 0; return eIO(prog(t, w[0] - .2, .35)) * (1 - eIO(prog(t, w[1] - .1, .35))); };
@@ -66,7 +66,7 @@
         const defs = document.createElementNS(NS, 'svg'); defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.style.position = 'absolute';
         defs.innerHTML = GD.defs(W, H, K.CX, K.CY); $('stage').insertBefore(defs, $('stage').firstChild);
         PASOS = E().map(([f, v]) => ({ v, f: f(v), s: ESC[ESC.length - 1] }));
-        SA = scene(); SA.fd.style.zIndex = 9999; A = Ania(G(SA.f, ''), { sprites: K.SPR });
+        SA = scene(); SA.fd.style.zIndex = 9999; A = Ania(G(SA.f, ''), Object.assign({ sprites: K.SPR }, aniaOpts || {}));   // aniaOpts: { lentes, gorro }
       }
       function frame(t) {
         let shake = 0;

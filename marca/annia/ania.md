@@ -95,3 +95,7 @@ En la Ania articulada se activan con `Ania(svg, { sprites, lentes: true })`: arm
 
 - En la vista de frente, las orejas y las cejas no se mueven por separado (son parte de la cabeza original).
 - Ania se usa solo de frente, en 2D: no tiene vistas de perfil ni de espaldas.
+
+## Con gorrito de fiesta
+
+`Ania(svg, { sprites, gorro: true })` le pone un gorrito de fiesta entre las orejas: cono rojo de la marca con franjas amarillas, puntitos, borde esponjado y pompón. Está dibujado en las coordenadas de la cabeza, así que se inclina con ella. Con el kit de los videos: `K.armado({ ..., aniaOpts: { gorro: true } })`. Se usó por primera vez en `anonuevo/` (31 de diciembre de 2026).
