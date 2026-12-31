@@ -42,7 +42,7 @@ Costo: 228 créditos de voz (21 dic 2026). Los tiempos de cada palabra son los q
 ## Datos y pendientes
 
 - **Precio:** $225 en Farmacias 24 Horas, dato del cliente (21 dic 2026). El precio de venta planeado de la marca era $250; este video solo dice el de Farmacias 24 Horas. No se agregó vigencia ni condiciones: si el cliente las quiere en pantalla («precio sujeto a cambio», fechas), las tiene que dar.
-- **Por confirmar (29 dic 2026):** para el teaser de redes «Próximamente en Farmacias 24 Horas» (`../serie-creatina/t01-proximamente-f24h/`, 9:16) el cliente dijo que el precio será **$250**. Si ese es el precio en Farmacias 24 Horas, hay que rehacer el cierre de estos cinco (voz nueva con «doscientos cincuenta» y «$250» en pantalla).
+- **Por confirmar (29 dic 2026):** para el teaser de redes «Próximamente en Farmacias 24 Horas» (`../serie-creatina/t01-proximamente-f24h/`, 9:16) el cliente dijo que el precio será **$250**. Si ese es el precio en Farmacias 24 Horas, hay que rehacer el cierre de estos cinco (voz nueva con «doscientos cincuenta» y «$250» en pantalla). **No se cambian todavía:** el cliente avisa (31 dic 2026).
 - Permiso de publicidad de COFEPRIS: **pendiente** (igual que en toda la marca; los videos de redes tampoco llevan el aviso, por indicación del cliente).
 - Lo que trae el video original se queda tal cual: el «MITO 2/3» junto al logo en V15 y el «¡NUEVO!» de la presentación.
 

@@ -7,6 +7,8 @@
 - **Sin personaje** y sin imágenes ni clips de IA: motion graphics, el frasco 3D girando y el logo de Farmacias 24 Horas (`marca/logos/logo-1-color-recortado.png`, en placa blanca, el mismo de los videos para pantallas).
 - **Por qué funciona (ViralLab):** el hueco vacío con el letrero «APARTADO» es una pregunta visual (¿qué va ahí?) que se contesta a los 3.6 s; el titular del gancho sale completo en 1.2 s para quien ve sin sonido; el precio se guarda como «$???» hasta que la voz lo dice; el cierre pide guardar el video, y el último medio segundo se funde con el primer cuadro (loop).
 
+**Otra versión con voz DULA PRO** (pedido del cliente, 31 dic 2026; excepción a la regla de la marca): `../t01-proximamente-f24h-dula/`, misma animación, 17.5 s.
+
 ## Guion (locución)
 
 | # | Tiempo | Locución | Lo que se ve |
@@ -26,7 +28,7 @@
 
 ## Datos y pendientes
 
-- **Precio:** $250, dato del cliente (29 dic 2026). **Ojo:** los cinco videos para pantallas (`../../farmacias-24h/`) dicen **$225**, que era el precio en Farmacias 24 Horas que dio el cliente el 21 dic. Hay que confirmar cuál queda y, si es $250, rehacer el cierre de esos cinco. No se agregaron vigencia ni condiciones.
+- **Precio:** $250, dato del cliente (29 dic 2026). **Ojo:** los cinco videos para pantallas (`../../farmacias-24h/`) dicen **$225**, que era el precio en Farmacias 24 Horas que dio el cliente el 21 dic. Hay que confirmar cuál queda y, si es $250, rehacer el cierre de esos cinco; el cliente pidió no cambiarlos todavía: él avisa (31 dic 2026). No se agregaron vigencia ni condiciones.
 - **Fecha de llegada:** no hay; si el cliente la da, se puede cambiar «muy pronto» por la fecha.
 - Permiso de publicidad de COFEPRIS: **pendiente**, como en toda la marca (sin el aviso en pantalla, por indicación del cliente).
 - No se ha escuchado la voz para revisar cómo pronuncia «CM Nutrition» y «veinticuatro».

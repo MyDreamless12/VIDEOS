@@ -300,7 +300,8 @@ def mezclar(video):
     C = json.load(open(os.path.join(A, 'cues.json')))
     dur = C['duracion']; n = int(dur * SR)
     # los videos POV no tienen locución: solo música y efectos (la música no baja porque no hay voz)
-    ruta_voz = os.path.join(A, 'locucion-esqueleto.mp3')
+    # «Esqueleto voz» en toda la serie; el teaser T01 tiene además una versión con DULA PRO (t01-…-dula)
+    ruta_voz = next((os.path.join(A, f) for f in ('locucion-esqueleto.mp3', 'locucion-dulapro.mp3') if os.path.exists(os.path.join(A, f))), os.path.join(A, 'locucion-esqueleto.mp3'))
     voz = S.carga(ruta_voz) if os.path.exists(ruta_voz) else np.zeros(n)
     voz = voz / (np.abs(voz).max() + 1e-9) * .9
     vz = np.pad(voz, (0, max(0, n - len(voz))))[:n]

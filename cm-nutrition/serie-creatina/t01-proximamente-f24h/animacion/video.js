@@ -5,6 +5,7 @@
 // Todo el anaquel es una sola toma: va en una capa fija (M.fijo) con su propia cámara (acercamiento y sacudida). Las dos
 // escenas del motor quedan vacías y solo marcan las secciones de la música: «gancho» (intro filtrada) y «final» (desde que
 // aterriza el frasco, con platillo y el motivo completo).
+// La versión con voz DULA PRO (../../t01-proximamente-f24h-dula/) usa este mismo archivo con sus propios tiempos (datos.js).
 import { Motor, nodo, ver, entra, r, cl, lerp, eo, eio, back, azar, W, H } from '../../comun/motor.js';
 import { icono } from '../../comun/iconos.js';
 
