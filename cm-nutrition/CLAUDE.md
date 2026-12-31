@@ -25,7 +25,7 @@ Las redes de la marca son Instagram (Reels), TikTok, YouTube (Shorts) y Facebook
 
 ## La marca
 
-- **Nombre:** CM Nutrition.
+- **Nombre:** CM Nutrition. **Pronunciación** (cliente, 31 dic 2026): «CM» como en español (ce eme); «Nutrition», en inglés. Si una voz lo dice en español, escribir «Nutríshon» en el texto que se manda a Fish Audio (se usó en el teaser con DULA PRO; falta oír si funciona).
 - **Producto actual:** creatina monohidratada en bote de 300 g: 60 porciones de 5 g, un solo ingrediente, pureza 99.5 % por HPLC según el certificado de análisis de cada lote, sin sabor. Lema de la etiqueta: «Para quienes entrenan». Bote negro mate, tapa negra brillante y dos etiquetas **plata espejo** de BOPP metalizado brillante. Precio de venta **planeado**: $250 MXN; **en Farmacias 24 Horas: $225** (cliente, 21 dic 2026). Para el teaser «Próximamente en Farmacias 24 Horas» (29 dic 2026) el cliente dijo que el precio será **$250**: falta confirmar si cambia también el de los videos para pantallas (no se cambian hasta que el cliente avise, 31 dic 2026). Se vende en México.
 - **Próximos productos:** proteínas, preentrenos y más. Los textos no deben dar a entender que la marca solo vende creatina.
 - **Venta en línea:** tienda de Shopify (en preparación).

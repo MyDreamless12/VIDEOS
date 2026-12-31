@@ -7,7 +7,7 @@
 - **Sin personaje** y sin imágenes ni clips de IA: motion graphics, el frasco 3D girando y el logo de Farmacias 24 Horas (`marca/logos/logo-1-color-recortado.png`, en placa blanca, el mismo de los videos para pantallas).
 - **Por qué funciona (ViralLab):** el hueco vacío con el letrero «APARTADO» es una pregunta visual (¿qué va ahí?) que se contesta a los 3.6 s; el titular del gancho sale completo en 1.2 s para quien ve sin sonido; el precio se guarda como «$???» hasta que la voz lo dice; el cierre pide guardar el video, y el último medio segundo se funde con el primer cuadro (loop).
 
-**Otra versión con voz DULA PRO** (pedido del cliente, 31 dic 2026; excepción a la regla de la marca): `../t01-proximamente-f24h-dula/`, misma animación, 17.5 s.
+**Otra versión con voz DULA PRO** (pedido del cliente, 31 dic 2026; excepción a la regla de la marca): `../t01-proximamente-f24h-dula/`, misma animación, 18.1 s.
 
 ## Guion (locución)
 

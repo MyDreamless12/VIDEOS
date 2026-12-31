@@ -55,7 +55,7 @@ En cada `pNN-…/video/`: `creatina-pNN-…-9x16.mp4` (con música), `creatina-p
 
 `t01-proximamente-f24h/`: teaser de 15.7 s para redes, con «Esqueleto voz» (234 créditos) y el mismo motor. El cliente eligió de seis ideas la del **hueco en el anaquel**: un anaquel de Farmacias 24 Horas con un hueco «APARTADO» («Este lugar en Farmacias 24 Horas ya tiene dueño»); cae el frasco girando, baja la etiqueta de precio (60 porciones, **$250**) y cierra con «Espérala muy pronto en Farmacias 24 Horas» y «Guárdalo para cuando llegue». Sin fecha de llegada. En `video/` están el MP4 con música, el sin música y `portada-t01.jpg`; guion, archivos y pendientes en su `guion.md`. **Por confirmar:** el precio, porque los videos para pantallas de `../farmacias-24h/` dicen $225 (el cliente avisa si cambian).
 
-**Versión con voz DULA PRO** (31 dic 2026, excepción pedida por el cliente): `t01-proximamente-f24h-dula/`, la misma animación con DULA PRO (`drama-3`, 328 créditos), 17.5 s. Sus tiempos salen de `ajustar.py`; detalle en su `guion.md`.
+**Versión con voz DULA PRO** (31 dic 2026, excepción pedida por el cliente): `t01-proximamente-f24h-dula/`, la misma animación con DULA PRO (`drama-3`, 431 créditos con la frase del producto regrabada para que «Nutrition» suene en inglés), 18.1 s. Sus tiempos salen de `ajustar.py`; detalle en su `guion.md`.
 
 ## Cambios del 18 de diciembre (reglas de ViralLab)
 
