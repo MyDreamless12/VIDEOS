@@ -1115,6 +1115,7 @@ Resumen cronológico de lo que pidió el cliente y lo que se entregó.
     - Prioridades: la cuenta regresiva, los 12 deseos y los propósitos.
     - **Herramientas:** el contenedor se renovó y ya no están el entorno de Whisper (faster-whisper y librosa) ni su modelo, que se usan para los subtítulos y la boca. Hay que reinstalarlos, con permiso del cliente, antes de producir.
 70. **Video de Año Nuevo con la cuenta regresiva** (31 dic): el cliente autorizó instalar lo necesario; se reinstalaron en la carpeta temporal faster-whisper, librosa, torch, transformers y sus modelos (Whisper «medium» y wav2vec2 en español). Eligió la idea 1. Se agregó a Ania la opción de gorrito de fiesta (`gorro: true`). **Entregado:** `anonuevo/pruebas/anonuevo-redes-9x16-v1.mp4` y `anonuevo-sala-16x9-v1.mp4` (28.4 s). 373 créditos de voz.
+71. **Descripción para el video de Año Nuevo** (31 dic): pidió descripción y hashtags. Se le dio el texto con «¿Ya tienes tus uvas? 🍇», la invitación a contar con Ania del 10 al 1, el deseo de un 2027 con mucha salud, el agradecimiento por este año, una pregunta para comentarios («¿Cuál es tu deseo para el 2027?»), «📍 Ecatepec de Morelos» y 5 hashtags (#AniaTeLoExplica #FelizAñoNuevo #FelizAño2027 #Ecatepec #Edomex).
 
 ---
 
