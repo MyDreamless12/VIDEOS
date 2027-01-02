@@ -14,7 +14,7 @@ Los efectos también son sintéticos; algunos vienen de genericos/comun/sonido.p
 import importlib.util, json, os, sys, wave
 import numpy as np
 
-AQUI = os.path.dirname(os.path.abspath(__file__)); SERIE = os.path.dirname(AQUI)
+AQUI = os.path.dirname(os.path.abspath(__file__)); SERIE = os.path.abspath(os.environ.get('SERIE') or os.path.dirname(AQUI))      # SERIE=cm-nutrition/serie-3d la usa la serie en 3D
 RAIZ = os.path.dirname(os.path.dirname(SERIE))
 _spec = importlib.util.spec_from_file_location('sonido_genericos', os.path.join(RAIZ, 'genericos', 'comun', 'sonido.py'))
 S = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(S)
@@ -28,6 +28,8 @@ ESTILOS = {
     'v09': (124, 60, 2, 19), 'v10': (106, 57, 0, 20), 'v11': (122, 65, 1, 21), 'v12': (110, 59, 3, 22),
     'v13': (100, 62, 2, 23), 'v14': (118, 64, 0, 24),
     'v15': (114, 60, 1, 25), 'v16': (120, 62, 3, 26), 'v17': (126, 57, 2, 27), 'v18': (108, 65, 0, 28),
+    # serie en 3D (../../serie-3d)
+    'e01': (112, 60, 3, 41),
     # videos POV (sin voz)
     'p01': (124, 62, 1, 31), 'p02': (118, 59, 3, 32), 'p03': (126, 64, 0, 33), 'p04': (120, 57, 2, 34), 'p05': (114, 60, 1, 35),
 }

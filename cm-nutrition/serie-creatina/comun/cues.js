@@ -5,13 +5,13 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 (async () => {
-  const serie = path.resolve(__dirname, '..');
+  const serie = path.resolve(process.env.SERIE || path.join(__dirname, '..'));
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   for (const v of process.argv.slice(2)) {
     const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
     const errs = [];
     p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto('file://' + path.join(serie, v, 'animacion', 'index.html') + '?fmt=9x16');
+    await p.goto('file://' + path.join(serie, v, 'animacion', 'index.html') + '?fmt=9x16' + (process.env.CALIDAD || ''));
     await p.waitForFunction('window.READY === true', null, { timeout: 120000 });
     const cues = await p.evaluate(() => window.CUES);
     const sal = path.join(serie, v, 'audio', 'cues.json');

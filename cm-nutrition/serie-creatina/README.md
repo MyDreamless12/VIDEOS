@@ -6,6 +6,7 @@ Dieciocho videos cortos (39–53 s) que promocionan la **Creatina monohidratada 
 - **Estilo:** motion graphics 2D detallados con los colores de la marca (lima `#D4FF3F`, negro `#0B0B0B`, plata; rojo `#FF3B30` para mitos y errores) y el **frasco 3D** con la etiqueta plata espejo, que siempre gira. **Sin fotos ni clips de IA**: el cliente pidió no usar el estilo realista del video de la abuelita.
 - **Voz:** «Esqueleto voz» de Fish Audio (`a335d470fff248e8890dce6550a2874b`, s3-pro, español latino). No es DULA PRO.
 - **Datos:** cada dato lleva su fuente en pantalla; las gráficas que no son de un estudio dicen «Ilustrativo». Detalle por video en `vNN-…/guion.md`.
+- **Por corregir (2 ene 2027):** en los MP4 de V01 a V06 y de V08 a V18 faltan notas de fuente en pantalla por un error de `fuente()` en `comun/bloques.js`. El código ya está corregido; falta volver a producirlos.
 - **Leyendas:** la de suplemento alimenticio va en la escena del producto. **Sin el aviso del permiso de COFEPRIS**, por indicación del cliente; el permiso sigue **pendiente**. Precio, liga de compra y usuario de redes: **pendiente**.
 
 ## Los 18 videos

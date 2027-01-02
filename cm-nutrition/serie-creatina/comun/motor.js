@@ -334,12 +334,13 @@ export class Motor {
     this.capas.style.transform = sx || sy ? `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)` : '';
     this.subtitulos(t, s);
     for (const f of this.fijos) f(t, s);
-    ver(this.leyEl, this.leyDesde !== undefined ? r(t, this.leyDesde, this.leyDesde + 0.3) : 0, null);
+    ver(this.leyEl, Math.max(this.leyDesde !== undefined ? r(t, this.leyDesde, this.leyDesde + 0.3) : 0, this.leyHasta0 ? 1 - r(t, this.leyHasta0 - 0.3, this.leyHasta0) : 0), null);
     ver(this.marcaEl, s.op.marca === false ? 0 : 0.92, null);
     if (this.etqEl) ver(this.etqEl, s.op.marca === false ? 0 : 1, null);
     this.granoC.putImageData(this.RUIDO[Math.floor(t * 30) % 4], 0, 0);
   }
-  leyenda(desde) { this.leyDesde = desde; }
+  // desde: segundo en que aparece (y se queda); hasta0: también se muestra al principio, de 0 a hasta0 (cuando el frasco sale en el gancho)
+  leyenda(desde, { hasta0 = 0 } = {}) { this.leyDesde = desde; this.leyHasta0 = hasta0; }
   // Capa fija encima de las escenas (debajo de subtítulos y logo): no cambia con los cortes ni con la sacudida de cámara.
   // upd(t, escena) se llama en cada cuadro. Los videos POV la usan para el encabezado «POV: …».
   fijo(html, upd) { const n = nodo(this.escenaEl, html); this.escenaEl.insertBefore(n, this.subsEl); if (upd) this.fijos.push(upd); return n; }

@@ -5,8 +5,8 @@
 # y creatina-<video>-9x16-sin-musica.mp4 (voz y efectos, para poner un sonido en tendencia desde la app).
 # Loop: el último medio segundo se funde con el primer cuadro, así la repetición automática de la app no se nota.
 set -euo pipefail
-S="$(cd "$(dirname "$0")/.." && pwd)"; V="${1%/}"; V="${V##*/}"; cd "$S/$V"
-OUT="video/creatina-$V-9x16.mp4"; OUT2="video/creatina-$V-9x16-sin-musica.mp4"
+S="$(cd "${SERIE:-$(dirname "$0")/..}" && pwd)"; V="${1%/}"; V="${V##*/}"; cd "$S/$V"
+P="${PREFIJO:-creatina}"; OUT="video/$P-$V-9x16.mp4"; OUT2="video/$P-$V-9x16-sin-musica.mp4"
 DUR=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 video/mudo.mp4)
 FUNDE=$(python3 -c "print(round($DUR - 0.5, 3))")
 CUADRO0=$(mktemp --suffix=.png); trap 'rm -f "$CUADRO0"' EXIT

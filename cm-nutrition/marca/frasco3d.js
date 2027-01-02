@@ -113,19 +113,11 @@ function etiquetaMalla(THREE, material, centro, lado) {
   return m;
 }
 
-export async function crearFrasco3D(THREE, { canvas, base = './', fondo = true, acento = 0xD4FF3F } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: !fondo, preserveDrawingBuffer: true, premultipliedAlpha: true });
-  renderer.setPixelRatio(1);
-  renderer.setSize(canvas.width, canvas.height, false);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  if (!fondo) renderer.setClearColor(0x000000, 0);
+const MEDIDAS = { R, alto: TAPA_Y1, altoBote: ALTO_BOTE, etiquetaY: ETQ_Y, etiquetaAlto: ETQ_ALTO, etiquetaAncho: ETQ_ANCHO };
 
-  const escena = new THREE.Scene();
-  escena.environment = estudio(THREE, renderer, acento);
-  const camara = new THREE.PerspectiveCamera(28, canvas.width / canvas.height, 1, 400);
-  camara.position.set(0, 9, 52); camara.lookAt(0, 8, 0);
-
+// Solo la malla del frasco (bote, etiquetas y tapa) con sus materiales, para ponerla en la escena de otro motor
+// (serie-3d/comun/motor3d.js). Los materiales toman el ambiente de la escena, o el que se les ponga en envMap.
+export async function armarFrasco3D(THREE, renderer, { base = './' } = {}) {
   const [tf, tr] = await Promise.all([cargarImagen(base + 'tinta-frente-plata-espejo.png'), cargarImagen(base + 'tinta-reverso-plata-espejo.png')]);
   const { mapa, rm } = texturasEtiqueta(THREE, tf, tr, renderer.capabilities.getMaxAnisotropy());
 
@@ -139,6 +131,23 @@ export async function crearFrasco3D(THREE, { canvas, base = './', fondo = true, 
   const etq = new THREE.Group();
   etq.add(etiquetaMalla(THREE, etiqueta, 0, 0), etiquetaMalla(THREE, etiqueta, Math.PI, 1));
   frasco.add(cuerpo, etq, tapa);
+  return { renderer, frasco, cuerpo, tapa, etiqueta: etq, materiales: { plastico, plasticoTapa, etiqueta }, medidas: MEDIDAS };
+}
+
+export async function crearFrasco3D(THREE, { canvas, base = './', fondo = true, acento = 0xD4FF3F } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: !fondo, preserveDrawingBuffer: true, premultipliedAlpha: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(canvas.width, canvas.height, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  if (!fondo) renderer.setClearColor(0x000000, 0);
+
+  const escena = new THREE.Scene();
+  escena.environment = estudio(THREE, renderer, acento);
+  const camara = new THREE.PerspectiveCamera(28, canvas.width / canvas.height, 1, 400);
+  camara.position.set(0, 9, 52); camara.lookAt(0, 8, 0);
+
+  const { frasco, tapa, etiqueta: etq } = await armarFrasco3D(THREE, renderer, { base });
   escena.add(frasco);
 
   // Sombra de contacto (degradado radial bajo el frasco).
@@ -183,5 +192,5 @@ export async function crearFrasco3D(THREE, { canvas, base = './', fondo = true, 
     sombra.material.opacity = Math.max(0, 1 - frasco.position.y / 6);
     renderer.render(escena, camara);
   };
-  return { THREE, renderer, escena, camara, frasco, tapa, etiqueta: etq, piso, telon, sombra, render, medidas: { R, alto: TAPA_Y1, altoBote: ALTO_BOTE, etiquetaY: ETQ_Y, etiquetaAlto: ETQ_ALTO, etiquetaAncho: ETQ_ANCHO } };
+  return { THREE, renderer, escena, camara, frasco, tapa, etiqueta: etq, piso, telon, sombra, render, medidas: MEDIDAS };
 }

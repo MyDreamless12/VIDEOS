@@ -12,3 +12,7 @@ presentacion-producto/animacion/cuadros/
 presentacion-producto/video/mudo*.mp4
 presentacion-producto/audio/cues.json
 presentacion-producto/audio/mezcla*.wav
+# intermedios de la serie en 3D: se rehacen con serie-3d/comun/producir.sh
+serie-3d/*/video/mudo*
+serie-3d/*/audio/mezcla*.wav
+serie-3d/*/audio/cues.json

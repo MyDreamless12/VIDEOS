@@ -1028,6 +1028,15 @@ Desde el 10 de diciembre de 2026 el cliente también pide videos de **CM Nutriti
   - los textos y tiempos van en el `video.js` de cada POV (`tiempos()` de `comun/pov.js`), con el mismo motor, el cierre con el frasco y la leyenda de suplemento. `comun/pov.js` tiene el encabezado «POV» fijo arriba, un chat genérico sin marca de ninguna app, globos de diálogo y tarjetas de dato; el motor ganó `M.fijo()` (capa encima de las escenas) y `sonido.py` mezcla solo música y efectos cuando no hay locución.
 - **Pendientes:** permiso de publicidad de COFEPRIS; precio, liga de compra y usuario de redes.
 
+### Serie en 3D (`cm-nutrition/serie-3d/`, 9:16)
+
+- **Pedido (2 ene 2027):** el cliente mandó un video explicativo en 3D sobre tomar la creatina en ayunas o con comida y pidió «un video como este pero de CM Nutrition», con **los colores y animaciones de los videos que ya se habían hecho**. De la referencia se tomó solo el formato (una metáfora en 3D por idea y remate con broma); guion, escenas y personajes son propios.
+- **e01 «¿En ayunas o con comida?»** (54.1 s): dos elevadores, balanza, tinaco con músculos, futbolito, torres de papel de baño, la toma con el scoop real, podio y el amigo del cronómetro. Datos y fuentes en `e01-ayunas-o-comida/guion.md` (Harris 2002, Hultman 1996, Ostojic y Ahmetovic 2008).
+- **Cómo está hecho:** 3D por código (Three.js) sobre el motor de la serie de creatina; no usa fotos ni clips de IA. Solo gastó la voz: 900 créditos, aprobados. Todo está en `cm-nutrition/serie-3d/README.md`.
+- **El frasco** usa una iluminación nueva en la que la etiqueta se ve más plata espejo que en la serie de creatina.
+- **Error encontrado en la serie de creatina:** `fuente()` de `serie-creatina/comun/bloques.js` no mostraba la nota cuando no tenía hora de salida, así que los MP4 entregados de V01 a V06 y de V08 a V18 salieron **sin una o más fuentes de los estudios en pantalla**. El código ya está corregido; falta volver a producir esos videos (no gasta créditos). En V01, además, el «70.8» de la báscula sale encimado al borde de su ventana.
+- **Pendientes:** los mismos de CM Nutrition (permiso de publicidad de COFEPRIS, precio, liga de compra y usuario de redes).
+
 ### Video de presentación del producto (`cm-nutrition/presentacion-producto/`, 16:9)
 
 - **Pedido (20 dic):** video **horizontal** de presentación de la creatina para una junta o presentación presencial (no es para redes), con el frasco 3D, que explique **qué información sale al escanear el QR** y el proceso de envasado. La duración no importa. **La versión final es la corta, de 2 min 50 s** (elección del cliente, 23 dic); la larga, con el certificado en 8 preguntas, se rehace con `guion.py larga` y `pausas.py larga`. Narra **«Esqueleto voz»** en tres tomas (2,325 + 2,217 + 539 créditos); `pausas.py` las une y agrega silencios entre escenas para que respire.

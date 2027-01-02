@@ -7,7 +7,7 @@ import { icono } from './iconos.js';
 // Nota de fuente (texto chico) que aparece en t0 y se va en t1.
 export function fuente(padre, texto, { y = 1250, t0 = 0, t1 = Infinity } = {}) {
   const e = nodo(padre, `<div class="fuente" style="top:${y}px">${texto}</div>`);
-  return (t) => ver(e, r(t, t0, t0 + 0.3) * (1 - r(t, t1 - 0.2, t1)), null);
+  return (t) => ver(e, r(t, t0, t0 + 0.3) * (t1 === Infinity ? 1 : 1 - r(t, t1 - 0.2, t1)), null);
 }
 
 // Encabezado «01 · TÍTULO»: el número entra con golpe y la etiqueta se desliza.
