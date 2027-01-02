@@ -46,7 +46,7 @@ M.escena('dia1', M.ini('dia1'), { tr: 'latigo' }, (el) => {
   const tS = P('dia1', 'sangre'), tH = P('dia1', 'hora'), tM = P('dia1', 'músculos'), tT = P('dia1', 'toda');
   const hora = chipAnim(el, M, { t: '≈ 1 HORA', sub: 'pico en la sangre', icon: 'reloj', x: 820, y: 560 }, tH);
   const mus = chipAnim(el, M, { n: '≈ 95%', t: 'en tus', sub: 'músculos', x: 260, y: 980 }, tT);
-  const fu = fuente(el, 'Harris y cols., 1992 · <b>Clinical Science</b>', { y: 1236, t0: tH });
+  const fu = fuente(el, 'Harris y cols., 1992 · <b>Clinical Science</b>', { y: 1300, t0: tH });
   M.sfx(tS, 'latido', -8); M.sfx(tM - 0.1, 'subida', -12, { d: 0.5 });
   return (t, lt) => {
     et(t); hora(t); mus(t); fu(t);

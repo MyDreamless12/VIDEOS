@@ -84,7 +84,7 @@ M.escena('musculos', M.ini('musculos'), { tr: 'latigo' }, (el) => {
   const an = anillo(el, { x: 790, y: 900, r: 190, grosor: 30 });
   const num = nodo(el, '<div class="abs num" style="left:590px;width:400px;top:830px;text-align:center;font-size:130px;color:#D4FF3F"></div>');
   const sub = nodo(el, '<div class="abs bc" style="left:590px;width:400px;top:1110px;text-align:center;font-size:44px;line-height:1;color:#fff">DE TU CREATINA, EN TUS <span class="lima">MÚSCULOS</span></div>');
-  const fu = fuente(el, 'Wyss y Kaddurah-Daouk, 2000 · <b>Physiological Reviews</b>', { y: 1236, t0: t95 });
+  const fu = fuente(el, 'Wyss y Kaddurah-Daouk, 2000 · <b>Physiological Reviews</b>', { y: 1470, t0: t95 });
   M.sfx(tMu, 'electrico', -12, { d: 0.6 }); M.sfx(t95 - 0.4, 'rodar', -14, { d: 0.6 }); M.sfx(t95 + 0.3, 'ding', -10);
   return (t) => {
     cab(t); fu(t);

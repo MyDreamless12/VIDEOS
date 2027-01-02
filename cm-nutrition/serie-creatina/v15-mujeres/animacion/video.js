@@ -166,7 +166,7 @@ M.escena('fuerza', M.ini('fuerza'), { tr: 'latigo' }, (el) => {
   const big = nodo(el, `<div class="abs" style="left:0;right:0;top:990px;text-align:center">
       <div class="num" style="font-size:200px;line-height:.9;color:#D4FF3F;text-shadow:0 0 50px rgba(212,255,63,.5)"></div>
       <div class="bc" style="font-size:52px;color:#fff">MÁS FUERZA <span class="lima">CON CREATINA</span> QUE SIN ELLA</div></div>`);
-  const fu = fuente(el, 'Vandenberghe y cols., 1997 · <b>Journal of Applied Physiology</b>', { y: 1236, t0: tEm });
+  const fu = fuente(el, 'Vandenberghe y cols., 1997 · <b>Journal of Applied Physiology</b>', { y: 1270, t0: tEm });
   M.sfx(tPe + 0.2, 'pesa', -8); M.sfx(t20 - 0.2, 'subida', -10, { d: 0.6 }); M.sfx(tMa, 'impacto', -8); M.golpe(tMa, 8);
   return (t) => {
     verTag(tg, t, M.ini('fuerza') + 0.1); A(t); B(t); fu(t);

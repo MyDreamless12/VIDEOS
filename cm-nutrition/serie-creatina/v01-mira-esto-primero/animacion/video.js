@@ -97,7 +97,7 @@ M.escena('cuatro', M.ini('cuatro'), { tr: 'latigo' }, (el) => {
   const tB = P('cuatro', 'báscula'), tI = P1('cuatro', 'inicio'), tAg = P('cuatro', 'agua'), tG = P('cuatro', 'grasa');
   const gota = nodo(el, `<div class="tag" style="left:540px;top:1180px;font-size:50px">${icono('gota', { tam: 56, color: '#0B0B0B', grosor: 8, brillo: false })} AGUA DENTRO DEL MÚSCULO</div>`);
   const se = sello(el, M, { texto: 'NO ES GRASA', x: 540, y: 850, t0: tG, rot: -8, tam: 96 });
-  const fu = fuente(el, 'Número de ejemplo · Kreider y cols., 2017 · <b>JISSN</b>', { y: 1250, t0: tB });
+  const fu = fuente(el, 'Número de ejemplo · Kreider y cols., 2017 · <b>JISSN</b>', { y: 1300, t0: tB });
   for (let i = 0; i < 8; i++) M.sfx(lerp(tB, tI, i / 7), 'tic', -14);
   M.sfx(tAg, 'burbujas', -10);
   return (t, lt) => {

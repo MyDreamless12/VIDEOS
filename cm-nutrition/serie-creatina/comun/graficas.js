@@ -176,7 +176,7 @@ export function bascula(padre, { x = 540, y = 860, ancho = 640 } = {}) {
     <path d="M40,120 C40,70 70,40 120,40 H520 C570,40 600,70 600,120 V330 C600,370 570,390 530,390 H110 C70,390 40,370 40,330Z" fill="none" stroke="#D4FF3F" stroke-width="3" filter="url(#neon)"/>
     <rect x="180" y="86" width="280" height="120" rx="16" fill="#0A0D04" stroke="rgba(212,255,63,.6)" stroke-width="3"/>
     <path d="M120,260 C200,300 440,300 520,260" stroke="rgba(255,255,255,.12)" stroke-width="40" fill="none" stroke-linecap="round"/>`;
-  const tx = nodo(padre, `<div class="abs num" style="left:${x - 140}px;width:280px;top:${y - 175}px;text-align:center;font-size:96px;color:#D4FF3F;text-shadow:0 0 24px rgba(212,255,63,.7)"></div>`);
+  const tx = nodo(padre, `<div class="abs num" style="left:${x - 140}px;width:280px;top:${y - 108 * ancho / 640}px;line-height:1;text-align:center;font-size:${96 * ancho / 640}px;color:#D4FF3F;text-shadow:0 0 24px rgba(212,255,63,.7)"></div>`);
   return { el: s, texto: tx, set(t) { tx.textContent = t; } };
 }
 

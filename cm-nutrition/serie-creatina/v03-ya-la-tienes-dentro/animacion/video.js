@@ -40,7 +40,7 @@ M.escena('fabrica', M.ini('fabrica'), { tr: 'latigo' }, (el) => {
   const fab = chipAnim(el, M, { n: '≈1 g', t: 'AL DÍA', sub: 'lo fabricas tú', x: 790, y: 720 }, t1);
   const com = nodo(el, `<div class="chip" style="left:790px;top:900px;transform-origin:0 0">${icono('carne', { tam: 80 })}${icono('pescado', { tam: 80 })}<div class="n">+1 g</div></div>`);
   const sub = nodo(el, '<div class="abs in" style="left:600px;width:380px;top:972px;text-align:center;font-size:28px;color:rgba(255,255,255,.65)">de la carne y el pescado</div>');
-  const fu = fuente(el, 'Wyss y Kaddurah-Daouk, 2000 · <b>Physiological Reviews</b>', { y: 1236, t0: tF });
+  const fu = fuente(el, 'Wyss y Kaddurah-Daouk, 2000 · <b>Physiological Reviews</b>', { y: 1300, t0: tF });
   M.sfx(tC, 'pop', -10);
   return (t, lt) => {
     fab(t); fu(t);
@@ -113,7 +113,7 @@ M.escena('carne', M.ini('carne'), { tr: 'glitch', tema: 'rojo' }, (el) => {
   const kg = nodo(el, '<div class="abs num" style="left:80px;width:520px;top:1170px;text-align:center;font-size:110px;color:#FF3B30;text-shadow:0 0 40px rgba(255,59,48,.5)">+1 KG</div>');
   const vs = nodo(el, '<div class="abs bc" style="left:555px;top:820px;font-size:90px;color:rgba(255,255,255,.5)">VS</div>');
   const cu = nodo(el, `<div class="abs" style="left:640px;top:700px;text-align:center;width:360px">${icono('cuchara', { tam: 300 })}<div class="num" style="font-size:120px;color:#D4FF3F">5 g</div></div>`);
-  const fu = fuente(el, '≈ 4–5 g de creatina por kilo de carne cruda · Balsom y cols., 1994 · <b>Sports Medicine</b>', { y: 1236, t0: tK });
+  const fu = fuente(el, '≈ 4–5 g de creatina por kilo de carne cruda · Balsom y cols., 1994 · <b>Sports Medicine</b>', { y: 1300, t0: tK });
   C.forEach((_, i) => M.sfx(lerp(t5, tK, i / 5), 'golpe', -14));
   M.sfx(tC, 'sello', -8);
   return (t) => {
